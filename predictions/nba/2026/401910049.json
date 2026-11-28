@@ -1,0 +1,109 @@
+{
+ "game_id": "401910049",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T01:00:00Z",
+ "home": "MIL",
+ "away": "OKC",
+ "model_a": 0.1943,
+ "model_b": 0.1627,
+ "pick": "OKC",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7418,
+  "away": 0.745
+ },
+ "features": {
+  "point_matchup": -12.09644,
+  "efficiency_matchup": -11.926809,
+  "availability_matchup": -0.003183
+ },
+ "market": {
+  "game_id": "401910049",
+  "home": "MIL",
+  "away": "OKC",
+  "start_utc": "2026-11-29T01:00:00Z",
+  "read_utc": "2026-11-28T21:31:45Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 483.0,
+  "away_price": -670.0,
+  "home_prob": 0.1647
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-28T21:31:45Z",
+  "home": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214640",
+    "name": "Kasparas Jakucionis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395725",
+    "name": "Tyler Herro",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5174983",
+    "name": "Aday Mara",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5159925",
+    "name": "Nikola Topic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-28T21:31:45Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14339,
+  "training_games_priced": 14298,
+  "training_ids_sha256": "3bf4e1bd95fa6a321c9a2e0ceeb455c1e7c24bbaad9f54090c49fbdf2aebe51d"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "4d52f3c9a4b71da15ce35ceede81a2997d70186a"
+}
