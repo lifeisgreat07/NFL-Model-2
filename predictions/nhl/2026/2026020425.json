@@ -1,0 +1,115 @@
+{
+ "game_id": "2026020425",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T02:00:00Z",
+ "home": "COL",
+ "away": "SJS",
+ "model_a": 0.7712,
+ "model_b": 0.658,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.881231,
+  "shot_matchup": 8.483488,
+  "goalie_matchup_2000": 0.001865
+ },
+ "market": {
+  "game_id": "2026020425",
+  "start_utc": "2026-11-29T02:00:00Z",
+  "home": "COL",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": -238.0,
+  "away_price": 195.0,
+  "home_prob": 0.675,
+  "read_utc": "2026-11-28T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8475809,
+   "name": "Scott Wedgewood",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://coloradohockeynow.com/avalanche-game-26-vs-san-jose-sharks-lines-notes-how-to-watch/"
+  },
+  "away": {
+   "player_id": 8477968,
+   "name": "Alex Nedeljkovic",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-28T21:01:42Z",
+  "home": [
+   {
+    "name": "Gavin Brindley",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Martin Necas",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zachary L'Heureux",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jacob Trouba",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Kiefer Sherwood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Keyser",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7771,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ },
+ "code_sha256": "877b843e7a8fac134f233f9059a8dc41893cf00f08fa4f4bba56b7321a853f07",
+ "code_commit": "201c96f358c81e65f0c7b90ffd76e1d85c9e351e"
+}

@@ -1,0 +1,41 @@
+{
+ "game_id": "2026020424",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T01:00:00Z",
+ "home": "DAL",
+ "away": "UTA",
+ "model_a": 0.536,
+ "model_b": 0.5845,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": 0.222327,
+  "shot_matchup": -2.170901
+ },
+ "goalies": {
+  "home": 8479979,
+  "away": 8482657,
+  "used": false
+ },
+ "market": {
+  "home_price": -155.0,
+  "away_price": 130.0,
+  "home_prob": 0.583,
+  "read_utc": "2026-11-28T21:01:42Z"
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7762,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ }
+}

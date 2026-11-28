@@ -1,0 +1,135 @@
+{
+ "game_id": "2026020420",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T00:00:00Z",
+ "home": "PIT",
+ "away": "TOR",
+ "model_a": 0.5991,
+ "model_b": 0.5655,
+ "pick": "PIT",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.114926,
+  "shot_matchup": 3.811812,
+  "goalie_matchup_2000": 0.000778
+ },
+ "market": {
+  "game_id": "2026020420",
+  "start_utc": "2026-11-29T00:00:00Z",
+  "home": "PIT",
+  "away": "TOR",
+  "book": "DraftKings",
+  "home_price": -135.0,
+  "away_price": 114.0,
+  "home_prob": 0.5514,
+  "read_utc": "2026-11-28T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481668,
+   "name": "Arturs Silovs",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8475683,
+   "name": "Sergei Bobrovsky",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/markhmasters/status/2125679266381611327?a=4K-W8bZoTBqK5zX5CEA&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-28T21:01:42Z",
+  "home": [
+   {
+    "name": "Bryan Rust",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elmer Soderblom",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nick Robertson",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Graves",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Cade Webber",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Chris Tanev",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Cole McWard",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elvis Merzlikins",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jack Roslovic",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Marshall Rifai",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Max Domi",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Miles Wood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Villeneuve",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7771,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ },
+ "code_sha256": "877b843e7a8fac134f233f9059a8dc41893cf00f08fa4f4bba56b7321a853f07",
+ "code_commit": "201c96f358c81e65f0c7b90ffd76e1d85c9e351e"
+}

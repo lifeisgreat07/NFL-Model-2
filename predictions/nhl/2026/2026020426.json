@@ -1,0 +1,85 @@
+{
+ "game_id": "2026020426",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T02:00:00Z",
+ "home": "LAK",
+ "away": "ANA",
+ "model_a": 0.5499,
+ "model_b": 0.5795,
+ "pick": "LAK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.054639,
+  "shot_matchup": -1.544999,
+  "goalie_matchup_2000": 0.007488
+ },
+ "market": {
+  "game_id": "2026020426",
+  "start_utc": "2026-11-29T02:00:00Z",
+  "home": "LAK",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -142.0,
+  "away_price": 120.0,
+  "home_prob": 0.5635,
+  "read_utc": "2026-11-28T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476341,
+   "name": "Anton Forsberg",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/DooleyLAK/status/2126744112359715247"
+  },
+  "away": {
+   "player_id": 8480843,
+   "name": "Lukas Dostal",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ZachCav/status/2126469812734017855?a=obnBGs1YC6i7ApvUlxs&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-28T21:01:42Z",
+  "home": [
+   {
+    "name": "Erik Gustafsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jakub Dvorak",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "A.J. Greer",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Leo Carlsson",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7771,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ },
+ "code_sha256": "877b843e7a8fac134f233f9059a8dc41893cf00f08fa4f4bba56b7321a853f07",
+ "code_commit": "201c96f358c81e65f0c7b90ffd76e1d85c9e351e"
+}

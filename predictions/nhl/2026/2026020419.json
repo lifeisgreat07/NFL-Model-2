@@ -1,0 +1,120 @@
+{
+ "game_id": "2026020419",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T00:00:00Z",
+ "home": "NYR",
+ "away": "CGY",
+ "model_a": 0.6012,
+ "model_b": 0.6228,
+ "pick": "NYR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.657454,
+  "shot_matchup": 0.309018,
+  "goalie_matchup_2000": 0.00161
+ },
+ "market": {
+  "game_id": "2026020419",
+  "start_utc": "2026-11-29T00:00:00Z",
+  "home": "NYR",
+  "away": "CGY",
+  "book": "DraftKings",
+  "home_price": -185.0,
+  "away_price": 154.0,
+  "home_prob": 0.6225,
+  "read_utc": "2026-11-28T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476914,
+   "name": "Joonas Korpisalo",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/JimCerny/status/2126729082624725255?a=JtjA7HHPvzAGg-Nr88g&s=20"
+  },
+  "away": {
+   "player_id": 8481692,
+   "name": "Dustin Wolf",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-28T21:01:42Z",
+  "home": [
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Dorofeyev",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Out"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7771,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ },
+ "code_sha256": "877b843e7a8fac134f233f9059a8dc41893cf00f08fa4f4bba56b7321a853f07",
+ "code_commit": "201c96f358c81e65f0c7b90ffd76e1d85c9e351e"
+}

@@ -1,0 +1,79 @@
+{
+ "game_id": "2026020417",
+ "season": 2026,
+ "slate": "2026-11-28",
+ "start_utc": "2026-11-29T00:00:00Z",
+ "home": "DET",
+ "away": "NSH",
+ "model_a": 0.5657,
+ "model_b": 0.5276,
+ "pick": "DET",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.365009,
+  "shot_matchup": 2.734615,
+  "goalie_matchup_2000": 0.004483
+ },
+ "market": {
+  "game_id": "2026020417",
+  "start_utc": "2026-11-29T00:00:00Z",
+  "home": "DET",
+  "away": "NSH",
+  "book": "DraftKings",
+  "home_price": -112.0,
+  "away_price": -108.0,
+  "home_prob": 0.5043,
+  "read_utc": "2026-11-28T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480193,
+   "name": "Daniil Tarasov",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8481020,
+   "name": "Justus Annunen",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-28T21:01:42Z",
+  "home": [
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Simon Edvinsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Wallinder",
+    "position": "D",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-11-28T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14817,
+  "training_games_priced": 7771,
+  "training_ids_sha256": "e517f7c81129bf0d4dff0e75e2b15267a7be304e040452727a2fc31b10bc233c"
+ },
+ "code_sha256": "877b843e7a8fac134f233f9059a8dc41893cf00f08fa4f4bba56b7321a853f07",
+ "code_commit": "201c96f358c81e65f0c7b90ffd76e1d85c9e351e"
+}
