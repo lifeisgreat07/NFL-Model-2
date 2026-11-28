@@ -40,6 +40,24 @@ def test_a_failure_raises_the_alert_with_the_replay_command():
     assert 'Replay: python -m pytest -q -p no:cacheprovider --random-order-bucket=global --random-order-seed=%s' in alert
 
 
+def test_the_suite_has_the_time_run_tests_gives_it():
+    """#850: at 25 minutes the step ran out twice on nights that take 18 to 24."""
+    step = WF.split("- name: Run the suite in tonight's order", 1)[1].split('\n      - ', 1)[0]
+    job = int(re.search(r'^    timeout-minutes: (\d+)$', WF, re.M).group(1))
+    run_tests = (ROOT / '.github' / 'workflows' / 'run-tests.yml').read_text(encoding='utf-8')
+    suite = max(int(m) for m in re.findall(r'timeout-minutes: (\d+)', run_tests))
+    mine = int(re.search(r'timeout-minutes: (\d+)', step).group(1))
+    assert mine >= suite == 35 and job >= mine + 10
+
+
+def test_an_unfinished_suite_is_not_called_an_order_dependence():
+    alert = WF.split('- name: Raise an alert', 1)[1]
+    assert 'shell: bash' in alert
+    assert "grep -Eq '[0-9]+ (passed|failed).* in [0-9.]+s' shuffled.log" in alert
+    assert 'The suite did not finish' in alert and 'That is not an order dependence' in alert
+    assert '"$why"' in alert
+
+
 def test_it_cannot_write_to_the_repository():
     perms = WF.split('\npermissions:\n', 1)[1].split('\n\n', 1)[0]
     assert 'contents: read' in perms and 'contents: write' not in perms
