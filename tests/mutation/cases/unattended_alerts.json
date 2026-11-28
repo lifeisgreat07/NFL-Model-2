@@ -24,6 +24,14 @@
       "find": "                  and (re.search(r'(?m)^  (schedule|workflow_run):', p.read_text(encoding='utf-8'))\n",
       "replace": "                  and (re.search(r'(?m)^  (schedule):', p.read_text(encoding='utf-8'))\n",
       "expect_caught_by": "test_a_silent_workflow_run_writer_is_in_the_class_and_is_caught"
+    },
+    {
+      "id": "override-check-alert-fails-silently",
+      "target": ".github/workflows/nfl-override-check-alert.yml",
+      "why": "the check alert fails and raises nothing, so the stuck pull request it exists to announce is announced by nobody",
+      "find": "      - name: Raise an alert\n        if: failure()\n",
+      "replace": "      - name: Raise an alert\n        if: cancelled()\n",
+      "expect_caught_by": "test_every_unattended_workflow_opens_an_issue_when_it_fails"
     }
   ]
 }

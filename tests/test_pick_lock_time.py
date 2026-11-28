@@ -200,6 +200,42 @@ def test_a_week_with_no_known_kickoff_locks_as_it_always_did():
 
 # --- the constant and the workflow must describe the same schedule ----------
 
+# --- Stage 106 item 1: which run locks it ------------------------------------
+
+# 2026 week 13's shape: chosen on the Thursday before (week 12 locked on
+# Tuesday for Thanksgiving), first game Thursday night 20:15 EST.
+WEEK13 = week(('DAL', 'DET', '2026-12-03', '20:15'),
+              ('PHI', 'ARI', '2026-12-06', '16:05'))
+
+
+def test_a_week_held_twice_locks_on_the_second_run_not_the_next():
+    """The log on Thu 2026-11-26 named Tue 12-01 (the next run) as the lock."""
+    assert not wu.decide_lock(WEEK13, utc('2026-11-26 11:01')).lock
+    assert not wu.decide_lock(WEEK13, utc('2026-12-01 11:01')).lock
+    assert wu.expected_lock_run(WEEK13, utc('2026-11-26 11:01')) == utc('2026-12-03 11:00')
+    assert wu.expected_lock_run(WEEK13, utc('2026-12-01 11:01')) == utc('2026-12-03 11:00')
+
+
+def test_the_lock_run_of_an_ordinary_and_a_thanksgiving_week():
+    assert wu.expected_lock_run(WEEK3, utc('2026-09-22 10:00')) == utc('2026-09-24 11:00')
+    thanksgiving = week(('CHI', 'DET', '2026-11-26', '12:30'), ('GB', 'LA', '2026-11-29', '16:25'))
+    assert wu.expected_lock_run(thanksgiving, utc('2026-11-23 20:00')) == utc('2026-11-24 11:00')
+
+
+def test_a_run_at_the_lock_slot_is_the_lock_run_and_a_finished_week_has_none():
+    assert wu.expected_lock_run(WEEK13, utc('2026-12-03 11:00')) == utc('2026-12-03 11:00')
+    assert wu.expected_lock_run(WEEK3, utc('2026-10-01 11:00')) is None
+
+
+def test_the_holding_line_names_the_lock_run_not_only_the_next():
+    src = _main_source()
+    hold = src[src.index('    if preview:\n'):]
+    hold = hold[:hold.index('nothing is locked.')]
+    assert 'expected_lock_run(week_games' in hold and 'the run that locks it is' in hold
+    logged = hold[hold.index('log.info(f"Holding'):]
+    assert '{locks}' in logged  # the lock run is in the line itself, not only worked out
+
+
 def _cron_runs():
     """(weekday Mon=0, hour, minute) for every `cron:` line in the workflow."""
     text = WORKFLOW.read_text(encoding='utf-8')

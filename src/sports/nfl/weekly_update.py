@@ -791,6 +791,29 @@ def decide_lock(week_games: pd.DataFrame, now: pd.Timestamp,
     return LockDecision(first < next_run + slack, started, first, next_run)
 
 
+def expected_lock_run(week_games: pd.DataFrame, now: pd.Timestamp,
+                      runs: tuple[tuple[int, int, int], ...] = SCHEDULED_RUNS_UTC,
+                      slack: pd.Timedelta = LOCK_SLACK, horizon: int = 8) -> pd.Timestamp | None:
+    """The scheduled run that will lock the week: the first one at or after `now`
+    for which `decide_lock` says lock (Stage 106 item 1).
+
+    Not always the next run. A week whose first game is Thursday night after
+    01:00 UTC Friday is held on Tuesday AND on the Thursday before, and locks on
+    Thursday: 2026 week 13 was held on Thu 2026-11-26, and the log said the next
+    run (Tue 2026-12-01) would lock it; it locks on Thu 2026-12-03. None when no
+    run within `horizon` scheduled runs would lock it (every game has started).
+    """
+    run = next_scheduled_run(pd.Timestamp(now).tz_convert('UTC') - pd.Timedelta(seconds=1), runs)
+    for _ in range(horizon):
+        decision = decide_lock(week_games, run, runs, slack)
+        if decision.lock:
+            return run
+        if decision.first_kickoff is None:
+            return None
+        run = next_scheduled_run(run, runs)
+    return None
+
+
 def main(season: int, week: int) -> None:
     """One weekly run: read and check the data, fit the two models, refresh
     the current ratings and odds, decide what this run may do with the
@@ -1047,9 +1070,12 @@ def plan_week(season: int, week: int) -> Plan | None:
     # built the same way and saved as a preview (PREVIEW_DIR), never as a lock.
     preview = not decision.lock
     if preview:
+        lock_at = expected_lock_run(week_games, pd.Timestamp.now(tz='UTC'))
+        locks = (f"the run that locks it is {lock_at:%a %Y-%m-%d %H:%M} UTC" if lock_at is not None
+                 else "no scheduled run within reach would lock it")
         log.info(f"Holding {season} week {week}: its first game kicks off "
               f"{decision.first_kickoff:%a %Y-%m-%d %H:%M} UTC, after the next scheduled "
-              f"run ({decision.next_run:%a %Y-%m-%d %H:%M} UTC), which will lock it with "
+              f"run ({decision.next_run:%a %Y-%m-%d %H:%M} UTC); {locks}, with "
               f"whatever QB news has landed by then. Saving a preview only; "
               f"nothing is locked.")
     started = set(decision.started)
