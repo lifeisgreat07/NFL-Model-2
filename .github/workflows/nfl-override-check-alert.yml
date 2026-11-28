@@ -1,0 +1,70 @@
+name: NFL QB override check alert
+
+# Stage 106 item 2. In 2026 week 13 the QB routine's pull request cited two
+# sites not on data/nfl/qb_override_sources.json; the override check failed,
+# so the pull request could not merge itself before the lock, and the only
+# sign was a red check on it. This says so on the week's waiting issue (the
+# one nfl-override-watch.yml opens) the moment the check fails
+# (src/sports/nfl/override_watch.py --check-event).
+#
+# A separate workflow on purpose: the check judges the pull request's files
+# and holds no write scope (tests/test_override_check.py); this holds
+# `issues: write` and reads nothing from the pull request but its number and
+# file list, from the API.
+#
+# The name below must match `name:` in nfl-override-check.yml exactly
+# (override_watch.CHECK_WORKFLOW; tests/test_override_watch.py compares them).
+# workflow_run fires only from the copy of this file on the default branch,
+# so nothing from the pull request runs here.
+on:
+  workflow_run:
+    workflows: ["NFL QB override check"]
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  alert:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Say so on the week's waiting issue
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -m src.sports.nfl.override_watch --check-event "$GITHUB_EVENT_PATH"
+
+      # If this fails, the week's issue never hears that its pull request is stuck.
+      - name: Raise an alert
+        if: failure()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          printf 'The QB override check failed (%s), and the alert that tells the waiting issue so failed too. Check the override pull request before the lock.\nRun: %s\n' "$URL" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > failure.md
+          python3 -m src.core.alerts --title "NFL: QB override check alert failed" --body-file failure.md
+
+      # Stage 83 item 1: a run that succeeds closes the failure issue, if one is
+      # open. continue-on-error: closing an issue must never fail a run.
+      - name: Close the alert if this run recovered
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the alert at %s succeeded.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python3 -m src.core.alerts --resolve --title "NFL: QB override check alert failed" --body-file recovered.md

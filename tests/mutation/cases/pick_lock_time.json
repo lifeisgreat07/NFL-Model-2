@@ -50,6 +50,27 @@
       "find": "        if (away, home) in started:\n            continue\n",
       "replace": "",
       "expect_caught_by": "test_the_lock_step_skips_games_that_have_started"
+    },
+    {
+      "id": "lock-run-is-always-the-next-run",
+      "why": "the lock run is taken to be the next run, the 2026 week 13 mistake: a week held twice is said to lock on Tuesday, and an override aimed at Tuesday's deadline is right only by luck",
+      "find": "        if decision.lock:\n            return run\n        if decision.first_kickoff is None:\n            return None\n        run = next_scheduled_run(run, runs)\n",
+      "replace": "        return run\n",
+      "expect_caught_by": "test_a_week_held_twice_locks_on_the_second_run_not_the_next"
+    },
+    {
+      "id": "lock-run-skips-the-current-slot",
+      "why": "a run at the lock slot looks past itself, so the lock run's own reminder names the following week's run",
+      "find": "    run = next_scheduled_run(pd.Timestamp(now).tz_convert('UTC') - pd.Timedelta(seconds=1), runs)\n",
+      "replace": "    run = next_scheduled_run(pd.Timestamp(now).tz_convert('UTC'), runs)\n",
+      "expect_caught_by": "test_a_run_at_the_lock_slot_is_the_lock_run_and_a_finished_week_has_none"
+    },
+    {
+      "id": "holding-line-names-only-the-next-run",
+      "why": "the Holding line goes back to naming only the next run, the line that was read as week 13's deadline",
+      "find": "              f\"run ({decision.next_run:%a %Y-%m-%d %H:%M} UTC); {locks}, with \"\n",
+      "replace": "              f\"run ({decision.next_run:%a %Y-%m-%d %H:%M} UTC), which will lock it, with \"\n",
+      "expect_caught_by": "test_the_holding_line_names_the_lock_run_not_only_the_next"
     }
   ]
 }

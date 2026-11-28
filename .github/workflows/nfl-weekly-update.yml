@@ -45,7 +45,7 @@ permissions:
   # For src/sports/nfl/drift_alert.py, which opens an issue when the drift check flags.
   issues: write
   actions: read
-  # For src/sports/nfl/override_watch.py --after-lock, which lists open pull requests.
+  # For src/sports/nfl/override_watch.py --after-lock and --before-lock, which list open pull requests.
   pull-requests: read
 
 jobs:
@@ -200,6 +200,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python -m src.sports.nfl.override_watch --after-lock --season ${{ steps.season.outputs.season }} | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Stage 106 item 3. A run that HOLDS a week (a preview, no lock) tells an
+      # open override pull request for that week, on its waiting issue, the exact
+      # run that will lock it, and whether its check is failing. In 2026 week 13
+      # the log named the next run as the lock; it was the one after.
+      # continue-on-error: reporting must never cost a pick.
+      - name: Is a QB override waiting for a held week?
+        timeout-minutes: 25
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python -m src.sports.nfl.override_watch --before-lock --season ${{ steps.season.outputs.season }} | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Stage 88 item 4 (the 2026-11-02 review). The lock does not use an
       # override whose player is not a quarterback on the team's roster or whose

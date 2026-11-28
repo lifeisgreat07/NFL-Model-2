@@ -42,6 +42,7 @@ def test_an_opened_pull_request_opens_an_issue_naming_the_lock():
     args, body = gh.calls[-1]
     assert args[args.index('--title') + 1] == 'NFL: 2026 week 9 QB override waiting to merge'
     assert '#549' in body and 'Thursday 11:00 UTC' in body
+    assert 'A run that holds the week comments here with the exact lock time' in body
     assert lines and lines[0].startswith('opened')
 
 
@@ -125,6 +126,129 @@ def test_after_the_lock_it_raises_one_issue_per_week(tmp_path):
     assert args[args.index('--title') + 1] == 'NFL: 2026 week 9 locked while its QB override was unmerged'
     assert '#560' in body and 'never rewritten' in body
     assert lines and lines[0].startswith('opened')
+
+
+# --- Stage 106 item 2: the check failed -------------------------------------
+
+ALERT_WORKFLOW = (ROOT / '.github' / 'workflows' / 'nfl-override-check-alert.yml').read_text(encoding='utf-8')
+CHECK_WORKFLOW_TEXT = (ROOT / '.github' / 'workflows' / 'nfl-override-check.yml').read_text(encoding='utf-8')
+
+
+def gh_with(responses):
+    """FakeGh, with canned JSON for the `gh pr ...` reads it does not model."""
+    import json as _json
+    from types import SimpleNamespace
+    gh = FakeGh()
+    real = gh.__call__
+
+    def run(cmd, input=None, capture_output=True, text=True):
+        for prefix, payload in responses.items():
+            if ' '.join(cmd).startswith(prefix):
+                return SimpleNamespace(returncode=0, stdout=_json.dumps(payload), stderr='')
+        return real(cmd, input=input)
+    return gh, run
+
+
+def check_run(conclusion, number=846, event='pull_request'):
+    return {'workflow_run': {'conclusion': conclusion, 'event': event, 'pull_requests': [{'number': number}],
+                             'html_url': 'https://github.com/o/r/actions/runs/7'}}
+
+
+def test_a_failed_check_says_on_the_weeks_issue_that_it_will_not_merge_itself():
+    gh, run = gh_with({'gh pr view 846': {'url': 'https://github.com/o/r/pull/846', 'state': 'OPEN',
+                                         'files': [{'path': 'data/nfl/qb_overrides/2026_week13.json'}]}})
+    lines = ow.check_event(check_run('failure'), run=run)
+    assert gh.verbs() == ['issue list', 'issue create']
+    args, body = gh.calls[-1]
+    assert args[args.index('--title') + 1] == ow.title(2026, 13)
+    assert 'will not merge itself' in body and '#846' in body and 'actions/runs/7' in body
+    assert lines and lines[0].startswith('opened')
+
+
+def test_a_passing_check_or_a_closed_pull_request_says_nothing():
+    gh, run = gh_with({'gh pr view 846': {'url': 'u', 'state': 'MERGED',
+                                         'files': [{'path': 'data/nfl/qb_overrides/2026_week13.json'}]}})
+    assert ow.check_event(check_run('success'), run=run) == []
+    assert ow.check_event(check_run('failure'), run=run) == []
+    assert gh.calls == []
+
+
+def test_the_alert_triggers_on_the_checks_own_name():
+    name = re.search(r'^name: (.+)$', CHECK_WORKFLOW_TEXT, re.M).group(1).strip()
+    assert name == ow.CHECK_WORKFLOW
+    assert f'workflows: ["{ow.CHECK_WORKFLOW}"]' in ALERT_WORKFLOW
+    assert "github.event.workflow_run.conclusion == 'failure'" in ALERT_WORKFLOW
+
+
+def test_the_alert_runs_mains_code_and_holds_no_write_scope_but_issues():
+    assert 'workflow_run:' in ALERT_WORKFLOW and 'pull_request:' not in ALERT_WORKFLOW
+    assert 'head.sha' not in ALERT_WORKFLOW and 'ref:' not in ALERT_WORKFLOW
+    assert 'python3 -m src.sports.nfl.override_watch --check-event "$GITHUB_EVENT_PATH"' in ALERT_WORKFLOW
+    perms = re.search(r'^permissions:\n((?:  .+\n)+)', ALERT_WORKFLOW, re.M).group(1)
+    writes = sorted(line.split(':')[0].strip() for line in perms.splitlines() if line.strip().endswith('write'))
+    assert writes == ['issues']
+
+
+# --- Stage 106 item 3: a held week -------------------------------------------
+
+def held_pr(number, failing=False):
+    p = pr(number, 'data/nfl/qb_overrides/2026_week13.json')
+    p['statusCheckRollup'] = [{'workflowName': ow.CHECK_WORKFLOW, 'name': 'check',
+                               'conclusion': 'FAILURE' if failing else 'SUCCESS'},
+                              {'workflowName': 'Run tests', 'name': 'test', 'conclusion': 'FAILURE'}]
+    return p
+
+
+def test_an_open_override_for_a_held_week_is_found_and_a_locked_one_is_not(tmp_path):
+    (tmp_path / 'preview').mkdir()
+    (tmp_path / 'preview' / '2026_week13.json').write_text('[]', encoding='utf-8')
+    assert ow.held_while_open(2026, [held_pr(846)], tmp_path) == [(13, 846, 'https://github.com/o/r/pull/846', False)]
+    (tmp_path / '2026_week13.json').write_text('[]', encoding='utf-8')
+    assert ow.held_while_open(2026, [held_pr(846)], tmp_path) == []
+
+
+def test_no_preview_is_not_a_held_week(tmp_path):
+    assert ow.held_while_open(2026, [held_pr(846)], tmp_path) == []
+
+
+def test_only_the_override_checks_own_failure_counts():
+    assert ow.check_failing(held_pr(846, failing=True))
+    assert not ow.check_failing(held_pr(846))  # Run tests failing is not the override check failing
+
+
+def test_a_held_week_is_told_its_lock_run_and_that_its_check_fails(tmp_path):
+    import pandas as pd
+    (tmp_path / 'preview').mkdir()
+    (tmp_path / 'preview' / '2026_week13.json').write_text('[]', encoding='utf-8')
+    gh, run = gh_with({'gh pr list': [held_pr(846, failing=True)]})
+    lines = ow.before_lock(2026, run=run, pred_dir=tmp_path,
+                           lock=lambda s, w: pd.Timestamp('2026-12-03 11:00', tz='UTC'))
+    args, body = gh.calls[-1]
+    assert args[args.index('--title') + 1] == ow.title(2026, 13)
+    assert 'Thu 2026-12-03 11:00 UTC' in body and '#846' in body and 'FAILING' in body
+    assert lines and lines[0].startswith('opened')
+
+
+def test_an_unreadable_schedule_still_sends_the_reminder(tmp_path):
+    (tmp_path / 'preview').mkdir()
+    (tmp_path / 'preview' / '2026_week13.json').write_text('[]', encoding='utf-8')
+    gh, run = gh_with({'gh pr list': [held_pr(846)]})
+
+    def broken(season, week):
+        raise OSError('nflverse down')
+    ow.before_lock(2026, run=run, pred_dir=tmp_path, lock=broken)
+    body = gh.calls[-1][1]
+    assert 'could not be worked out' in body and 'FAILING' not in body
+
+
+def test_the_weekly_update_reminds_a_held_week_and_cannot_fail_on_it():
+    text = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
+    step = text[text.index('- name: Is a QB override waiting for a held week?'):]
+    step = step[:step.index('\n      - name:')]
+    assert 'python -m src.sports.nfl.override_watch --before-lock' in step
+    assert 'continue-on-error: true' in step
+    names = re.findall(r'^      - name: (.+)$', text, re.M)
+    assert names.index('Is a QB override waiting for a held week?') > names.index("Generate/lock in this week's predictions")
 
 
 def test_the_weekly_update_asks_after_the_lock_and_cannot_fail_on_it():
