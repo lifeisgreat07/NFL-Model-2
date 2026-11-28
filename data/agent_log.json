@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-11-25T18:37:37Z",
+  "generated_utc": "2026-11-28T22:06:19Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 860,
-    "audits_superseded": 152,
-    "pull_requests_audited": 708,
+    "audits_total": 865,
+    "audits_superseded": 155,
+    "pull_requests_audited": 710,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5166,
-    "discrepancies_found": 38,
-    "unverifiable": 582,
-    "pull_requests_with_a_discrepancy": 27,
+    "claims_checked": 5177,
+    "discrepancies_found": 41,
+    "unverifiable": 583,
+    "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 44
   },
   "audits": [
@@ -15166,9 +15166,156 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 846,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/846#issuecomment-7176066546",
+      "posted_utc": "2026-11-25T22:12:12Z",
+      "head": "f783b82",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 4,
+      "confirmed": 2,
+      "discrepancies": 1,
+      "unverifiable": 1,
+      "overall": "DO NOT MERGE -- DISCREPANCIES FOUND",
+      "implicated": [
+        "data/nfl/qb_override_sources.json",
+        "data/nfl/qb_overrides/2026_week13.json"
+      ],
+      "inconsistencies": [],
+      "superseded": true
+    },
+    {
+      "pr": 846,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/846#issuecomment-7244777445",
+      "posted_utc": "2026-11-28T19:45:04Z",
+      "head": "f783b82",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 4,
+      "confirmed": 2,
+      "discrepancies": 1,
+      "unverifiable": 1,
+      "overall": "DO NOT MERGE -- DISCREPANCIES FOUND",
+      "implicated": [
+        "data/nfl/qb_override_sources.json",
+        "data/nfl/qb_overrides/2026_week13.json"
+      ],
+      "inconsistencies": [],
+      "superseded": true
+    },
+    {
+      "pr": 846,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/846#issuecomment-7244876322",
+      "posted_utc": "2026-11-28T19:53:09Z",
+      "head": "31205b5",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 6,
+      "confirmed": 3,
+      "discrepancies": 3,
+      "unverifiable": 0,
+      "overall": "DO NOT MERGE -- DISCREPANCIES FOUND",
+      "implicated": [
+        "data/nfl/qb_overrides/2026_week13.json"
+      ],
+      "inconsistencies": [],
+      "superseded": false
+    },
+    {
+      "pr": 851,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/851#issuecomment-7246255357",
+      "posted_utc": "2026-11-28T21:45:58Z",
+      "head": "a3674f5",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 3,
+      "discrepancies": 1,
+      "unverifiable": 1,
+      "overall": "DO NOT MERGE -- DISCREPANCIES FOUND",
+      "implicated": [
+        "tests/mutation/cases/override_watch.json"
+      ],
+      "inconsistencies": [
+        "prose says Confirmed: 4, block has 3",
+        "prose says Unverifiable: 0, block has 1"
+      ],
+      "superseded": true
+    },
+    {
+      "pr": 851,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/851#issuecomment-7246405746",
+      "posted_utc": "2026-11-28T21:58:27Z",
+      "head": "a3674f5",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 4,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "NEEDS HUMAN REVIEW",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 851,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/851#issuecomment-7246405746",
+      "when": "2026-11-28T21:58:27Z",
+      "says": "NEEDS HUMAN REVIEW: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/46193893911",
+      "when": "2026-11-28T21:53:47Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/46193009540",
+      "when": "2026-11-28T21:43:11Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "agent": "Booth",
+      "pr": 846,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/846#issuecomment-7244876322",
+      "when": "2026-11-28T19:53:09Z",
+      "says": "DO NOT MERGE -- DISCREPANCIES FOUND: 3 of 6 claims confirmed, 3 wrong, 0 unverifiable"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/46183341869",
+      "when": "2026-11-28T19:51:32Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/46182593337",
+      "when": "2026-11-28T19:42:45Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/45710840904",
+      "when": "2026-11-25T22:09:55Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 845,
@@ -15231,55 +15378,6 @@
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/840#issuecomment-7150703236",
       "when": "2026-11-25T02:25:34Z",
       "says": "SAFE TO MERGE: 5 of 6 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/45532581034",
-      "when": "2026-11-25T02:23:22Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 839,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/839#issuecomment-7149369366",
-      "when": "2026-11-25T01:15:47Z",
-      "says": "NEEDS HUMAN REVIEW: 6 of 8 claims confirmed, 0 wrong, 2 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/45522774815",
-      "when": "2026-11-25T01:02:53Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 838,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/838#issuecomment-7148351944",
-      "when": "2026-11-25T00:17:19Z",
-      "says": "NEEDS HUMAN REVIEW: 5 of 6 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/45516537316",
-      "when": "2026-11-25T00:14:34Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 837,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/837#issuecomment-7147313335",
-      "when": "2026-11-24T23:21:45Z",
-      "says": "NEEDS HUMAN REVIEW: 7 of 8 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/45508932210",
-      "when": "2026-11-24T23:19:10Z",
-      "says": "found nothing to fix in the description"
     }
   ]
 }
