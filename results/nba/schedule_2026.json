@@ -3660,7 +3660,7 @@
    "start_utc": "2026-11-28T22:00:00Z",
    "home": "WSH",
    "away": "ORL",
-   "status": "scheduled",
+   "status": "in_progress",
    "game_type": "regular",
    "home_score": null,
    "away_score": null,
