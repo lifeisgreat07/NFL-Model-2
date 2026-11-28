@@ -241,6 +241,22 @@ def test_an_unreadable_schedule_still_sends_the_reminder(tmp_path):
     assert 'could not be worked out' in body and 'FAILING' not in body
 
 
+def test_a_waiting_issue_with_no_open_pull_request_left_is_stale():
+    issues = [{'number': 847, 'title': ow.title(2026, 13)}, {'number': 850, 'title': ow.title(2026, 14)},
+              {'number': 9, 'title': 'NFL: Nightly canary failing'}]
+    assert ow.stale_waiting(issues, [held_pr(851)]) == [(2026, 14)]  # 851 is week 13's
+    assert ow.stale_waiting(issues, []) == [(2026, 13), (2026, 14)]
+
+
+def test_a_waiting_issue_left_by_an_auto_merge_is_closed(tmp_path):
+    gh, run = gh_with({'gh pr list': []})
+    gh.open_issues = [{'number': 847, 'title': ow.title(2026, 13)}]
+    lines = ow.before_lock(2026, run=run, pred_dir=tmp_path, lock=lambda s, w: None)
+    assert gh.verbs()[-2:] == ['issue comment', 'issue close']
+    assert 'auto-merge' in gh.calls[-2][1] and gh.calls[-1][0][2] == '847'
+    assert lines == [f'closed: 847 ({ow.title(2026, 13)})']
+
+
 def test_the_weekly_update_reminds_a_held_week_and_cannot_fail_on_it():
     text = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
     step = text[text.index('- name: Is a QB override waiting for a held week?'):]

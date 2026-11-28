@@ -34,10 +34,13 @@ the check failed, and nothing said so but a red check on the pull request):
   check finishes with a failure. It comments on the week's waiting issue that
   the pull request will NOT merge itself, so the cost is visible before the
   lock, not after it.
-- `--before-lock --season S` runs from a Weekly update that HOLDS a week. For
-  an open override pull request for that week it comments the exact run that
+- `--before-lock --season S` runs from every Weekly update. For an open
+  override pull request for a week it HOLDS, it comments the exact run that
   will lock it (`weekly_update.expected_lock_run`), and says whether the check
-  is failing.
+  is failing. First it closes any waiting issue whose week has no open override
+  pull request left: a merge made by nfl-override-automerge.yml uses the
+  workflow token, whose events start no workflow, so the watch never sees it
+  (#816 and #846 both merged that way and left #817 and #847 open).
 """
 from __future__ import annotations
 
@@ -55,6 +58,7 @@ from src.sports.nfl.paths import PRED_DIR
 
 OVERRIDE_PATH = re.compile(r'^data/nfl/qb_overrides/(\d{4})_week(\d{1,2})\.json$')
 OPENING = frozenset({'opened', 'reopened'})
+WAITING = re.compile(r'^NFL: (\d{4}) week (\d{1,2}) QB override waiting to merge$')
 #: `name:` in nfl-override-check.yml; nfl-override-check-alert.yml triggers on it.
 CHECK_WORKFLOW = 'NFL QB override check'
 
@@ -217,11 +221,35 @@ def held_body(season: int, week: int, number: int, url: str, failing: bool, lock
     return body
 
 
+def stale_waiting(open_issues: Iterable[dict[str, Any]], open_prs: Iterable[dict[str, Any]]) -> list[tuple[int, int]]:
+    """(season, week) of every open waiting issue with no open override pull request for its week."""
+    live: set[tuple[int, int]] = set()
+    for pr in open_prs:
+        live |= set(override_weeks(f.get('path', '') for f in pr.get('files') or []))
+    found = set()
+    for issue in open_issues:
+        m = WAITING.match(str(issue.get('title', '')))
+        if m and (int(m.group(1)), int(m.group(2))) not in live:
+            found.add((int(m.group(1)), int(m.group(2))))
+    return sorted(found)
+
+
+def stale_body(season: int, week: int) -> str:
+    return (f'No QB override pull request for {season} week {week} is open any more: it was merged or '
+            'closed. A merge made by the auto-merge workflow starts no other workflow, so the watch never '
+            'saw it close. Closing.')
+
+
 def before_lock(season: int, run: alerts.Run = subprocess.run, pred_dir: Path = PRED_DIR,
                 lock: Callable[[int, int], Any] = lock_time) -> list[str]:
     prs = _gh_json(run, ['pr', 'list', '--state', 'open', '--limit', '100', '--json',
                          'number,url,files,statusCheckRollup']) or []
     lines = []
+    issues = _gh_json(run, ['issue', 'list', '--state', 'open', '--limit', '200', '--json', 'number,title']) or []
+    for s, week in stale_waiting(issues, prs):
+        number = alerts.close_open_issue(title(s, week), stale_body(s, week), run)
+        if number is not None:
+            lines.append(f'closed: {number} ({title(s, week)})')
     for week, number, url, failing in held_while_open(season, prs, pred_dir):
         try:
             at = lock(season, week)
@@ -238,7 +266,8 @@ def before_lock(season: int, run: alerts.Run = subprocess.run, pred_dir: Path = 
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description='Alert while a QB override pull request is open.')
     ap.add_argument('--after-lock', action='store_true', help='check for overrides left open at the lock')
-    ap.add_argument('--before-lock', action='store_true', help='remind an open override of a held week of its lock')
+    ap.add_argument('--before-lock', action='store_true',
+                    help='remind an open override of a held week of its lock; close waiting issues left behind')
     ap.add_argument('--check-event', help="the override check's workflow_run event file")
     ap.add_argument('--season', type=int)
     ap.add_argument('--event')

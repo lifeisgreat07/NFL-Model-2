@@ -100,6 +100,20 @@
       "find": "        continue-on-error: true\n        shell: bash\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n        run: python -m src.sports.nfl.override_watch --before-lock",
       "replace": "        continue-on-error: false\n        shell: bash\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}\n        run: python -m src.sports.nfl.override_watch --before-lock",
       "expect_caught_by": "test_the_weekly_update_reminds_a_held_week_and_cannot_fail_on_it"
+    },
+    {
+      "id": "override-watch-sweep-closes-a-live-week",
+      "why": "the sweep ignores open pull requests and closes the waiting issue of a week whose override is still waiting, silencing the alert before the lock",
+      "find": "        if m and (int(m.group(1)), int(m.group(2))) not in live:\n",
+      "replace": "        if m:\n",
+      "expect_caught_by": "test_a_waiting_issue_with_no_open_pull_request_left_is_stale"
+    },
+    {
+      "id": "override-watch-sweep-never-closes",
+      "why": "the sweep finds the issue an auto-merge left open and closes nothing, so #817 and #847 wait for a person again",
+      "find": "        number = alerts.close_open_issue(title(s, week), stale_body(s, week), run)\n",
+      "replace": "        number = None\n",
+      "expect_caught_by": "test_a_waiting_issue_left_by_an_auto_merge_is_closed"
     }
   ]
 }

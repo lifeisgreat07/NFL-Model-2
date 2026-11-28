@@ -204,7 +204,9 @@ jobs:
       # Stage 106 item 3. A run that HOLDS a week (a preview, no lock) tells an
       # open override pull request for that week, on its waiting issue, the exact
       # run that will lock it, and whether its check is failing. In 2026 week 13
-      # the log named the next run as the lock; it was the one after.
+      # the log named the next run as the lock; it was the one after. Item 5: it
+      # also closes a waiting issue whose pull request auto-merge merged, since
+      # that merge starts no workflow and the watch never sees it.
       # continue-on-error: reporting must never cost a pick.
       - name: Is a QB override waiting for a held week?
         timeout-minutes: 25
