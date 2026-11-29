@@ -47,8 +47,9 @@ Run by hand: python -m src.sports.nhl.daily
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
-from datetime import UTC, datetime
+import time
+from collections.abc import Callable, Iterable, Sequence
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -192,15 +193,71 @@ def read_injuries(season: int, get: Callable[[str], bytes]) -> injuries.Latest |
     return got
 
 
+def _read_feed(get: Callable[[str], bytes], now: datetime,
+               source: str) -> tuple[list[dict[str, Any]], list[str], str | None]:
+    """(rows, reasons a game has none, why the feed could not be read or None), printing nothing."""
+    try:
+        rows, missing = market.parse(json.loads(get(source)), now, source)
+        return rows, missing, None
+    except (OSError, ValueError) as exc:
+        return [], [f'odds feed not read, every pick made without a price: {exc}'], str(exc)
+
+
 def read_market(get: Callable[[str], bytes], now: datetime) -> tuple[list[dict[str, Any]], list[str]]:
     """The odds feed's prices and the reasons a game has none. A feed that
     cannot be read prices no game, and every pick is made by Model A and
     says so; it never stops a pick being saved."""
-    try:
-        return market.parse(json.loads(get(market.SOURCE)), now)
-    except (OSError, ValueError) as exc:
-        print(f'DEGRADED: odds feed: not read, every pick made without a price: {exc}')
-        return [], [f'odds feed not read, every pick made without a price: {exc}']
+    rows, missing, error = _read_feed(get, now, market.SOURCE)
+    if error is not None:
+        print(f'DEGRADED: odds feed: not read, every pick made without a price: {error}')
+    return rows, missing
+
+
+#: Seconds between reads of the US feed while it prices none of the games locking.
+MARKET_RETRY_WAITS = (60, 60)
+#: How the run waits between those reads; looked up at each call, so a test driving the
+#: whole run can make the waits instant.
+_sleep: Callable[[float], None] = time.sleep
+
+
+def read_locking_market(get: Callable[[str], bytes], now: datetime, locking: Iterable[Any],
+                        sleep: Callable[[float], None] | None = None,
+                        waits: Sequence[float] = MARKET_RETRY_WAITS) -> tuple[list[dict[str, Any]], list[str]]:
+    """The prices for a run that locks games (Mark, 2026-11-28).
+
+    The US feed (DraftKings) first. While it prices none of the games locking it
+    is read again after each of `waits`; then, if it still prices none of them,
+    the Canada feed (FanDuel), used only when it prices at least one. The run
+    says which it used; each row, and so each pick, names its book and feed.
+    With neither, the US feed's answer is returned as before: an unreadable
+    feed is a DEGRADED line here, an empty one is `priced.unpriced_line`'s.
+    Each read is stamped with the run's time plus the waits so far."""
+    want = {str(g) for g in locking}
+    pause = sleep if sleep is not None else _sleep
+
+    def priced_any(rows: list[dict[str, Any]]) -> bool:
+        return bool(want & {str(r['game_id']) for r in rows})
+
+    elapsed = 0.0
+    rows, missing, error = _read_feed(get, now, market.SOURCE)
+    for wait in waits:
+        if not want or priced_any(rows):
+            break
+        print(f'market: the US feed priced none of the {len(want)} games locking; read again in {wait:g} s')
+        pause(wait)
+        elapsed += wait
+        rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)
+    if want and not priced_any(rows):
+        ca_rows, ca_missing, _ = _read_feed(get, now + timedelta(seconds=elapsed), market.FALLBACK)
+        if priced_any(ca_rows):
+            book = ca_rows[0].get('book') or 'the Canada feed'
+            print(f'market: the US feed priced none of the {len(want)} games locking after {len(waits) + 1} reads; '
+                  f"the league's Canada feed ({book}) priced "
+                  f"{len(want & {str(r['game_id']) for r in ca_rows})} and is used; each pick names its book")
+            return ca_rows, ca_missing
+    if error is not None:
+        print(f'DEGRADED: odds feed: not read, every pick made without a price: {error}')
+    return rows, missing
 
 
 def read_rosters(clubs: set[str], get: Callable[[str], bytes]) -> dict[str, list[tuple[int, str]] | None]:
@@ -313,7 +370,7 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
     table = ratings.features(games, h, [k]).merge(games[['game_id', 'home_prob']], on='game_id', how='left')
     if decision.lock:
         fitted: dict[pd.Timestamp, tuple[Any, Any, dict[str, Any]]] = {}
-        lines, missing = read_market(get, now)
+        lines, missing = read_locking_market(get, now, decision.lock)
         for m in missing:
             print(f'market: {m}')
         market.record(lines, PATHS.data / 'lines' / f'{season}.json')

@@ -13,8 +13,8 @@
       "id": "nhl-odds-unread-not-degraded",
       "target": "src/sports/nhl/daily.py",
       "why": "an unread NHL odds feed says nothing on a DEGRADED line, so a night of picks with no prices raises nothing",
-      "find": "        print(f'DEGRADED: odds feed: not read, every pick made without a price: {exc}')\n",
-      "replace": "",
+      "find": "    rows, missing, error = _read_feed(get, now, market.SOURCE)\n    if error is not None:\n        print(f'DEGRADED: odds feed: not read, every pick made without a price: {error}')\n",
+      "replace": "    rows, missing, error = _read_feed(get, now, market.SOURCE)\n    if error is not None:\n        pass\n",
       "expect_caught_by": "test_the_nhl_says_degraded_for_injuries_odds_and_rosters"
     },
     {

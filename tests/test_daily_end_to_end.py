@@ -84,8 +84,10 @@ def test_the_nhl_daily_run_end_to_end(tmp_path, monkeypatch, capsys, goalie_page
     stored = pd.read_csv(have, dtype={'game_id': str}) if have.exists() else None
     monkeypatch.setattr(daily, 'refresh_season', lambda s, sc, *a, **k: stored.copy())
 
+    monkeypatch.setattr(daily, '_sleep', lambda seconds: None)  # the US feed's re-reads wait for nothing here
+
     def get(url: str) -> bytes:
-        if url == market.SOURCE:
+        if url in (market.SOURCE, market.FALLBACK):
             return b'{"games": []}'
         if url.startswith(goalies.SOURCE):
             if goalie_page == 'forbidden':
