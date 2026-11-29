@@ -42,6 +42,12 @@ On 2026-11-24 claude-code-action moved from 1.0.236 to 1.0.276 (Dependabot's
 change in that range (claude-code-action #2006) rewrites the git commit and
 push allow rules of tag mode; every use here is agent mode with a `prompt`,
 none allows `git commit` or `git push`, and none sets `allowed_bots` (#2005).
+
+On 2026-11-28 it moved to 1.0.286 (Dependabot's #829, closed and redone here). v1.0.286 is an
+annotated tag (cb5e7061) on acfe7992, the same commit as v1.0.285, read with `git ls-remote`.
+The range's one breaking change (#2059) reads AGENTS.md from the base branch, and this repository
+has none; #2099 reads the base branch's copy of files the workflow's inputs name, and every use
+here passes only `prompt`, `claude_args` and tokens.
 """
 import re
 from pathlib import Path
