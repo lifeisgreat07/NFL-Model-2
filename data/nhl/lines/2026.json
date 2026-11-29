@@ -4846,5 +4846,17 @@
   "home_prob": 0.3962,
   "read_utc": "2026-11-28T21:01:42Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020429",
+  "start_utc": "2026-11-29T22:00:00Z",
+  "home": "BOS",
+  "away": "VAN",
+  "book": "DraftKings",
+  "home_price": -298.0,
+  "away_price": 240.0,
+  "home_prob": 0.718,
+  "read_utc": "2026-11-29T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]

@@ -7,7 +7,7 @@
  "scores": {
   "model_a": {
    "games": 364,
-   "log_loss": 0.6633631276873004,
+   "log_loss": 0.6633631276873003,
    "brier": 0.23573872947802196,
    "accuracy": 0.5879120879120879
   },
@@ -66,25 +66,25 @@
   "model_a_minus_base_rate": {
    "games": 364,
    "days": 51,
-   "diff": -0.030223703517565897,
-   "low": -0.05432441037031661,
-   "high": -0.005459316129042916,
+   "diff": -0.030223703517565894,
+   "low": -0.05432441037031659,
+   "high": -0.0054593161290429045,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
    "games": 324,
    "days": 51,
-   "diff": -0.015505648771818181,
-   "low": -0.02915000248520871,
-   "high": -0.0015042236584793364,
+   "diff": -0.01550564877181819,
+   "low": -0.029150002485208725,
+   "high": -0.0015042236584793455,
    "level": 0.9833333333333333
   },
   "model_b_minus_market": {
    "games": 324,
    "days": 51,
-   "diff": -0.005616270298194189,
-   "low": -0.010433254774970717,
-   "high": -0.00017837554750476994,
+   "diff": -0.005616270298194205,
+   "low": -0.01043325477497073,
+   "high": -0.0001783755475047885,
    "level": 0.9833333333333333
   }
  },
@@ -95,14 +95,14 @@
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.08185648889286129,
+    "value": -0.08185648889286125,
     "low": -0.3520146649779108,
     "high": 0.18292607853474344,
     "draws_unfit": 0
    },
    "slope": {
     "value": 1.1589260249581166,
-    "low": 0.6083952027805438,
+    "low": 0.608395202780544,
     "high": 1.8076341356692534,
     "draws_unfit": 0
    }
@@ -114,8 +114,8 @@
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
     "value": -0.058986742904529946,
-    "low": -0.3498067977366779,
-    "high": 0.2139987224102371,
+    "low": -0.34980679773667783,
+    "high": 0.21399872241023712,
     "draws_unfit": 0
    },
    "slope": {

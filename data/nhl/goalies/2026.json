@@ -12523,5 +12523,50 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020435",
   "start_utc": "2026-12-01T02:30:00Z"
+ },
+ {
+  "date": "2026-11-30",
+  "home": "NSH",
+  "home_goalie": "Juuse Saros",
+  "home_status": null,
+  "home_report": null,
+  "away": "OTT",
+  "away_goalie": "Linus Ullmark",
+  "away_status": null,
+  "away_report": null,
+  "read_utc": "2026-11-29T21:01:43Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020430",
+  "start_utc": "2026-11-30T18:00:00Z"
+ },
+ {
+  "date": "2026-11-30",
+  "home": "TOR",
+  "home_goalie": "Anthony Stolarz",
+  "home_status": null,
+  "home_report": null,
+  "away": "PHI",
+  "away_goalie": "Joseph Woll",
+  "away_status": null,
+  "away_report": null,
+  "read_utc": "2026-11-29T21:01:43Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020433",
+  "start_utc": "2026-12-01T00:30:00Z"
+ },
+ {
+  "date": "2026-11-30",
+  "home": "UTA",
+  "home_goalie": "Sebastian Cossa",
+  "home_status": null,
+  "home_report": null,
+  "away": "MTL",
+  "away_goalie": "Jacob Fowler",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/renlavoietva/status/2127135650570981458",
+  "read_utc": "2026-11-29T21:01:43Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020435",
+  "start_utc": "2026-12-01T02:30:00Z"
  }
 ]
