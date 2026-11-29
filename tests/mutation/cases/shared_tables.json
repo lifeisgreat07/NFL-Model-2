@@ -36,6 +36,13 @@
       "find": "               tuple(sorted((k, _part(v)) for k, v in kwargs.items())))\n",
       "replace": "               ())\n",
       "expect_caught_by": "test_the_nba_tables_are_remembered_on_every_argument"
+    },
+    {
+      "id": "shared-nba-v2-tables-not-remembered",
+      "why": "the shadows' v2 tables are built again on every NBA run, about 95 seconds of each end-to-end run",
+      "find": "    for module in (ratings, v2):\n",
+      "replace": "    for module in (ratings,):\n",
+      "expect_caught_by": "test_the_v2_shadows_tables_are_remembered_too"
     }
   ]
 }

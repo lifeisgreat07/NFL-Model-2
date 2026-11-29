@@ -84,6 +84,17 @@ def test_the_nba_tables_are_remembered_on_every_argument():
     assert shared(games(), m, 20.0).iloc[0] == 20.0, 'each caller gets its own copy'
 
 
+def test_the_v2_shadows_tables_are_remembered_too(monkeypatch):
+    """The v2 and v3 shadows call v2.availability_table and v2.features on every run (2026-11-28)."""
+    from src.sports.nba import ratings, v2
+    st.share_nba_tables(monkeypatch)
+    for module in (ratings, v2):
+        for name in ('availability_table', 'features'):
+            fn = getattr(module, name)
+            assert getattr(fn, '__wrapped__', None) is not None, f'{module.__name__}.{name}'
+            assert fn.__wrapped__.__module__ == module.__name__
+
+
 def test_the_nba_end_to_end_tests_use_it():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
