@@ -248,7 +248,7 @@ def read_locking_market(get: Callable[[str], bytes], now: datetime, locking: Ite
         elapsed += wait
         rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)
     if want and not priced_any(rows):
-        ca_rows, ca_missing, ca_error = _read_feed(get, now + timedelta(seconds=elapsed), market.FALLBACK)
+        ca_rows, ca_missing, _ = _read_feed(get, now + timedelta(seconds=elapsed), market.FALLBACK)
         if priced_any(ca_rows):
             book = ca_rows[0].get('book') or 'the Canada feed'
             print(f'market: the US feed priced none of the {len(want)} games locking after {len(waits) + 1} reads; '
