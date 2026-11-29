@@ -17,6 +17,11 @@ after-save run) each built the availability table and the feature table over
 every game since 2019, about 40 of the 45 seconds a run took. `share_nba_tables`
 remembers `ratings.availability_table` and `ratings.features` the same way,
 keyed on the content of every frame argument and the value of every other.
+
+2026-11-28: the NBA's v2 and v3 shadows build their own tables through
+`v2.availability_table` and `v2.features` on every run, and those were not
+shared: profiled alone, the end-to-end NBA run spent about 95 of its 280
+seconds in six `v2.availability_table` calls. `share_nba_tables` remembers both.
 """
 from __future__ import annotations
 
@@ -80,8 +85,10 @@ def remembering_any(fn: Callable[..., Any]) -> Callable[..., Any]:
 
 
 def share_nba_tables(monkeypatch) -> None:
-    """Patch the NBA's ratings.availability_table and ratings.features for this test with remembering versions."""
-    from src.sports.nba import ratings
-    for name in ('availability_table', 'features'):
-        original = getattr(getattr(ratings, name), '__wrapped__', getattr(ratings, name))
-        monkeypatch.setattr(ratings, name, remembering_any(original))
+    """Patch the NBA's ratings.availability_table and ratings.features, and the v2 and v3 shadows'
+    v2.availability_table and v2.features, for this test with remembering versions."""
+    from src.sports.nba import ratings, v2
+    for module in (ratings, v2):
+        for name in ('availability_table', 'features'):
+            original = getattr(getattr(module, name), '__wrapped__', getattr(module, name))
+            monkeypatch.setattr(module, name, remembering_any(original))
