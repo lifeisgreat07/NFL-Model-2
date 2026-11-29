@@ -1,0 +1,89 @@
+{
+ "game_id": "401910056",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T23:00:00Z",
+ "home": "NY",
+ "away": "ATL",
+ "model_a": 0.7243,
+ "model_b": 0.6539,
+ "pick": "NY",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8647,
+  "away": 0.8533
+ },
+ "features": {
+  "point_matchup": 4.541652,
+  "efficiency_matchup": 4.637628,
+  "availability_matchup": 0.011496
+ },
+ "market": {
+  "game_id": "401910056",
+  "home": "NY",
+  "away": "ATL",
+  "start_utc": "2026-11-29T23:00:00Z",
+  "read_utc": "2026-11-29T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -217.0,
+  "away_price": 180.0,
+  "home_prob": 0.6571
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-29T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "6585",
+    "name": "Andre Drummond",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3062679",
+    "name": "Josh Hart",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3146557",
+    "name": "Jock Landale",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-29T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14344,
+  "training_games_priced": 14303,
+  "training_ids_sha256": "de767ad3eb82259996f2b5e503a56b468819980541c856e244782525955b9126"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "54d86619c11b00c0bfe73182a92027cd1a6025ab"
+}

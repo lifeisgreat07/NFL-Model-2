@@ -1,0 +1,109 @@
+{
+ "game_id": "401910055",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T23:00:00Z",
+ "home": "DET",
+ "away": "ORL",
+ "model_a": 0.705,
+ "model_b": 0.6179,
+ "pick": "DET",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7278,
+  "away": 0.8942
+ },
+ "features": {
+  "point_matchup": 5.735396,
+  "efficiency_matchup": 5.727187,
+  "availability_matchup": -0.166428
+ },
+ "market": {
+  "game_id": "401910055",
+  "home": "DET",
+  "away": "ORL",
+  "start_utc": "2026-11-29T23:00:00Z",
+  "read_utc": "2026-11-29T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -179.0,
+  "away_price": 150.0,
+  "home_prob": 0.616
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-29T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4432166",
+    "name": "Cade Cunningham",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3157465",
+    "name": "Duncan Robinson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5258459",
+    "name": "Ebuka Okorie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433621",
+    "name": "Jalen Duren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2990962",
+    "name": "Taurean Prince",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4712849",
+    "name": "Anthony Black",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4397140",
+    "name": "Kevin Porter Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-29T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14344,
+  "training_games_priced": 14303,
+  "training_ids_sha256": "de767ad3eb82259996f2b5e503a56b468819980541c856e244782525955b9126"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "54d86619c11b00c0bfe73182a92027cd1a6025ab"
+}
