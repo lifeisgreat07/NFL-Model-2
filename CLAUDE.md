@@ -48,9 +48,9 @@ Model v2.6 (`MODEL_VERSION` in `src/sports/nfl/config.py`). `TRAIN_SEASONS` 2020
 The drift check flags on Model A's log loss against the committed
 `data/nfl/drift_baseline.json` (Stage 33 R4); accuracy is printed, not flagged.
 
-Suite: **15461 passing** (no skips; the `cross-sport-leak` baseline was recorded on 2026-10-08) - `python -B -m pytest -q -p no:cacheprovider` on `main`
-at 09902a79 (2026-11-25, the head #843 merged), with HEAD level with origin, which is the order that makes the
-figure reproducible. The split (Stage 96 item 51, by `tests/suite_classes.json`): 9451 corpus checks, 1707 isolated behavioural, 1419 mixed, 1511 template/JS, 1373 workflow/docs/tests-of-tests. Each test file's class is in `tests/suite_classes.json`; `python -m src.agents.session_wrapup --suite-line` writes this sentence, and the wrap-up fails when the map misses a file. Level with origin is the order that makes the
+Suite: **15568 passing** (no skips; the `cross-sport-leak` baseline was recorded on 2026-10-08) - `python -B -m pytest -q -p no:cacheprovider` on `main`
+at 40d6f541 (2026-11-29, the wrap-up branch with main merged after #856), with HEAD level with origin, which is the order that makes the
+figure reproducible. The split (Stage 96 item 51, by `tests/suite_classes.json`): 9523 corpus checks, 1714 isolated behavioural, 1435 mixed, 1511 template/JS, 1385 workflow/docs/tests-of-tests. Each test file's class is in `tests/suite_classes.json`; `python -m src.agents.session_wrapup --suite-line` writes this sentence, and the wrap-up fails when the map misses a file. Level with origin is the order that makes the
 figure reproducible: one test skips while HEAD is not on a remote branch, so
 the same tree reports a different pair of numbers with work unpushed. Until
 2026-09-24 `main` also carried a standing skip that was NOT that one: the
