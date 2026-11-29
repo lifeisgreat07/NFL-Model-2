@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 12,
-  "read_at": "2026-11-28T14:10:36Z",
+  "read_at": "2026-11-29T21:47:45Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-11-28T09:35:17Z"
+    "depth_chart_snapshot": "2026-11-29T07:01:16Z"
   },
   "teams": {
     "LA": {
@@ -171,13 +171,7 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [
-        {
-          "name": "Dalton Risner",
-          "position": "G",
-          "injury": "Knee"
-        }
-      ],
+      "out": [],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -243,11 +237,6 @@
           "name": "Danielle Hunter",
           "position": "DE",
           "injury": "Hamstring"
-        },
-        {
-          "name": "Keylan Rutledge",
-          "position": "G",
-          "injury": "Neck"
         }
       ],
       "doubtful": [],
@@ -270,11 +259,6 @@
           "name": "Nnamdi Madubuike",
           "position": "DT",
           "injury": "Hamstring"
-        },
-        {
-          "name": "Olaivavega Ioane",
-          "position": "G",
-          "injury": "Hand"
         }
       ],
       "doubtful": [],
@@ -291,11 +275,6 @@
         {
           "name": "Charvarius Ward",
           "position": "CB",
-          "injury": "Knee"
-        },
-        {
-          "name": "Jalen Travis",
-          "position": "T",
           "injury": "Knee"
         }
       ],
@@ -317,7 +296,7 @@
         }
       ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "MIA": {
       "qb": {
@@ -350,7 +329,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "MIN": {
       "qb": {
@@ -360,11 +339,6 @@
       },
       "injury_report": "published",
       "out": [
-        {
-          "name": "Christian Darrisaw",
-          "position": "T",
-          "injury": "Shoulder"
-        },
         {
           "name": "Isaiah Rodgers",
           "position": "CB",
@@ -386,11 +360,6 @@
           "name": "DeMarcco Hellams",
           "position": "S",
           "injury": "Foot"
-        },
-        {
-          "name": "Matthew Bergeron",
-          "position": "G",
-          "injury": "Back"
         }
       ],
       "doubtful": [],
@@ -495,19 +464,9 @@
       "injury_report": "published",
       "out": [
         {
-          "name": "Abraham Lucas",
-          "position": "T",
-          "injury": "Ankle"
-        },
-        {
           "name": "Jarran Reed",
           "position": "DT",
           "injury": "Toe"
-        },
-        {
-          "name": "Quenton Nelson",
-          "position": "G",
-          "injury": "Knee"
         }
       ],
       "doubtful": [],
@@ -544,18 +503,13 @@
       "injury_report": "published",
       "out": [
         {
-          "name": "A.J. Brown",
-          "position": "WR",
-          "injury": "Hamstring"
-        },
-        {
           "name": "Carlton Davis III",
           "position": "CB",
           "injury": "Knee"
         }
       ],
       "doubtful": [],
-      "questionable_starters": 2
+      "questionable_starters": 3
     },
     "TB": {
       "qb": {
@@ -564,7 +518,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Antoine Winfield Jr.",
+          "position": "S",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -575,7 +535,18 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Bobby Okereke",
+          "position": "LB",
+          "injury": "Foot"
+        },
+        {
+          "name": "Patrick Jones II",
+          "position": "LB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     }
