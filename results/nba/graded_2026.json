@@ -1969,14 +1969,14 @@
  {
   "game_id": "401910046",
   "pick": "ORL",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-11-28T16:01:50Z"
  },
  {
   "game_id": "401910047",
   "pick": "CHA",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-11-28T21:31:45Z"
  },

@@ -12388,5 +12388,20 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020429",
   "start_utc": "2026-11-29T22:00:00Z"
+ },
+ {
+  "date": "2026-11-28",
+  "home": "COL",
+  "home_goalie": "Scott Wedgewood",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/Sheng_Peng/status/2126826215239758263",
+  "away": "SJS",
+  "away_goalie": "Alex Nedeljkovic",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/CurtisPashelka/status/2126795648460873771",
+  "read_utc": "2026-11-29T01:43:32Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020425",
+  "start_utc": "2026-11-29T02:00:00Z"
  }
 ]
