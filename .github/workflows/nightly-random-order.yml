@@ -31,7 +31,7 @@ permissions:
 jobs:
   shuffled:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,8 +59,10 @@ jobs:
         run: |
           pip install --require-hashes -r requirements-dev.lock
           pip install pytest-random-order==1.2.0
+      # 35 minutes, as run-tests.yml's suite has (#810). At 25 the step ran out on
+      # 2026-11-20 and 11-26 (25.2 minutes, at 57%), on nights that took 18 to 24.
       - name: Run the suite in tonight's order
-        timeout-minutes: 25
+        timeout-minutes: 35
         shell: bash
         run: |
           seed="$(date -u +%Y%m%d)"
@@ -84,7 +86,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+        shell: bash
         run: |
-          printf 'The nightly shuffled suite failed (seed %s). A test that passes in file order and fails here depends on what ran before it.\n\nRun: %s\n\nReplay: python -m pytest -q -p no:cacheprovider --random-order-bucket=global --random-order-seed=%s\n' \
-            "$(date -u +%Y%m%d)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(date -u +%Y%m%d)" > shuffled-report.md
+          # A suite that never printed its result stopped before it finished (its time
+          # limit, #850): that says nothing about order, so the alert says so.
+          if grep -Eq '[0-9]+ (passed|failed).* in [0-9.]+s' shuffled.log 2>/dev/null; then
+            why='A test that passes in file order and fails here depends on what ran before it.'
+          else
+            why='The suite did not finish: pytest printed no result, so the step stopped before it did (its time limit is the usual cause). That is not an order dependence; read the run before replaying.'
+          fi
+          printf 'The nightly shuffled suite failed (seed %s). %s\n\nRun: %s\n\nReplay: python -m pytest -q -p no:cacheprovider --random-order-bucket=global --random-order-seed=%s\n' \
+            "$(date -u +%Y%m%d)" "$why" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(date -u +%Y%m%d)" > shuffled-report.md
           python -m src.core.alerts --title "Nightly shuffled suite failing" --body-file shuffled-report.md --log shuffled.log

@@ -29,6 +29,20 @@
       "find": "          pip install pytest-random-order==1.2.0\n",
       "replace": "          pip install pytest-random-order\n",
       "expect_caught_by": "test_the_plugin_is_pinned_and_installed_in_this_job_only"
+    },
+    {
+      "id": "shuffled-suite-back-to-25-minutes",
+      "why": "the suite step goes back to 25 minutes, which nights of 18 to 24 ran out of twice (#850), each opening an alert that blamed test order",
+      "find": "      - name: Run the suite in tonight's order\n        timeout-minutes: 35\n",
+      "replace": "      - name: Run the suite in tonight's order\n        timeout-minutes: 25\n",
+      "expect_caught_by": "test_the_suite_has_the_time_run_tests_gives_it"
+    },
+    {
+      "id": "shuffled-suite-timeout-called-order",
+      "why": "a suite cut off by its time limit is again reported as an order dependence, sending the reader to replay a seed that has nothing to find",
+      "find": "            \"$(date -u +%Y%m%d)\" \"$why\" \"$GITHUB_SERVER_URL",
+      "replace": "            \"$(date -u +%Y%m%d)\" 'A test that passes in file order and fails here depends on what ran before it.' \"$GITHUB_SERVER_URL",
+      "expect_caught_by": "test_an_unfinished_suite_is_not_called_an_order_dependence"
     }
   ]
 }
