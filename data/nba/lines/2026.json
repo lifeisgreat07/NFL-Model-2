@@ -4714,5 +4714,17 @@
   "home_price": 301.0,
   "away_price": -380.0,
   "home_prob": 0.2395
+ },
+ {
+  "game_id": "401910058",
+  "home": "POR",
+  "away": "NO",
+  "start_utc": "2026-11-29T23:00:00Z",
+  "read_utc": "2026-11-29T22:20:37Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -597.0,
+  "away_price": 443.0,
+  "home_prob": 0.823
  }
 ]
