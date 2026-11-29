@@ -1,0 +1,63 @@
+{
+ "game_id": "401910054",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T20:30:00Z",
+ "home": "CLE",
+ "away": "MIA",
+ "model_a": 0.5425,
+ "model_b": 0.4962,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8814,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 0.376776,
+  "efficiency_matchup": 0.278955,
+  "availability_matchup": -0.118624
+ },
+ "market": {
+  "game_id": "401910054",
+  "home": "CLE",
+  "away": "MIA",
+  "start_utc": "2026-11-29T20:30:00Z",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -106.0,
+  "away_price": -111.0,
+  "home_prob": 0.4945
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "home": [
+   {
+    "athlete_id": "4432158",
+    "name": "Evan Mobley",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-11-29T16:01:51Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14344,
+  "training_games_priced": 14303,
+  "training_ids_sha256": "de767ad3eb82259996f2b5e503a56b468819980541c856e244782525955b9126"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "e44579fe67e882a2a3101d94c83d1fd1e240bf7a"
+}

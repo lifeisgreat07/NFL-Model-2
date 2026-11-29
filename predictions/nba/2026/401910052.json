@@ -1,0 +1,74 @@
+{
+ "game_id": "401910052",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T21:00:00Z",
+ "home": "SA",
+ "away": "BOS",
+ "model_a": 0.6338,
+ "model_b": 0.6346,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.975
+ },
+ "features": {
+  "point_matchup": 1.623174,
+  "efficiency_matchup": 1.42095,
+  "availability_matchup": 0.025042
+ },
+ "market": {
+  "game_id": "401910052",
+  "home": "SA",
+  "away": "BOS",
+  "start_utc": "2026-11-29T21:00:00Z",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -196.0,
+  "away_price": 164.0,
+  "home_prob": 0.6361
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "home": [
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4351852",
+    "name": "Mitchell Robinson",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-29T16:01:51Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14344,
+  "training_games_priced": 14303,
+  "training_ids_sha256": "de767ad3eb82259996f2b5e503a56b468819980541c856e244782525955b9126"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "e44579fe67e882a2a3101d94c83d1fd1e240bf7a"
+}

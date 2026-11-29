@@ -1,0 +1,79 @@
+{
+ "game_id": "401910053",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T22:00:00Z",
+ "home": "UTAH",
+ "away": "PHX",
+ "model_a": 0.3728,
+ "model_b": 0.3565,
+ "pick": "PHX",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9348,
+  "away": 0.9727
+ },
+ "features": {
+  "point_matchup": -5.488749,
+  "efficiency_matchup": -5.196872,
+  "availability_matchup": -0.037839
+ },
+ "market": {
+  "game_id": "401910053",
+  "home": "UTAH",
+  "away": "PHX",
+  "start_utc": "2026-11-29T22:00:00Z",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 169.0,
+  "away_price": -203.0,
+  "home_prob": 0.3569
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-29T16:01:51Z",
+  "home": [
+   {
+    "athlete_id": "4277961",
+    "name": "Jaren Jackson Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066336",
+    "name": "Lauri Markkanen",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4277919",
+    "name": "Mo Bamba",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3133602",
+    "name": "Svi Mykhailiuk",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-29T16:01:51Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14344,
+  "training_games_priced": 14303,
+  "training_ids_sha256": "de767ad3eb82259996f2b5e503a56b468819980541c856e244782525955b9126"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "e44579fe67e882a2a3101d94c83d1fd1e240bf7a"
+}
