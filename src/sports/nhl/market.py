@@ -23,6 +23,10 @@ from pathlib import Path
 from typing import Any
 
 SOURCE = 'https://api-web.nhle.com/v1/partner-game/US/now'
+#: The league's Canada feed (FanDuel). Mark, 2026-11-28: read only when the US feed, read again,
+#: prices none of the games locking (2026-11-27 and 11-28's 14:00 UTC runs: 12 picks saved with
+#: no price). Every row and pick names its book and its feed, so the switch is never silent.
+FALLBACK = 'https://api-web.nhle.com/v1/partner-game/CA/now'
 TWO_WAY = 'MONEY_LINE_2_WAY'
 
 Json = Any
@@ -48,9 +52,9 @@ def _two_way(side: Json) -> float | None:
     return None
 
 
-def parse(feed: Json, read_utc: datetime) -> tuple[list[dict[str, Any]], list[str]]:
+def parse(feed: Json, read_utc: datetime, source: str = SOURCE) -> tuple[list[dict[str, Any]], list[str]]:
     """Rows for every game with both two-way prices, and a sentence for each
-    game without them (reported, never filled in)."""
+    game without them (reported, never filled in). `source` is the feed read."""
     book = (feed.get('bettingPartner') or {}).get('name')
     rows: list[dict[str, Any]] = []
     missing: list[str] = []
@@ -79,7 +83,7 @@ def parse(feed: Json, read_utc: datetime) -> tuple[list[dict[str, Any]], list[st
             'away_price': ap,
             'home_prob': home_prob,
             'read_utc': read_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'source': SOURCE,
+            'source': source,
         })
     return rows, missing
 

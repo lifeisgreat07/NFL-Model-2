@@ -50,8 +50,10 @@ def drive(tmp_path, monkeypatch, capsys, market_answer=None, roster_down=False, 
              'away_goalie': 'Away Keeper', 'away_status': 'Likely'} for g in games])
         monkeypatch.setattr(daily.goalies, 'record', lambda rows, path: 0)
 
+    monkeypatch.setattr(daily, '_sleep', lambda seconds: None)  # the US feed's re-reads wait for nothing here
+
     def get(url: str) -> bytes:
-        if url == market.SOURCE:
+        if url in (market.SOURCE, market.FALLBACK):
             if isinstance(market_answer, Exception):
                 raise market_answer
             return market_answer if market_answer is not None else b'{"games": []}'
@@ -115,3 +117,86 @@ def test_a_projected_goalie_on_a_read_roster_keeps_the_roster_reason(tmp_path, m
     _, picks = drive(tmp_path, monkeypatch, capsys, projected=True)
     for rec in picks:
         assert rec['goalies']['home']['note'] == 'Home Keeper is not a goalie on the current roster'
+
+
+# --- Mark, 2026-11-28: the US feed read again, then the Canada feed ----------------------------
+
+def feed(book, *game_ids):
+    """A partner-game payload pricing each game two ways."""
+    def side(price):
+        return {'abbrev': 'X', 'odds': [{'description': 'MONEY_LINE_2_WAY', 'value': price}]}
+    return json.dumps({'bettingPartner': {'name': book},
+                       'games': [{'gameId': g, 'startTimeUTC': '2026-11-27T17:00:00Z',
+                                  'homeTeam': side(-150), 'awayTeam': side(130)} for g in game_ids]}).encode()
+
+
+def answers(us, ca=None):
+    """A get() that answers the US feed from `us` in turn (an Exception raises) and the Canada feed with `ca`."""
+    from src.sports.nhl import market
+    us = list(us)
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        a = us.pop(0) if url == market.SOURCE else ca
+        if isinstance(a, Exception):
+            raise a
+        return a
+    return get, calls
+
+
+def test_a_us_feed_pricing_a_locking_game_is_read_once():
+    from src.sports.nhl import daily, market
+    get, calls = answers([feed('DraftKings', 1)])
+    slept = []
+    rows, _ = daily.read_locking_market(get, NOW, ['1'], sleep=slept.append)
+    assert calls == [market.SOURCE] and slept == [] and rows[0]['book'] == 'DraftKings'
+
+
+def test_an_empty_us_feed_is_read_again_and_its_later_answer_used(capsys):
+    from src.sports.nhl import daily, market
+    get, calls = answers([feed('DraftKings'), feed('DraftKings'), feed('DraftKings', 1)])
+    slept = []
+    rows, _ = daily.read_locking_market(get, NOW, ['1'], sleep=slept.append)
+    assert calls == [market.SOURCE] * 3 and slept == [60, 60]
+    assert rows[0]['book'] == 'DraftKings' and rows[0]['read_utc'] == '2026-10-10T16:32:00Z'
+    assert 'DEGRADED' not in capsys.readouterr().out
+
+
+def test_a_us_feed_still_empty_hands_over_to_the_canada_feed_and_says_so(capsys):
+    from src.sports.nhl import daily, market
+    get, calls = answers([feed('DraftKings', 9)] * 3, feed('FanDuel', 1, 2))
+    rows, _ = daily.read_locking_market(get, NOW, ['1', '2'], sleep=lambda s: None)
+    assert calls == [market.SOURCE] * 3 + [market.FALLBACK]
+    assert {r['book'] for r in rows} == {'FanDuel'} and {r['source'] for r in rows} == {market.FALLBACK}
+    out = capsys.readouterr().out
+    assert "the league's Canada feed (FanDuel) priced 2 and is used" in out and 'DEGRADED' not in out
+
+
+def test_an_unreadable_us_feed_also_hands_over_without_a_false_degraded_line(capsys):
+    from src.sports.nhl import daily
+    get, _ = answers([TimeoutError('timed out')] * 3, feed('FanDuel', 1))
+    rows, _ = daily.read_locking_market(get, NOW, ['1'], sleep=lambda s: None)
+    assert rows[0]['book'] == 'FanDuel'
+    assert 'DEGRADED' not in capsys.readouterr().out
+
+
+def test_with_neither_feed_pricing_a_locking_game_the_us_answer_stands(capsys):
+    from src.sports.nhl import daily
+    get, _ = answers([TimeoutError('timed out')] * 3, feed('FanDuel', 7))
+    rows, missing = daily.read_locking_market(get, NOW, ['1'], sleep=lambda s: None)
+    assert rows == [] and missing[0].startswith('odds feed not read')
+    assert 'DEGRADED: odds feed: not read' in capsys.readouterr().out
+
+
+def test_a_run_locking_nothing_reads_the_us_feed_once():
+    from src.sports.nhl import daily, market
+    get, calls = answers([feed('DraftKings')])
+    daily.read_locking_market(get, NOW, [], sleep=lambda s: None)
+    assert calls == [market.SOURCE]
+
+
+def test_the_daily_run_reads_its_locking_prices_this_way():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / 'src' / 'sports' / 'nhl' / 'daily.py').read_text(encoding='utf-8')
+    assert 'lines, missing = read_locking_market(get, now, decision.lock)' in src

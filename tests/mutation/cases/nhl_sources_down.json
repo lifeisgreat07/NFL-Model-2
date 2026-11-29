@@ -5,8 +5,8 @@
   {
    "id": "nhl-market-timeout-stops-run",
    "why": "an odds feed that times out ends the run before any pick is saved, as on 2026-10-10 (issue #424)",
-   "find": "    except (OSError, ValueError) as exc:\n        print(f'DEGRADED: odds feed",
-   "replace": "    except KeyboardInterrupt as exc:\n        print(f'DEGRADED: odds feed",
+   "find": "    except (OSError, ValueError) as exc:\n        return [], [f'odds feed not read",
+   "replace": "    except KeyboardInterrupt as exc:\n        return [], [f'odds feed not read",
    "expect_caught_by": "test_an_odds_feed_that_times_out_still_saves_every_pick"
   },
   {
@@ -22,6 +22,56 @@
    "find": "                if not name or club_goalies is not None:\n",
    "replace": "                if True:\n",
    "expect_caught_by": "test_a_roster_that_cannot_be_read_still_saves_every_pick"
+  },
+  {
+   "id": "nhl-odds-never-read-again",
+   "why": "an empty US feed is not read again, so a gap of a minute or two costs a whole slate its prices, as 2026-11-27's 14:00 UTC run did",
+   "find": "        if not want or priced_any(rows):\n            break\n",
+   "replace": "        break\n",
+   "expect_caught_by": "test_an_empty_us_feed_is_read_again_and_its_later_answer_used"
+  },
+  {
+   "id": "nhl-odds-fallback-never-used",
+   "why": "the Canada feed is read and thrown away, so the picks lock with no price though FanDuel had them",
+   "find": "        if priced_any(ca_rows):\n",
+   "replace": "        if False:\n",
+   "expect_caught_by": "test_a_us_feed_still_empty_hands_over_to_the_canada_feed_and_says_so"
+  },
+  {
+   "id": "nhl-odds-fallback-read-when-us-priced",
+   "why": "the Canada feed is read even when DraftKings priced the slate, a needless read that can only replace the registered book",
+   "find": "    if want and not priced_any(rows):\n",
+   "replace": "    if want:\n",
+   "expect_caught_by": "test_a_us_feed_pricing_a_locking_game_is_read_once"
+  },
+  {
+   "id": "nhl-odds-fallback-row-claims-us-feed",
+   "target": "src/sports/nhl/market.py",
+   "why": "a FanDuel row says it came from the US feed, so a pick priced by the fallback hides the switch",
+   "find": "            'source': source,\n",
+   "replace": "            'source': SOURCE,\n",
+   "expect_caught_by": "test_a_us_feed_still_empty_hands_over_to_the_canada_feed_and_says_so"
+  },
+  {
+   "id": "nhl-odds-false-degraded-on-a-retry",
+   "why": "each failed re-read prints DEGRADED, raising an issue that says the picks have no price when the Canada feed then priced them",
+   "find": "        rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)\n",
+   "replace": "        rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)\n        if error is not None:\n            print(f'DEGRADED: odds feed: not read: {error}')\n",
+   "expect_caught_by": "test_an_unreadable_us_feed_also_hands_over_without_a_false_degraded_line"
+  },
+  {
+   "id": "nhl-odds-reread-stamped-with-the-first-time",
+   "why": "a price read two minutes later is stamped with the first read, so the recorded history says the price was known earlier than it was",
+   "find": "        rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)\n",
+   "replace": "        rows, missing, error = _read_feed(get, now, market.SOURCE)\n",
+   "expect_caught_by": "test_an_empty_us_feed_is_read_again_and_its_later_answer_used"
+  },
+  {
+   "id": "nhl-daily-skips-the-locking-read",
+   "why": "the daily run goes back to one read of the US feed, and the retry and fallback never run",
+   "find": "        lines, missing = read_locking_market(get, now, decision.lock)\n",
+   "replace": "        lines, missing = read_market(get, now)\n",
+   "expect_caught_by": "test_the_daily_run_reads_its_locking_prices_this_way"
   }
  ]
 }
