@@ -1,0 +1,89 @@
+{
+ "game_id": "2026020428",
+ "season": 2026,
+ "slate": "2026-11-29",
+ "start_utc": "2026-11-29T19:00:00Z",
+ "home": "CHI",
+ "away": "MIN",
+ "model_a": 0.3197,
+ "model_b": null,
+ "pick": "MIN",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -1.738601,
+  "shot_matchup": -7.227135,
+  "goalie_matchup_2000": 0.00011
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8481519,
+   "name": "Spencer Knight",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8479406,
+   "name": "Filip Gustavsson",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-11-28",
+  "read_utc": "2026-11-29T14:01:45Z",
+  "home": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jordan Greenway",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyler Bertuzzi",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Olli Maatta",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Quinn Hughes",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-11-29T14:01:45Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14830,
+  "training_games_priced": 7783,
+  "training_ids_sha256": "9698d8a558bc83bea319ce7be5bdda2bf84949fdcd50882cd5564ed4a572caf6"
+ },
+ "code_sha256": "9d71c6f38f7425749db6466e05985aab4f22030626aaa62109c1c14b4a5b9018",
+ "code_commit": "4ec94693b3b396e7229ca703581d1f98c440b032"
+}
