@@ -1,0 +1,66 @@
+{
+  "target": "src/dashboard/app_controls.js",
+  "tests": "tests/test_opening_week.py",
+  "cases": [
+    {
+      "id": "opening-week-is-the-newest-preview",
+      "why": "the page opens on the newest week saved again, a preview included, so a week held twice opens on next week's preview while this week's Sunday and Monday games are still to be played (2026-11-29).",
+      "find": "  if(!newest || !byKey[newest] || !byKey[newest].preview) return newest;\n",
+      "replace": "  return newest;\n",
+      "expect_caught_by": "test_the_page_opens_on_the_week_being_played_not_the_next_weeks_preview"
+    },
+    {
+      "id": "opening-week-counts-graded-games",
+      "why": "a graded game still counts as being played, so a week whose games are all graded but whose last kickoff time is still to come (a kickoff moved earlier) keeps the page off the coming week's preview.",
+      "find": "(w.games || []).filter(g => !g.graded).map(kickoffInstant)",
+      "replace": "(w.games || []).map(kickoffInstant)",
+      "expect_caught_by": "test_a_week_with_every_game_graded_opens_the_preview"
+    },
+    {
+      "id": "opening-week-holds-the-played-week-for-good",
+      "why": "the four-hour window goes, so an ungraded game (a postponement, or grading not yet run) holds the page on the old week for good, and the coming week's preview never opens.",
+      "find": "    return kicks.length && nowMs < Math.max(...kicks) + WEEK_PLAYING_MS ? keys[i] : newest;",
+      "replace": "    return kicks.length ? keys[i] : newest;",
+      "expect_caught_by": "test_the_preview_opens_once_the_last_game_is_four_hours_old"
+    },
+    {
+      "id": "opening-week-moves-on-at-kickoff",
+      "why": "the window is gone, so the page leaves the week the moment its last game kicks off, and Monday night's game is not on the page that opens while it is played.",
+      "find": "const WEEK_PLAYING_MS = 4 * 60 * 60 * 1000;",
+      "replace": "const WEEK_PLAYING_MS = 0;",
+      "expect_caught_by": "test_the_page_opens_on_the_week_being_played_not_the_next_weeks_preview"
+    },
+    {
+      "id": "opening-week-board-opens-on-the-newest",
+      "target": "src/dashboard/app_board.js",
+      "why": "the Week Board's select starts on the newest week again while My Picks starts on the opening week, so the board shows next week's preview while this week is played.",
+      "find": "  brandMark.stop();\n}, openingWeek);",
+      "replace": "  brandMark.stop();\n}, latestWeekKey);",
+      "expect_caught_by": "test_the_board_and_my_picks_open_on_the_opening_week"
+    },
+    {
+      "id": "picks-route-week-not-read",
+      "target": "src/dashboard/app_pages.js",
+      "why": "#picks/<week> is read as plain #picks, so a reload of My Picks goes back to the opening week while the browser restores the old scroll, mid-list in another week's games.",
+      "find": "  if(head === 'picks' && known.weeks.includes(arg)) return {page:'picks', week:arg};\n",
+      "replace": "",
+      "expect_caught_by": "test_a_my_picks_week_is_read_from_the_address"
+    },
+    {
+      "id": "picks-route-week-not-written",
+      "target": "src/dashboard/app_pages.js",
+      "why": "the address written for My Picks leaves the week out, so a reload or a copied link opens on the opening week instead of the one being picked.",
+      "find": "  if(r.page === 'picks' && r.week) return '#picks/' + encodeURIComponent(r.week);\n",
+      "replace": "",
+      "expect_caught_by": "test_a_my_picks_week_is_written_to_the_address"
+    },
+    {
+      "id": "picks-week-change-leaves-the-address",
+      "target": "src/dashboard/app_pages.js",
+      "why": "changing My Picks' week no longer updates the address, so the address still names the old week and a reload goes back to it.",
+      "find": "  if(picksWeek) picksWeek.addEventListener('change', ()=> replaceRoute('picks'));\n",
+      "replace": "",
+      "expect_caught_by": "test_changing_my_picks_week_replaces_the_address_and_a_reload_reads_it"
+    }
+  ]
+}

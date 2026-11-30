@@ -326,6 +326,7 @@
   "tests/test_one_product_words.py": "template/JS",
   "tests/test_one_system.py": "template/JS",
   "tests/test_open_rows.py": "workflow/docs/tests-of-tests",
+  "tests/test_opening_week.py": "template/JS",
   "tests/test_optional_dependencies.py": "workflow/docs/tests-of-tests",
   "tests/test_orientation_banner.py": "template/JS",
   "tests/test_outbound_hygiene.py": "isolated behavioural",
