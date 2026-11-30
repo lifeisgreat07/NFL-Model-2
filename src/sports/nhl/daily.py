@@ -248,16 +248,45 @@ def read_locking_market(get: Callable[[str], bytes], now: datetime, locking: Ite
         elapsed += wait
         rows, missing, error = _read_feed(get, now + timedelta(seconds=elapsed), market.SOURCE)
     if want and not priced_any(rows):
-        ca_rows, ca_missing, _ = _read_feed(get, now + timedelta(seconds=elapsed), market.FALLBACK)
+        ca_rows, ca_missing, ca_error = _read_feed(get, now + timedelta(seconds=elapsed), market.FALLBACK)
         if priced_any(ca_rows):
             book = ca_rows[0].get('book') or 'the Canada feed'
             print(f'market: the US feed priced none of the {len(want)} games locking after {len(waits) + 1} reads; '
                   f"the league's Canada feed ({book}) priced "
                   f"{len(want & {str(r['game_id']) for r in ca_rows})} and is used; each pick names its book")
             return ca_rows, ca_missing
+        # Stage 108 item 2: the log said nothing when the Canada feed was tried and priced
+        # none either (2026-11-29 14:01 UTC), so a DEGRADED price line read as if it had not been.
+        print(f"market: the league's Canada feed priced none of the {len(want)} games locking either"
+              + (f' (not read: {ca_error})' if ca_error is not None else ''))
     if error is not None:
         print(f'DEGRADED: odds feed: not read, every pick made without a price: {error}')
     return rows, missing
+
+
+#: Seconds between reads of Daily Faceoff's goalie page while it cannot be fetched.
+GOALIE_RETRY_WAITS = (60, 60)
+
+
+def read_goalie_page(get: Callable[[str], bytes], day: str, sleep: Callable[[float], None] | None = None,
+                     waits: Sequence[float] = GOALIE_RETRY_WAITS) -> bytes:
+    """Daily Faceoff's starting-goalie page for `day` (Stage 108 item 1).
+
+    The page answers GitHub's runners with a 403 now and then (3 of 116 NHL
+    daily runs from 2026-11-01 to 11-29, each an evening run; Mark's PC read
+    it at once on 11-29), and a locking run that cannot read it saves its
+    picks on each club's last starter. So a fetch that fails is tried again
+    after each of `waits`, and the last failure is raised as before. Only a
+    fetch is retried: a page that answers in a shape `parse_faceoff` refuses
+    is not a passing block."""
+    pause = sleep if sleep is not None else _sleep
+    for wait in waits:
+        try:
+            return get(f'{goalies.SOURCE}/{day}')
+        except OSError as exc:
+            print(f'goalies for {day}: {exc}; read again in {wait:g} s')
+            pause(wait)
+    return get(f'{goalies.SOURCE}/{day}')
 
 
 def read_rosters(clubs: set[str], get: Callable[[str], bytes]) -> dict[str, list[tuple[int, str]] | None]:
@@ -384,7 +413,10 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
         locking_days = set(slate[slate['game_id'].isin(decision.lock)]['slate'].astype(str))
         for day in sorted(days):
             try:
-                rows = goalies.parse_faceoff(get(f'{goalies.SOURCE}/{day}').decode('utf-8', 'replace'), now)
+                # Stage 108 item 1: a day with games locking is read again after a failed fetch;
+                # another day's page is read once, as before, since nothing is picked from it yet.
+                page = read_goalie_page(get, day, waits=GOALIE_RETRY_WAITS if day in locking_days else ())
+                rows = goalies.parse_faceoff(page.decode('utf-8', 'replace'), now)
                 attached = goalies.attach_games(rows, sched[sched['slate'] == day].to_dict('records'))
             except (goalies.GoalieSourceError, OSError) as exc:
                 print(f"{'DEGRADED: ' if day in locking_days else ''}goalies for {day}: {exc}")
