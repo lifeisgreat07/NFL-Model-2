@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 12,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-11-30T02:58:32Z",
+  "read_at": "2026-11-30T05:37:37Z",
   "games": [
     {
       "away": "GB",
@@ -67,9 +67,9 @@
     {
       "away": "LV",
       "home": "CLE",
-      "status": "started",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 16,
+      "home_score": 13,
       "spread_line": 6.5,
       "neutral_site": false,
       "venue": "Huntington Bank Field"
