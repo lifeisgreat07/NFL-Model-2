@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 12,
-  "read_at": "2026-11-29T21:47:45Z",
+  "read_at": "2026-11-30T10:40:09Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-11-29T07:01:16Z"
+    "depth_chart_snapshot": "2026-11-30T07:01:16Z"
   },
   "teams": {
     "LA": {
@@ -171,7 +171,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Dalton Risner",
+          "position": "G",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -237,6 +243,11 @@
           "name": "Danielle Hunter",
           "position": "DE",
           "injury": "Hamstring"
+        },
+        {
+          "name": "Keylan Rutledge",
+          "position": "G",
+          "injury": "Neck"
         }
       ],
       "doubtful": [],
@@ -259,6 +270,11 @@
           "name": "Nnamdi Madubuike",
           "position": "DT",
           "injury": "Hamstring"
+        },
+        {
+          "name": "Olaivavega Ioane",
+          "position": "G",
+          "injury": "Hand"
         }
       ],
       "doubtful": [],
@@ -275,6 +291,11 @@
         {
           "name": "Charvarius Ward",
           "position": "CB",
+          "injury": "Knee"
+        },
+        {
+          "name": "Jalen Travis",
+          "position": "T",
           "injury": "Knee"
         }
       ],
@@ -340,6 +361,11 @@
       "injury_report": "published",
       "out": [
         {
+          "name": "Christian Darrisaw",
+          "position": "T",
+          "injury": "Shoulder"
+        },
+        {
           "name": "Isaiah Rodgers",
           "position": "CB",
           "injury": "Thigh"
@@ -360,6 +386,11 @@
           "name": "DeMarcco Hellams",
           "position": "S",
           "injury": "Foot"
+        },
+        {
+          "name": "Matthew Bergeron",
+          "position": "G",
+          "injury": "Back"
         }
       ],
       "doubtful": [],
@@ -464,9 +495,19 @@
       "injury_report": "published",
       "out": [
         {
+          "name": "Abraham Lucas",
+          "position": "T",
+          "injury": "Ankle"
+        },
+        {
           "name": "Jarran Reed",
           "position": "DT",
           "injury": "Toe"
+        },
+        {
+          "name": "Quenton Nelson",
+          "position": "G",
+          "injury": "Knee"
         }
       ],
       "doubtful": [],
