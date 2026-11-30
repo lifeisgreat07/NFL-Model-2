@@ -262,6 +262,33 @@ const weekKeysSorted = Object.keys(weeks).sort((a,b)=>{
   return (wa.season - wb.season) || (wa.week - wb.week);
 });
 
+/* ---------- The week the page opens on (Stage 107 item 1) ----------
+   latestWeekKey is the newest week saved, a preview included. A preview
+   used to appear on Tuesday, after Monday night; a week held twice (the
+   Thanksgiving pattern) saves its preview on the Thursday before, and from
+   2026-11-26 the board and My Picks opened on week 13 while week 12 was
+   still being played (Mark, 2026-11-29).
+
+   So while the newest week is a preview and the latest locked week still has
+   a game not graded whose kickoff is less than WEEK_PLAYING_MS ago (or still
+   to come), the page opens on the locked week. A game with no known kickoff
+   is not counted, and a postponed game stops counting four hours after its
+   listed kickoff, so the rule cannot hold the page back for good. It runs in
+   the browser rather than at the build, so it moves on after Monday night
+   whether or not a build has run since. */
+const WEEK_PLAYING_MS = 4 * 60 * 60 * 1000;
+function openingWeekKey(keys, byKey, newest, nowMs){
+  if(!newest || !byKey[newest] || !byKey[newest].preview) return newest;
+  for(let i = keys.indexOf(newest) - 1; i >= 0; i--){
+    const w = byKey[keys[i]];
+    if(!w || w.preview) continue;
+    const kicks = (w.games || []).filter(g => !g.graded).map(kickoffInstant).filter(k => k !== null);
+    return kicks.length && nowMs < Math.max(...kicks) + WEEK_PLAYING_MS ? keys[i] : newest;
+  }
+  return newest;
+}
+const openingWeek = openingWeekKey(weekKeysSorted, weeks, latestWeekKey, Date.now());
+
 /* ---------- The football's controller ----------
    brandMark.start() / .stop() are the only public calls. stop() waits for the
    CURRENT revolution to finish so the ball always comes to rest at 0deg rather

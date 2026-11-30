@@ -186,8 +186,9 @@ renderChangelog();
    address, so a link can point at one and the back button steps between
    pages:
 
-     #board               the Week Board, latest week
+     #board               the Week Board, at the week it opens on (openingWeek)
      #board/2026_week2    the Week Board at that week
+     #picks/2026_week2    My Picks at that week (Stage 107 item 2)
      #team/KC             Team Deep-Dive on that team
      #modellab/<slug>     Model Lab, scrolled to that experiment's row
      #ratings, #picks, #accuracy, #teamdive, #modellab, #method,
@@ -225,6 +226,7 @@ function parseRoute(hash, known){
   if(head === 'game') return (known.games || []).includes(arg) ? {page:'board', week:arg.split('-')[0], game:arg} : {page:'board'};
   if(!ROUTE_PAGES.includes(head)) return null;
   if(head === 'board' && known.weeks.includes(arg)) return {page:'board', week:arg};
+  if(head === 'picks' && known.weeks.includes(arg)) return {page:'picks', week:arg};
   if(head === 'modellab' && known.experiments.includes(arg)) return {page:'modellab', experiment:arg};
   return {page:head};
 }
@@ -232,6 +234,7 @@ function routeHash(r){
   if(r.game) return '#game/' + encodeURIComponent(r.game);
   if(r.page === 'teamdive' && r.team) return '#team/' + encodeURIComponent(r.team);
   if(r.page === 'board' && r.week) return '#board/' + encodeURIComponent(r.week);
+  if(r.page === 'picks' && r.week) return '#picks/' + encodeURIComponent(r.week);
   if(r.page === 'modellab' && r.experiment) return '#modellab/' + encodeURIComponent(r.experiment);
   return '#' + (ROUTE_ADDRESS[r.page] || r.page);
 }
@@ -320,7 +323,11 @@ const routeKnown = (function(){
 })();
 
 function currentRoute(page){
-  if(page === 'board') return {page, week: currentBoardWeek !== latestWeekKey ? currentBoardWeek : undefined};
+  if(page === 'board') return {page, week: currentBoardWeek !== openingWeek ? currentBoardWeek : undefined};
+  // Stage 107 item 2: My Picks keeps its week in the address as the board
+  // does, so a reload stays on the week being picked (it went back to the
+  // opening week and kept the old scroll, mid-list in a different week).
+  if(page === 'picks') return {page, week: currentPicksWeek !== openingWeek ? currentPicksWeek : undefined};
   if(page === 'teamdive'){
     const s = document.getElementById('teamdive-select');
     return {page, team: (s && s.value) || undefined};
@@ -354,7 +361,12 @@ function applyRoute(r, opts){
   if(!active || active.id !== 'page-' + r.page) setActivePage(r.page, opts);
   if(r.page === 'board'){
     const s = document.getElementById('week-select');
-    const want = r.week || latestWeekKey;
+    const want = r.week || openingWeek;
+    if(s && want && s.value !== want){ s.value = want; s.dispatchEvent(new Event('change')); }
+  }
+  if(r.page === 'picks' && !inSharedView()){
+    const s = document.getElementById('picks-week-select');
+    const want = r.week || openingWeek;
     if(s && want && s.value !== want){ s.value = want; s.dispatchEvent(new Event('change')); }
   }
   if(r.team){
@@ -403,6 +415,8 @@ function openGame(key){
 (function wireRoutes(){
   const week = document.getElementById('week-select');
   if(week) week.addEventListener('change', ()=> replaceRoute('board'));
+  const picksWeek = document.getElementById('picks-week-select');
+  if(picksWeek) picksWeek.addEventListener('change', ()=> replaceRoute('picks'));
   const team = document.getElementById('teamdive-select');
   if(team) team.addEventListener('change', ()=> replaceRoute('teamdive'));
   // popstate covers Back and Forward, and a fragment typed or pasted into the

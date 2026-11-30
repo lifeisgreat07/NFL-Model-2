@@ -1,5 +1,5 @@
 /* ---------- Week Board ---------- */
-let currentBoardWeek = latestWeekKey;
+let currentBoardWeek = openingWeek;
 let currentFilter = 'all';
 /* Kickoff order, not confidence. A week is a sequence of games before it is a
    ranking of them: the reader's first question is what is on next, and the
@@ -1279,7 +1279,7 @@ populateWeekSelect(document.getElementById('week-select'), (val)=>{
   renderGames();
   syncWeekStepper('week');
   brandMark.stop();
-}, latestWeekKey);
+}, openingWeek);
 wireWeekStepper('week');
 document.getElementById('sort-select').addEventListener('change', (e)=>{ currentSort = e.target.value; renderGames(); });
 /* After the change listener, not before. enhanceSelect() writes back through
@@ -1661,7 +1661,7 @@ function stampUnlockedPicks(picks, times, gameOf, nowMs){
 /* ---------- end of the picks lock ---------- */
 
 /* ---------- My Picks Log (localStorage, this device only) ---------- */
-let currentPicksWeek = latestWeekKey;
+let currentPicksWeek = openingWeek;
 const PICKS_STORAGE_KEY = 'nfl_pickem_my_picks';
 const PICK_TIMES_KEY = 'nfl_pickem_pick_times';
 
@@ -2217,7 +2217,7 @@ populateWeekSelect(document.getElementById('picks-week-select'), (val)=>{
   currentPicksWeek = val;
   renderPicksGrid();
   syncWeekStepper('picks-week');
-}, latestWeekKey);
+}, openingWeek);
 wireWeekStepper('picks-week');
 renderPicksGrid();
 // Last, so every function and the week selector it touches already exist.
