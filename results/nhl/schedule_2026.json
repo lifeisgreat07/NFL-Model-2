@@ -5584,11 +5584,11 @@
    "start_utc": "2026-11-30T18:00:00Z",
    "home": "NSH",
    "away": "OTT",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {

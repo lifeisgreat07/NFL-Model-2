@@ -2198,7 +2198,37 @@
  {
   "game_id": "2026020430",
   "pick": "OTT",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-11-30T14:01:50Z"
+ },
+ {
+  "game_id": "2026020431",
+  "pick": "CAR",
+  "result": "pending",
+  "saved_utc": "2026-11-30T21:01:40Z"
+ },
+ {
+  "game_id": "2026020432",
+  "pick": "CBJ",
+  "result": "pending",
+  "saved_utc": "2026-11-30T21:01:40Z"
+ },
+ {
+  "game_id": "2026020433",
+  "pick": "TOR",
+  "result": "pending",
+  "saved_utc": "2026-11-30T21:01:40Z"
+ },
+ {
+  "game_id": "2026020434",
+  "pick": "WPG",
+  "result": "pending",
+  "saved_utc": "2026-11-30T21:01:40Z"
+ },
+ {
+  "game_id": "2026020435",
+  "pick": "MTL",
+  "result": "pending",
+  "saved_utc": "2026-11-30T21:01:40Z"
  }
 ]
