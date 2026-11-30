@@ -5558,11 +5558,11 @@
    "start_utc": "2026-11-29T19:00:00Z",
    "home": "CHI",
    "away": "MIN",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5571,11 +5571,11 @@
    "start_utc": "2026-11-29T22:00:00Z",
    "home": "BOS",
    "away": "VAN",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 3,
+   "last_period": "OT",
    "neutral_site": false
   },
   {

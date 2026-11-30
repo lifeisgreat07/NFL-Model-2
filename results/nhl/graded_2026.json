@@ -2186,13 +2186,13 @@
  {
   "game_id": "2026020428",
   "pick": "MIN",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-11-29T14:01:45Z"
  },
  {
   "game_id": "2026020429",
   "pick": "BOS",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-11-29T21:01:43Z"
  }
 ]
