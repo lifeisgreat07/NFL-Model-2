@@ -288,6 +288,7 @@
   "tests/test_nhl_day_board.py": "template/JS",
   "tests/test_nhl_drift.py": "isolated behavioural",
   "tests/test_nhl_eyebrow.py": "template/JS",
+  "tests/test_nhl_goalie_retry.py": "isolated behavioural",
   "tests/test_nhl_history.py": "isolated behavioural",
   "tests/test_nhl_injuries.py": "isolated behavioural",
   "tests/test_nhl_inputs.py": "mixed",

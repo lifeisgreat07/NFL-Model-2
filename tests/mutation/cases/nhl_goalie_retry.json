@@ -1,0 +1,48 @@
+{
+  "target": "src/sports/nhl/daily.py",
+  "tests": "tests/test_nhl_goalie_retry.py",
+  "cases": [
+    {
+      "id": "nhl-goalie-page-read-once-again",
+      "why": "the goalie page is read once again, so a passing 403 from Daily Faceoff costs every locking pick its projected starter, as on 2026-11-28 and 11-29.",
+      "find": "    pause = sleep if sleep is not None else _sleep\n    for wait in waits:\n        try:\n            return get(f'{goalies.SOURCE}/{day}')",
+      "replace": "    pause = sleep if sleep is not None else _sleep\n    for wait in ():\n        try:\n            return get(f'{goalies.SOURCE}/{day}')",
+      "expect_caught_by": "test_a_403_is_read_again_and_the_later_page_used"
+    },
+    {
+      "id": "nhl-goalie-retry-raises-the-alert",
+      "why": "the retry line starts with DEGRADED:, which the workflow's alert step greps for, so a block that clears on the second read still comments on #671.",
+      "find": "            print(f'goalies for {day}: {exc}; read again in {wait:g} s')",
+      "replace": "            print(f'DEGRADED: goalies for {day}: {exc}; read again in {wait:g} s')",
+      "expect_caught_by": "test_a_403_is_read_again_and_the_later_page_used"
+    },
+    {
+      "id": "nhl-goalie-retry-swallows-the-last-failure",
+      "why": "after the last wait the page is given back empty instead of the failure raised, so the run's DEGRADED goalie line is never printed and the picks fall back to last starters in silence.",
+      "find": "            pause(wait)\n    return get(f'{goalies.SOURCE}/{day}')\n",
+      "replace": "            pause(wait)\n    return b''\n",
+      "expect_caught_by": "test_three_failed_fetches_raise_the_last_as_before"
+    },
+    {
+      "id": "nhl-goalie-retry-every-day",
+      "why": "tomorrow's page, from which nothing is picked yet, is waited on too, adding up to two minutes to a run for nothing.",
+      "find": "waits=GOALIE_RETRY_WAITS if day in locking_days else ())",
+      "replace": "waits=GOALIE_RETRY_WAITS)",
+      "expect_caught_by": "test_the_run_retries_only_a_day_with_games_locking"
+    },
+    {
+      "id": "nhl-canada-feed-silent-again",
+      "why": "the Canada feed is tried and prices nothing, and the log says nothing about it, so a DEGRADED price line reads as if the fallback never ran (2026-11-29 14:01 UTC).",
+      "find": "        print(f\"market: the league's Canada feed priced none of the {len(want)} games locking either\"\n              + (f' (not read: {ca_error})' if ca_error is not None else ''))\n",
+      "replace": "",
+      "expect_caught_by": "test_a_canada_feed_pricing_nothing_says_it_was_tried"
+    },
+    {
+      "id": "nhl-canada-feed-error-unsaid",
+      "why": "a Canada feed that could not be read is reported as one that priced nothing, hiding why.",
+      "find": "              + (f' (not read: {ca_error})' if ca_error is not None else ''))",
+      "replace": "              + '')",
+      "expect_caught_by": "test_an_unreadable_canada_feed_says_why"
+    }
+  ]
+}
