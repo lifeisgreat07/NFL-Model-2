@@ -1,0 +1,39 @@
+{
+ "game_id": "401910065",
+ "season": 2026,
+ "slate": "2026-11-30",
+ "start_utc": "2026-12-01T01:00:00Z",
+ "home": "DAL",
+ "away": "BOS",
+ "model_a": 0.31,
+ "model_b": 0.4596,
+ "neutral_site": false,
+ "market_source": "espn",
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "point_matchup": -6.606172,
+  "efficiency_matchup": -6.606722,
+  "availability_matchup": -0.120857
+ },
+ "market": {
+  "source": "espn",
+  "home_price": 106.0,
+  "away_price": -125.0,
+  "home_prob": 0.4663,
+  "read_utc": "2026-11-30T21:31:38Z"
+ },
+ "saved_utc": "2026-11-30T21:31:38Z",
+ "code": "nba-day-sport-v2",
+ "registry": "experiments/nba/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "lambda": 10.0,
+ "never_a_pick": true,
+ "training_through": "2026-11-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14349,
+  "training_games_priced": 14301,
+  "training_ids_sha256": "28cb5781f9754aae8da9607f69296afd7c706f571d551b3a3fa1163f20c21c18"
+ }
+}

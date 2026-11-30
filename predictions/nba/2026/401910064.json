@@ -1,0 +1,58 @@
+{
+ "game_id": "401910064",
+ "season": 2026,
+ "slate": "2026-11-30",
+ "start_utc": "2026-12-01T00:30:00Z",
+ "home": "HOU",
+ "away": "LAL",
+ "model_a": 0.6635,
+ "model_b": 0.6564,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9905,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 2.738676,
+  "efficiency_matchup": 2.846678,
+  "availability_matchup": -0.009543
+ },
+ "market": {
+  "game_id": "401910064",
+  "home": "HOU",
+  "away": "LAL",
+  "start_utc": "2026-12-01T00:30:00Z",
+  "read_utc": "2026-11-30T21:31:38Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -217.0,
+  "away_price": 180.0,
+  "home_prob": 0.6571
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-11-30T21:31:38Z",
+  "home": [
+   {
+    "athlete_id": "4592857",
+    "name": "Isaiah Crawford",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-11-30T21:31:38Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14354,
+  "training_games_priced": 14313,
+  "training_ids_sha256": "2d7a50f7b1528e33368405eea9ffa34903588e36b18baf5637e3847cf6cb57e0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "64a35f119d259e427aa943610dcbb74307fb6f3a"
+}
