@@ -236,5 +236,12 @@
     "home": "CLE",
     "away": "LV",
     "spread_line": 6.5
+  },
+  {
+    "captured_date": "2026-11-30",
+    "captured_utc": "2026-11-30T02:58:33Z",
+    "home": "TB",
+    "away": "CAR",
+    "spread_line": 3.5
   }
 ]

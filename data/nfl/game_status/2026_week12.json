@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 12,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-11-30T01:47:47Z",
+  "read_at": "2026-11-30T02:58:32Z",
   "games": [
     {
       "away": "GB",
@@ -160,7 +160,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 3.0,
+      "spread_line": 3.5,
       "neutral_site": false,
       "venue": "Raymond James Stadium"
     }
