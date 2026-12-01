@@ -6,19 +6,19 @@
  "printed_from": 100,
  "judged": false,
  "availability": {
-  "mean_report_minus_box": -0.0021927382235364407,
-  "mean_absolute_gap": 0.13300877175113776,
-  "median_absolute_gap": 0.12461460369937988
+  "mean_report_minus_box": -0.002192738223536435,
+  "mean_absolute_gap": 0.1330087717511378,
+  "median_absolute_gap": 0.12461460369937993
  },
  "model_a": {
-  "log_loss_report": 0.620648297464231,
+  "log_loss_report": 0.6206482974642309,
   "log_loss_box": 0.6359151813516576,
   "box_minus_report": {
    "games": 288,
    "days": 39,
-   "diff": 0.015266883887426622,
-   "low": 0.0009157428034237166,
-   "high": 0.031078174754309285,
+   "diff": 0.015266883887426632,
+   "low": 0.0009157428034237297,
+   "high": 0.0310781747543093,
    "level": 0.9833333333333333
   }
  },
