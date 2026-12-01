@@ -1,0 +1,91 @@
+{
+ "game_id": "2026020436",
+ "season": 2026,
+ "slate": "2026-12-01",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "home": "DET",
+ "away": "CGY",
+ "model_a": 0.6021,
+ "model_b": 0.5682,
+ "pick": "DET",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.480454,
+  "shot_matchup": 2.792569,
+  "goalie_matchup_2000": -0.001923
+ },
+ "market": {
+  "game_id": "2026020436",
+  "start_utc": "2026-12-02T00:00:00Z",
+  "home": "DET",
+  "away": "CGY",
+  "book": "DraftKings",
+  "home_price": -148.0,
+  "away_price": 124.0,
+  "home_prob": 0.5721,
+  "read_utc": "2026-12-01T21:03:44Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476434,
+   "basis": "last_start",
+   "note": "no goalie named"
+  },
+  "away": {
+   "player_id": 8481692,
+   "basis": "last_start",
+   "note": "no goalie named"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-01",
+  "read_utc": "2026-12-01T21:03:44Z",
+  "home": [
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Simon Edvinsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Wallinder",
+    "position": "D",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Out"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-01T21:03:44Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-11-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14838,
+  "training_games_priced": 7789,
+  "training_ids_sha256": "7497530704ddd72152a39481fbee266afb581538c74504bc05c35f719dba2bbc"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "31850bdb1564fae0310b1b82dcae7b3914d27bdf"
+}

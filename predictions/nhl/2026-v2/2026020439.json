@@ -1,0 +1,41 @@
+{
+ "game_id": "2026020439",
+ "season": 2026,
+ "slate": "2026-12-01",
+ "start_utc": "2026-12-02T00:00:00Z",
+ "home": "WSH",
+ "away": "VAN",
+ "model_a": 0.7497,
+ "model_b": 0.7833,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": 1.530264,
+  "shot_matchup": 8.173322
+ },
+ "goalies": {
+  "home": 8483532,
+  "away": 8482447,
+  "used": false
+ },
+ "market": {
+  "home_price": -375.0,
+  "away_price": 295.0,
+  "home_prob": 0.7572,
+  "read_utc": "2026-12-01T21:03:44Z"
+ },
+ "saved_utc": "2026-12-01T21:03:44Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-11-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14838,
+  "training_games_priced": 7780,
+  "training_ids_sha256": "7497530704ddd72152a39481fbee266afb581538c74504bc05c35f719dba2bbc"
+ }
+}
