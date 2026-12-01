@@ -1,198 +1,198 @@
 {
   "season": 2026,
-  "games_played": 164,
-  "games_remaining": 108,
+  "games_played": 179,
+  "games_remaining": 93,
   "n_simulations": 10000,
   "teams": [
     {
       "team": "BUF",
       "division": "AFC East",
-      "playoff_pct": 99.7,
-      "division_win_pct": 96.6
+      "playoff_pct": 100.0,
+      "division_win_pct": 97.3
     },
     {
       "team": "SF",
       "division": "NFC West",
-      "playoff_pct": 99.5,
-      "division_win_pct": 92.5
-    },
-    {
-      "team": "KC",
-      "division": "AFC West",
-      "playoff_pct": 97.7,
-      "division_win_pct": 54.0
-    },
-    {
-      "team": "DEN",
-      "division": "AFC West",
-      "playoff_pct": 96.8,
-      "division_win_pct": 45.8
-    },
-    {
-      "team": "DET",
-      "division": "NFC North",
-      "playoff_pct": 96.1,
-      "division_win_pct": 64.6
-    },
-    {
-      "team": "CIN",
-      "division": "AFC North",
-      "playoff_pct": 95.9,
-      "division_win_pct": 78.6
+      "playoff_pct": 100.0,
+      "division_win_pct": 96.8
     },
     {
       "team": "JAX",
       "division": "AFC South",
-      "playoff_pct": 93.9,
-      "division_win_pct": 90.5
+      "playoff_pct": 96.7,
+      "division_win_pct": 92.4
+    },
+    {
+      "team": "CIN",
+      "division": "AFC North",
+      "playoff_pct": 96.7,
+      "division_win_pct": 82.5
+    },
+    {
+      "team": "KC",
+      "division": "AFC West",
+      "playoff_pct": 95.5,
+      "division_win_pct": 55.8
     },
     {
       "team": "CHI",
       "division": "NFC North",
-      "playoff_pct": 85.3,
-      "division_win_pct": 26.5
+      "playoff_pct": 94.8,
+      "division_win_pct": 46.0
+    },
+    {
+      "team": "DET",
+      "division": "NFC North",
+      "playoff_pct": 92.9,
+      "division_win_pct": 39.0
+    },
+    {
+      "team": "DEN",
+      "division": "AFC West",
+      "playoff_pct": 92.9,
+      "division_win_pct": 43.2
     },
     {
       "team": "NYG",
       "division": "NFC East",
-      "playoff_pct": 81.6,
-      "division_win_pct": 73.4
+      "playoff_pct": 91.6,
+      "division_win_pct": 88.5
     },
     {
       "team": "CAR",
       "division": "NFC South",
-      "playoff_pct": 71.4,
-      "division_win_pct": 70.8
-    },
-    {
-      "team": "PIT",
-      "division": "AFC North",
-      "playoff_pct": 64.8,
-      "division_win_pct": 10.9
+      "playoff_pct": 91.1,
+      "division_win_pct": 90.9
     },
     {
       "team": "MIN",
       "division": "NFC North",
-      "playoff_pct": 63.6,
-      "division_win_pct": 7.8
+      "playoff_pct": 82.0,
+      "division_win_pct": 14.1
     },
     {
       "team": "NE",
       "division": "AFC East",
-      "playoff_pct": 62.0,
-      "division_win_pct": 3.4
+      "playoff_pct": 75.7,
+      "division_win_pct": 2.7
+    },
+    {
+      "team": "PIT",
+      "division": "AFC North",
+      "playoff_pct": 71.6,
+      "division_win_pct": 12.2
     },
     {
       "team": "LA",
       "division": "NFC West",
-      "playoff_pct": 61.1,
-      "division_win_pct": 5.1
+      "playoff_pct": 62.0,
+      "division_win_pct": 3.1
     },
     {
       "team": "CLE",
       "division": "AFC North",
-      "playoff_pct": 45.7,
-      "division_win_pct": 9.5
-    },
-    {
-      "team": "DAL",
-      "division": "NFC East",
-      "playoff_pct": 36.0,
-      "division_win_pct": 22.2
-    },
-    {
-      "team": "SEA",
-      "division": "NFC West",
-      "playoff_pct": 35.3,
-      "division_win_pct": 2.4
+      "playoff_pct": 28.0,
+      "division_win_pct": 5.2
     },
     {
       "team": "GB",
       "division": "NFC North",
-      "playoff_pct": 29.0,
-      "division_win_pct": 1.1
+      "playoff_pct": 26.7,
+      "division_win_pct": 0.9
     },
     {
       "team": "HOU",
       "division": "AFC South",
-      "playoff_pct": 19.9,
-      "division_win_pct": 8.8
+      "playoff_pct": 25.6,
+      "division_win_pct": 7.6
     },
     {
-      "team": "TB",
-      "division": "NFC South",
-      "playoff_pct": 13.0,
-      "division_win_pct": 12.6
+      "team": "SEA",
+      "division": "NFC West",
+      "playoff_pct": 20.7,
+      "division_win_pct": 0.1
     },
     {
-      "team": "ATL",
-      "division": "NFC South",
-      "playoff_pct": 11.2,
-      "division_win_pct": 10.6
-    },
-    {
-      "team": "BAL",
-      "division": "AFC North",
-      "playoff_pct": 11.1,
-      "division_win_pct": 1.0
+      "team": "DAL",
+      "division": "NFC East",
+      "playoff_pct": 13.4,
+      "division_win_pct": 6.2
     },
     {
       "team": "WAS",
       "division": "NFC East",
-      "playoff_pct": 9.7,
-      "division_win_pct": 4.0
+      "playoff_pct": 13.4,
+      "division_win_pct": 4.5
     },
     {
       "team": "LV",
       "division": "AFC West",
-      "playoff_pct": 9.1,
-      "division_win_pct": 0.2
+      "playoff_pct": 11.5,
+      "division_win_pct": 1.0
+    },
+    {
+      "team": "ATL",
+      "division": "NFC South",
+      "playoff_pct": 4.1,
+      "division_win_pct": 3.9
+    },
+    {
+      "team": "BAL",
+      "division": "AFC North",
+      "playoff_pct": 4.0,
+      "division_win_pct": 0.1
+    },
+    {
+      "team": "TB",
+      "division": "NFC South",
+      "playoff_pct": 3.3,
+      "division_win_pct": 3.1
     },
     {
       "team": "NO",
       "division": "NFC South",
-      "playoff_pct": 6.2,
-      "division_win_pct": 5.9
+      "playoff_pct": 2.3,
+      "division_win_pct": 2.1
     },
     {
       "team": "NYJ",
       "division": "AFC East",
-      "playoff_pct": 1.7,
+      "playoff_pct": 2.0,
       "division_win_pct": 0.0
-    },
-    {
-      "team": "IND",
-      "division": "AFC South",
-      "playoff_pct": 1.4,
-      "division_win_pct": 0.6
     },
     {
       "team": "PHI",
       "division": "NFC East",
-      "playoff_pct": 0.7,
-      "division_win_pct": 0.4
+      "playoff_pct": 1.7,
+      "division_win_pct": 0.8
     },
     {
-      "team": "TEN",
+      "team": "IND",
       "division": "AFC South",
-      "playoff_pct": 0.2,
-      "division_win_pct": 0.1
+      "playoff_pct": 0.1,
+      "division_win_pct": 0.0
     },
     {
       "team": "ARI",
       "division": "NFC West",
-      "playoff_pct": 0.1,
+      "playoff_pct": 0.0,
       "division_win_pct": 0.0
     },
     {
       "team": "MIA",
       "division": "AFC East",
-      "playoff_pct": 0.1,
+      "playoff_pct": 0.0,
       "division_win_pct": 0.0
     },
     {
       "team": "LAC",
       "division": "AFC West",
+      "playoff_pct": 0.0,
+      "division_win_pct": 0.0
+    },
+    {
+      "team": "TEN",
+      "division": "AFC South",
       "playoff_pct": 0.0,
       "division_win_pct": 0.0
     }
