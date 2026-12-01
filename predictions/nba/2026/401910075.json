@@ -1,0 +1,104 @@
+{
+ "game_id": "401910075",
+ "season": 2026,
+ "slate": "2026-12-01",
+ "start_utc": "2026-12-02T03:00:00Z",
+ "home": "GS",
+ "away": "UTAH",
+ "model_a": 0.7262,
+ "model_b": 0.6193,
+ "pick": "GS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8721,
+  "away": 0.8722
+ },
+ "features": {
+  "point_matchup": 4.882592,
+  "efficiency_matchup": 4.67915,
+  "availability_matchup": -8.1e-05
+ },
+ "market": {
+  "game_id": "401910075",
+  "home": "GS",
+  "away": "UTAH",
+  "start_utc": "2026-12-02T03:00:00Z",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -185.0,
+  "away_price": 155.0,
+  "home_prob": 0.6234
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "home": [
+   {
+    "athlete_id": "4709138",
+    "name": "Brandin Podziemski",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4997536",
+    "name": "Gui Santos",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4277961",
+    "name": "Jaren Jackson Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066336",
+    "name": "Lauri Markkanen",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133602",
+    "name": "Svi Mykhailiuk",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-01T21:31:36Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14361,
+  "training_games_priced": 14320,
+  "training_ids_sha256": "411213a07d9586fec8f0e8f13dcff4b597d8ee966ccef86382c04f87b12874f4"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "c38396644e9bae7103daa1d4c3978a4a08ad71a7"
+}

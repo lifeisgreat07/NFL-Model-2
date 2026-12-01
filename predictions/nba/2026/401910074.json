@@ -1,0 +1,109 @@
+{
+ "game_id": "401910074",
+ "season": 2026,
+ "slate": "2026-12-01",
+ "start_utc": "2026-12-02T04:00:00Z",
+ "home": "POR",
+ "away": "MIN",
+ "model_a": 0.532,
+ "model_b": 0.5628,
+ "pick": "POR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8162,
+  "away": 0.7942
+ },
+ "features": {
+  "point_matchup": -1.468796,
+  "efficiency_matchup": -1.330514,
+  "availability_matchup": 0.021991
+ },
+ "market": {
+  "game_id": "401910074",
+  "home": "POR",
+  "away": "MIN",
+  "start_utc": "2026-12-02T04:00:00Z",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -142.0,
+  "away_price": 120.0,
+  "home_prob": 0.5635
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "home": [
+   {
+    "athlete_id": "4706557",
+    "name": "Chris Youngblood",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683021",
+    "name": "Deni Avdija",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066211",
+    "name": "Robert Williams III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5217746",
+    "name": "Yang Hansen",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4594268",
+    "name": "Anthony Edwards",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934673",
+    "name": "Donte DiVincenzo",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432247",
+    "name": "Jaylen Clark",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432816",
+    "name": "LaMelo Ball",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-01T21:31:36Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14361,
+  "training_games_priced": 14320,
+  "training_ids_sha256": "411213a07d9586fec8f0e8f13dcff4b597d8ee966ccef86382c04f87b12874f4"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "c38396644e9bae7103daa1d4c3978a4a08ad71a7"
+}

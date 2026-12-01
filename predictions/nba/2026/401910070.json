@@ -1,0 +1,94 @@
+{
+ "game_id": "401910070",
+ "season": 2026,
+ "slate": "2026-12-01",
+ "start_utc": "2026-12-02T00:30:00Z",
+ "home": "MIA",
+ "away": "ATL",
+ "model_a": 0.5973,
+ "model_b": 0.5995,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.8575
+ },
+ "features": {
+  "point_matchup": -0.74597,
+  "efficiency_matchup": -0.770805,
+  "availability_matchup": 0.142463
+ },
+ "market": {
+  "game_id": "401910070",
+  "home": "MIA",
+  "away": "ATL",
+  "start_utc": "2026-12-02T00:30:00Z",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -170.0,
+  "away_price": 143.0,
+  "home_prob": 0.6047
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-01T21:31:36Z",
+  "home": [
+   {
+    "athlete_id": "3032977",
+    "name": "Giannis Antetokounmpo",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4601025",
+    "name": "Pelle Larsson",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3146557",
+    "name": "Jock Landale",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278039",
+    "name": "Nickeil Alexander-Walker",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-01T21:31:36Z",
+ "code": "nba-stage61",
+ "training_through": "2026-11-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14361,
+  "training_games_priced": 14320,
+  "training_ids_sha256": "411213a07d9586fec8f0e8f13dcff4b597d8ee966ccef86382c04f87b12874f4"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "c38396644e9bae7103daa1d4c3978a4a08ad71a7"
+}
