@@ -2284,5 +2284,23 @@
   "pick": "VGK",
   "result": "wrong",
   "saved_utc": "2026-12-01T21:03:44Z"
+ },
+ {
+  "game_id": "2026020445",
+  "pick": "MTL",
+  "result": "pending",
+  "saved_utc": "2026-12-02T21:01:33Z"
+ },
+ {
+  "game_id": "2026020446",
+  "pick": "STL",
+  "result": "pending",
+  "saved_utc": "2026-12-02T21:01:33Z"
+ },
+ {
+  "game_id": "2026020447",
+  "pick": "UTA",
+  "result": "pending",
+  "saved_utc": "2026-12-02T21:01:33Z"
  }
 ]
