@@ -1,0 +1,99 @@
+{
+ "game_id": "401910085",
+ "season": 2026,
+ "slate": "2026-12-02",
+ "start_utc": "2026-12-03T01:00:00Z",
+ "home": "ATL",
+ "away": "IND",
+ "model_a": 0.7366,
+ "model_b": 0.6734,
+ "pick": "ATL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8616,
+  "away": 0.8919
+ },
+ "features": {
+  "point_matchup": 5.526122,
+  "efficiency_matchup": 5.416978,
+  "availability_matchup": -0.030338
+ },
+ "market": {
+  "game_id": "401910085",
+  "home": "ATL",
+  "away": "IND",
+  "start_utc": "2026-12-03T01:00:00Z",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -237.0,
+  "away_price": 196.0,
+  "home_prob": 0.6755
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3146557",
+    "name": "Jock Landale",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5157066",
+    "name": "Johnny Furphy",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2530530",
+    "name": "T.J. McConnell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-02T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-01",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14369,
+  "training_games_priced": 14328,
+  "training_ids_sha256": "cb03660b07d972efec200e5bd3c05bba6bb83fb9386a3c3d270fd3e6b9a22fc0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "d3784b34daf6a581e0ce5cb439f6c2827b9ba229"
+}

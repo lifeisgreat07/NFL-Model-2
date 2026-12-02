@@ -1,0 +1,99 @@
+{
+ "game_id": "401910088",
+ "season": 2026,
+ "slate": "2026-12-02",
+ "start_utc": "2026-12-03T01:00:00Z",
+ "home": "SA",
+ "away": "TOR",
+ "model_a": 0.8024,
+ "model_b": 0.8571,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8796,
+  "away": 0.7179
+ },
+ "features": {
+  "point_matchup": 6.093042,
+  "efficiency_matchup": 6.188942,
+  "availability_matchup": 0.161716
+ },
+ "market": {
+  "game_id": "401910088",
+  "home": "SA",
+  "away": "TOR",
+  "start_utc": "2026-12-03T01:00:00Z",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -840.0,
+  "away_price": 580.0,
+  "home_prob": 0.8587
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592479",
+    "name": "Julian Champagnie",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4845367",
+    "name": "Stephon Castle",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5093267",
+    "name": "Collin Murray-Boyles",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395724",
+    "name": "Immanuel Quickley",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6450",
+    "name": "Kawhi Leonard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395625",
+    "name": "RJ Barrett",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433134",
+    "name": "Scottie Barnes",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-02T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-01",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14369,
+  "training_games_priced": 14328,
+  "training_ids_sha256": "cb03660b07d972efec200e5bd3c05bba6bb83fb9386a3c3d270fd3e6b9a22fc0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "d3784b34daf6a581e0ce5cb439f6c2827b9ba229"
+}

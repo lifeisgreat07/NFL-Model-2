@@ -1,0 +1,94 @@
+{
+ "game_id": "401910077",
+ "season": 2026,
+ "slate": "2026-12-02",
+ "start_utc": "2026-12-03T00:00:00Z",
+ "home": "PHI",
+ "away": "DEN",
+ "model_a": 0.446,
+ "model_b": 0.2856,
+ "pick": "DEN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7908,
+  "away": 0.9465
+ },
+ "features": {
+  "point_matchup": -2.047548,
+  "efficiency_matchup": -1.988015,
+  "availability_matchup": -0.15578
+ },
+ "market": {
+  "game_id": "401910077",
+  "home": "PHI",
+  "away": "DEN",
+  "start_utc": "2026-12-03T00:00:00Z",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 235.0,
+  "away_price": -289.0,
+  "home_prob": 0.2866
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-02T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4871141",
+    "name": "Ariel Hukporti",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3912848",
+    "name": "Dean Wade",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4870562",
+    "name": "Dominick Barlow",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3917376",
+    "name": "Jaylen Brown",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3059318",
+    "name": "Joel Embiid",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "1966",
+    "name": "LeBron James",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4431767",
+    "name": "Christian Braun",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4592427",
+    "name": "Spencer Jones",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-02T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-01",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14369,
+  "training_games_priced": 14328,
+  "training_ids_sha256": "cb03660b07d972efec200e5bd3c05bba6bb83fb9386a3c3d270fd3e6b9a22fc0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "d3784b34daf6a581e0ce5cb439f6c2827b9ba229"
+}
