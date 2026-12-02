@@ -304,5 +304,11 @@
   "slot": "2026-12-01T14:00:00Z",
   "started": "2026-12-02T12:10:30Z",
   "delay_minutes": 1330
+ },
+ {
+  "workflow": "nhl-daily.yml",
+  "slot": "2026-12-01T21:00:00Z",
+  "started": "2026-12-02T16:28:45Z",
+  "delay_minutes": 1168
  }
 ]
