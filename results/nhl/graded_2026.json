@@ -2288,19 +2288,19 @@
  {
   "game_id": "2026020445",
   "pick": "MTL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-02T21:01:33Z"
  },
  {
   "game_id": "2026020446",
   "pick": "STL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-02T21:01:33Z"
  },
  {
   "game_id": "2026020447",
   "pick": "UTA",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-02T21:01:33Z"
  }
 ]

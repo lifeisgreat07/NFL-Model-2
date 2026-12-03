@@ -1,366 +1,366 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-03",
  "K_shots": 2000.0,
  "teams": [
   {
    "team": "CAR",
-   "goal": 1.3847,
-   "shot": 8.9411
+   "goal": 1.3837,
+   "shot": 8.9431
   },
   {
    "team": "COL",
-   "goal": 1.0947,
-   "shot": 4.8089
+   "goal": 1.0939,
+   "shot": 4.8116
   },
   {
    "team": "MIN",
-   "goal": 0.8009,
-   "shot": 0.8301
+   "goal": 0.7993,
+   "shot": 0.8303
   },
   {
    "team": "TBL",
-   "goal": 0.5077,
-   "shot": 2.6895
+   "goal": 0.5234,
+   "shot": 2.5506
   },
   {
    "team": "VGK",
-   "goal": 0.4115,
-   "shot": 2.6987
+   "goal": 0.4117,
+   "shot": 2.7039
   },
   {
    "team": "OTT",
-   "goal": 0.3912,
-   "shot": 1.9326
+   "goal": 0.3917,
+   "shot": 1.9316
   },
   {
    "team": "DAL",
-   "goal": 0.3878,
-   "shot": 0.2981
+   "goal": 0.3876,
+   "shot": 0.2973
   },
   {
    "team": "EDM",
-   "goal": 0.3664,
-   "shot": -0.3944
+   "goal": 0.3655,
+   "shot": -0.3954
   },
   {
    "team": "NJD",
-   "goal": 0.3404,
-   "shot": 4.6806
+   "goal": 0.3393,
+   "shot": 4.6769
   },
   {
    "team": "BOS",
-   "goal": 0.2576,
-   "shot": -1.1708
+   "goal": 0.2583,
+   "shot": -1.1713
   },
   {
    "team": "FLA",
-   "goal": 0.157,
-   "shot": 2.5074
-  },
-  {
-   "team": "STL",
-   "goal": 0.1419,
-   "shot": -2.6334
+   "goal": 0.1573,
+   "shot": 2.5006
   },
   {
    "team": "WSH",
-   "goal": 0.1349,
-   "shot": 1.7209
+   "goal": 0.1358,
+   "shot": 1.7177
   },
   {
    "team": "NSH",
-   "goal": 0.1279,
-   "shot": -2.2439
+   "goal": 0.1273,
+   "shot": -2.2413
   },
   {
    "team": "BUF",
-   "goal": 0.1095,
-   "shot": -0.3297
+   "goal": 0.1101,
+   "shot": -0.3209
+  },
+  {
+   "team": "STL",
+   "goal": 0.1056,
+   "shot": -2.7194
   },
   {
    "team": "MTL",
-   "goal": 0.0905,
-   "shot": -0.4985
+   "goal": 0.0775,
+   "shot": -0.3756
   },
   {
    "team": "UTA",
-   "goal": 0.0286,
-   "shot": 2.1781
+   "goal": 0.0244,
+   "shot": 2.2745
   },
   {
    "team": "WPG",
-   "goal": -0.0515,
-   "shot": -0.5103
+   "goal": -0.0483,
+   "shot": -0.6073
   },
   {
    "team": "NYI",
-   "goal": -0.077,
-   "shot": -1.0656
+   "goal": -0.0772,
+   "shot": -1.0732
   },
   {
    "team": "NYR",
-   "goal": -0.1517,
-   "shot": -1.561
-  },
-  {
-   "team": "LAK",
-   "goal": -0.2719,
-   "shot": -0.1818
+   "goal": -0.1516,
+   "shot": -1.5633
   },
   {
    "team": "PIT",
-   "goal": -0.2748,
-   "shot": 0.8594
+   "goal": -0.2404,
+   "shot": 0.9511
+  },
+  {
+   "team": "LAK",
+   "goal": -0.2718,
+   "shot": -0.1763
   },
   {
    "team": "ANA",
-   "goal": -0.2788,
-   "shot": 1.2096
+   "goal": -0.2793,
+   "shot": 1.2104
   },
   {
    "team": "CBJ",
-   "goal": -0.3074,
-   "shot": 0.5036
+   "goal": -0.3057,
+   "shot": 0.5051
   },
   {
    "team": "DET",
-   "goal": -0.317,
-   "shot": 1.1208
+   "goal": -0.3174,
+   "shot": 1.1103
   },
   {
    "team": "PHI",
-   "goal": -0.3439,
-   "shot": -1.1815
+   "goal": -0.3419,
+   "shot": -1.1727
   },
   {
    "team": "TOR",
-   "goal": -0.3597,
-   "shot": -3.4037
+   "goal": -0.3592,
+   "shot": -3.3936
   },
   {
    "team": "SEA",
-   "goal": -0.4535,
-   "shot": -3.9073
+   "goal": -0.4531,
+   "shot": -3.9096
   },
   {
    "team": "CGY",
-   "goal": -0.675,
-   "shot": -2.1331
+   "goal": -0.6746,
+   "shot": -2.1298
   },
   {
    "team": "CHI",
-   "goal": -0.7662,
-   "shot": -6.3091
+   "goal": -0.7661,
+   "shot": -6.3141
   },
   {
    "team": "SJS",
-   "goal": -0.9293,
-   "shot": -3.4976
+   "goal": -0.9299,
+   "shot": -3.493
   },
   {
    "team": "VAN",
-   "goal": -1.4757,
-   "shot": -5.9574
+   "goal": -1.4759,
+   "shot": -5.9581
   }
  ],
  "goalies": [
   {
    "player_id": "8480981",
    "name": "Joel Hofer",
-   "rating": 0.00589,
-   "weighted_shots": 685.9
+   "rating": 0.00581,
+   "weighted_shots": 709.8
   },
   {
    "player_id": "8482661",
    "name": "Jesper Wallstedt",
-   "rating": 0.00571,
-   "weighted_shots": 798.5
+   "rating": 0.0057,
+   "weighted_shots": 793.9
   },
   {
    "player_id": "8476999",
    "name": "Linus Ullmark",
-   "rating": 0.00556,
-   "weighted_shots": 586.9
+   "rating": 0.00554,
+   "weighted_shots": 583.5
   },
   {
    "player_id": "8478009",
    "name": "Ilya Sorokin",
-   "rating": 0.00372,
-   "weighted_shots": 729.7
+   "rating": 0.00371,
+   "weighted_shots": 725.5
   },
   {
    "player_id": "8484170",
    "name": "Jacob Fowler",
-   "rating": 0.00372,
-   "weighted_shots": 494.5
+   "rating": 0.00369,
+   "weighted_shots": 510.6
   },
   {
    "player_id": "8480193",
    "name": "Daniil Tarasov",
-   "rating": 0.00336,
-   "weighted_shots": 400.0
+   "rating": 0.00335,
+   "weighted_shots": 397.7
   },
   {
    "player_id": "8478406",
    "name": "Mackenzie Blackwood",
-   "rating": 0.00333,
-   "weighted_shots": 625.5
-  },
-  {
-   "player_id": "8477424",
-   "name": "Juuse Saros",
-   "rating": 0.00314,
-   "weighted_shots": 772.5
-  },
-  {
-   "player_id": "8482445",
-   "name": "Devin Cooley",
-   "rating": 0.0031,
-   "weighted_shots": 450.5
-  },
-  {
-   "player_id": "8479979",
-   "name": "Jake Oettinger",
-   "rating": 0.00298,
-   "weighted_shots": 742.6
-  },
-  {
-   "player_id": "8478048",
-   "name": "Igor Shesterkin",
-   "rating": 0.00292,
-   "weighted_shots": 335.1
+   "rating": 0.00332,
+   "weighted_shots": 621.9
   },
   {
    "player_id": "8476883",
    "name": "Andrei Vasilevskiy",
-   "rating": 0.00281,
-   "weighted_shots": 714.6
+   "rating": 0.00331,
+   "weighted_shots": 733.4
+  },
+  {
+   "player_id": "8477424",
+   "name": "Juuse Saros",
+   "rating": 0.00313,
+   "weighted_shots": 768.0
+  },
+  {
+   "player_id": "8482445",
+   "name": "Devin Cooley",
+   "rating": 0.00309,
+   "weighted_shots": 447.9
+  },
+  {
+   "player_id": "8479979",
+   "name": "Jake Oettinger",
+   "rating": 0.00297,
+   "weighted_shots": 738.4
+  },
+  {
+   "player_id": "8478048",
+   "name": "Igor Shesterkin",
+   "rating": 0.00291,
+   "weighted_shots": 333.1
   },
   {
    "player_id": "8482193",
    "name": "Dylan Garand",
-   "rating": 0.00229,
-   "weighted_shots": 333.6
+   "rating": 0.00228,
+   "weighted_shots": 331.7
   },
   {
    "player_id": "8476932",
    "name": "Anthony Stolarz",
    "rating": 0.00221,
-   "weighted_shots": 461.7
+   "weighted_shots": 459.1
   },
   {
    "player_id": "8481611",
    "name": "Pyotr Kochetkov",
    "rating": 0.00192,
-   "weighted_shots": 318.9
+   "weighted_shots": 317.1
   },
   {
    "player_id": "8480280",
    "name": "Jeremy Swayman",
    "rating": 0.00186,
-   "weighted_shots": 770.3
+   "weighted_shots": 765.8
   },
   {
    "player_id": "8475809",
    "name": "Scott Wedgewood",
-   "rating": 0.0017,
-   "weighted_shots": 428.9
+   "rating": 0.00169,
+   "weighted_shots": 426.4
   },
   {
    "player_id": "8476945",
    "name": "Connor Hellebuyck",
    "rating": 0.00161,
-   "weighted_shots": 594.4
+   "weighted_shots": 590.9
   },
   {
    "player_id": "8476341",
    "name": "Anton Forsberg",
    "rating": 0.00159,
-   "weighted_shots": 407.7
+   "weighted_shots": 405.4
   },
   {
    "player_id": "8476914",
    "name": "Joonas Korpisalo",
    "rating": 0.00155,
-   "weighted_shots": 310.8
+   "weighted_shots": 309.0
   },
   {
    "player_id": "8483548",
    "name": "Brandon Bussi",
-   "rating": 0.00153,
-   "weighted_shots": 406.2
+   "rating": 0.00152,
+   "weighted_shots": 403.9
   },
   {
    "player_id": "8480022",
    "name": "Michael DiPietro",
    "rating": 0.00142,
-   "weighted_shots": 155.3
+   "weighted_shots": 154.4
   },
   {
    "player_id": "8475660",
    "name": "Cam Talbot",
    "rating": 0.00111,
-   "weighted_shots": 464.9
+   "weighted_shots": 462.2
   },
   {
    "player_id": "8481519",
    "name": "Spencer Knight",
    "rating": 0.00111,
-   "weighted_shots": 816.1
+   "weighted_shots": 811.4
   },
   {
    "player_id": "8479193",
    "name": "Casey DeSmith",
    "rating": 0.00097,
-   "weighted_shots": 257.5
+   "weighted_shots": 256.0
   },
   {
    "player_id": "8479312",
    "name": "Alex Lyon",
    "rating": 0.00059,
-   "weighted_shots": 319.0
+   "weighted_shots": 317.2
   },
   {
    "player_id": "8479406",
    "name": "Filip Gustavsson",
    "rating": 0.00059,
-   "weighted_shots": 302.7
+   "weighted_shots": 301.0
   },
   {
    "player_id": "8480313",
    "name": "Logan Thompson",
    "rating": 0.00059,
-   "weighted_shots": 667.1
+   "weighted_shots": 663.3
   },
   {
    "player_id": "8477465",
    "name": "Tristan Jarry",
    "rating": 0.00042,
-   "weighted_shots": 427.7
+   "weighted_shots": 425.2
   },
   {
    "player_id": "8482123",
    "name": "Drew Commesso",
    "rating": 0.00037,
-   "weighted_shots": 64.1
+   "weighted_shots": 63.7
   },
   {
    "player_id": "8478971",
    "name": null,
    "rating": 0.00023,
-   "weighted_shots": 203.5
+   "weighted_shots": 202.3
   },
   {
    "player_id": "8484910",
    "name": null,
    "rating": 0.00023,
-   "weighted_shots": 9.3
+   "weighted_shots": 9.2
   },
   {
    "player_id": "8479394",
    "name": "Carter Hart",
-   "rating": 0.00021,
-   "weighted_shots": 616.5
+   "rating": 0.00022,
+   "weighted_shots": 613.0
   },
   {
    "player_id": "8476899",
@@ -372,19 +372,19 @@
    "player_id": "8482076",
    "name": "Nico Daws",
    "rating": 0.00015,
-   "weighted_shots": 210.0
+   "weighted_shots": 208.8
   },
   {
    "player_id": "8481551",
    "name": "Colten Ellis",
    "rating": 0.00012,
-   "weighted_shots": 222.2
+   "weighted_shots": 220.9
   },
   {
    "player_id": "8481529",
    "name": null,
    "rating": 0.0001,
-   "weighted_shots": 11.9
+   "weighted_shots": 11.8
   },
   {
    "player_id": "8481544",
@@ -396,25 +396,25 @@
    "player_id": "8475831",
    "name": "Philipp Grubauer",
    "rating": 7e-05,
-   "weighted_shots": 413.8
+   "weighted_shots": 411.4
   },
   {
    "player_id": "8473575",
    "name": "Semyon Varlamov",
    "rating": 5e-05,
-   "weighted_shots": 190.5
+   "weighted_shots": 189.4
+  },
+  {
+   "player_id": "8477480",
+   "name": null,
+   "rating": 5e-05,
+   "weighted_shots": 107.8
   },
   {
    "player_id": "8483575",
    "name": null,
    "rating": 5e-05,
-   "weighted_shots": 14.8
-  },
-  {
-   "player_id": "8477480",
-   "name": null,
-   "rating": 4e-05,
-   "weighted_shots": 108.5
+   "weighted_shots": 14.7
   },
   {
    "player_id": "8477831",
@@ -426,7 +426,7 @@
    "player_id": "8485545",
    "name": "Michal Postava",
    "rating": -1e-05,
-   "weighted_shots": 22.6
+   "weighted_shots": 22.5
   },
   {
    "player_id": "8483114",
@@ -435,34 +435,34 @@
    "weighted_shots": 4.0
   },
   {
+   "player_id": "8477967",
+   "name": null,
+   "rating": -4e-05,
+   "weighted_shots": 75.3
+  },
+  {
    "player_id": "8483668",
    "name": null,
    "rating": -4e-05,
-   "weighted_shots": 21.3
-  },
-  {
-   "player_id": "8477967",
-   "name": null,
-   "rating": -5e-05,
-   "weighted_shots": 75.8
+   "weighted_shots": 21.2
   },
   {
    "player_id": "8481692",
    "name": "Dustin Wolf",
-   "rating": -7e-05,
-   "weighted_shots": 619.3
+   "rating": -6e-05,
+   "weighted_shots": 615.7
   },
   {
    "player_id": "8479496",
    "name": null,
-   "rating": -9e-05,
-   "weighted_shots": 119.3
+   "rating": -8e-05,
+   "weighted_shots": 118.6
   },
   {
    "player_id": "8482221",
    "name": "Devon Levi",
    "rating": -0.00014,
-   "weighted_shots": 358.1
+   "weighted_shots": 356.1
   },
   {
    "player_id": "8480238",
@@ -474,307 +474,307 @@
    "player_id": "8481020",
    "name": "Justus Annunen",
    "rating": -0.00017,
-   "weighted_shots": 301.7
+   "weighted_shots": 300.0
   },
   {
    "player_id": "8482982",
    "name": "Jet Greaves",
-   "rating": -0.00018,
-   "weighted_shots": 478.8
+   "rating": -0.00017,
+   "weighted_shots": 476.0
+  },
+  {
+   "player_id": "8478435",
+   "name": "Dan Vladar",
+   "rating": -0.0002,
+   "weighted_shots": 625.4
   },
   {
    "player_id": "8478499",
    "name": "Adin Hill",
    "rating": -0.0002,
-   "weighted_shots": 428.6
-  },
-  {
-   "player_id": "8478435",
-   "name": "Dan Vladar",
-   "rating": -0.00021,
-   "weighted_shots": 629.0
+   "weighted_shots": 426.1
   },
   {
    "player_id": "8482761",
    "name": null,
    "rating": -0.00021,
-   "weighted_shots": 21.2
+   "weighted_shots": 21.1
+  },
+  {
+   "player_id": "8471734",
+   "name": null,
+   "rating": -0.00023,
+   "weighted_shots": 115.7
   },
   {
    "player_id": "8477484",
    "name": null,
    "rating": -0.00023,
-   "weighted_shots": 23.3
-  },
-  {
-   "player_id": "8471734",
-   "name": null,
-   "rating": -0.00024,
-   "weighted_shots": 116.4
+   "weighted_shots": 23.2
   },
   {
    "player_id": "8477990",
    "name": null,
-   "rating": -0.00027,
+   "rating": -0.00026,
    "weighted_shots": 6.2
   },
   {
    "player_id": "8480051",
    "name": null,
    "rating": -0.00027,
-   "weighted_shots": 12.0
+   "weighted_shots": 11.9
   },
   {
    "player_id": "8482783",
    "name": null,
    "rating": -0.0003,
-   "weighted_shots": 8.8
+   "weighted_shots": 8.7
+  },
+  {
+   "player_id": "8477035",
+   "name": "Matt Tomkins",
+   "rating": -0.00034,
+   "weighted_shots": 41.6
+  },
+  {
+   "player_id": "8483532",
+   "name": "Clay Stevenson",
+   "rating": -0.00034,
+   "weighted_shots": 117.7
   },
   {
    "player_id": "8484900",
    "name": "Cooper Black",
    "rating": -0.00034,
-   "weighted_shots": 15.8
-  },
-  {
-   "player_id": "8477035",
-   "name": "Matt Tomkins",
-   "rating": -0.00035,
-   "weighted_shots": 41.9
+   "weighted_shots": 15.7
   },
   {
    "player_id": "8482949",
    "name": "Arsenii Sergeev",
    "rating": -0.00035,
-   "weighted_shots": 34.8
-  },
-  {
-   "player_id": "8483532",
-   "name": "Clay Stevenson",
-   "rating": -0.00035,
-   "weighted_shots": 118.3
+   "weighted_shots": 34.6
   },
   {
    "player_id": "8475852",
    "name": null,
-   "rating": -0.00037,
-   "weighted_shots": 47.0
+   "rating": -0.00036,
+   "weighted_shots": 46.8
   },
   {
    "player_id": "8482515",
    "name": null,
    "rating": -0.00037,
-   "weighted_shots": 19.5
+   "weighted_shots": 19.4
   },
   {
    "player_id": "8478470",
    "name": null,
-   "rating": -0.00042,
-   "weighted_shots": 121.2
+   "rating": -0.00041,
+   "weighted_shots": 120.5
   },
   {
    "player_id": "8475883",
    "name": null,
-   "rating": -0.00048,
-   "weighted_shots": 269.1
+   "rating": -0.00047,
+   "weighted_shots": 267.5
   },
   {
    "player_id": "8475311",
    "name": "Darcy Kuemper",
    "rating": -0.00049,
-   "weighted_shots": 584.3
+   "weighted_shots": 581.0
   },
   {
    "player_id": "8474596",
    "name": "Jake Allen",
-   "rating": -0.00055,
-   "weighted_shots": 410.2
+   "rating": -0.00054,
+   "weighted_shots": 407.9
   },
   {
    "player_id": "8477970",
    "name": null,
    "rating": -0.00056,
-   "weighted_shots": 87.8
+   "weighted_shots": 87.3
   },
   {
    "player_id": "8474593",
    "name": "Jacob Markstrom",
-   "rating": -0.00063,
-   "weighted_shots": 527.8
+   "rating": -0.00062,
+   "weighted_shots": 524.8
   },
   {
    "player_id": "8479361",
    "name": "Joseph Woll",
-   "rating": -0.00071,
-   "weighted_shots": 593.1
+   "rating": -0.0007,
+   "weighted_shots": 589.7
   },
   {
    "player_id": "8478007",
    "name": null,
    "rating": -0.00077,
-   "weighted_shots": 151.9
+   "weighted_shots": 151.0
   },
   {
    "player_id": "8481033",
    "name": "Akira Schmid",
    "rating": -0.00096,
-   "weighted_shots": 328.9
+   "weighted_shots": 327.1
   },
   {
    "player_id": "8482487",
    "name": "Jakub Dobes",
-   "rating": -0.00099,
-   "weighted_shots": 608.1
+   "rating": -0.00098,
+   "weighted_shots": 604.6
   },
   {
    "player_id": "8473503",
    "name": "James Reimer",
-   "rating": -0.00103,
-   "weighted_shots": 77.9
+   "rating": -0.00102,
+   "weighted_shots": 77.5
   },
   {
    "player_id": "8477968",
    "name": "Alex Nedeljkovic",
-   "rating": -0.00104,
-   "weighted_shots": 468.1
+   "rating": -0.00103,
+   "weighted_shots": 465.4
+  },
+  {
+   "player_id": "8478916",
+   "name": "Joey Daccord",
+   "rating": -0.00105,
+   "weighted_shots": 515.5
   },
   {
    "player_id": "8483703",
    "name": "Sergei Murashov",
    "rating": -0.00105,
-   "weighted_shots": 284.9
-  },
-  {
-   "player_id": "8478916",
-   "name": "Joey Daccord",
-   "rating": -0.00106,
-   "weighted_shots": 518.4
+   "weighted_shots": 283.2
   },
   {
    "player_id": "8482137",
    "name": "Yaroslav Askarov",
-   "rating": -0.00126,
-   "weighted_shots": 682.1
+   "rating": -0.00125,
+   "weighted_shots": 678.2
   },
   {
    "player_id": "8475717",
    "name": "Calvin Pickard",
-   "rating": -0.00132,
-   "weighted_shots": 130.1
-  },
-  {
-   "player_id": "8479973",
-   "name": "Stuart Skinner",
-   "rating": -0.00141,
-   "weighted_shots": 700.1
+   "rating": -0.00131,
+   "weighted_shots": 129.3
   },
   {
    "player_id": "8484268",
    "name": "Nikita Tolopilo",
-   "rating": -0.00146,
-   "weighted_shots": 147.4
+   "rating": -0.00145,
+   "weighted_shots": 146.6
   },
   {
    "player_id": "8480045",
    "name": "Ukko-Pekka Luukkonen",
-   "rating": -0.00154,
-   "weighted_shots": 548.7
+   "rating": -0.00153,
+   "weighted_shots": 545.6
+  },
+  {
+   "player_id": "8479973",
+   "name": "Stuart Skinner",
+   "rating": -0.00172,
+   "weighted_shots": 733.8
   },
   {
    "player_id": "8483710",
    "name": "Dennis Hildeby",
-   "rating": -0.0019,
-   "weighted_shots": 217.8
+   "rating": -0.00188,
+   "weighted_shots": 216.6
   },
   {
    "player_id": "8476434",
    "name": "John Gibson",
-   "rating": -0.00198,
-   "weighted_shots": 550.6
+   "rating": -0.00196,
+   "weighted_shots": 547.5
   },
   {
    "player_id": "8482657",
    "name": "Sebastian Cossa",
-   "rating": -0.00222,
-   "weighted_shots": 238.6
-  },
-  {
-   "player_id": "8478872",
-   "name": "Karel Vejmelka",
-   "rating": -0.00228,
-   "weighted_shots": 698.9
+   "rating": -0.00221,
+   "weighted_shots": 237.2
   },
   {
    "player_id": "8476316",
    "name": "Laurent Brossoit",
-   "rating": -0.00232,
-   "weighted_shots": 186.3
+   "rating": -0.0023,
+   "weighted_shots": 185.3
   },
   {
    "player_id": "8482821",
    "name": "Arvid Soderblom",
-   "rating": -0.00241,
-   "weighted_shots": 236.3
+   "rating": -0.0024,
+   "weighted_shots": 235.0
   },
   {
    "player_id": "8477992",
    "name": "Jonas Johansson",
-   "rating": -0.00262,
-   "weighted_shots": 192.7
-  },
-  {
-   "player_id": "8481035",
-   "name": "Samuel Ersson",
-   "rating": -0.00287,
-   "weighted_shots": 334.9
+   "rating": -0.0026,
+   "weighted_shots": 191.6
   },
   {
    "player_id": "8481668",
    "name": "Arturs Silovs",
-   "rating": -0.00293,
-   "weighted_shots": 526.8
+   "rating": -0.00275,
+   "weighted_shots": 545.6
+  },
+  {
+   "player_id": "8481035",
+   "name": "Samuel Ersson",
+   "rating": -0.00285,
+   "weighted_shots": 333.0
+  },
+  {
+   "player_id": "8478872",
+   "name": "Karel Vejmelka",
+   "rating": -0.0029,
+   "weighted_shots": 724.7
   },
   {
    "player_id": "8475683",
    "name": "Sergei Bobrovsky",
-   "rating": -0.00308,
-   "weighted_shots": 603.9
+   "rating": -0.00306,
+   "weighted_shots": 600.4
   },
   {
    "player_id": "8482447",
    "name": "Leevi Merilainen",
-   "rating": -0.0032,
-   "weighted_shots": 561.5
+   "rating": -0.00318,
+   "weighted_shots": 558.3
   },
   {
    "player_id": "8479292",
    "name": "Charlie Lindgren",
-   "rating": -0.00357,
-   "weighted_shots": 239.3
+   "rating": -0.00355,
+   "weighted_shots": 237.9
   },
   {
    "player_id": "8478024",
    "name": "Ville Husso",
-   "rating": -0.00369,
-   "weighted_shots": 244.1
+   "rating": -0.00367,
+   "weighted_shots": 242.7
   },
   {
    "player_id": "8476412",
    "name": "Jordan Binnington",
-   "rating": -0.00462,
-   "weighted_shots": 393.5
+   "rating": -0.00459,
+   "weighted_shots": 391.2
   },
   {
    "player_id": "8480843",
    "name": "Lukas Dostal",
-   "rating": -0.00617,
-   "weighted_shots": 645.7
+   "rating": -0.00614,
+   "weighted_shots": 642.0
   },
   {
    "player_id": "8480947",
    "name": "Kevin Lankinen",
-   "rating": -0.00694,
-   "weighted_shots": 408.8
+   "rating": -0.00691,
+   "weighted_shots": 406.4
   }
  ]
 }
