@@ -16,10 +16,10 @@
     "def_matchup": 0.1022,
     "qb_matchup": 0.0066,
     "qb_change_diff": 0,
-    "spread_line": -2.5,
+    "spread_line": -1.5,
     "model_a_home_win_prob": 0.5403,
-    "model_b_home_win_prob": 0.3876,
-    "market_prob_home": 0.3883,
+    "model_b_home_win_prob": 0.4241,
+    "market_prob_home": 0.4322,
     "context_notes": [],
     "why": {
       "off_matchup": 0.1,
@@ -41,18 +41,16 @@
     "announced_away_qb": "Patrick Mahomes",
     "last_game_away_qb_id": "00-0033873",
     "last_game_away_qb": "P.Mahomes",
-    "confidence_rank": 13,
-    "confidence_points": 2,
+    "confidence_rank": 14,
+    "confidence_points": 1,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -71,10 +69,10 @@
     "def_matchup": 0.0856,
     "qb_matchup": -0.2238,
     "qb_change_diff": 0,
-    "spread_line": -5.5,
+    "spread_line": -4.5,
     "model_a_home_win_prob": 0.3532,
-    "model_b_home_win_prob": 0.2819,
-    "market_prob_home": 0.2689,
+    "model_b_home_win_prob": 0.3136,
+    "market_prob_home": 0.3061,
     "context_notes": [],
     "why": {
       "off_matchup": -0.0515,
@@ -96,18 +94,16 @@
     "announced_away_qb": "Jared Goff",
     "last_game_away_qb_id": "00-0033106",
     "last_game_away_qb": "J.Goff",
-    "confidence_rank": 5,
-    "confidence_points": 10,
+    "confidence_rank": 8,
+    "confidence_points": 7,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -126,10 +122,10 @@
     "def_matchup": 0.0364,
     "qb_matchup": -0.0513,
     "qb_change_diff": 0,
-    "spread_line": 3.5,
+    "spread_line": 3.0,
     "model_a_home_win_prob": 0.5027,
-    "model_b_home_win_prob": 0.6199,
-    "market_prob_home": 0.6539,
+    "model_b_home_win_prob": 0.6019,
+    "market_prob_home": 0.6331,
     "context_notes": [],
     "why": {
       "off_matchup": 0.0509,
@@ -151,18 +147,16 @@
     "announced_away_qb": "Trevor Lawrence",
     "last_game_away_qb_id": "00-0036971",
     "last_game_away_qb": "T.Lawrence",
-    "confidence_rank": 12,
-    "confidence_points": 3,
+    "confidence_rank": 13,
+    "confidence_points": 2,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -211,15 +205,13 @@
     "confidence_rank": 2,
     "confidence_points": 13,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -236,24 +228,26 @@
     "game_type": "REG",
     "off_matchup": -0.0406,
     "def_matchup": 0.0526,
-    "qb_matchup": -0.1302,
-    "qb_change_diff": 0,
-    "spread_line": -7.0,
-    "model_a_home_win_prob": 0.424,
-    "model_b_home_win_prob": 0.2378,
-    "market_prob_home": 0.2188,
-    "context_notes": [],
+    "qb_matchup": -0.263,
+    "qb_change_diff": 1,
+    "spread_line": -5.5,
+    "model_a_home_win_prob": 0.2424,
+    "model_b_home_win_prob": 0.2451,
+    "market_prob_home": 0.2689,
+    "context_notes": [
+      "NO: the pick uses Spencer Rattler, the listed starter, not T.Shough, who started NO's last game."
+    ],
     "why": {
       "off_matchup": -0.0366,
       "def_matchup": -0.045,
-      "qb_matchup": -0.3556,
-      "qb_change": -0.0
+      "qb_matchup": -0.7184,
+      "qb_change": -0.4708
     },
-    "home_qb_id": "00-0040743",
-    "home_qb": "Tyler Shough",
+    "home_qb_id": "00-0039376",
+    "home_qb": "Spencer Rattler",
     "home_qb_basis": "announced",
-    "announced_home_qb_id": "00-0040743",
-    "announced_home_qb": "Tyler Shough",
+    "announced_home_qb_id": "00-0039376",
+    "announced_home_qb": "Spencer Rattler",
     "last_game_home_qb_id": "00-0040743",
     "last_game_home_qb": "T.Shough",
     "away_qb_id": "00-0036264",
@@ -266,15 +260,13 @@
     "confidence_rank": 4,
     "confidence_points": 11,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -293,10 +285,10 @@
     "def_matchup": 0.097,
     "qb_matchup": -0.2513,
     "qb_change_diff": -1,
-    "spread_line": -6.0,
+    "spread_line": -6.5,
     "model_a_home_win_prob": 0.4517,
-    "model_b_home_win_prob": 0.3255,
-    "market_prob_home": 0.2514,
+    "model_b_home_win_prob": 0.3091,
+    "market_prob_home": 0.2347,
     "context_notes": [
       "SF: the pick uses Brock Purdy, the listed starter, not M.Jones, who started SF's last game."
     ],
@@ -320,18 +312,16 @@
     "announced_away_qb": "Brock Purdy",
     "last_game_away_qb_id": "00-0036972",
     "last_game_away_qb": "M.Jones",
-    "confidence_rank": 10,
-    "confidence_points": 5,
+    "confidence_rank": 7,
+    "confidence_points": 8,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -350,10 +340,10 @@
     "def_matchup": -0.0291,
     "qb_matchup": 0.2188,
     "qb_change_diff": 0,
-    "spread_line": 7.0,
+    "spread_line": 6.5,
     "model_a_home_win_prob": 0.6774,
-    "model_b_home_win_prob": 0.707,
-    "market_prob_home": 0.7812,
+    "model_b_home_win_prob": 0.691,
+    "market_prob_home": 0.7653,
     "context_notes": [],
     "why": {
       "off_matchup": -0.012,
@@ -375,18 +365,16 @@
     "announced_away_qb": "DJ Uiagalelei",
     "last_game_away_qb_id": "00-0040464",
     "last_game_away_qb": "D.Uiagalelei",
-    "confidence_rank": 7,
-    "confidence_points": 8,
+    "confidence_rank": 6,
+    "confidence_points": 9,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -405,10 +393,10 @@
     "def_matchup": -0.0797,
     "qb_matchup": -0.1043,
     "qb_change_diff": 0,
-    "spread_line": -5.5,
+    "spread_line": -3.5,
     "model_a_home_win_prob": 0.4552,
-    "model_b_home_win_prob": 0.2909,
-    "market_prob_home": 0.2689,
+    "model_b_home_win_prob": 0.3571,
+    "market_prob_home": 0.3461,
     "context_notes": [],
     "why": {
       "off_matchup": -0.0939,
@@ -430,18 +418,16 @@
     "announced_away_qb": "Jayden Daniels",
     "last_game_away_qb_id": "00-0039910",
     "last_game_away_qb": "J.Daniels",
-    "confidence_rank": 6,
-    "confidence_points": 9,
+    "confidence_rank": 11,
+    "confidence_points": 4,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -458,24 +444,24 @@
     "game_type": "REG",
     "off_matchup": -0.0036,
     "def_matchup": -0.0714,
-    "qb_matchup": -0.3613,
+    "qb_matchup": 0.0562,
     "qb_change_diff": 1,
     "spread_line": -4.5,
-    "model_a_home_win_prob": 0.2194,
-    "model_b_home_win_prob": 0.3137,
+    "model_a_home_win_prob": 0.468,
+    "model_b_home_win_prob": 0.2712,
     "market_prob_home": 0.3061,
     "context_notes": [
-      "ARI: the pick uses Carson Beck, the listed starter, not J.Johnson, who started ARI's last game."
+      "ARI: Kedon Slovis is expected to start (https://www.espn.com/nfl/story/_/id/50666540/cardinals-proceeding-kedon-slovis-start-vs-eagles), so the pick uses Kedon Slovis."
     ],
     "why": {
       "off_matchup": -0.0032,
       "def_matchup": 0.0611,
-      "qb_matchup": -0.987,
+      "qb_matchup": 0.1536,
       "qb_change": -0.4708
     },
-    "home_qb_id": "00-0041561",
-    "home_qb": "Carson Beck",
-    "home_qb_basis": "announced",
+    "home_qb_id": "00-0039577",
+    "home_qb": "Kedon Slovis",
+    "home_qb_basis": "override",
     "announced_home_qb_id": "00-0041561",
     "announced_home_qb": "Carson Beck",
     "last_game_home_qb_id": "00-0026300",
@@ -487,18 +473,16 @@
     "announced_away_qb": "Joe Milton III",
     "last_game_away_qb_id": "00-0039398",
     "last_game_away_qb": "J.Milton",
-    "confidence_rank": 8,
-    "confidence_points": 7,
+    "confidence_rank": 5,
+    "confidence_points": 10,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -517,10 +501,10 @@
     "def_matchup": -0.0201,
     "qb_matchup": 0.3242,
     "qb_change_diff": 0,
-    "spread_line": 14.5,
+    "spread_line": 16.5,
     "model_a_home_win_prob": 0.7334,
-    "model_b_home_win_prob": 0.8751,
-    "market_prob_home": 0.9332,
+    "model_b_home_win_prob": 0.9047,
+    "market_prob_home": 0.9526,
     "context_notes": [],
     "why": {
       "off_matchup": -0.022,
@@ -545,15 +529,13 @@
     "confidence_rank": 1,
     "confidence_points": 14,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -572,10 +554,10 @@
     "def_matchup": 0.0883,
     "qb_matchup": 0.0736,
     "qb_change_diff": 0,
-    "spread_line": 6.5,
+    "spread_line": 7.0,
     "model_a_home_win_prob": 0.5413,
-    "model_b_home_win_prob": 0.667,
-    "market_prob_home": 0.7653,
+    "model_b_home_win_prob": 0.6836,
+    "market_prob_home": 0.7812,
     "context_notes": [],
     "why": {
       "off_matchup": -0.091,
@@ -597,18 +579,16 @@
     "announced_away_qb": "Bryce Young",
     "last_game_away_qb_id": "00-0039150",
     "last_game_away_qb": "B.Young",
-    "confidence_rank": 11,
-    "confidence_points": 4,
+    "confidence_rank": 9,
+    "confidence_points": 6,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -643,8 +623,8 @@
     "home_qb_id": "00-0038476",
     "home_qb": "Tommy DeVito",
     "home_qb_basis": "override",
-    "announced_home_qb_id": "00-0039851",
-    "announced_home_qb": "Drake Maye",
+    "announced_home_qb_id": "00-0038476",
+    "announced_home_qb": "Tommy DeVito",
     "last_game_home_qb_id": "00-0038476",
     "last_game_home_qb": "T.DeVito",
     "away_qb_id": "00-0034857",
@@ -657,15 +637,13 @@
     "confidence_rank": 3,
     "confidence_points": 12,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -709,18 +687,16 @@
     "announced_away_qb": "C.J. Stroud",
     "last_game_away_qb_id": "00-0039163",
     "last_game_away_qb": "C.Stroud",
-    "confidence_rank": 14,
-    "confidence_points": 1,
+    "confidence_rank": 12,
+    "confidence_points": 3,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   },
   {
     "season": 2026,
@@ -764,17 +740,15 @@
     "announced_away_qb": "Dak Prescott",
     "last_game_away_qb_id": "00-0033077",
     "last_game_away_qb": "D.Prescott",
-    "confidence_rank": 9,
-    "confidence_points": 6,
+    "confidence_rank": 10,
+    "confidence_points": 5,
     "data_provenance": {
-      "read_utc": "2026-12-01T11:03:06Z",
+      "read_utc": "2026-12-03T11:03:06Z",
       "loader": "nflreadpy",
       "loader_version": "0.1.5",
       "plays_through_week": 12,
       "schedule": "nflverse schedule via nflreadpy",
       "qb_override_file": "data/nfl/qb_overrides/2026_week13.json"
-    },
-    "preview": true,
-    "previewed_utc": "2026-12-01T11:03:06.213217+00:00"
+    }
   }
 ]

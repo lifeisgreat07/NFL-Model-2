@@ -1,0 +1,234 @@
+{
+  "reads": [
+    "2026-12-03T11:03:25Z"
+  ],
+  "changes": [],
+  "games": [
+    {
+      "elias": "2026120300",
+      "networks": [
+        "Prime Video"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "KC",
+      "home": "LA",
+      "territory": "NATIONAL",
+      "listed": [
+        "Prime Video"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120600",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "DET",
+      "home": "ATL",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120601",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "JAX",
+      "home": "CHI",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120602",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "CIN",
+      "home": "CLE",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120603",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "GB",
+      "home": "NO",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120604",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "SF",
+      "home": "NYG",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120605",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "LAC",
+      "home": "TB",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120606",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "WAS",
+      "home": "TEN",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120607",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "PHI",
+      "home": "ARI",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120608",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "MIA",
+      "home": "DEN",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120609",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "CAR",
+      "home": "MIN",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120610",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "BUF",
+      "home": "NE",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120611",
+      "networks": [
+        "NBC"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "HOU",
+      "home": "PIT",
+      "territory": "NATIONAL",
+      "listed": [
+        "NBC"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    },
+    {
+      "elias": "2026120700",
+      "networks": [
+        "ESPN"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "DAL",
+      "home": "SEA",
+      "territory": "NATIONAL",
+      "listed": [
+        "ESPN",
+        "ABC",
+        "NFL Network"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+      "read_at": "2026-12-03T11:03:25Z"
+    }
+  ]
+}

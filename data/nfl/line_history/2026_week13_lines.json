@@ -187,5 +187,68 @@
     "home": "SEA",
     "away": "DAL",
     "spread_line": 6.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "LA",
+    "away": "KC",
+    "spread_line": -1.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "ATL",
+    "away": "DET",
+    "spread_line": -4.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "CHI",
+    "away": "JAX",
+    "spread_line": 3.0
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "NO",
+    "away": "GB",
+    "spread_line": -5.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "NYG",
+    "away": "SF",
+    "spread_line": -6.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "TB",
+    "away": "LAC",
+    "spread_line": 6.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "TEN",
+    "away": "WAS",
+    "spread_line": -3.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "DEN",
+    "away": "MIA",
+    "spread_line": 16.5
+  },
+  {
+    "captured_date": "2026-12-03",
+    "captured_utc": "2026-12-03T11:03:06Z",
+    "home": "MIN",
+    "away": "CAR",
+    "spread_line": 7.0
   }
 ]
