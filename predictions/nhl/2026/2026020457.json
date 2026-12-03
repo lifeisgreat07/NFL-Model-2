@@ -1,0 +1,110 @@
+{
+ "game_id": "2026020457",
+ "season": 2026,
+ "slate": "2026-12-03",
+ "start_utc": "2026-12-04T03:00:00Z",
+ "home": "SEA",
+ "away": "DAL",
+ "model_a": 0.4156,
+ "model_b": 0.2938,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.840695,
+  "shot_matchup": -4.206897,
+  "goalie_matchup_2000": -0.001005
+ },
+ "market": {
+  "game_id": "2026020457",
+  "start_utc": "2026-12-04T03:00:00Z",
+  "home": "SEA",
+  "away": "DAL",
+  "book": "DraftKings",
+  "home_price": 190.0,
+  "away_price": -230.0,
+  "home_prob": 0.331,
+  "read_utc": "2026-12-03T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8483668,
+   "name": "Nikke Kokko",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/ByMHarrington/status/2128550495874883711?a=ESlcUxX5dodoPQTa1V4&s=20"
+  },
+  "away": {
+   "player_id": 8479193,
+   "name": "Casey DeSmith",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MikeHeika/status/2128586164957499894"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-03",
+  "read_utc": "2026-12-03T21:01:46Z",
+  "home": [
+   {
+    "name": "Berkly Catton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Bobby McMann",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake O'Brien",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jared McCann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Philipp Grubauer",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Kyle Capobianco",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Lian Bichsel",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Matt Duchene",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Radek Faksa",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-03T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-02",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14850,
+  "training_games_priced": 7801,
+  "training_ids_sha256": "4c9d10018e037de1154c098e79fb05ab9afbf629c293c4f82955769ed4f9b8bd"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "dd253a2c0ef801cc7b0fe7dba17fac8c78272627"
+}

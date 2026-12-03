@@ -1,0 +1,120 @@
+{
+ "game_id": "2026020451",
+ "season": 2026,
+ "slate": "2026-12-03",
+ "start_utc": "2026-12-04T00:00:00Z",
+ "home": "NYR",
+ "away": "SJS",
+ "model_a": 0.6372,
+ "model_b": 0.6054,
+ "pick": "NYR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.778271,
+  "shot_matchup": 1.929687,
+  "goalie_matchup_2000": 0.00331
+ },
+ "market": {
+  "game_id": "2026020451",
+  "start_utc": "2026-12-04T00:00:00Z",
+  "home": "NYR",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": -175.0,
+  "away_price": 145.0,
+  "home_prob": 0.6092,
+  "read_utc": "2026-12-03T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ColinSNewsday/status/2128516819216371816"
+  },
+  "away": {
+   "player_id": 8477968,
+   "name": "Alex Nedeljkovic",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Sheng_Peng/status/2128525196000702559?a=fK-EDPF8-iuZzg-BPTE&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-03",
+  "read_utc": "2026-12-03T21:01:46Z",
+  "home": [
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kiefer Sherwood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Keyser",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-03T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-02",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14850,
+  "training_games_priced": 7801,
+  "training_ids_sha256": "4c9d10018e037de1154c098e79fb05ab9afbf629c293c4f82955769ed4f9b8bd"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "dd253a2c0ef801cc7b0fe7dba17fac8c78272627"
+}
