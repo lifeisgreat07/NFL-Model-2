@@ -278,5 +278,19 @@
     "home": "NE",
     "away": "BUF",
     "spread_line": -8.5
+  },
+  {
+    "captured_date": "2026-12-04",
+    "captured_utc": "2026-12-04T14:00:32Z",
+    "home": "ATL",
+    "away": "DET",
+    "spread_line": -4.5
+  },
+  {
+    "captured_date": "2026-12-04",
+    "captured_utc": "2026-12-04T14:00:32Z",
+    "home": "PIT",
+    "away": "HOU",
+    "spread_line": -1.5
   }
 ]

@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 13,
-  "read_at": "2026-12-03T11:03:27Z",
+  "read_at": "2026-12-04T14:00:33Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-03T07:01:06Z"
+    "depth_chart_snapshot": "2026-12-04T07:01:00Z"
   },
   "teams": {
     "LA": {
@@ -15,7 +15,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Coleman Shelton",
+          "position": "C",
+          "injury": "Hamstring"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -26,18 +32,7 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [
-        {
-          "name": "Jaylon Moore",
-          "position": "T",
-          "injury": "Ankle"
-        },
-        {
-          "name": "Trey Smith",
-          "position": "G",
-          "injury": "Ankle"
-        }
-      ],
+      "out": [],
       "doubtful": [],
       "questionable_starters": 0
     },

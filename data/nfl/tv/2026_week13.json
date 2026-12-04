@@ -1,7 +1,8 @@
 {
   "reads": [
     "2026-12-03T11:03:25Z",
-    "2026-12-04T05:17:48Z"
+    "2026-12-04T05:17:48Z",
+    "2026-12-04T14:00:32Z"
   ],
   "changes": [],
   "games": [
@@ -19,7 +20,7 @@
         "Prime Video"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120600",
@@ -35,7 +36,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120601",
@@ -51,7 +52,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120602",
@@ -67,7 +68,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120603",
@@ -83,7 +84,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120604",
@@ -99,7 +100,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120605",
@@ -115,7 +116,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120606",
@@ -131,7 +132,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120607",
@@ -147,7 +148,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120608",
@@ -163,7 +164,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120609",
@@ -179,7 +180,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120610",
@@ -195,7 +196,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120611",
@@ -211,7 +212,7 @@
         "NBC"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     },
     {
       "elias": "2026120700",
@@ -229,7 +230,7 @@
         "NFL Network"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-13",
-      "read_at": "2026-12-04T05:17:48Z"
+      "read_at": "2026-12-04T14:00:32Z"
     }
   ]
 }
