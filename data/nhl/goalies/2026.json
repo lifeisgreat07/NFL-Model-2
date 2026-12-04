@@ -13603,5 +13603,20 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020475",
   "start_utc": "2026-12-06T03:00:00Z"
+ },
+ {
+  "date": "2026-12-04",
+  "home": "NYI",
+  "home_goalie": "Semyon Varlamov",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/stefen_rosner/status/2128534105088286781",
+  "away": "SJS",
+  "away_goalie": "Yaroslav Askarov",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/Sheng_Peng/status/2128967239206404264",
+  "read_utc": "2026-12-04T21:46:51Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020460",
+  "start_utc": "2026-12-05T00:00:00Z"
  }
 ]
