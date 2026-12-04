@@ -1,0 +1,94 @@
+{
+ "game_id": "401909451",
+ "season": 2026,
+ "slate": "2026-12-04",
+ "start_utc": "2026-12-05T02:30:00Z",
+ "home": "DAL",
+ "away": "SA",
+ "model_a": 0.2686,
+ "model_b": 0.2643,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9876,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -9.119793,
+  "efficiency_matchup": -8.902968,
+  "availability_matchup": -0.012363
+ },
+ "market": {
+  "game_id": "401909451",
+  "home": "DAL",
+  "away": "SA",
+  "start_utc": "2026-12-05T02:30:00Z",
+  "read_utc": "2026-12-04T21:31:37Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 263.0,
+  "away_price": -327.0,
+  "home_prob": 0.2646
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-04T21:31:37Z",
+  "home": [
+   {
+    "athlete_id": "3138160",
+    "name": "Caleb Martin",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432107",
+    "name": "Marcus Sasser",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106040",
+    "name": "Tobi Lawal",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-04T21:31:37Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-03",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14383,
+  "training_games_priced": 14342,
+  "training_ids_sha256": "046a018bb7850614ef38d8bb92ac2bdb1a70cbd867137715f2c298cb0ee6b2d2"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "037bf9451c0a88a9ac0f16e5b6f6dccec97b1c69"
+}

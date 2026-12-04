@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "simulations": 10000,
  "games_listed": [
   81,
@@ -12,8 +12,8 @@
    "wins_now": 18,
    "losses_now": 5,
    "projected_wins": 60.4,
-   "top6_pct": 0.9999,
-   "playin_pct": 0.0001,
+   "top6_pct": 0.9997,
+   "playin_pct": 0.0003,
    "playoff_pct": 1.0
   },
   {
@@ -22,9 +22,9 @@
    "wins_now": 17,
    "losses_now": 5,
    "projected_wins": 58.0,
-   "top6_pct": 0.9968,
-   "playin_pct": 0.0032,
-   "playoff_pct": 0.9997
+   "top6_pct": 0.9977,
+   "playin_pct": 0.0023,
+   "playoff_pct": 0.9999
   },
   {
    "team": "BOS",
@@ -32,8 +32,8 @@
    "wins_now": 14,
    "losses_now": 8,
    "projected_wins": 55.5,
-   "top6_pct": 0.9992,
-   "playin_pct": 0.0008,
+   "top6_pct": 0.9984,
+   "playin_pct": 0.0016,
    "playoff_pct": 0.9999
   },
   {
@@ -42,18 +42,18 @@
    "wins_now": 17,
    "losses_now": 6,
    "projected_wins": 55.3,
-   "top6_pct": 0.9851,
-   "playin_pct": 0.0149,
-   "playoff_pct": 0.9991
+   "top6_pct": 0.9858,
+   "playin_pct": 0.0142,
+   "playoff_pct": 0.9987
   },
   {
    "team": "DET",
    "conference": "East",
    "wins_now": 14,
    "losses_now": 7,
-   "projected_wins": 53.9,
-   "top6_pct": 0.9955,
-   "playin_pct": 0.0045,
+   "projected_wins": 54.0,
+   "top6_pct": 0.9962,
+   "playin_pct": 0.0038,
    "playoff_pct": 0.9996
   },
   {
@@ -62,9 +62,9 @@
    "wins_now": 12,
    "losses_now": 10,
    "projected_wins": 52.3,
-   "top6_pct": 0.9836,
-   "playin_pct": 0.0164,
-   "playoff_pct": 0.9985
+   "top6_pct": 0.9827,
+   "playin_pct": 0.0173,
+   "playoff_pct": 0.9989
   },
   {
    "team": "LAL",
@@ -72,59 +72,59 @@
    "wins_now": 17,
    "losses_now": 5,
    "projected_wins": 51.6,
-   "top6_pct": 0.8726,
-   "playin_pct": 0.1272,
-   "playoff_pct": 0.9804
+   "top6_pct": 0.8818,
+   "playin_pct": 0.118,
+   "playoff_pct": 0.9824
   },
   {
    "team": "OKC",
    "conference": "West",
    "wins_now": 11,
    "losses_now": 11,
-   "projected_wins": 51.0,
-   "top6_pct": 0.8649,
-   "playin_pct": 0.135,
-   "playoff_pct": 0.9849
+   "projected_wins": 50.9,
+   "top6_pct": 0.8565,
+   "playin_pct": 0.1429,
+   "playoff_pct": 0.9842
   },
   {
    "team": "POR",
    "conference": "West",
-   "wins_now": 14,
+   "wins_now": 15,
    "losses_now": 7,
-   "projected_wins": 50.4,
-   "top6_pct": 0.8534,
-   "playin_pct": 0.1462,
-   "playoff_pct": 0.9788
+   "projected_wins": 50.5,
+   "top6_pct": 0.8531,
+   "playin_pct": 0.1466,
+   "playoff_pct": 0.9762
   },
   {
    "team": "MIA",
    "conference": "East",
-   "wins_now": 13,
+   "wins_now": 14,
    "losses_now": 7,
-   "projected_wins": 48.4,
-   "top6_pct": 0.8669,
-   "playin_pct": 0.1331,
-   "playoff_pct": 0.9739
+   "projected_wins": 48.3,
+   "top6_pct": 0.8542,
+   "playin_pct": 0.1458,
+   "playoff_pct": 0.9711
   },
   {
    "team": "PHI",
    "conference": "East",
    "wins_now": 18,
    "losses_now": 5,
-   "projected_wins": 47.5,
-   "top6_pct": 0.8444,
-   "playin_pct": 0.1556,
-   "playoff_pct": 0.9676
+   "projected_wins": 47.4,
+   "top6_pct": 0.8364,
+   "playin_pct": 0.1636,
+   "playoff_pct": 0.9631
   },
   {
    "team": "ATL",
    "conference": "East",
    "wins_now": 13,
    "losses_now": 8,
-   "projected_wins": 47.2,
-   "top6_pct": 0.8246,
-   "playin_pct": 0.1752,
-   "playoff_pct": 0.9668
+   "projected_wins": 47.3,
+   "top6_pct": 0.8118,
+   "playin_pct": 0.1882,
+   "playoff_pct": 0.9634
   },
   {
    "team": "DEN",
@@ -132,29 +132,29 @@
    "wins_now": 11,
    "losses_now": 9,
    "projected_wins": 45.5,
-   "top6_pct": 0.2564,
-   "playin_pct": 0.7266,
-   "playoff_pct": 0.7829
+   "top6_pct": 0.2557,
+   "playin_pct": 0.7265,
+   "playoff_pct": 0.7813
   },
   {
    "team": "MEM",
    "conference": "West",
    "wins_now": 15,
    "losses_now": 8,
-   "projected_wins": 43.4,
-   "top6_pct": 0.1376,
-   "playin_pct": 0.824,
-   "playoff_pct": 0.6455
+   "projected_wins": 43.3,
+   "top6_pct": 0.1334,
+   "playin_pct": 0.8255,
+   "playoff_pct": 0.6484
   },
   {
    "team": "CLE",
    "conference": "East",
-   "wins_now": 9,
+   "wins_now": 10,
    "losses_now": 12,
-   "projected_wins": 41.6,
-   "top6_pct": 0.1894,
-   "playin_pct": 0.7985,
-   "playoff_pct": 0.7094
+   "projected_wins": 42.4,
+   "top6_pct": 0.2372,
+   "playin_pct": 0.7576,
+   "playoff_pct": 0.7598
   },
   {
    "team": "TOR",
@@ -162,19 +162,19 @@
    "wins_now": 8,
    "losses_now": 13,
    "projected_wins": 41.4,
-   "top6_pct": 0.1819,
-   "playin_pct": 0.8048,
-   "playoff_pct": 0.7075
+   "top6_pct": 0.1749,
+   "playin_pct": 0.8148,
+   "playoff_pct": 0.6982
   },
   {
    "team": "ORL",
    "conference": "East",
    "wins_now": 10,
    "losses_now": 10,
-   "projected_wins": 40.1,
-   "top6_pct": 0.1126,
-   "playin_pct": 0.8534,
-   "playoff_pct": 0.5375
+   "projected_wins": 40.2,
+   "top6_pct": 0.1074,
+   "playin_pct": 0.865,
+   "playoff_pct": 0.5256
   },
   {
    "team": "GS",
@@ -182,9 +182,9 @@
    "wins_now": 11,
    "losses_now": 10,
    "projected_wins": 39.9,
-   "top6_pct": 0.0177,
-   "playin_pct": 0.7575,
-   "playoff_pct": 0.2765
+   "top6_pct": 0.0196,
+   "playin_pct": 0.7437,
+   "playoff_pct": 0.2724
   },
   {
    "team": "PHX",
@@ -192,29 +192,19 @@
    "wins_now": 10,
    "losses_now": 11,
    "projected_wins": 38.4,
-   "top6_pct": 0.0087,
-   "playin_pct": 0.6024,
-   "playoff_pct": 0.186
+   "top6_pct": 0.0076,
+   "playin_pct": 0.6061,
+   "playoff_pct": 0.1911
   },
   {
    "team": "DAL",
    "conference": "West",
    "wins_now": 12,
    "losses_now": 9,
-   "projected_wins": 37.7,
-   "top6_pct": 0.0066,
-   "playin_pct": 0.588,
-   "playoff_pct": 0.1509
-  },
-  {
-   "team": "CHI",
-   "conference": "East",
-   "wins_now": 8,
-   "losses_now": 12,
-   "projected_wins": 32.4,
-   "top6_pct": 0.0012,
-   "playin_pct": 0.4539,
-   "playoff_pct": 0.0596
+   "projected_wins": 37.8,
+   "top6_pct": 0.0091,
+   "playin_pct": 0.5932,
+   "playoff_pct": 0.1524
   },
   {
    "team": "LAC",
@@ -222,18 +212,28 @@
    "wins_now": 5,
    "losses_now": 16,
    "projected_wins": 32.2,
-   "top6_pct": 0.0003,
-   "playin_pct": 0.0718,
-   "playoff_pct": 0.0152
+   "top6_pct": 0.0,
+   "playin_pct": 0.0779,
+   "playoff_pct": 0.0128
   },
   {
    "team": "IND",
    "conference": "East",
    "wins_now": 8,
    "losses_now": 14,
-   "projected_wins": 31.7,
+   "projected_wins": 31.6,
+   "top6_pct": 0.0002,
+   "playin_pct": 0.3724,
+   "playoff_pct": 0.0426
+  },
+  {
+   "team": "CHI",
+   "conference": "East",
+   "wins_now": 8,
+   "losses_now": 13,
+   "projected_wins": 31.6,
    "top6_pct": 0.0003,
-   "playin_pct": 0.3484,
+   "playin_pct": 0.3918,
    "playoff_pct": 0.0442
   },
   {
@@ -242,9 +242,9 @@
    "wins_now": 5,
    "losses_now": 15,
    "projected_wins": 30.4,
-   "top6_pct": 0.0004,
-   "playin_pct": 0.2237,
-   "playoff_pct": 0.0339
+   "top6_pct": 0.0003,
+   "playin_pct": 0.2409,
+   "playoff_pct": 0.0315
   },
   {
    "team": "NO",
@@ -253,8 +253,8 @@
    "losses_now": 16,
    "projected_wins": 26.4,
    "top6_pct": 0.0,
-   "playin_pct": 0.0026,
-   "playoff_pct": 0.0001
+   "playin_pct": 0.0024,
+   "playoff_pct": 0.0002
   },
   {
    "team": "MIL",
@@ -263,28 +263,28 @@
    "losses_now": 18,
    "projected_wins": 25.4,
    "top6_pct": 0.0,
-   "playin_pct": 0.0215,
-   "playoff_pct": 0.0013
+   "playin_pct": 0.0258,
+   "playoff_pct": 0.0014
   },
   {
    "team": "UTAH",
    "conference": "West",
    "wins_now": 5,
-   "losses_now": 17,
-   "projected_wins": 24.5,
+   "losses_now": 18,
+   "projected_wins": 24.4,
    "top6_pct": 0.0,
-   "playin_pct": 0.0005,
+   "playin_pct": 0.0004,
    "playoff_pct": 0.0
   },
   {
    "team": "WSH",
    "conference": "East",
    "wins_now": 7,
-   "losses_now": 14,
-   "projected_wins": 23.5,
+   "losses_now": 15,
+   "projected_wins": 23.6,
    "top6_pct": 0.0,
-   "playin_pct": 0.0055,
-   "playoff_pct": 0.0001
+   "playin_pct": 0.0062,
+   "playoff_pct": 0.0004
   },
   {
    "team": "BKN",
@@ -293,15 +293,15 @@
    "losses_now": 15,
    "projected_wins": 23.2,
    "top6_pct": 0.0,
-   "playin_pct": 0.0047,
-   "playoff_pct": 0.0002
+   "playin_pct": 0.0052,
+   "playoff_pct": 0.0003
   },
   {
    "team": "SAC",
    "conference": "West",
    "wins_now": 2,
    "losses_now": 19,
-   "projected_wins": 16.7,
+   "projected_wins": 16.8,
    "top6_pct": 0.0,
    "playin_pct": 0.0,
    "playoff_pct": 0.0
