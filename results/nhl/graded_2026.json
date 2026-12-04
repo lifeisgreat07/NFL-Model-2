@@ -2374,5 +2374,29 @@
   "pick": "MIN",
   "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
+ },
+ {
+  "game_id": "2026020460",
+  "pick": "NYI",
+  "result": "pending",
+  "saved_utc": "2026-12-04T21:01:49Z"
+ },
+ {
+  "game_id": "2026020461",
+  "pick": "STL",
+  "result": "pending",
+  "saved_utc": "2026-12-04T21:01:49Z"
+ },
+ {
+  "game_id": "2026020462",
+  "pick": "BUF",
+  "result": "pending",
+  "saved_utc": "2026-12-04T21:01:49Z"
+ },
+ {
+  "game_id": "2026020463",
+  "pick": "ANA",
+  "result": "pending",
+  "saved_utc": "2026-12-04T21:01:49Z"
  }
 ]

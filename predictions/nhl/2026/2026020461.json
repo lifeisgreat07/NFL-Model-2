@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020461",
+ "season": 2026,
+ "slate": "2026-12-04",
+ "start_utc": "2026-12-05T01:00:00Z",
+ "home": "STL",
+ "away": "CHI",
+ "model_a": 0.6852,
+ "model_b": 0.7415,
+ "pick": "STL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.989995,
+  "shot_matchup": 4.039204,
+  "goalie_matchup_2000": 0.005417
+ },
+ "market": {
+  "game_id": "2026020461",
+  "start_utc": "2026-12-05T01:00:00Z",
+  "home": "STL",
+  "away": "CHI",
+  "book": "DraftKings",
+  "home_price": -290.0,
+  "away_price": 235.0,
+  "home_prob": 0.7136,
+  "read_utc": "2026-12-04T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480981,
+   "name": "Joel Hofer",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/jprutherford/status/2128890781154898316?a=FDiax4eqO2rmtDnlOeQ&s=20"
+  },
+  "away": {
+   "player_id": 8482123,
+   "name": "Drew Commesso",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/kalenalumpkins/status/2128648090911740354"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-03",
+  "read_utc": "2026-12-04T21:01:49Z",
+  "home": [
+   {
+    "name": "Dillon Dube",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Torey Krug",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyler Tucker",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyler Bertuzzi",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-04T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-03",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14862,
+  "training_games_priced": 7813,
+  "training_ids_sha256": "cd0d2df00e9c0a39f19b1da703e8847154f2c8be7ab5bf6e6473134f76240470"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "ec96ed9bb6aa73030b1b904a82b40b16edcd2bdf"
+}

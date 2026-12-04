@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020463",
+ "season": 2026,
+ "slate": "2026-12-04",
+ "start_utc": "2026-12-05T03:00:00Z",
+ "home": "ANA",
+ "away": "SEA",
+ "model_a": 0.5939,
+ "model_b": 0.6758,
+ "pick": "ANA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.144956,
+  "shot_matchup": 5.362694,
+  "goalie_matchup_2000": -0.005064
+ },
+ "market": {
+  "game_id": "2026020463",
+  "start_utc": "2026-12-05T03:00:00Z",
+  "home": "ANA",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -198.0,
+  "away_price": 164.0,
+  "home_prob": 0.6369,
+  "read_utc": "2026-12-04T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480843,
+   "name": "Lukas Dostal",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Derek_Lee27/status/2128925634781122991?a=bHpnd3h5XvIQvu0b2L0&s=20"
+  },
+  "away": {
+   "player_id": 8478916,
+   "name": "Joey Daccord",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://www.nhl.com/news/seattle-kraken-at-anahiem-ducks-game-preview-projected-lines-120426"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-03",
+  "read_utc": "2026-12-04T21:01:49Z",
+  "home": [
+   {
+    "name": "A.J. Greer",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Leo Carlsson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Roger McQueen",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Berkly Catton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Bobby McMann",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake O'Brien",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jared McCann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Philipp Grubauer",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-04T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-03",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14862,
+  "training_games_priced": 7813,
+  "training_ids_sha256": "cd0d2df00e9c0a39f19b1da703e8847154f2c8be7ab5bf6e6473134f76240470"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "ec96ed9bb6aa73030b1b904a82b40b16edcd2bdf"
+}
