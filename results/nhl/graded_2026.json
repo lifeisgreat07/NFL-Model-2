@@ -2306,73 +2306,73 @@
  {
   "game_id": "2026020448",
   "pick": "FLA",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020449",
   "pick": "OTT",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020450",
   "pick": "COL",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020451",
   "pick": "NYR",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020452",
   "pick": "PHI",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020453",
   "pick": "CAR",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020454",
   "pick": "NSH",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020455",
   "pick": "BUF",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020456",
   "pick": "WSH",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020457",
   "pick": "DAL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020458",
   "pick": "VGK",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  },
  {
   "game_id": "2026020459",
   "pick": "MIN",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-03T21:01:46Z"
  }
 ]

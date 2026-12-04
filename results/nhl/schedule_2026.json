@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "games": [
   {
    "game_id": "2026020001",
@@ -5818,11 +5818,11 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "home": "TOR",
    "away": "FLA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5831,11 +5831,11 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "home": "OTT",
    "away": "NJD",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5844,11 +5844,11 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "home": "DET",
    "away": "COL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 0,
+   "away_score": 4,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5857,11 +5857,11 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "home": "NYR",
    "away": "SJS",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 10,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5870,11 +5870,11 @@
    "start_utc": "2026-12-04T00:00:00Z",
    "home": "CAR",
    "away": "CBJ",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5883,11 +5883,11 @@
    "start_utc": "2026-12-04T00:30:00Z",
    "home": "PHI",
    "away": "NYI",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5896,11 +5896,11 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "home": "NSH",
    "away": "CHI",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 6,
+   "away_score": 0,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5909,11 +5909,11 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "home": "CGY",
    "away": "BUF",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 0,
+   "away_score": 4,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5922,11 +5922,11 @@
    "start_utc": "2026-12-04T01:00:00Z",
    "home": "EDM",
    "away": "WSH",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5935,11 +5935,11 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "home": "SEA",
    "away": "DAL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5948,11 +5948,11 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "home": "VGK",
    "away": "UTA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 6,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -5961,11 +5961,11 @@
    "start_utc": "2026-12-04T03:00:00Z",
    "home": "LAK",
    "away": "MIN",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
