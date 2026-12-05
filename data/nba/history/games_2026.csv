@@ -325,3 +325,4 @@ game_id,season,slate,game_type,neutral_site,home,away,home_score,away_score,home
 401910087,2026,2026-12-03,regular,False,CHI,CLE,104,116,85,26,15,21,94,30,14,12,103.82,espn
 401910089,2026,2026-12-03,regular,False,POR,UTAH,118,109,90,25,19,21,81,37,7,17,105.14,espn
 401909450,2026,2026-12-04,regular,False,ATL,PHI,107,98,81,19,10,14,85,25,7,10,96.18,espn
+401909451,2026,2026-12-04,regular,False,DAL,SA,122,129,97,22,15,10,88,30,7,7,101.44,espn
