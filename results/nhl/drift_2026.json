@@ -1,6 +1,6 @@
 {
- "games": 397,
- "mean_log_loss": 0.6633111634561261,
+ "games": 400,
+ "mean_log_loss": 0.6615927195850502,
  "baseline": 0.6753173753776152,
  "flagged": false,
  "looks": [
@@ -15,12 +15,18 @@
    "lower_bound": 0.6222704361902921,
    "baseline": 0.6767813444223963,
    "flagged": false
+  },
+  {
+   "games": 400,
+   "lower_bound": 0.6373963327969004,
+   "baseline": 0.68579377843815,
+   "flagged": false
   }
  ],
- "next_look": 400,
+ "next_look": 800,
  "leak": {
   "better_than_spread": false,
-  "margin": 0.012006,
+  "margin": 0.013725,
   "spread_range": 0.02573782672847491,
   "leaked_picks": 29
  }

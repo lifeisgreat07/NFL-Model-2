@@ -1,0 +1,94 @@
+{
+ "game_id": "2026020467",
+ "season": 2026,
+ "slate": "2026-12-05",
+ "start_utc": "2026-12-05T20:00:00Z",
+ "home": "PIT",
+ "away": "NJD",
+ "model_a": 0.418,
+ "model_b": null,
+ "pick": "NJD",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.675701,
+  "shot_matchup": -3.53947,
+  "goalie_matchup_2000": -0.004984
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8481668,
+   "name": "Arturs Silovs",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8476945,
+   "name": "Connor Hellebuyck",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-04",
+  "read_utc": "2026-12-05T14:01:35Z",
+  "home": [
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elmer Soderblom",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nick Robertson",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Graves",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Amadeus Lombardi",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Anthony Mantha",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jesper Bratt",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Johnathan Kovacevic",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-05T14:01:35Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-04",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14866,
+  "training_games_priced": 7817,
+  "training_ids_sha256": "9810ebe552a87f24d55d96e33c4c09e15a2ce4c1ba3bdf094a565c914a7e3241"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "f786a97889429cdf2df9ccbb4f8e0b96cff0840f"
+}
