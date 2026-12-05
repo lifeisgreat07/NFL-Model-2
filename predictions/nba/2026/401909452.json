@@ -1,0 +1,68 @@
+{
+ "game_id": "401909452",
+ "season": 2026,
+ "slate": "2026-12-05",
+ "start_utc": "2026-12-06T00:30:00Z",
+ "home": "DET",
+ "away": "BOS",
+ "model_a": 0.4708,
+ "model_b": 0.3421,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.832,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -1.148991,
+  "efficiency_matchup": -1.229976,
+  "availability_matchup": -0.167953
+ },
+ "market": {
+  "game_id": "401909452",
+  "home": "DET",
+  "away": "BOS",
+  "start_utc": "2026-12-06T00:30:00Z",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 181.0,
+  "away_price": -218.0,
+  "home_prob": 0.3417
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "home": [
+   {
+    "athlete_id": "4432166",
+    "name": "Cade Cunningham",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433621",
+    "name": "Jalen Duren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2990962",
+    "name": "Taurean Prince",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-05T21:31:24Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-04",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14385,
+  "training_games_priced": 14344,
+  "training_ids_sha256": "b940ad894e221a0847a4b61070c9f5dbc9cf35c415388800282badc66ec2d68c"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "bab3f15c130d8f957b6f3c2922a5d5066c9b0de7"
+}

@@ -5098,5 +5098,29 @@
   "home_price": 263.0,
   "away_price": -327.0,
   "home_prob": 0.2646
+ },
+ {
+  "game_id": "401909452",
+  "home": "DET",
+  "away": "BOS",
+  "start_utc": "2026-12-06T00:30:00Z",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 181.0,
+  "away_price": -218.0,
+  "home_prob": 0.3417
+ },
+ {
+  "game_id": "401909453",
+  "home": "POR",
+  "away": "MEM",
+  "start_utc": "2026-12-06T03:00:00Z",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -181.0,
+  "away_price": 152.0,
+  "home_prob": 0.6188
  }
 ]

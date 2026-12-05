@@ -1,0 +1,104 @@
+{
+ "game_id": "401909453",
+ "season": 2026,
+ "slate": "2026-12-05",
+ "start_utc": "2026-12-06T03:00:00Z",
+ "home": "POR",
+ "away": "MEM",
+ "model_a": 0.6276,
+ "model_b": 0.62,
+ "pick": "POR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7831,
+  "away": 0.8585
+ },
+ "features": {
+  "point_matchup": 2.3779,
+  "efficiency_matchup": 2.355327,
+  "availability_matchup": -0.07532
+ },
+ "market": {
+  "game_id": "401909453",
+  "home": "POR",
+  "away": "MEM",
+  "start_utc": "2026-12-06T03:00:00Z",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -181.0,
+  "away_price": 152.0,
+  "home_prob": 0.6188
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-05T21:31:24Z",
+  "home": [
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3995",
+    "name": "Jrue Holiday",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5217746",
+    "name": "Yang Hansen",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5041935",
+    "name": "Cameron Boozer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105550",
+    "name": "GG Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2991070",
+    "name": "Jerami Grant",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105462",
+    "name": "Richie Saunders",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431785",
+    "name": "Scotty Pippen Jr.",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-05T21:31:24Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-04",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14385,
+  "training_games_priced": 14344,
+  "training_ids_sha256": "b940ad894e221a0847a4b61070c9f5dbc9cf35c415388800282badc66ec2d68c"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "bab3f15c130d8f957b6f3c2922a5d5066c9b0de7"
+}
