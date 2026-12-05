@@ -292,5 +292,19 @@
     "home": "PIT",
     "away": "HOU",
     "spread_line": -1.5
+  },
+  {
+    "captured_date": "2026-12-05",
+    "captured_utc": "2026-12-05T05:17:48Z",
+    "home": "ATL",
+    "away": "DET",
+    "spread_line": -6.5
+  },
+  {
+    "captured_date": "2026-12-05",
+    "captured_utc": "2026-12-05T05:17:48Z",
+    "home": "ARI",
+    "away": "PHI",
+    "spread_line": -3.5
   }
 ]

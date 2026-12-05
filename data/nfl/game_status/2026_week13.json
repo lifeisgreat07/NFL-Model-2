@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 13,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-04T14:00:30Z",
+  "read_at": "2026-12-05T05:17:46Z",
   "games": [
     {
       "away": "KC",
@@ -20,7 +20,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": -4.5,
+      "spread_line": -6.5,
       "neutral_site": false,
       "venue": "Mercedes-Benz Stadium"
     },
@@ -90,7 +90,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": -4.5,
+      "spread_line": -3.5,
       "neutral_site": false,
       "venue": "State Farm Stadium"
     },
