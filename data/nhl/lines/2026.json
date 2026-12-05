@@ -5254,5 +5254,17 @@
   "home_prob": 0.6369,
   "read_utc": "2026-12-04T21:01:49Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020463",
+  "start_utc": "2026-12-05T03:00:00Z",
+  "home": "ANA",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -218.0,
+  "away_price": 180.0,
+  "home_prob": 0.6575,
+  "read_utc": "2026-12-05T02:42:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
