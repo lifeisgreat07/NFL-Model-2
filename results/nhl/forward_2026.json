@@ -2,14 +2,14 @@
  "sport": "nhl",
  "season": 2026,
  "registered": "experiments/nhl/stage58/registry.json",
- "graded_picks": 402,
+ "graded_picks": 403,
  "through": "2026-12-05",
  "scores": {
   "model_a": {
-   "games": 402,
-   "log_loss": 0.6613265797337526,
-   "brier": 0.23468185283582088,
-   "accuracy": 0.599502487562189
+   "games": 403,
+   "log_loss": 0.6617250002715168,
+   "brier": 0.2348787915632754,
+   "accuracy": 0.598014888337469
   },
   "model_b": {
    "games": 358,
@@ -24,10 +24,10 @@
    "accuracy": 0.61731843575419
   },
   "base_rate": {
-   "games": 402,
-   "log_loss": 0.6941963744521464,
-   "brier": 0.2505220977142003,
-   "accuracy": 0.5124378109452736
+   "games": 403,
+   "log_loss": 0.6943883306659326,
+   "brier": 0.25061789397789686,
+   "accuracy": 0.511166253101737
   }
  },
  "by_market_source": {
@@ -64,11 +64,11 @@
  },
  "comparisons": {
   "model_a_minus_base_rate": {
-   "games": 402,
+   "games": 403,
    "days": 58,
-   "diff": -0.032869794718393824,
-   "low": -0.05518324230432697,
-   "high": -0.00909057246132366,
+   "diff": -0.03266333039441593,
+   "low": -0.05506957123520482,
+   "high": -0.008945147121370416,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
@@ -90,20 +90,20 @@
  },
  "calibration": {
   "model_a": {
-   "games": 402,
+   "games": 403,
    "days": 58,
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.0976166987059523,
-    "low": -0.3501881346231424,
-    "high": 0.15109885717153768,
+    "value": -0.10320222686839357,
+    "low": -0.3555252149398205,
+    "high": 0.14414260027255435,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.2028100321606472,
-    "low": 0.6779076095309884,
-    "high": 1.7834524917125856,
+    "value": 1.1996547172570269,
+    "low": 0.677829770157082,
+    "high": 1.7806502446038213,
     "draws_unfit": 0
    }
   },

@@ -5350,5 +5350,17 @@
   "home_prob": 0.2492,
   "read_utc": "2026-12-05T21:01:44Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020471",
+  "start_utc": "2026-12-06T00:00:00Z",
+  "home": "CAR",
+  "away": "TOR",
+  "book": "DraftKings",
+  "home_price": -270.0,
+  "away_price": 220.0,
+  "home_prob": 0.7002,
+  "read_utc": "2026-12-05T21:40:51Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]

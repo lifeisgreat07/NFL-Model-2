@@ -6052,11 +6052,11 @@
    "start_utc": "2026-12-05T19:00:00Z",
    "home": "NSH",
    "away": "CBJ",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
