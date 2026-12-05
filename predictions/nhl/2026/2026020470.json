@@ -1,0 +1,135 @@
+{
+ "game_id": "2026020470",
+ "season": 2026,
+ "slate": "2026-12-05",
+ "start_utc": "2026-12-06T00:00:00Z",
+ "home": "NYR",
+ "away": "COL",
+ "model_a": 0.3671,
+ "model_b": 0.4314,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.15896,
+  "shot_matchup": -6.238443,
+  "goalie_matchup_2000": -0.000942
+ },
+ "market": {
+  "game_id": "2026020470",
+  "start_utc": "2026-12-06T00:00:00Z",
+  "home": "NYR",
+  "away": "COL",
+  "book": "DraftKings",
+  "home_price": 124.0,
+  "away_price": -148.0,
+  "home_prob": 0.4279,
+  "read_utc": "2026-12-05T21:01:44Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8475809,
+   "name": "Scott Wedgewood",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-04",
+  "read_utc": "2026-12-05T21:01:44Z",
+  "home": [
+   {
+    "name": "Adam Fox",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Dorofeyev",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Fedor Svechkov",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Martin Necas",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zachary L'Heureux",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-05T21:01:44Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-04",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14866,
+  "training_games_priced": 7817,
+  "training_ids_sha256": "9810ebe552a87f24d55d96e33c4c09e15a2ce4c1ba3bdf094a565c914a7e3241"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "fb3f19bced41c0abb88e89b6b3dab77568d381e5"
+}

@@ -1,0 +1,125 @@
+{
+ "game_id": "2026020475",
+ "season": 2026,
+ "slate": "2026-12-05",
+ "start_utc": "2026-12-06T03:00:00Z",
+ "home": "VAN",
+ "away": "DAL",
+ "model_a": 0.2839,
+ "model_b": 0.22,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.84182,
+  "shot_matchup": -6.185176,
+  "goalie_matchup_2000": -0.009805
+ },
+ "market": {
+  "game_id": "2026020475",
+  "start_utc": "2026-12-06T03:00:00Z",
+  "home": "VAN",
+  "away": "DAL",
+  "book": "DraftKings",
+  "home_price": 285.0,
+  "away_price": -360.0,
+  "home_prob": 0.2492,
+  "read_utc": "2026-12-05T21:01:44Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480947,
+   "name": "Kevin Lankinen",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8479979,
+   "name": "Jake Oettinger",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MikeHeika/status/2129295525308719250?a=NNwYZr7I1u56_oNMNY4&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-04",
+  "read_utc": "2026-12-05T21:01:44Z",
+  "home": [
+   {
+    "name": "Brendan Gallagher",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias N. Pettersson",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Kyle Capobianco",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Lian Bichsel",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Matt Duchene",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Radek Faksa",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-05T21:01:44Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-04",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14866,
+  "training_games_priced": 7817,
+  "training_ids_sha256": "9810ebe552a87f24d55d96e33c4c09e15a2ce4c1ba3bdf094a565c914a7e3241"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "fb3f19bced41c0abb88e89b6b3dab77568d381e5"
+}
