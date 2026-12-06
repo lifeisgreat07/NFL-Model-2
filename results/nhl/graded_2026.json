@@ -2476,5 +2476,35 @@
   "pick": "PIT",
   "result": "pending",
   "saved_utc": "2026-12-06T14:01:34Z"
+ },
+ {
+  "game_id": "2026020477",
+  "pick": "STL",
+  "result": "pending",
+  "saved_utc": "2026-12-06T21:01:38Z"
+ },
+ {
+  "game_id": "2026020478",
+  "pick": "MTL",
+  "result": "pending",
+  "saved_utc": "2026-12-06T21:01:38Z"
+ },
+ {
+  "game_id": "2026020479",
+  "pick": "EDM",
+  "result": "pending",
+  "saved_utc": "2026-12-06T21:01:38Z"
+ },
+ {
+  "game_id": "2026020480",
+  "pick": "ANA",
+  "result": "pending",
+  "saved_utc": "2026-12-06T21:01:38Z"
+ },
+ {
+  "game_id": "2026020481",
+  "pick": "BUF",
+  "result": "pending",
+  "saved_utc": "2026-12-06T21:01:38Z"
  }
 ]
