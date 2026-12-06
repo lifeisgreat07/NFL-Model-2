@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-05",
+ "as_of": "2026-12-06",
  "games": [
   {
    "game_id": "2026020001",
@@ -6091,11 +6091,11 @@
    "start_utc": "2026-12-06T00:00:00Z",
    "home": "OTT",
    "away": "TBL",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 0,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6104,11 +6104,11 @@
    "start_utc": "2026-12-06T00:00:00Z",
    "home": "NYR",
    "away": "COL",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 4,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
@@ -6117,11 +6117,11 @@
    "start_utc": "2026-12-06T00:00:00Z",
    "home": "CAR",
    "away": "TOR",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 3,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
@@ -6130,11 +6130,11 @@
    "start_utc": "2026-12-06T00:00:00Z",
    "home": "VGK",
    "away": "WPG",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6143,11 +6143,11 @@
    "start_utc": "2026-12-06T01:00:00Z",
    "home": "MIN",
    "away": "PHI",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6156,11 +6156,11 @@
    "start_utc": "2026-12-06T03:00:00Z",
    "home": "LAK",
    "away": "UTA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6169,11 +6169,11 @@
    "start_utc": "2026-12-06T03:00:00Z",
    "home": "VAN",
    "away": "DAL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
