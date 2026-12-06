@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 13,
-  "read_at": "2026-12-05T14:20:25Z",
+  "read_at": "2026-12-06T21:47:39Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-05T07:00:59Z"
+    "depth_chart_snapshot": "2026-12-06T07:01:03Z"
   },
   "teams": {
     "LA": {
@@ -44,13 +44,7 @@
       },
       "injury_report": "published",
       "out": [],
-      "doubtful": [
-        {
-          "name": "Divine Deablo",
-          "position": "LB",
-          "injury": "Hamstring"
-        }
-      ],
+      "doubtful": [],
       "questionable_starters": 4
     },
     "DET": {
@@ -60,13 +54,7 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [
-        {
-          "name": "Malcolm Rodriguez",
-          "position": "LB",
-          "injury": "Ankle"
-        }
-      ],
+      "out": [],
       "doubtful": [],
       "questionable_starters": 4
     },
@@ -128,7 +116,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 2
+      "questionable_starters": 1
     },
     "CIN": {
       "qb": {
@@ -137,9 +125,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Demetrius Knight Jr.",
+          "position": "LB",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 2
+      "questionable_starters": 1
     },
     "NO": {
       "qb": {
@@ -251,7 +245,7 @@
         }
       ],
       "doubtful": [],
-      "questionable_starters": 3
+      "questionable_starters": 4
     },
     "WAS": {
       "qb": {
@@ -334,11 +328,6 @@
       "injury_report": "published",
       "out": [
         {
-          "name": "Austin Jackson",
-          "position": "T",
-          "injury": "Elbow"
-        },
-        {
           "name": "Bradley Pinion",
           "position": "P",
           "injury": "Groin"
@@ -400,7 +389,7 @@
         }
       ],
       "doubtful": [],
-      "questionable_starters": 4
+      "questionable_starters": 5
     },
     "BUF": {
       "qb": {
@@ -453,7 +442,18 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Abraham Lucas",
+          "position": "T",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Jarran Reed",
+          "position": "DT",
+          "injury": "Toe"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -464,9 +464,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Jake Ferguson",
+          "position": "TE",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     }
   }
 }

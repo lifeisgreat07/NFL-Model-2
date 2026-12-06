@@ -306,5 +306,40 @@
     "home": "ARI",
     "away": "PHI",
     "spread_line": -3.5
+  },
+  {
+    "captured_date": "2026-12-06",
+    "captured_utc": "2026-12-06T21:47:37Z",
+    "home": "NO",
+    "away": "GB",
+    "spread_line": -6.5
+  },
+  {
+    "captured_date": "2026-12-06",
+    "captured_utc": "2026-12-06T21:47:37Z",
+    "home": "NYG",
+    "away": "SF",
+    "spread_line": -7.0
+  },
+  {
+    "captured_date": "2026-12-06",
+    "captured_utc": "2026-12-06T21:47:37Z",
+    "home": "MIN",
+    "away": "CAR",
+    "spread_line": 6.5
+  },
+  {
+    "captured_date": "2026-12-06",
+    "captured_utc": "2026-12-06T21:47:37Z",
+    "home": "PIT",
+    "away": "HOU",
+    "spread_line": -2.5
+  },
+  {
+    "captured_date": "2026-12-06",
+    "captured_utc": "2026-12-06T21:47:37Z",
+    "home": "SEA",
+    "away": "DAL",
+    "spread_line": 7.0
   }
 ]
