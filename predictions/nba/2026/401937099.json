@@ -1,0 +1,94 @@
+{
+ "game_id": "401937099",
+ "season": 2026,
+ "slate": "2026-12-06",
+ "start_utc": "2026-12-06T23:00:00Z",
+ "home": "NY",
+ "away": "WSH",
+ "model_a": 0.8846,
+ "model_b": 0.7594,
+ "pick": "NY",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9633,
+  "away": 0.8948
+ },
+ "features": {
+  "point_matchup": 11.64484,
+  "efficiency_matchup": 11.515603,
+  "availability_matchup": 0.06847
+ },
+ "market": {
+  "game_id": "401937099",
+  "home": "NY",
+  "away": "WSH",
+  "start_utc": "2026-12-06T23:00:00Z",
+  "read_utc": "2026-12-06T21:31:28Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -396.0,
+  "away_price": 313.0,
+  "home_prob": 0.7673
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-06T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4683730",
+    "name": "Jaden Akins",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2528426",
+    "name": "Jordan Clarkson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934719",
+    "name": "OG Anunoby",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4278129",
+    "name": "Deandre Ayton",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105841",
+    "name": "Felix Okpara",
+    "status": "Suspension"
+   },
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-06T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-05",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14387,
+  "training_games_priced": 14346,
+  "training_ids_sha256": "10e2380c19e17a23ec4ea0c62a05aff0596ac49db6fc265ecc74b00b13ca9d6a"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "ef073b5bb480ccca22a1b7af729e505b2fe8d4c3"
+}

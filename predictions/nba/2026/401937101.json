@@ -1,0 +1,78 @@
+{
+ "game_id": "401937101",
+ "season": 2026,
+ "slate": "2026-12-06",
+ "start_utc": "2026-12-07T00:00:00Z",
+ "home": "OKC",
+ "away": "LAL",
+ "model_a": 0.5798,
+ "model_b": 0.5302,
+ "pick": "OKC",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8032,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 2.247861,
+  "efficiency_matchup": 2.155086,
+  "availability_matchup": -0.196825
+ },
+ "market": {
+  "game_id": "401937101",
+  "home": "OKC",
+  "away": "LAL",
+  "start_utc": "2026-12-07T00:00:00Z",
+  "read_utc": "2026-12-06T21:31:28Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -121.0,
+  "away_price": 103.0,
+  "home_prob": 0.5264
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-06T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-06T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-05",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14387,
+  "training_games_priced": 14346,
+  "training_ids_sha256": "10e2380c19e17a23ec4ea0c62a05aff0596ac49db6fc265ecc74b00b13ca9d6a"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "ef073b5bb480ccca22a1b7af729e505b2fe8d4c3"
+}
