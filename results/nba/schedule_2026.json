@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-05",
+ "as_of": "2026-12-06",
  "games": [
   {
    "game_id": "401909088",
@@ -4258,10 +4258,10 @@
    "start_utc": "2026-12-06T00:30:00Z",
    "home": "DET",
    "away": "BOS",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 103,
+   "away_score": 117,
    "neutral_site": false,
    "time_valid": true
   },
@@ -4271,10 +4271,10 @@
    "start_utc": "2026-12-06T03:00:00Z",
    "home": "POR",
    "away": "MEM",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 88,
+   "away_score": 102,
    "neutral_site": false,
    "time_valid": true
   },
@@ -4422,6 +4422,32 @@
    "time_valid": true
   },
   {
+   "game_id": "401937079",
+   "slate": "2026-12-08",
+   "start_utc": "2026-12-09T00:00:00Z",
+   "home": "ATL",
+   "away": "BOS",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "time_valid": true
+  },
+  {
+   "game_id": "401937080",
+   "slate": "2026-12-08",
+   "start_utc": "2026-12-09T02:30:00Z",
+   "home": "MEM",
+   "away": "SA",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "time_valid": true
+  },
+  {
    "game_id": "401937107",
    "slate": "2026-12-10",
    "start_utc": "2026-12-11T00:00:00Z",
@@ -4461,6 +4487,19 @@
    "time_valid": true
   },
   {
+   "game_id": "401938680",
+   "slate": "2026-12-10",
+   "start_utc": "2026-12-11T00:00:00Z",
+   "home": "PHI",
+   "away": "DET",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "time_valid": true
+  },
+  {
    "game_id": "401937110",
    "slate": "2026-12-10",
    "start_utc": "2026-12-11T00:30:00Z",
@@ -4492,6 +4531,19 @@
    "start_utc": "2026-12-11T01:00:00Z",
    "home": "MIL",
    "away": "TOR",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "time_valid": true
+  },
+  {
+   "game_id": "401938765",
+   "slate": "2026-12-10",
+   "start_utc": "2026-12-11T01:00:00Z",
+   "home": "DAL",
+   "away": "POR",
    "status": "scheduled",
    "game_type": "regular",
    "home_score": null,
