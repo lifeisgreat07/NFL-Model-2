@@ -13858,5 +13858,20 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020475",
   "start_utc": "2026-12-06T03:00:00Z"
+ },
+ {
+  "date": "2026-12-05",
+  "home": "LAK",
+  "home_goalie": "Anton Forsberg",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/DooleyLAK/status/2129289730537959523?a=IQQ-Ru-fo1HRP8PfCLI&s=20",
+  "away": "UTA",
+  "away_goalie": "Karel Vejmelka",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/ChaseBeardsley_/status/2129303430686810395?s=20",
+  "read_utc": "2026-12-06T01:57:37Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020474",
+  "start_utc": "2026-12-06T03:00:00Z"
  }
 ]

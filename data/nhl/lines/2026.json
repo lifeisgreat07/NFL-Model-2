@@ -5362,5 +5362,29 @@
   "home_prob": 0.7002,
   "read_utc": "2026-12-05T21:40:51Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020474",
+  "start_utc": "2026-12-06T03:00:00Z",
+  "home": "LAK",
+  "away": "UTA",
+  "book": "DraftKings",
+  "home_price": -110.0,
+  "away_price": -110.0,
+  "home_prob": 0.5,
+  "read_utc": "2026-12-06T01:57:37Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020475",
+  "start_utc": "2026-12-06T03:00:00Z",
+  "home": "VAN",
+  "away": "DAL",
+  "book": "DraftKings",
+  "home_price": 310.0,
+  "away_price": -395.0,
+  "home_prob": 0.2341,
+  "read_utc": "2026-12-06T01:57:37Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
