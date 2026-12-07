@@ -6260,11 +6260,11 @@
    "start_utc": "2026-12-07T18:00:00Z",
    "home": "NYI",
    "away": "COL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 2,
+   "last_period": "SO",
    "neutral_site": false
   },
   {

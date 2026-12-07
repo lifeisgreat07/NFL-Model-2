@@ -2510,7 +2510,25 @@
  {
   "game_id": "2026020482",
   "pick": "COL",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-07T14:01:47Z"
+ },
+ {
+  "game_id": "2026020483",
+  "pick": "TBL",
+  "result": "pending",
+  "saved_utc": "2026-12-07T21:01:48Z"
+ },
+ {
+  "game_id": "2026020484",
+  "pick": "NJD",
+  "result": "pending",
+  "saved_utc": "2026-12-07T21:01:48Z"
+ },
+ {
+  "game_id": "2026020485",
+  "pick": "WSH",
+  "result": "pending",
+  "saved_utc": "2026-12-07T21:01:48Z"
  }
 ]
