@@ -1,0 +1,62 @@
+{
+  "target": "src/sports/nfl/lock_net.py",
+  "tests": "tests/test_lock_net.py",
+  "cases": [
+    {
+      "id": "lock-net-ignores-the-served-slot",
+      "why": "the net no longer reads the served slot, so every Weekly update that ends, a good lock included, starts the week once more.",
+      "find": "    if served == key:\n        return 'served', f'slot {key} is served on main'\n",
+      "replace": "",
+      "expect_caught_by": "test_a_served_slot_needs_nothing"
+    },
+    {
+      "id": "lock-net-retries-for-ever",
+      "why": "the net forgets its own run, so a lock that keeps failing is started again after every failure, without end, and nobody is told to step in.",
+      "find": "    if any(r.actor == NET_ACTOR for r in mine):\n",
+      "replace": "    if False:\n",
+      "expect_caught_by": "test_the_net_re_runs_a_slot_once_only"
+    },
+    {
+      "id": "lock-net-interrupts-a-running-lock",
+      "why": "a run still going is read as missing, so the net starts a second Weekly update beside the first one.",
+      "find": "    going = [r for r in mine if r.status in ACTIVE]\n",
+      "replace": "    going: list[Run] = []\n",
+      "expect_caught_by": "test_a_running_slot_is_left_alone"
+    },
+    {
+      "id": "lock-net-never-waits-for-cron-job-org",
+      "why": "no grace, so a net started a minute after the slot dispatches a second run before cron-job.org's has shown up.",
+      "find": "    if not mine and now - slot < GRACE:\n",
+      "replace": "    if False:\n",
+      "expect_caught_by": "test_a_slot_nobody_started_is_dispatched_after_the_grace"
+    },
+    {
+      "id": "lock-net-counts-old-runs",
+      "why": "runs of an earlier slot count, so last Thursday's re-run stops this Thursday's.",
+      "find": "    mine = [r for r in runs if r.created >= slot]\n",
+      "replace": "    mine = list(runs)\n",
+      "expect_caught_by": "test_runs_of_an_earlier_slot_do_not_count"
+    },
+    {
+      "id": "lock-net-skips-the-page-build",
+      "why": "the re-run's lock lands on main and the page is never rebuilt, since a run started with the workflow token may start no workflow_run.",
+      "find": "    dispatch(repo, DEPLOY_FILE, gh)\n",
+      "replace": "",
+      "expect_caught_by": "test_a_failed_lock_is_re_run_and_the_page_built"
+    },
+    {
+      "id": "lock-net-calls-a-failed-re-run-a-success",
+      "why": "a re-run that failed builds the page and raises nothing, so a week left unlocked is silent.",
+      "find": "    if ended is None or ended.conclusion != 'success':\n",
+      "replace": "    if ended is None:\n",
+      "expect_caught_by": "test_a_failed_re_run_alerts_and_builds_nothing"
+    },
+    {
+      "id": "lock-net-dry-run-dispatches",
+      "why": "--dry-run starts the Weekly update anyway.",
+      "find": "    if verdict != 'dispatch' or args.dry_run:\n",
+      "replace": "    if verdict != 'dispatch':\n",
+      "expect_caught_by": "test_a_dry_run_starts_nothing"
+    }
+  ]
+}

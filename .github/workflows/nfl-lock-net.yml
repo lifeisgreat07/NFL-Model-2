@@ -1,0 +1,103 @@
+name: NFL lock safety net
+
+# Stage 109. The Weekly update's Thursday run locks the week before Thursday
+# night's kickoff. A run that fails before it marks its slot, or a slot
+# cron-job.org never starts, left that game unpicked unless someone
+# dispatched the Weekly update by hand the same day: GitHub's own copy of
+# the 2026-12-03 slot started twenty hours late. This starts it once more,
+# in time (src/sports/nfl/lock_net.py says when, and when not):
+#
+#   workflow_run -- the moment any Weekly update run ends, so a failed lock
+#                   is re-run within minutes.
+#   workflow_dispatch -- cron-job.org at 11:45 UTC on Tuesday and Thursday,
+#                   for a slot whose run never started.
+#   schedule     -- GitHub's own copy of those, the fallback, often hours late;
+#                   a late copy finds the slot served and does nothing.
+#
+# Never more than one re-run per slot; a second failure raises an alert for a
+# run by hand. The re-run is started with this workflow's token, which may
+# start no workflow_run, so the net starts the page build itself after it.
+# workflow_run fires only from the copy of this file on the default branch.
+on:
+  workflow_run:
+    workflows: ["NFL weekly update"]
+    types: [completed]
+  schedule:
+    - cron: '45 11 * * 2'
+    - cron: '45 11 * * 4'
+  workflow_dispatch:
+
+# One net at a time; a second waits and then sees the first one's run.
+concurrency:
+  group: lock-net
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # To start the Weekly update and the page build (workflow_dispatch).
+  actions: write
+  # For the alert.
+  issues: write
+
+jobs:
+  net:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      # Python only: the net is the standard library and `gh`, so nothing is installed.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Record the start delay
+        timeout-minutes: 3
+        run: python -m src.core.start_delay .github/workflows/nfl-lock-net.yml
+
+      - name: Did cron-job.org start this slot?
+        timeout-minutes: 3
+        if: github.event_name == 'schedule'
+        env:
+          CRON_SCHEDULE: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m src.core.missed_dispatch .github/workflows/nfl-lock-net.yml
+
+      - name: Re-run the Weekly update's slot if it is still open
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python -m src.sports.nfl.lock_net decide
+
+      # If the net itself breaks, nobody learns that a slot was left open.
+      - name: Raise an alert
+        if: failure()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # lock_net.py writes net-alert.md when it knows why; otherwise the net itself broke.
+          if [ ! -s net-alert.md ]; then
+            printf 'The lock safety net failed. Check that the Weekly update locked this week; if not, dispatch "NFL weekly update" by hand now.\nRun: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > net-alert.md
+          fi
+          python -m src.core.alerts --title "NFL: the lock safety net could not save the slot" --body-file net-alert.md
+
+      # Stage 83 item 1: a run that succeeds closes the alert, if one is open.
+      - name: Close the alert if this run recovered
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the net at %s found the slot served or saved it.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python -m src.core.alerts --resolve --title "NFL: the lock safety net could not save the slot" --body-file recovered.md

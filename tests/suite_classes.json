@@ -171,6 +171,7 @@
   "tests/test_live_row.py": "template/JS",
   "tests/test_live_scores.py": "template/JS",
   "tests/test_lock.py": "workflow/docs/tests-of-tests",
+  "tests/test_lock_net.py": "mixed",
   "tests/test_lock_proof.py": "template/JS",
   "tests/test_low_confidence_finding.py": "isolated behavioural",
   "tests/test_march_build.py": "isolated behavioural",
