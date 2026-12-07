@@ -341,5 +341,12 @@
     "home": "SEA",
     "away": "DAL",
     "spread_line": 7.0
+  },
+  {
+    "captured_date": "2026-12-07",
+    "captured_utc": "2026-12-07T05:37:40Z",
+    "home": "SEA",
+    "away": "DAL",
+    "spread_line": 6.5
   }
 ]
