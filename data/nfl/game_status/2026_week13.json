@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 13,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-07T05:37:39Z",
+  "read_at": "2026-12-07T17:28:08Z",
   "games": [
     {
       "away": "KC",
@@ -140,7 +140,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 6.5,
+      "spread_line": 6.0,
       "neutral_site": false,
       "venue": "Lumen Field"
     }
