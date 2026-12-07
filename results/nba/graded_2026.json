@@ -2350,5 +2350,33 @@
   "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-06T21:31:28Z"
+ },
+ {
+  "game_id": "401937103",
+  "pick": "IND",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-07T21:31:37Z"
+ },
+ {
+  "game_id": "401937104",
+  "pick": "TOR",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-07T21:31:37Z"
+ },
+ {
+  "game_id": "401937105",
+  "pick": "CHI",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-07T21:31:37Z"
+ },
+ {
+  "game_id": "401937106",
+  "pick": "GS",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-07T21:31:37Z"
  }
 ]

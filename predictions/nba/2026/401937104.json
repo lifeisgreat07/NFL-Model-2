@@ -1,0 +1,79 @@
+{
+ "game_id": "401937104",
+ "season": 2026,
+ "slate": "2026-12-07",
+ "start_utc": "2026-12-08T00:30:00Z",
+ "home": "TOR",
+ "away": "CHA",
+ "model_a": 0.6581,
+ "model_b": 0.6867,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.885,
+  "away": 0.946
+ },
+ "features": {
+  "point_matchup": 3.29455,
+  "efficiency_matchup": 3.044746,
+  "availability_matchup": -0.060958
+ },
+ "market": {
+  "game_id": "401937104",
+  "home": "TOR",
+  "away": "CHA",
+  "start_utc": "2026-12-08T00:30:00Z",
+  "read_utc": "2026-12-07T21:31:37Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -249.0,
+  "away_price": 205.0,
+  "home_prob": 0.6851
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-07T21:31:37Z",
+  "home": [
+   {
+    "athlete_id": "6450",
+    "name": "Kawhi Leonard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395625",
+    "name": "RJ Barrett",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431684",
+    "name": "Trayce Jackson-Davis",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4395651",
+    "name": "Coby White",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-07T21:31:37Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-06",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14394,
+  "training_games_priced": 14353,
+  "training_ids_sha256": "044bc2b140308ed33f70edf0dd2789f0f05abaa3395633a55b66397371da83a0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "642d20fa2fe408b38999a6f74042085bff9f9b05"
+}
