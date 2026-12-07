@@ -3,11 +3,11 @@
   "tests": "tests/test_late_copies.py",
   "cases": [
     {
-      "id": "digest-never-fails-on-a-late-copy",
-      "why": "the NFL's fallback copy comes within an hour of the slack and the digest still passes, so the next late Thursday locks nothing with no warning",
-      "find": "        return 1\n    return 0\n",
-      "replace": "        return 0\n    return 0\n",
-      "expect_caught_by": "test_an_nfl_copy_seven_and_a_half_hours_late_fails_the_digest"
+      "id": "digest-fails-on-an-nfl-late-copy-again",
+      "why": "the NFL goes back on the list that fails on slack, so a GitHub copy past eight hours turns the digest red every week, although the lock safety net (Stage 109) now re-runs a missed slot and Mark ruled it reported, not failed (2026-12-07)",
+      "find": "FAILS_ON_SLACK: tuple[str, ...] = ()\n",
+      "replace": "FAILS_ON_SLACK: tuple[str, ...] = ('nfl',)\n",
+      "expect_caught_by": "test_nfl_copies_are_read_from_the_actions_api_and_reported_not_failed"
     },
     {
       "id": "digest-reads-every-copy-ever",
@@ -23,6 +23,28 @@
       "find": "    if name in RECORD_FOR and event == 'schedule' and os.environ.get('GITHUB_ACTIONS') == 'true':\n",
       "replace": "    if name in RECORD_FOR and os.environ.get('GITHUB_ACTIONS') == 'true':\n",
       "expect_caught_by": "test_a_dispatch_or_a_local_run_records_nothing"
+    },
+    {
+      "id": "digest-reads-the-nfl-record-again",
+      "why": "the NFL's copies are read from a record the Weekly update never commits, so the line says 'no copy' while GitHub's copy of a lock slot starts twenty hours late",
+      "find": "API_LATE = {'nfl': 'nfl-weekly-update.yml'}\n",
+      "replace": "API_LATE: dict[str, str] = {}\n",
+      "expect_caught_by": "test_nfl_copies_are_read_from_the_actions_api_and_reported_not_failed"
+    },
+    {
+      "id": "digest-measures-from-the-wrong-slot",
+      "why": "a copy's delay is measured from the window's start instead of its own slot, so every NFL copy reads days late",
+      "find": "                        'delay_minutes': int((started - slot[0]).total_seconds() // 60)})\n",
+      "replace": "                        'delay_minutes': int((started - (now - LATE_WINDOW)).total_seconds() // 60)})\n",
+      "expect_caught_by": "test_nfl_copies_are_read_from_the_actions_api_and_reported_not_failed"
+    },
+    {
+      "id": "start-delay-records-the-weekly-update-again",
+      "target": "src/core/start_delay.py",
+      "why": "the Weekly update's slot-guard job writes a record no job commits, the dead end Stage 110 removed",
+      "find": "RECORD_FOR = ('nhl-daily.yml', 'nba-daily.yml')\n",
+      "replace": "RECORD_FOR = ('nhl-daily.yml', 'nba-daily.yml', 'nfl-weekly-update.yml')\n",
+      "expect_caught_by": "test_the_weekly_update_records_nothing_it_could_not_commit"
     }
   ]
 }

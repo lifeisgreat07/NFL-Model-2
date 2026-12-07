@@ -173,3 +173,38 @@ def test_any_other_failure_is_not_retried():
     with pytest.raises(RuntimeError, match='HTTP 404'):
         dg.gh_api('repos/{owner}/{repo}/actions/runs', run=gh, sleep=waits.append)
     assert gh.calls == 1 and waits == []
+
+
+# Stage 110: GitHub's late copy of a served slot is skipped by the slot guard and has nothing to judge.
+SKIPPED_COPY = [{'name': 'slot-guard', 'status': 'completed', 'conclusion': 'success'},
+                {'name': 'weekly-update', 'status': 'completed', 'conclusion': 'skipped'},
+                {'name': 'line-judge', 'status': 'completed', 'conclusion': 'skipped'}]
+
+
+def test_a_late_copy_the_slot_guard_skipped_is_not_called_not_judged():
+    guarded = dg.GUARDED['nfl-weekly-update.yml']
+    assert dg.verdict(SKIPPED_COPY, guarded) == 'late copy'
+    failed = [dict(j, conclusion='failure') if j['name'] == 'weekly-update' else j for j in SKIPPED_COPY]
+    assert dg.verdict(failed, guarded) == 'not judged'
+    assert dg.verdict(SKIPPED_COPY) == 'not judged'
+
+
+def test_late_copies_get_their_own_count_in_the_digest():
+    def api(path):
+        if '/jobs' in path:
+            return SKIPPED_COPY if '/runs/2/' in path or '/runs/3/' in path else [
+                {'name': 'line-judge', 'status': 'completed', 'conclusion': 'success'}]
+        return [{'id': i} for i in (1, 2, 3, 4)] if 'nfl-weekly-update' in path else []
+    start, end = dg.last_week(datetime(2026, 12, 7, 21, 30, tzinfo=UTC))
+    t = dg.tally('nfl-weekly-update.yml', start, end, api)
+    assert (t.right, t.not_judged, t.late_copies) == (2, 0, 2)
+    body = dg.digest({'nfl-weekly-update.yml': t}, start, end)
+    assert ('- NFL Weekly update: 2 runs judged, 2 right, 0 with findings, 0 not judged, '
+            '2 late copies skipped by the slot guard.') in body
+    assert '- NFL Weekend refresh: 0 runs judged, 0 right, 0 with findings, 0 not judged.' in body
+
+
+def test_the_guarded_jobs_are_the_weekly_updates_own():
+    text = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
+    for job in dg.GUARDED['nfl-weekly-update.yml']:
+        assert f'\n  {job}:\n' in text, job

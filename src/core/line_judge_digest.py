@@ -21,15 +21,25 @@ passed; "with findings" when it failed (its own alert says what was found).
 run itself failed, and raised its own alert -- or has none. A week with no
 judged run at all is said first, in bold: it is the failure this exists for.
 
+Stage 110: a Weekly update run whose slot guard found its slot already
+served (GitHub's late copy of a slot cron-job.org started on time) leaves
+nothing on main, so it has nothing to judge. It is counted apart, as a late
+copy skipped by the slot guard; it used to be "2 not judged" every week.
+
 Stage 93 item 19 (audit 7 R10): the digest also reads the record
 `src/core/start_delay.py` keeps of every copy GitHub's cron started for the
 three lock-writing runs, and gives each sport's latest start in the last
-30 days against its lock slack. GitHub's copy is the fallback for a slot
-cron-job.org missed; when the NFL's came within an hour of its eight-hour
-slack, the next late one could lock nothing, and the digest fails (after
-posting) so the run's alert says so. The day sports' slack is one hour,
-which a GitHub copy has never met, so for them the line is reported, not
-failed: their missed slots are caught by the page build (Stage 93 item 20).
+30 days against its lock slack. The day sports' slack is one hour, which a
+GitHub copy has never met; their missed slots are caught by the page build
+(Stage 93 item 20).
+
+Stage 110: the NFL's copies are read from the Actions API, not a record.
+The Weekly update takes its start delay in its slot-guard job, which commits
+nothing, so its record never reached main and the line said "no copy" while
+GitHub's copy of the 2026-12-03 lock slot started twenty hours late. And it
+is reported, not failed (Mark, 2026-12-07): a slot cron-job.org misses is
+now re-run by the lock safety net (Stage 109, nfl-lock-net.yml) at 11:45
+UTC, so GitHub's copy is no longer the last fallback.
 
 Run with: python -m src.core.line_judge_digest [--dry-run]
 """
@@ -47,7 +57,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from src.core import alerts
+from src.core import alerts, start_delay
 
 TITLE = 'Line Judge weekly digest'
 JOB = 'line-judge'
@@ -63,9 +73,16 @@ JUDGED: dict[str, str] = {
 #: LOCK_SLACK in weekly_update.py, the day sports' SLACK in their lock.py; a test holds them).
 ROOT = Path(__file__).resolve().parents[2]
 SLACK_HOURS = {'nfl': 8.0, 'nhl': 1.0, 'nba': 1.0}
-#: The sports whose digest fails when a copy came within an hour of the slack.
-FAILS_ON_SLACK = ('nfl',)
+#: The sports whose digest fails when a copy came within an hour of the slack. None since
+#: Stage 110: the NFL's missed slot is the lock safety net's (Stage 109) to re-run.
+FAILS_ON_SLACK: tuple[str, ...] = ()
 LATE_WINDOW = timedelta(days=30)
+#: Sports whose late copies are read from the Actions API: the workflow file. The Weekly update's
+#: start delay is taken in a job that commits nothing, so no record of it reaches main (Stage 110).
+API_LATE = {'nfl': 'nfl-weekly-update.yml'}
+#: The jobs of a run whose slot guard skipped it (src/sports/nfl/slot_guard.py): the guard passed
+#: and the job that does the work was skipped. Workflow file -> (guard job, work job).
+GUARDED = {'nfl-weekly-update.yml': ('slot-guard', 'weekly-update')}
 
 Api = Callable[[str], list[dict[str, Any]]]
 Post = Callable[[str, str], object]
@@ -76,6 +93,7 @@ class Tally:
     right: int = 0
     found: list[str] = field(default_factory=list)  # run links
     not_judged: int = 0
+    late_copies: int = 0
 
     @property
     def judged(self) -> int:
@@ -89,9 +107,18 @@ def last_week(now: datetime) -> tuple[date, date]:
     return monday, monday + timedelta(days=6)
 
 
-def verdict(jobs: list[dict[str, Any]]) -> str:
-    """'right', 'found', 'not judged' or 'running' for one run, from its jobs."""
-    judge = next((j for j in jobs if j.get('name') == JOB), None)
+def _job(jobs: list[dict[str, Any]], name: str) -> dict[str, Any] | None:
+    return next((j for j in jobs if j.get('name') == name), None)
+
+
+def verdict(jobs: list[dict[str, Any]], guarded: tuple[str, str] | None = None) -> str:
+    """'right', 'found', 'not judged', 'late copy' or 'running' for one run, from its jobs.
+    `guarded` names the guard and work jobs of a workflow with a slot guard."""
+    judge = _job(jobs, JOB)
+    if guarded and (judge is None or judge.get('conclusion') == 'skipped'):
+        guard, work = _job(jobs, guarded[0]), _job(jobs, guarded[1])
+        if guard and guard.get('conclusion') == 'success' and work and work.get('conclusion') == 'skipped':
+            return 'late copy'
     if judge is None:
         return 'not judged'
     if judge.get('status') != 'completed':
@@ -104,13 +131,16 @@ def tally(workflow: str, start: date, end: date, api: Api) -> Tally:
     runs = api(f'repos/{{owner}}/{{repo}}/actions/workflows/{workflow}/runs'
                f'?per_page=100&created={start:%Y-%m-%d}..{end:%Y-%m-%d}')
     for run in runs:
-        v = verdict(api(f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs?per_page=100"))
+        v = verdict(api(f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/jobs?per_page=100"),
+                    GUARDED.get(workflow))
         if v == 'right':
             out.right += 1
         elif v == 'found':
             out.found.append(str(run.get('html_url', run['id'])))
         elif v == 'not judged':
             out.not_judged += 1
+        elif v == 'late copy':
+            out.late_copies += 1
     return out
 
 
@@ -133,8 +163,10 @@ def digest(tallies: dict[str, Tally], start: date, end: date) -> str:
     lines.append('')
     for workflow, name in JUDGED.items():
         t = tallies.get(workflow, Tally())
+        copies = (f', {t.late_copies} late cop' + ('y' if t.late_copies == 1 else 'ies')
+                  + ' skipped by the slot guard') if t.late_copies else ''
         lines.append(f'- {name}: {_runs(t.judged)} judged, {t.right} right, '
-                     f'{len(t.found)} with findings, {t.not_judged} not judged.')
+                     f'{len(t.found)} with findings, {t.not_judged} not judged{copies}.')
     links = [u for wf in JUDGED for u in tallies.get(wf, Tally()).found]
     if links:
         lines.append('')
@@ -143,12 +175,31 @@ def digest(tallies: dict[str, Tally], start: date, end: date) -> str:
     return '\n'.join(lines) + '\n'
 
 
-def late_copies(now: datetime, root: Path = ROOT) -> tuple[list[str], list[str]]:
+def api_copies(workflow: str, now: datetime, api: Api) -> list[dict[str, Any]]:
+    """The copies GitHub's cron started of `workflow` in the last LATE_WINDOW, each with its
+    delay after the slot it served, as the record's entries are."""
+    exprs = start_delay.crons((ROOT / '.github' / 'workflows' / workflow).read_text(encoding='utf-8'))
+    since = (now - LATE_WINDOW).strftime('%Y-%m-%d')
+    out: list[dict[str, Any]] = []
+    for run in api(f'repos/{{owner}}/{{repo}}/actions/workflows/{workflow}/runs'
+                   f'?per_page=100&event=schedule&created=%3E%3D{since}'):
+        started = datetime.fromisoformat(str(run.get('run_started_at') or run['created_at']).replace('Z', '+00:00'))
+        slot = start_delay.latest_slot(exprs, started)
+        if slot is not None:
+            out.append({'started': run.get('run_started_at') or run['created_at'],
+                        'delay_minutes': int((started - slot[0]).total_seconds() // 60)})
+    return out
+
+
+def late_copies(now: datetime, root: Path = ROOT, api: Api | None = None) -> tuple[list[str], list[str]]:
     """(a line per sport, the sports whose latest copy came within an hour of the slack)."""
     lines, close = [], []
     for sport, slack in SLACK_HOURS.items():
         path = root / 'data' / sport / 'run_delays.json'
-        entries = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+        if sport in API_LATE and api is not None:
+            entries = api_copies(API_LATE[sport], now, api)
+        else:
+            entries = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
         recent = [e for e in entries
                   if now - datetime.fromisoformat(str(e['started']).replace('Z', '+00:00')) <= LATE_WINDOW]
         if not recent:
@@ -198,7 +249,7 @@ def main(argv: Sequence[str] | None = None, now: datetime | None = None, api: Ap
     now = now or datetime.now(UTC)
     start, end = last_week(now)
     body = digest({wf: tally(wf, start, end, api) for wf in JUDGED}, start, end)
-    lines, close = late_copies(now, root)
+    lines, close = late_copies(now, root, api)
     body += '\nLate copies of the lock-writing runs (Stage 93 item 19):\n\n' + '\n'.join(lines) + '\n'
     print(body)
     if not args.dry_run:

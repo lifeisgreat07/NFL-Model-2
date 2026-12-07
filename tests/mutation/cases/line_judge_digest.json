@@ -79,6 +79,27 @@
    "find": "        if wait is None or not SERVER_ERROR.search(message):\n",
    "replace": "        if not SERVER_ERROR.search(message):\n",
    "expect_caught_by": "test_a_server_error_that_does_not_clear_fails_after_the_last_wait"
+  },
+  {
+   "id": "ljd-late-copy-called-not-judged",
+   "why": "GitHub's late copy of a served Weekly update slot, which the slot guard skipped and which left nothing to judge, is counted 'not judged' again: '2 not judged' every week, so a real unjudged run hides among them (Stage 110)",
+   "find": "        if guard and guard.get('conclusion') == 'success' and work and work.get('conclusion') == 'skipped':\n",
+   "replace": "        if False:\n",
+   "expect_caught_by": "test_a_late_copy_the_slot_guard_skipped_is_not_called_not_judged"
+  },
+  {
+   "id": "ljd-failed-run-called-late-copy",
+   "why": "a Weekly update whose work job FAILED (its line-judge job then skipped) is counted as a harmless late copy, so a failed lock leaves the digest looking clean",
+   "find": "work and work.get('conclusion') == 'skipped':\n",
+   "replace": "work:\n",
+   "expect_caught_by": "test_a_late_copy_the_slot_guard_skipped_is_not_called_not_judged"
+  },
+  {
+   "id": "ljd-late-copies-uncounted",
+   "why": "late copies are classed but never counted, so the digest's line for the Weekly update stops saying how many the slot guard skipped",
+   "find": "        elif v == 'late copy':\n            out.late_copies += 1\n",
+   "replace": "",
+   "expect_caught_by": "test_late_copies_get_their_own_count_in_the_digest"
   }
  ]
 }
