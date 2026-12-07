@@ -40,6 +40,7 @@ from src.core.start_delay import served_delay
 #: src/agents/session_start.py until their pages were built; they are now.
 WATCHED = {
     'nfl-weekly-update.yml': 'NFL weekly update',
+    'nfl-lock-net.yml': 'NFL lock safety net',
     'nfl-weekend-refresh.yml': 'NFL weekend refresh',
     'nfl-nightly-canary.yml': 'Nightly data check',
     'nightly-mutation.yml': 'Nightly test of the tests',

@@ -189,7 +189,8 @@ def step_holding(text, run_line):
 def test_every_covered_workflow_runs_the_check(name):
     text = (WORKFLOWS / name).read_text(encoding='utf-8')
     perms = permissions(text)
-    assert 'actions: read' in perms and 'issues: write' in perms, (name, perms)
+    # `actions: write` includes read (the lock safety net, Stage 109, starts runs).
+    assert ('actions: read' in perms or 'actions: write' in perms) and 'issues: write' in perms, (name, perms)
     step = step_holding(text, f'python -m src.core.missed_dispatch .github/workflows/{name}')
     assert "if: github.event_name == 'schedule'" in step, name
     assert 'CRON_SCHEDULE: ${{ github.event.schedule }}' in step, name

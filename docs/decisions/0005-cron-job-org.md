@@ -3,7 +3,8 @@
 ## Decision
 
 cron-job.org sends a `workflow_dispatch` request at each scheduled time:
-the nightly canary (06:00 UTC), the nightly mutation slice (06:30), and the
+the nightly canary (06:00 UTC), the nightly mutation slice (06:30), the
+NFL lock safety net (Tuesday and Thursday 11:45, Stage 109), and the
 weekend refreshes (Friday 05:17, Saturday 05:17 from 2026-10-09 for Friday
 games, Sunday 21:47, Monday 01:47 and 05:37).
 GitHub's own `schedule:` cron stays in each workflow as the fallback. The

@@ -62,6 +62,8 @@ EARLY = timedelta(minutes=2)
 #: (decision record 0005; the NHL's and NBA's from Stages 61 and 65).
 DISPATCHED: dict[str, tuple[str, ...]] = {
     'nfl-weekly-update.yml': ('0 11 * * 2', '0 11 * * 4'),
+    # Stage 109: the lock safety net's look for a slot that never started.
+    'nfl-lock-net.yml': ('45 11 * * 2', '45 11 * * 4'),
     'nfl-weekend-refresh.yml': ('17 5 * * 5', '17 5 * * 6', '47 21 * * 0', '47 1 * * 1',
                                 '37 5 * * 1'),
     'nfl-nightly-canary.yml': ('0 6 * * *',),
