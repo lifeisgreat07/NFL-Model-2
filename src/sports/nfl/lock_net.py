@@ -136,13 +136,16 @@ def dispatch(repo: str, file: str, gh: Gh = _gh) -> None:
     gh(['api', '-X', 'POST', f'repos/{repo}/actions/workflows/{file}/dispatches', '-f', 'ref=main'])
 
 
-def watch(repo: str, after: datetime, gh: Gh = _gh, sleep: Callable[[float], None] = time.sleep,
-          clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> Run | None:
+#: Seconds between looks at the started run.
+POLL = 30
+
+
+def watch(repo: str, after: datetime, gh: Gh = _gh, sleep: Callable[[float], None] = time.sleep) -> Run | None:
     """The net's own run created at or after `after`, once it has ended;
-    None if it does not end within WATCH."""
-    end = clock() + WATCH
-    while clock() < end:
-        sleep(30)
+    None if it does not end within WATCH. Counted in looks, not read off a
+    clock, so a test's sleep that returns at once ends it at once too."""
+    for _ in range(int(WATCH.total_seconds() // POLL)):
+        sleep(POLL)
         ours = [r for r in list_runs(repo, after - timedelta(minutes=1), gh) if r.actor == NET_ACTOR]
         done = [r for r in ours if r.status == 'completed']
         if done:

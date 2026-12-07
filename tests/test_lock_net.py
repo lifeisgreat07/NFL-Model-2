@@ -101,6 +101,16 @@ def test_a_failed_re_run_alerts_and_builds_nothing(env):
     assert len(alerts) == 1 and 're-run ended failure' in alerts[0]
 
 
+def test_a_re_run_that_never_ends_is_given_up_after_the_watch(env):
+    now = THU + timedelta(minutes=8)
+    gh = FakeGh('2026-12-01T11:00Z', [run(7)],
+                after_dispatch=ln.Run(8, 'in_progress', None, ln.NET_ACTOR, now))
+    alerts, slept = [], []
+    assert ln.main(['decide'], now=now, gh=gh, alert=alerts.append, sleep=slept.append) == 1
+    assert sum(slept) == ln.WATCH.total_seconds()
+    assert gh.dispatched == [ln.WORKFLOW_FILE] and 'did not end within 40 minutes' in alerts[0]
+
+
 def test_a_second_failure_is_never_re_run(env):
     now = THU + timedelta(hours=1)
     gh = FakeGh('2026-12-01T11:00Z', [run(7), run(8, actor=ln.NET_ACTOR, minutes=10)])
