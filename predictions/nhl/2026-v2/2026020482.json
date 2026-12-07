@@ -1,0 +1,36 @@
+{
+ "game_id": "2026020482",
+ "season": 2026,
+ "slate": "2026-12-07",
+ "start_utc": "2026-12-07T18:00:00Z",
+ "home": "NYI",
+ "away": "COL",
+ "model_a": 0.3538,
+ "model_b": null,
+ "neutral_site": false,
+ "price_used": false,
+ "price_note": "no price",
+ "features": {
+  "goal_matchup": -1.243642,
+  "shot_matchup": -6.599884
+ },
+ "goalies": {
+  "home": 8473575,
+  "away": 8475809,
+  "used": false
+ },
+ "market": null,
+ "saved_utc": "2026-12-07T14:01:47Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-06",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14884,
+  "training_games_priced": 7820,
+  "training_ids_sha256": "c7e6f6a69644209e0f90910b11e37ad196f7315b4ea2240dd4adca917bfb7865"
+ }
+}

@@ -2486,25 +2486,31 @@
  {
   "game_id": "2026020478",
   "pick": "MTL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-06T21:01:38Z"
  },
  {
   "game_id": "2026020479",
   "pick": "EDM",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-06T21:01:38Z"
  },
  {
   "game_id": "2026020480",
   "pick": "ANA",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-06T21:01:38Z"
  },
  {
   "game_id": "2026020481",
   "pick": "BUF",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-06T21:01:38Z"
+ },
+ {
+  "game_id": "2026020482",
+  "pick": "COL",
+  "result": "pending",
+  "saved_utc": "2026-12-07T14:01:47Z"
  }
 ]

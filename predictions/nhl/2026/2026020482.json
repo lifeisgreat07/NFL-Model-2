@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020482",
+ "season": 2026,
+ "slate": "2026-12-07",
+ "start_utc": "2026-12-07T18:00:00Z",
+ "home": "NYI",
+ "away": "COL",
+ "model_a": 0.3503,
+ "model_b": null,
+ "pick": "COL",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -1.243642,
+  "shot_matchup": -6.599884,
+  "goalie_matchup_2000": -0.002345
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8473575,
+   "basis": "last_start",
+   "note": "no goalie named"
+  },
+  "away": {
+   "player_id": 8475809,
+   "basis": "last_start",
+   "note": "no goalie named"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-06",
+  "read_utc": "2026-12-07T14:01:47Z",
+  "home": [
+   {
+    "name": "Alexander Romanov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Anthony Duclair",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Palmieri",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Logan Stanley",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Ryan Pulock",
+    "position": "D",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Fedor Svechkov",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "position": "G",
+    "status": "Out"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zachary L'Heureux",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-07T14:01:47Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-06",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14884,
+  "training_games_priced": 7829,
+  "training_ids_sha256": "c7e6f6a69644209e0f90910b11e37ad196f7315b4ea2240dd4adca917bfb7865"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "a229f4608017987362c3f296a09b21af965c2a18"
+}

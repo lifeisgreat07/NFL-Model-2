@@ -1,8 +1,8 @@
 {
- "as_of": "2026-12-06",
+ "as_of": "2026-12-07",
  "simulations": 10000,
- "overtime_share": 0.2386,
- "shootout_share_of_overtime": 0.3498,
+ "overtime_share": 0.2389,
+ "shootout_share_of_overtime": 0.3482,
  "teams": [
   {
    "team": "CAR",
@@ -10,53 +10,62 @@
    "conference": "Eastern",
    "points_now": 47,
    "projected_points": 127.2,
-   "playoff_pct": 0.9999,
-   "division_pct": 0.9395
+   "playoff_pct": 1.0,
+   "division_pct": 0.934
   },
   {
    "team": "COL",
    "division": "Central",
    "conference": "Western",
    "points_now": 41,
-   "projected_points": 117.9,
-   "playoff_pct": 0.9992,
-   "division_pct": 0.6754
+   "projected_points": 117.8,
+   "playoff_pct": 0.9994,
+   "division_pct": 0.6712
   },
   {
    "team": "MIN",
    "division": "Central",
    "conference": "Western",
    "points_now": 48,
-   "projected_points": 113.2,
+   "projected_points": 113.3,
    "playoff_pct": 0.9961,
-   "division_pct": 0.289
+   "division_pct": 0.2938
   },
   {
    "team": "NJD",
    "division": "Metropolitan",
    "conference": "Eastern",
    "points_now": 44,
-   "projected_points": 112.9,
-   "playoff_pct": 0.9976,
-   "division_pct": 0.06
+   "projected_points": 113.0,
+   "playoff_pct": 0.9975,
+   "division_pct": 0.0657
   },
   {
    "team": "VGK",
    "division": "Pacific",
    "conference": "Western",
    "points_now": 42,
-   "projected_points": 108.8,
-   "playoff_pct": 0.9961,
-   "division_pct": 0.6013
+   "projected_points": 108.9,
+   "playoff_pct": 0.9959,
+   "division_pct": 0.5852
   },
   {
    "team": "EDM",
    "division": "Pacific",
    "conference": "Western",
-   "points_now": 44,
-   "projected_points": 106.2,
-   "playoff_pct": 0.9906,
-   "division_pct": 0.3865
+   "points_now": 46,
+   "projected_points": 106.8,
+   "playoff_pct": 0.9927,
+   "division_pct": 0.4044
+  },
+  {
+   "team": "OTT",
+   "division": "Atlantic",
+   "conference": "Eastern",
+   "points_now": 43,
+   "projected_points": 106.1,
+   "playoff_pct": 0.9677,
+   "division_pct": 0.3981
   },
   {
    "team": "TBL",
@@ -64,44 +73,35 @@
    "conference": "Eastern",
    "points_now": 36,
    "projected_points": 105.5,
-   "playoff_pct": 0.9559,
-   "division_pct": 0.3836
-  },
-  {
-   "team": "OTT",
-   "division": "Atlantic",
-   "conference": "Eastern",
-   "points_now": 41,
-   "projected_points": 105.3,
-   "playoff_pct": 0.9529,
-   "division_pct": 0.3611
+   "playoff_pct": 0.9561,
+   "division_pct": 0.3757
   },
   {
    "team": "DAL",
    "division": "Central",
    "conference": "Western",
    "points_now": 38,
-   "projected_points": 103.5,
-   "playoff_pct": 0.9044,
-   "division_pct": 0.0278
+   "projected_points": 103.4,
+   "playoff_pct": 0.9048,
+   "division_pct": 0.0269
   },
   {
    "team": "FLA",
    "division": "Atlantic",
    "conference": "Eastern",
    "points_now": 37,
-   "projected_points": 100.4,
-   "playoff_pct": 0.8381,
-   "division_pct": 0.1378
+   "projected_points": 100.3,
+   "playoff_pct": 0.845,
+   "division_pct": 0.129
   },
   {
    "team": "NSH",
    "division": "Central",
    "conference": "Western",
-   "points_now": 36,
+   "points_now": 37,
    "projected_points": 98.1,
-   "playoff_pct": 0.7065,
-   "division_pct": 0.0051
+   "playoff_pct": 0.7032,
+   "division_pct": 0.0048
   },
   {
    "team": "BOS",
@@ -109,70 +109,79 @@
    "conference": "Eastern",
    "points_now": 35,
    "projected_points": 97.0,
-   "playoff_pct": 0.6715,
-   "division_pct": 0.059
-  },
-  {
-   "team": "MTL",
-   "division": "Atlantic",
-   "conference": "Eastern",
-   "points_now": 35,
-   "projected_points": 96.4,
-   "playoff_pct": 0.6262,
-   "division_pct": 0.0453
+   "playoff_pct": 0.6889,
+   "division_pct": 0.0583
   },
   {
    "team": "WSH",
    "division": "Metropolitan",
    "conference": "Eastern",
    "points_now": 28,
-   "projected_points": 96.0,
-   "playoff_pct": 0.6669,
-   "division_pct": 0.0005
+   "projected_points": 96.1,
+   "playoff_pct": 0.6765,
+   "division_pct": 0.0003
+  },
+  {
+   "team": "MTL",
+   "division": "Atlantic",
+   "conference": "Eastern",
+   "points_now": 35,
+   "projected_points": 95.6,
+   "playoff_pct": 0.5984,
+   "division_pct": 0.0323
   },
   {
    "team": "UTA",
    "division": "Central",
    "conference": "Western",
    "points_now": 35,
-   "projected_points": 95.1,
-   "playoff_pct": 0.5342,
-   "division_pct": 0.0013
+   "projected_points": 95.3,
+   "playoff_pct": 0.5316,
+   "division_pct": 0.0016
   },
   {
    "team": "STL",
    "division": "Central",
    "conference": "Western",
-   "points_now": 33,
-   "projected_points": 93.4,
-   "playoff_pct": 0.4341,
-   "division_pct": 0.0007
+   "points_now": 35,
+   "projected_points": 94.2,
+   "playoff_pct": 0.4777,
+   "division_pct": 0.0013
   },
   {
    "team": "WPG",
    "division": "Central",
    "conference": "Western",
    "points_now": 33,
-   "projected_points": 92.2,
-   "playoff_pct": 0.3471,
-   "division_pct": 0.0007
+   "projected_points": 91.3,
+   "playoff_pct": 0.2964,
+   "division_pct": 0.0004
   },
   {
    "team": "BUF",
    "division": "Atlantic",
    "conference": "Eastern",
    "points_now": 31,
-   "projected_points": 92.2,
-   "playoff_pct": 0.3869,
-   "division_pct": 0.0131
+   "projected_points": 90.9,
+   "playoff_pct": 0.3317,
+   "division_pct": 0.0064
   },
   {
    "team": "NYI",
    "division": "Metropolitan",
    "conference": "Eastern",
    "points_now": 33,
-   "projected_points": 90.3,
-   "playoff_pct": 0.3095,
+   "projected_points": 90.1,
+   "playoff_pct": 0.3106,
+   "division_pct": 0.0
+  },
+  {
+   "team": "NYR",
+   "division": "Metropolitan",
+   "conference": "Eastern",
+   "points_now": 32,
+   "projected_points": 89.6,
+   "playoff_pct": 0.2955,
    "division_pct": 0.0
   },
   {
@@ -181,52 +190,43 @@
    "conference": "Western",
    "points_now": 26,
    "projected_points": 89.4,
-   "playoff_pct": 0.4638,
-   "division_pct": 0.0073
-  },
-  {
-   "team": "NYR",
-   "division": "Metropolitan",
-   "conference": "Eastern",
-   "points_now": 32,
-   "projected_points": 89.4,
-   "playoff_pct": 0.2802,
-   "division_pct": 0.0
+   "playoff_pct": 0.4329,
+   "division_pct": 0.0053
   },
   {
    "team": "ANA",
    "division": "Pacific",
    "conference": "Western",
-   "points_now": 28,
-   "projected_points": 88.5,
-   "playoff_pct": 0.4313,
-   "division_pct": 0.0044
+   "points_now": 30,
+   "projected_points": 89.2,
+   "playoff_pct": 0.4512,
+   "division_pct": 0.0041
   },
   {
    "team": "CBJ",
    "division": "Metropolitan",
    "conference": "Eastern",
    "points_now": 25,
-   "projected_points": 87.9,
-   "playoff_pct": 0.1995,
+   "projected_points": 88.0,
+   "playoff_pct": 0.2039,
    "division_pct": 0.0
   },
   {
    "team": "SEA",
    "division": "Pacific",
    "conference": "Western",
-   "points_now": 28,
-   "projected_points": 83.0,
-   "playoff_pct": 0.147,
-   "division_pct": 0.0005
+   "points_now": 30,
+   "projected_points": 84.1,
+   "playoff_pct": 0.1723,
+   "division_pct": 0.0007
   },
   {
    "team": "PIT",
    "division": "Metropolitan",
    "conference": "Eastern",
-   "points_now": 22,
-   "projected_points": 81.9,
-   "playoff_pct": 0.0391,
+   "points_now": 24,
+   "projected_points": 82.2,
+   "playoff_pct": 0.0489,
    "division_pct": 0.0
   },
   {
@@ -234,9 +234,9 @@
    "division": "Atlantic",
    "conference": "Eastern",
    "points_now": 23,
-   "projected_points": 81.5,
-   "playoff_pct": 0.0356,
-   "division_pct": 0.0
+   "projected_points": 81.3,
+   "playoff_pct": 0.0365,
+   "division_pct": 0.0002
   },
   {
    "team": "PHI",
@@ -244,7 +244,7 @@
    "conference": "Eastern",
    "points_now": 26,
    "projected_points": 80.5,
-   "playoff_pct": 0.0268,
+   "playoff_pct": 0.0291,
    "division_pct": 0.0
   },
   {
@@ -253,34 +253,34 @@
    "conference": "Eastern",
    "points_now": 27,
    "projected_points": 78.7,
-   "playoff_pct": 0.0134,
-   "division_pct": 0.0001
+   "playoff_pct": 0.0137,
+   "division_pct": 0.0
   },
   {
    "team": "CGY",
    "division": "Pacific",
    "conference": "Western",
    "points_now": 26,
-   "projected_points": 77.1,
-   "playoff_pct": 0.029,
-   "division_pct": 0.0
+   "projected_points": 77.2,
+   "playoff_pct": 0.0283,
+   "division_pct": 0.0002
   },
   {
    "team": "SJS",
    "division": "Pacific",
    "conference": "Western",
-   "points_now": 28,
-   "projected_points": 76.0,
-   "playoff_pct": 0.0202,
-   "division_pct": 0.0
+   "points_now": 29,
+   "projected_points": 76.3,
+   "playoff_pct": 0.0172,
+   "division_pct": 0.0001
   },
   {
    "team": "CHI",
    "division": "Central",
    "conference": "Western",
    "points_now": 26,
-   "projected_points": 71.7,
-   "playoff_pct": 0.0004,
+   "projected_points": 70.7,
+   "playoff_pct": 0.0003,
    "division_pct": 0.0
   },
   {
