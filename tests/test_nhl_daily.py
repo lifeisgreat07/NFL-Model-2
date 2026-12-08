@@ -96,12 +96,15 @@ def test_the_committed_measurement_is_the_rule_on_the_committed_box_scores():
 
 
 def test_measuring_counts_back_to_backs_and_both_rules():
-    box = box_of(('2024-01-01', 'TBL', 'BOS', 10, 1), ('2024-01-03', 'TBL', 'BOS', 10, 1),
+    """Tampa Bay starts 11, then 10, then 11 on the second night of a back-to-back: the rule names 11 there
+    (the other goalie) and is right, the last starter (10) is wrong. Boston's one goalie is right either way."""
+    box = box_of(('2024-01-01', 'TBL', 'BOS', 11, 1), ('2024-01-03', 'TBL', 'BOS', 10, 1),
                  ('2024-01-04', 'TBL', 'BOS', 11, 1))
     box['season'] = 2024
     m = daily.measure_rule(box, [2024])['2024']
     assert (m['team_games'], m['back_to_backs']) == (4, 2)  # each club's 2nd and 3rd start; the 3rd is a back-to-back
-    assert (m['rule_right'], m['last_right'], m['b2b_rule_right'], m['b2b_last_right']) == (3, 3, 1, 1)
+    assert (m['rule_right'], m['last_right'], m['b2b_rule_right'], m['b2b_last_right']) == (3, 2, 2, 1)
+    assert (m['rule_rate'], m['last_rate']) == (0.75, 0.5)
 
 
 def test_a_gap_in_the_goalie_column_is_skipped_and_ids_are_ints():
