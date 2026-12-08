@@ -376,5 +376,11 @@
   "slot": "2026-12-07T16:00:00Z",
   "started": "2026-12-08T04:42:56Z",
   "delay_minutes": 762
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-07T21:30:00Z",
+  "started": "2026-12-08T07:14:32Z",
+  "delay_minutes": 584
  }
 ]
