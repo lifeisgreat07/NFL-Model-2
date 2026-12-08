@@ -1,0 +1,84 @@
+{
+ "target": "src/core/closing.py",
+ "tests": "tests/test_closing.py",
+ "cases": [
+  {
+   "id": "closing-reads-the-current-price",
+   "why": "the close is taken from the current price instead of the closing one, so after the game it reads whatever ESPN shows now (a live or settled line), not the close (Stage 114).",
+   "find": "        hc, ac = (_moneyline(side.get('close')) for side in (home, away))\n",
+   "replace": "        hc, ac = (_moneyline(side.get('current')) for side in (home, away))\n",
+   "expect_caught_by": "test_the_close_and_open_are_read_from_espns_objects_with_the_margin_out"
+  },
+  {
+   "id": "closing-object-read-as-a-number",
+   "why": "ESPN's moneyline object is read as if it were a number, so no close is ever found (the bug the first live probe showed on 2026-12-07).",
+   "find": "    if isinstance(value, dict):\n        value = value.get('american') or value.get('alternateDisplayValue')\n",
+   "replace": "",
+   "expect_caught_by": "test_the_close_and_open_are_read_from_espns_objects_with_the_margin_out"
+  },
+  {
+   "id": "closing-book-spelling-matters",
+   "why": "books are compared as spelled, so a pick from 'Draft Kings' never prefers ESPN's 'DraftKings' close.",
+   "find": "    return ''.join(ch for ch in name.lower() if ch.isalnum())\n",
+   "replace": "    return name\n",
+   "expect_caught_by": "test_the_picks_own_book_is_preferred_whatever_its_spelling"
+  },
+  {
+   "id": "closing-live-market-used",
+   "why": "the live market's in-game price is taken as the close.",
+   "find": "             if 'live' not in str((it.get('provider') or {}).get('name') or '').lower()\n",
+   "replace": "             if True\n",
+   "expect_caught_by": "test_live_markets_projection_sites_and_items_without_a_close_are_skipped"
+  },
+  {
+   "id": "closing-clv-sign-ignores-the-side",
+   "why": "every move toward the home side counts for the model, so an away pick the market moved toward reads as a loss.",
+   "find": "    return (close_prob - lock_prob) if pick_home else (lock_prob - close_prob)\n",
+   "replace": "    return close_prob - lock_prob\n",
+   "expect_caught_by": "test_closing_line_value_is_positive_when_the_market_moved_toward_the_pick"
+  },
+  {
+   "id": "closing-reads-unfinished-games",
+   "why": "a game not yet final is read, so its 'close' is a price taken before the market closed.",
+   "find": "    todo = sorted((p for p in picks if str(p['game_id']) in finals and p.get('market')\n",
+   "replace": "    todo = sorted((p for p in picks if p.get('market')\n",
+   "expect_caught_by": "test_collect_reads_only_final_priced_games_without_a_close_oldest_first"
+  },
+  {
+   "id": "closing-rereads-kept-closes",
+   "why": "a close already kept is read and written again every run, so the file grows duplicates and a later read can rewrite an earlier row.",
+   "find": "                   and str(p['game_id']) not in have), key=lambda p: (str(p.get('start_utc')), str(p['game_id'])))\n",
+   "replace": "                   ), key=lambda p: (str(p.get('start_utc')), str(p['game_id'])))\n",
+   "expect_caught_by": "test_collect_reads_only_final_priced_games_without_a_close_oldest_first"
+  },
+  {
+   "id": "closing-no-limit",
+   "why": "the per-run limit is ignored, so the first run reads every game of the season at once.",
+   "find": "    for p in todo[:limit]:\n",
+   "replace": "    for p in todo:\n",
+   "expect_caught_by": "test_collect_stops_at_its_limit_and_retries_a_game_it_could_not_read"
+  },
+  {
+   "id": "closing-unreadable-game-stops-the-step",
+   "why": "one game ESPN cannot be read for ends the step, so no later game gets its close that run.",
+   "find": "        except (OSError, ValueError) as exc:\n            print(f'closing price for {p[\"game_id\"]}: not read: {exc}')\n            continue\n",
+   "replace": "        except ZeroDivisionError:\n            continue\n",
+   "expect_caught_by": "test_collect_stops_at_its_limit_and_retries_a_game_it_could_not_read"
+  },
+  {
+   "id": "closing-model-scored-on-model-a",
+   "why": "the model's log loss is always Model A's, not the pick's own model (Model B where the game had a price).",
+   "find": "            prob = p.get(p.get('pick_model') or 'model_a')\n",
+   "replace": "            prob = p.get('model_a')\n",
+   "expect_caught_by": "test_the_summary_counts_moves_and_scores_three_forecasts_on_the_same_games"
+  },
+  {
+   "id": "closing-page-shows-an-empty-section",
+   "target": "src/core/accuracy.js",
+   "why": "a season with no close yet shows the section with zeros, as if the market had never moved.",
+   "find": "  if(!c || !c.picks_with_close) return '';\n",
+   "replace": "  if(!c) return '';\n",
+   "expect_caught_by": "test_the_page_says_nothing_until_a_pick_has_a_close"
+  }
+ ]
+}
