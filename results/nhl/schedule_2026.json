@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "games": [
   {
    "game_id": "2026020001",
@@ -6299,11 +6299,11 @@
    "start_utc": "2026-12-08T02:00:00Z",
    "home": "VAN",
    "away": "WSH",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 4,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
