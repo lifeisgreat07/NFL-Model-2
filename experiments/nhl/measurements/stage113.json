@@ -1,0 +1,76 @@
+{
+ "measurement": "Stage 113: the NHL fallback goalie when no projected starter can be used",
+ "approved_by": "Mark, 2026-12-07: switch the live fallback to the rule, disclosed as an amendment",
+ "method": "Every team-game of each season with an earlier start by the club, from the starts before it only (src/sports/nhl/daily.py measure_rule, which calls rule_for, the live rule). rule: on the second night of a back-to-back the club's most frequent other goalie in its last 20 starts, else its most frequent starter in its last 10 (a tie to the most recent). last: the club's last starter, the fallback before Stage 113. Box scores: data/nhl/history/boxscores_<season>.csv.",
+ "by_season": {
+  "2023": {
+   "team_games": 2800,
+   "rule_right": 1804,
+   "last_right": 1256,
+   "back_to_backs": 359,
+   "b2b_rule_right": 270,
+   "b2b_last_right": 16,
+   "rule_rate": 0.6443,
+   "last_rate": 0.4486,
+   "b2b_rule_rate": 0.7521,
+   "b2b_last_rate": 0.0446
+  },
+  "2024": {
+   "team_games": 2796,
+   "rule_right": 1852,
+   "last_right": 1263,
+   "back_to_backs": 398,
+   "b2b_rule_right": 299,
+   "b2b_last_right": 28,
+   "rule_rate": 0.6624,
+   "last_rate": 0.4517,
+   "b2b_rule_rate": 0.7513,
+   "b2b_last_rate": 0.0704
+  },
+  "2025": {
+   "team_games": 2788,
+   "rule_right": 1783,
+   "last_right": 1214,
+   "back_to_backs": 430,
+   "b2b_rule_right": 339,
+   "b2b_last_right": 35,
+   "rule_rate": 0.6395,
+   "last_rate": 0.4354,
+   "b2b_rule_rate": 0.7884,
+   "b2b_last_rate": 0.0814
+  },
+  "2026": {
+   "team_games": 962,
+   "rule_right": 599,
+   "last_right": 381,
+   "back_to_backs": 126,
+   "b2b_rule_right": 97,
+   "b2b_last_right": 1,
+   "rule_rate": 0.6227,
+   "last_rate": 0.396,
+   "b2b_rule_rate": 0.7698,
+   "b2b_last_rate": 0.0079
+  }
+ },
+ "saved_picks_2026": {
+  "note": "The goalie each saved 2026 pick used, by basis, against the box score's starter, for games final in the committed history at the time of measurement.",
+  "by_basis": {
+   "last_start": {
+    "picks": 29,
+    "right": 7
+   },
+   "projected, Confirmed": {
+    "picks": 456,
+    "right": 456
+   },
+   "projected, Likely": {
+    "picks": 155,
+    "right": 155
+   },
+   "projected, no report": {
+    "picks": 196,
+    "right": 164
+   }
+  }
+ }
+}

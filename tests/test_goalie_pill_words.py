@@ -39,6 +39,9 @@ def text(gl):
     ({'name': 'Jake Allen', 'basis': 'projected', 'status': 'Likely'}, 'NJD Jake Allen, Likely'),
     ({'name': 'Jake Allen', 'basis': 'projected', 'status': None}, 'NJD Jake Allen, No report yet'),
     ({'name': 'Jake Allen', 'basis': 'last_start'}, 'NJD Jake Allen, Last start'),
+    # Stage 113: a goalie the rule named, on the second night of a back-to-back or as the usual starter.
+    ({'name': 'Jake Allen', 'basis': 'rule', 'rule': 'back_to_back'}, 'NJD Jake Allen, Back-to-back backup'),
+    ({'name': 'Jake Allen', 'basis': 'rule', 'rule': 'usual'}, 'NJD Jake Allen, Usual starter'),
 ])
 def test_the_name_and_the_status_are_separate_words(gl, spoken):
     html, said = text(gl)

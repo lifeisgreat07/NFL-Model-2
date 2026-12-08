@@ -113,3 +113,34 @@ def test_before_a_final_this_season_the_box_score_check_reads_last_seasons_last_
     g = nba_canary._last_final(state)
     past = pd.read_csv(nba_history.HISTORY / 'games_2025.csv', dtype={'game_id': str})
     assert g['game_id'] == past.iloc[-1]['game_id'] and g['season'] == 2025
+
+
+# Stage 113: the goalie step reads past a passing block, as the daily run does (#870, #874).
+def test_the_goalie_step_reads_the_page_again_after_a_403():
+    import urllib.error
+
+    tries, waited = [], []
+    page = (b'<script id="__NEXT_DATA__" type="application/json">'
+            b'{"props": {"pageProps": {"date": "2026-10-05", "data": []}}}</script>')
+
+    def get(url):
+        tries.append(url)
+        if len(tries) < 3:
+            raise urllib.error.HTTPError(url, 403, 'Forbidden', None, None)
+        return page
+
+    state = {'now': datetime(2026, 10, 5, 6, 40, tzinfo=UTC), 'get': get, 'sleep': waited.append,
+             'schedule': pd.DataFrame({'slate': pd.Series([], dtype=str)})}
+    assert canary.step_goalies(state) == '0 games with projected goalies'
+    assert len(tries) == 3 and waited == [60, 60]
+
+
+def test_a_block_that_does_not_clear_still_fails_the_night():
+    import urllib.error
+
+    def get(url):
+        raise urllib.error.HTTPError(url, 403, 'Forbidden', None, None)
+
+    errors, _ = canary.run(datetime(2026, 10, 5, 6, 40, tzinfo=UTC), get,
+                           steps=[('goalies', canary.step_goalies)], sleep=lambda s: None)
+    assert errors and 'HTTP Error 403' in errors[0]

@@ -11,13 +11,13 @@ Each run, in order:
 3. **Inputs.** For each game to save: the projected goalies (Daily Faceoff,
    matched to the league's player ids through the clubs' rosters), and the
    market's two-way price from the league's odds feed. A goalie the page
-   does not name, or that no roster matches, falls back to the club's last
-   starter, and the pick says so. A game with no market price gets Model A
+   does not name, or that no roster matches, falls back to the goalie the
+   rule names (`rule_starters`, Stage 113), and the pick says so. A game with no market price gets Model A
    only, and says that too. Each club's injury list, as context only
    (`src/sports/nhl/injuries.py`); a failed read stores none and the pick
    is saved regardless. The same holds for every optional source: an odds
    feed that is down or slow means every game is priced as missing, and a
-   roster that cannot be read sends that club to its last starter, with the
+   roster that cannot be read sends that club to the rule's goalie, with the
    reason on the pick. Only the schedule and the box scores can stop a run.
    (2026-10-10: an odds-feed timeout ended the 21:00 UTC run before it saved
    anything, and nine games started with no pick, issue #424.)
@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -125,13 +126,85 @@ def refresh_season(season: int, sched: pd.DataFrame, folder: Path = history.HIST
     return out
 
 
-def last_starters(box: pd.DataFrame) -> dict[str, Any]:
-    """Each club's most recent starting goalie, by franchise."""
-    last: dict[str, Any] = {}
+#: Stage 113: the starts the rule reads -- the club's usual starter is its most frequent in its last
+#: RULE_RECENT starts; on a back-to-back, its most frequent OTHER goalie in its last RULE_OTHERS.
+RULE_RECENT = 10
+RULE_OTHERS = 20
+
+
+def _most_frequent(ids: Sequence[Any]) -> Any:
+    """The id seen most often; a tie goes to the one seen most recently. None for no ids."""
+    if not ids:
+        return None
+    counts = Counter(ids)
+    top = max(counts.values())
+    return next(i for i in reversed(ids) if counts[i] == top)
+
+
+def rule_starters(box: pd.DataFrame, slate_day: pd.Timestamp) -> dict[str, tuple[Any, str]]:
+    """Each club's goalie when no projected starter can be used, by franchise, from its games
+    before `slate_day`: (goalie id, 'back_to_back' or 'usual').
+
+    Stage 113 (Mark, 2026-12-07; an amendment in experiments/nhl/stage58/registry.json). The run
+    used to fall back to the club's last starter, which was right for 7 of the 29 saved picks that
+    used it. On the second night of a back-to-back the other goalie usually starts, so the rule
+    names the club's most frequent other goalie in its last RULE_OTHERS starts; on any other day,
+    its most frequent starter in its last RULE_RECENT. Measured on the 2023 to 2026 seasons
+    (experiments/nhl/measurements/stage113.json): right for 62% to 66% of team-games against 40%
+    to 45% for the last starter, and for 75% to 79% of back-to-backs against 1% to 8%."""
+    day = pd.Timestamp(slate_day).normalize().tz_localize(None)
+    starts: dict[str, list[tuple[pd.Timestamp, Any]]] = {}
     for g in box.sort_values(['game_date', 'game_id'], kind='stable').itertuples():
-        last[ratings.franchise(g.home)] = g.home_goalie_id
-        last[ratings.franchise(g.away)] = g.away_goalie_id
-    return last
+        played = pd.Timestamp(g.game_date).normalize().tz_localize(None)
+        if played >= day:
+            continue
+        for club, goalie in ((g.home, g.home_goalie_id), (g.away, g.away_goalie_id)):
+            if goalie is not None and not pd.isna(goalie):  # a league id, int (a CSV column with a gap reads as float)
+                starts.setdefault(ratings.franchise(club), []).append((played, int(goalie)))
+    return {club: rule_for(seen, day) for club, seen in starts.items()}
+
+
+def rule_for(seen: Sequence[tuple[pd.Timestamp, Any]], day: pd.Timestamp) -> tuple[Any, str]:
+    """The rule for one club: `seen` is its (day, starter) list before `day`, oldest first, not empty."""
+    last_day, last = seen[-1]
+    if (day - last_day).days == 1:
+        other = _most_frequent([x for _, x in seen[-RULE_OTHERS:] if x != last])
+        if other is not None:
+            return other, 'back_to_back'
+    return _most_frequent([x for _, x in seen[-RULE_RECENT:]]), 'usual'
+
+
+def measure_rule(box: pd.DataFrame, seasons: Iterable[int]) -> dict[str, Any]:
+    """How often the rule, and the last starter it replaced, named the actual starter, per season:
+    every team-game of `seasons` with an earlier start by the club, from the starts before it only.
+    Writes nothing: experiments/nhl/measurements/stage113.json holds the figures, and
+    tests/test_nhl_daily.py recomputes them from the committed box scores."""
+    wanted = set(seasons)
+    starts: dict[str, list[tuple[pd.Timestamp, Any]]] = {}
+    tally: dict[int, dict[str, int]] = {}
+    for g in box.sort_values(['game_date', 'game_id'], kind='stable').itertuples():
+        played = pd.Timestamp(g.game_date).normalize().tz_localize(None)
+        for club, goalie in ((g.home, g.home_goalie_id), (g.away, g.away_goalie_id)):
+            if goalie is None or pd.isna(goalie):
+                continue
+            seen = starts.setdefault(ratings.franchise(club), [])
+            if seen and int(g.season) in wanted:
+                t = tally.setdefault(int(g.season), {'team_games': 0, 'rule_right': 0, 'last_right': 0,
+                                                     'back_to_backs': 0, 'b2b_rule_right': 0, 'b2b_last_right': 0})
+                pick, why = rule_for(seen, played)
+                t['team_games'] += 1
+                t['rule_right'] += int(pick == int(goalie))
+                t['last_right'] += int(seen[-1][1] == int(goalie))
+                if (played - seen[-1][0]).days == 1:
+                    t['back_to_backs'] += 1
+                    t['b2b_rule_right'] += int(pick == int(goalie))
+                    t['b2b_last_right'] += int(seen[-1][1] == int(goalie))
+            seen.append((played, int(goalie)))
+    return {str(s): {**t, 'rule_rate': round(t['rule_right'] / t['team_games'], 4),
+                     'last_rate': round(t['last_right'] / t['team_games'], 4),
+                     'b2b_rule_rate': round(t['b2b_rule_right'] / max(t['back_to_backs'], 1), 4),
+                     'b2b_last_rate': round(t['b2b_last_right'] / max(t['back_to_backs'], 1), 4)}
+            for s, t in sorted(tally.items())}
 
 
 def fit_models(table: pd.DataFrame, k: float) -> tuple[Any, Any]:
@@ -275,7 +348,7 @@ def read_goalie_page(get: Callable[[str], bytes], day: str, sleep: Callable[[flo
     The page answers GitHub's runners with a 403 now and then (3 of 116 NHL
     daily runs from 2026-11-01 to 11-29, each an evening run; Mark's PC read
     it at once on 11-29), and a locking run that cannot read it saves its
-    picks on each club's last starter. So a fetch that fails is tried again
+    picks on each club's fallback goalie. So a fetch that fails is tried again
     after each of `waits`, and the last failure is raised as before. Only a
     fetch is retried: a page that answers in a shape `parse_faceoff` refuses
     is not a passing block."""
@@ -291,13 +364,13 @@ def read_goalie_page(get: Callable[[str], bytes], day: str, sleep: Callable[[flo
 
 def read_rosters(clubs: set[str], get: Callable[[str], bytes]) -> dict[str, list[tuple[int, str]] | None]:
     """Each club's goalies, or None for a club whose roster cannot be read:
-    that club's goalie falls back to its last starter, and the pick says why."""
+    that club's goalie falls back to the rule's goalie, and the pick says why."""
     out: dict[str, list[tuple[int, str]] | None] = {}
     for club in sorted(clubs):
         try:
             out[club] = roster.goalies_of(json.loads(get(roster.ROSTER.format(club=club))))
         except (OSError, ValueError) as exc:
-            print(f'DEGRADED: roster for {club}: not read, its last starter is used: {exc}')
+            print(f'DEGRADED: roster for {club}: not read, the rule\'s goalie is used: {exc}')
             out[club] = None
     return out
 
@@ -429,7 +502,7 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
         if unpriced and not any(m.startswith('odds feed not read') for m in missing):
             print(unpriced)
         rosters = read_rosters(set(locking['home']) | set(locking['away']), get)
-        fallback = last_starters(games)
+        fallback: dict[pd.Timestamp, dict[str, tuple[Any, str]]] = {}  # rule_starters by slate day
         injury_table = read_injuries(season, get)
         rated = ratings.day_ratings(games[games['day'] < today.tz_localize(None)], today.tz_localize(None), h)
         goalie_ids: dict[str, tuple[Any, Any]] = {}
@@ -449,8 +522,14 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
                 else:
                     pid, why = None, f'{name} is projected, but the roster was not read'
                 if pid is None:
-                    pid = fallback.get(ratings.franchise(g[side]))
-                    notes[side] = {'player_id': pid, 'basis': 'last_start', 'note': why}
+                    if day not in fallback:
+                        fallback[day] = rule_starters(games, day)
+                    pid, reason = fallback[day].get(ratings.franchise(g[side]), (None, 'usual'))
+                    notes[side] = {'player_id': pid, 'basis': 'rule', 'rule': reason, 'note': why}
+                    # His name from the club's roster, when it was read, so the card names him.
+                    named = [n for i, n in (club_goalies or []) if pid is not None and i == pid]
+                    if named:
+                        notes[side]['name'] = named[0]
                 else:
                     notes[side] = {'player_id': pid, 'name': proj.get(f'{side}_goalie'),
                                    'status': proj.get(f'{side}_status'), 'basis': 'projected',

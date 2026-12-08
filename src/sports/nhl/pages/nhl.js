@@ -138,7 +138,10 @@ function scoreLine(g){
 function goalieText(team, gl, started){
   if(!gl || !gl.name) return `${team} <b>none named</b>`;
   let pill;
-  if(gl.basis !== 'projected') pill = '<span class="tag tag-outline nhl-goalie unreported">Last start</span>';
+  /* Stage 113: a goalie the rule named, when no projected starter could be used; a pick saved before it says
+     "Last start", as it was made. */
+  if(gl.basis === 'rule') pill = `<span class="tag tag-outline nhl-goalie unreported">${gl.rule === 'back_to_back' ? 'Back-to-back backup' : 'Usual starter'}</span>`;
+  else if(gl.basis !== 'projected') pill = '<span class="tag tag-outline nhl-goalie unreported">Last start</span>';
   else if(gl.status === 'Confirmed') pill = '<span class="tag tag-fill nhl-goalie confirmed">Confirmed</span>';
   else if(gl.status === 'Likely') pill = '<span class="tag tag-outline nhl-goalie likely">Likely</span>';
   else pill = `<span class="tag tag-outline nhl-goalie unreported">${started ? 'No report at the pick' : 'No report yet'}</span>`;
@@ -695,7 +698,7 @@ function renderMethod(){
   document.getElementById('method-body').innerHTML = `
     <p class="nhl-lede"><b>Model A</b> reads three numbers about a game: the two clubs&#39; goal ratings, their shot ratings, and their starting goalies&#39; ratings, each as a difference, home minus away. Ratings come from every game since 2015-16 that ended before the game&#39;s day, recent games counting more (half as much every ${b ? b.H_days : 120} days). A logistic regression turns the three into a home-win probability, refitted before every game day.</p>
     <p class="nhl-lede"><b>Model B</b> is Model A plus the market&#39;s home-win probability: the two-way moneyline with the bookmaker&#39;s margin taken out evenly. Where a game has no price when its pick is saved, Model A makes the pick.</p>
-    <p class="nhl-lede"><b>A pick</b> is saved once, by the last run before puck drop (14:00 or 21:00 UTC), with the projected goalies Daily Faceoff lists and the market price at that moment, and is never rewritten. A goalie no roster matches falls back to his club&#39;s last starter, and the card says so. Only a game that is final is graded; a postponed or cancelled one never counts.</p>
+    <p class="nhl-lede"><b>A pick</b> is saved once, by the last run before puck drop (14:00 or 21:00 UTC), with the projected goalies Daily Faceoff lists and the market price at that moment, and is never rewritten. When no projected goalie can be used, the pick takes the club&#39;s usual starter, or its backup on the second night of a back-to-back, and the card says so. Only a game that is final is graded; a postponed or cancelled one never counts.</p>
     <p class="nhl-lede"><b>What the backtest knew that the live pick does not:</b> it used each game&#39;s actual starting goalie, from the box score. The live pick knows only the projection. The registration measures that gap once there are games to measure it on.</p>
     ${edgeNote(DATA.tuning, 'K_shots', 'shot-rating K')}
     <p class="nhl-lede"><b>Neutral sites.</b> A game at a neutral site (a Global Series game abroad, say) still gives the listed home club its home edge. The NFL has a declared rule for those games since v2.6; none has been registered for hockey.</p>`;

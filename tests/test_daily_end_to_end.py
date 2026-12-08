@@ -69,7 +69,7 @@ def run_twice(daily, now, get, capsys):
 @pytest.mark.parametrize('goalie_page', ['unreadable', 'forbidden'])
 def test_the_nhl_daily_run_end_to_end(tmp_path, monkeypatch, capsys, goalie_page):
     """`forbidden`: the goalie page answers 403, as it did at 21:00 UTC on 2026-11-21 (#796). The run still
-    saves every pick, on each club's last starter, and says DEGRADED for the day."""
+    saves every pick, on each club's fallback goalie (Stage 113's rule), and says DEGRADED for the day."""
     import urllib.error
 
     from src.sports.nhl import daily, goalies, history, injuries, market

@@ -42,10 +42,10 @@
     },
     {
       "id": "nhl-daily-fallback-by-abbr",
-      "why": "the last starter is kept under the old club name, so Utah's first games fall back to nobody.",
-      "find": "        last[ratings.franchise(g.home)] = g.home_goalie_id",
-      "replace": "        last[g.home] = g.home_goalie_id",
-      "expect_caught_by": "test_the_fallback_is_each_clubs_last_starter_by_franchise"
+      "why": "the fallback goalie is filed under the old club name, so Utah's starts as Arizona are not its own and its usual starter is misread.",
+      "find": "                starts.setdefault(ratings.franchise(club), []).append((played, int(goalie)))",
+      "replace": "                starts.setdefault(club, []).append((played, int(goalie)))",
+      "expect_caught_by": "test_the_fallback_is_each_clubs_usual_starter_by_franchise"
     },
     {
       "id": "nhl-daily-drift-unfinished",
@@ -74,6 +74,57 @@
       "find": "    ot = standings.overtime_share(games[games['season'] >= season - 1])",
       "replace": "    ot = standings.overtime_share(games[games['season'] >= season])",
       "expect_caught_by": "test_the_standings_file_is_written_from_model_a_with_no_goalies"
+    },
+    {
+      "id": "nhl-rule-is-the-last-starter-again",
+      "why": "the usual starter becomes the last one again, the fallback that named the actual starter for 7 of 29 saved picks (Stage 113).",
+      "find": "    return _most_frequent([x for _, x in seen[-RULE_RECENT:]]), 'usual'\n",
+      "replace": "    return seen[-1][1], 'usual'\n",
+      "expect_caught_by": "test_the_fallback_is_each_clubs_usual_starter_by_franchise"
+    },
+    {
+      "id": "nhl-rule-ignores-back-to-backs",
+      "why": "the second night of a back-to-back names the usual starter, who starts it about one time in four.",
+      "find": "    if (day - last_day).days == 1:\n",
+      "replace": "    if False:\n",
+      "expect_caught_by": "test_the_second_night_of_a_back_to_back_names_the_other_goalie"
+    },
+    {
+      "id": "nhl-rule-tie-to-the-oldest",
+      "why": "a tie goes to the goalie seen longest ago, not the one who started most recently.",
+      "find": "    return next(i for i in reversed(ids) if counts[i] == top)\n",
+      "replace": "    return next(i for i in ids if counts[i] == top)\n",
+      "expect_caught_by": "test_a_tie_goes_to_the_goalie_who_started_most_recently"
+    },
+    {
+      "id": "nhl-rule-reads-the-slate-day",
+      "why": "a game on the slate day itself counts as an earlier start, so the rule reads a result it cannot have.",
+      "find": "        if played >= day:\n",
+      "replace": "        if played > day:\n",
+      "expect_caught_by": "test_the_rule_reads_only_games_before_the_slate_day"
+    },
+    {
+      "id": "nhl-rule-backup-window-too-short",
+      "why": "the backup is looked for in the last ten starts only, so a backup who last started eleven or more starts ago is missed.",
+      "find": "RULE_OTHERS = 20\n",
+      "replace": "RULE_OTHERS = 10\n",
+      "expect_caught_by": "test_the_rule_looks_back_ten_starts_and_twenty_for_the_backup"
+    },
+    {
+      "id": "nhl-rule-pick-records-last-start",
+      "target": "src/sports/nhl/daily.py",
+      "tests": "tests/test_nhl_sources_down.py",
+      "why": "a pick on the rule's goalie still says 'last_start', so the card calls him the last starter.",
+      "find": "                    notes[side] = {'player_id': pid, 'basis': 'rule', 'rule': reason, 'note': why}\n",
+      "replace": "                    notes[side] = {'player_id': pid, 'basis': 'last_start', 'rule': reason, 'note': why}\n",
+      "expect_caught_by": "test_a_roster_that_cannot_be_read_still_saves_every_pick"
+    },
+    {
+      "id": "nhl-rule-measure-scores-the-last-starter",
+      "why": "the measurement scores the last starter as the rule, so the committed figures would claim nothing changed.",
+      "find": "                t['rule_right'] += int(pick == int(goalie))\n",
+      "replace": "                t['rule_right'] += int(seen[-1][1] == int(goalie))\n",
+      "expect_caught_by": "test_measuring_counts_back_to_backs_and_both_rules"
     }
   ]
 }

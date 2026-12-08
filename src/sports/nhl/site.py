@@ -77,14 +77,22 @@ def slim_game(g: Json) -> dict[str, Any]:
             'lp': g.get('last_period')}
 
 
+def slim_goalie(note: Json) -> dict[str, Any]:
+    """A pick's goalie for the page: name, status and basis, and the rule's reason when the rule named
+    him (Stage 113), so a pick saved before the rule is shown exactly as before."""
+    out = {k: note.get(k) for k in ('name', 'status', 'basis')}
+    if note.get('rule'):
+        out['rule'] = note['rule']
+    return out
+
+
 def slim_pick(p: Json, graded: dict[str, str]) -> dict[str, Any]:
     market = p.get('market')
     out: dict[str, Any] = {
         'a': p.get('model_a'), 'b': p.get('model_b'), 'pick': p.get('pick'), 'by': p.get('pick_model'),
         'saved': p.get('saved_utc'), 'result': graded.get(p['game_id'], 'pending'),
         'colours': bar_colours(p['away'], p['home']),
-        'goalies': {side: {k: (p.get('goalies') or {}).get(side, {}).get(k) for k in ('name', 'status', 'basis')}
-                    for side in ('home', 'away')},
+        'goalies': {side: slim_goalie((p.get('goalies') or {}).get(side, {})) for side in ('home', 'away')},
     }
     if market:
         out['market'] = {'book': market.get('book'), 'hp': market.get('home_price'), 'ap': market.get('away_price'),

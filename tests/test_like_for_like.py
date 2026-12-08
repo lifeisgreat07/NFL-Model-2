@@ -4,7 +4,7 @@ Stage 85 item 2 (the 2026-11-02 review): like-for-like baselines.
 An NBA pick made without the injury report ran Model A without the
 availability term, so the drift check holds it to that model's backtest
 (`drift.amended_2026_11_05` in experiments/nba/stage65/registry.json). Every
-NHL pick carries both goalies (a projected starter, or the last starter when
+NHL pick carries both goalies (a projected starter, or the fallback goalie when
 none is projected), so the NHL's one baseline is already like for like. The
 NFL's live log loss is printed by model version beside the backtest each
 version is like, for information; Stage 33 R4's flag is unchanged.
@@ -167,7 +167,7 @@ def test_every_saved_nhl_pick_carries_both_goalies():
     for path in paths:
         goalies = json.loads(path.read_text(encoding='utf-8'))['goalies']
         assert set(goalies) == {'home', 'away'}, path.name
-        assert all(goalies[side]['basis'] in ('projected', 'last_start') for side in goalies), path.name
+        assert all(goalies[side]['basis'] in ('projected', 'last_start', 'rule') for side in goalies), path.name
 
 
 # --- the NFL, by model version ----------------------------------------------------
