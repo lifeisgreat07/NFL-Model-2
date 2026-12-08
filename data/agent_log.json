@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-07T23:43:56Z",
+  "generated_utc": "2026-12-08T00:45:59Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 879,
+    "audits_total": 880,
     "audits_superseded": 156,
-    "pull_requests_audited": 723,
+    "pull_requests_audited": 724,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5251,
+    "claims_checked": 5257,
     "discrepancies_found": 41,
-    "unverifiable": 603,
+    "unverifiable": 604,
     "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 47
   },
@@ -15514,9 +15514,40 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 878,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/878#issuecomment-7500320227",
+      "posted_utc": "2026-12-08T00:09:13Z",
+      "head": "c6cdf53",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 6,
+      "confirmed": 5,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 878,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/878#issuecomment-7500320227",
+      "when": "2026-12-08T00:09:13Z",
+      "says": "SAFE TO MERGE: 5 of 6 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/47950803954",
+      "when": "2026-12-08T00:07:16Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 877,
@@ -15614,20 +15645,6 @@
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/863#issuecomment-7270621466",
       "when": "2026-11-30T06:24:44Z",
       "says": "SAFE TO MERGE: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/46365884147",
-      "when": "2026-11-30T06:22:41Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 862,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/862#issuecomment-7268575049",
-      "when": "2026-11-30T04:13:11Z",
-      "says": "SAFE TO MERGE: 5 of 7 claims confirmed, 0 wrong, 2 unverifiable"
     }
   ]
 }
