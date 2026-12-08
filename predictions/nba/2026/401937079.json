@@ -1,0 +1,78 @@
+{
+ "game_id": "401937079",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T00:00:00Z",
+ "home": "ATL",
+ "away": "BOS",
+ "model_a": 0.3675,
+ "model_b": 0.3663,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8387,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -4.216333,
+  "efficiency_matchup": -4.295933,
+  "availability_matchup": -0.161318
+ },
+ "market": {
+  "game_id": "401937079",
+  "home": "ATL",
+  "away": "BOS",
+  "start_utc": "2026-12-09T00:00:00Z",
+  "read_utc": "2026-12-08T21:31:31Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 165.0,
+  "away_price": -198.0,
+  "home_prob": 0.3622
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-08T21:31:31Z",
+  "home": [
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4397020",
+    "name": "Luguentz Dort",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-08T21:31:31Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14398,
+  "training_games_priced": 14357,
+  "training_ids_sha256": "db017cb0f9b888d2cc5eda99be2b03d8d8accfac2ab58ea121c5c12e167ab229"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "94c23b27ab795b4d6ffd820da4bdfa2d8df620e8"
+}
