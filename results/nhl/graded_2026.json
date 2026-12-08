@@ -2530,5 +2530,65 @@
   "pick": "WSH",
   "result": "correct",
   "saved_utc": "2026-12-07T21:01:48Z"
+ },
+ {
+  "game_id": "2026020486",
+  "pick": "VGK",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020487",
+  "pick": "OTT",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020488",
+  "pick": "FLA",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020489",
+  "pick": "PIT",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020490",
+  "pick": "CAR",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020491",
+  "pick": "STL",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020492",
+  "pick": "WPG",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020493",
+  "pick": "NSH",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020494",
+  "pick": "MIN",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
+ },
+ {
+  "game_id": "2026020495",
+  "pick": "SJS",
+  "result": "pending",
+  "saved_utc": "2026-12-08T21:01:43Z"
  }
 ]

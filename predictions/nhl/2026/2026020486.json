@@ -1,0 +1,95 @@
+{
+ "game_id": "2026020486",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T00:00:00Z",
+ "home": "MTL",
+ "away": "VGK",
+ "model_a": 0.4854,
+ "model_b": 0.4981,
+ "pick": "VGK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.40489,
+  "shot_matchup": -2.972404,
+  "goalie_matchup_2000": 0.003444
+ },
+ "market": {
+  "game_id": "2026020486",
+  "start_utc": "2026-12-09T00:00:00Z",
+  "home": "MTL",
+  "away": "VGK",
+  "book": "DraftKings",
+  "home_price": -108.0,
+  "away_price": -112.0,
+  "home_prob": 0.4957,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8484170,
+   "name": "Jacob Fowler",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/renlavoietva/status/2130330835450507502"
+  },
+  "away": {
+   "player_id": 8478499,
+   "name": "Adin Hill",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JesseGranger_/status/2130360015500554425"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Mike Matheson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zack Bolduc",
+    "position": "RW",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Mark Stone",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Nic Dowd",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}

@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020490",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T00:00:00Z",
+ "home": "CAR",
+ "away": "NYR",
+ "model_a": 0.7677,
+ "model_b": 0.8208,
+ "pick": "CAR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.475843,
+  "shot_matchup": 11.212997,
+  "goalie_matchup_2000": -0.000182
+ },
+ "market": {
+  "game_id": "2026020490",
+  "start_utc": "2026-12-09T00:00:00Z",
+  "home": "CAR",
+  "away": "NYR",
+  "book": "DraftKings",
+  "home_price": -440.0,
+  "away_price": 340.0,
+  "home_prob": 0.7819,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481611,
+   "name": "Pyotr Kochetkov",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://www.nhl.com/hurricanes/news/preview-december-8-vs-ny-rangers"
+  },
+  "away": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Peter_Baugh/status/2130139732185399668"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [
+   {
+    "name": "Andrei Svechnikov",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Nikolaj Ehlers",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Eeli Tolvanen",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Dorofeyev",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}

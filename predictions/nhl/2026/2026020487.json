@@ -1,0 +1,80 @@
+{
+ "game_id": "2026020487",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T00:00:00Z",
+ "home": "OTT",
+ "away": "ANA",
+ "model_a": 0.6462,
+ "model_b": 0.6469,
+ "pick": "OTT",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.611277,
+  "shot_matchup": 0.253929,
+  "goalie_matchup_2000": 0.012634
+ },
+ "market": {
+  "game_id": "2026020487",
+  "start_utc": "2026-12-09T00:00:00Z",
+  "home": "OTT",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -192.0,
+  "away_price": 160.0,
+  "home_prob": 0.6309,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476999,
+   "name": "Linus Ullmark",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/TSN1200/status/2130338059585487062?a=IIsmyzMv90q7r3ra9Qo&s=20"
+  },
+  "away": {
+   "player_id": 8480843,
+   "name": "Lukas Dostal",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [
+   {
+    "name": "Warren Foegele",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Eklund",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}

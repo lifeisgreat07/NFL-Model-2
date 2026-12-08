@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020495",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T03:00:00Z",
+ "home": "SJS",
+ "away": "SEA",
+ "model_a": 0.506,
+ "model_b": 0.5926,
+ "pick": "SJS",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.582585,
+  "shot_matchup": 1.28871,
+  "goalie_matchup_2000": -0.00078
+ },
+ "market": {
+  "game_id": "2026020495",
+  "start_utc": "2026-12-09T03:00:00Z",
+  "home": "SJS",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -135.0,
+  "away_price": 114.0,
+  "home_prob": 0.5514,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482137,
+   "name": "Yaroslav Askarov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://bsky.app/profile/did:plc:7d4nkrhjd3y52qfuv3posila/post/3n46jz434nz2y"
+  },
+  "away": {
+   "player_id": 8483668,
+   "name": "Nikke Kokko",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/Benton_Mike/status/2130376477615235092?a=M2tMlW_oWxPBKCvmg0I&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Keyser",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mason Marchment",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Berkly Catton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Bobby McMann",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Philipp Grubauer",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}

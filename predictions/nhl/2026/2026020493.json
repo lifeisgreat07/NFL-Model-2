@@ -1,0 +1,85 @@
+{
+ "game_id": "2026020493",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T01:00:00Z",
+ "home": "CGY",
+ "away": "NSH",
+ "model_a": 0.4426,
+ "model_b": 0.4459,
+ "pick": "NSH",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.07983,
+  "shot_matchup": -0.212208,
+  "goalie_matchup_2000": -0.001862
+ },
+ "market": {
+  "game_id": "2026020493",
+  "start_utc": "2026-12-09T01:00:00Z",
+  "home": "CGY",
+  "away": "NSH",
+  "book": "DraftKings",
+  "home_price": 124.0,
+  "away_price": -148.0,
+  "home_prob": 0.4279,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482445,
+   "name": "Devin Cooley",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/steinbergyyc/status/2130349296986042745"
+  },
+  "away": {
+   "player_id": 8477424,
+   "name": "Juuse Saros",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/MaxHerzTalks/status/2130356018769203242"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Nino Niederreiter",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}
