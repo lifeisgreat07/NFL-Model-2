@@ -48,7 +48,10 @@ WARN_HOURS_FOR = {'nhl-daily.yml': 1, 'nba-daily.yml': 1}
 #: keep a record of every copy GitHub's cron started, committed with the
 #: run's data, so the weekly digest can say how close the fallback came to
 #: the slack. The workflow files; each one's record is `record_path`.
-RECORD_FOR = ('nhl-daily.yml', 'nba-daily.yml', 'nfl-weekly-update.yml')
+#: Not the NFL Weekly update since Stage 110: it takes its delay in its
+#: slot-guard job, which commits nothing, so the record never reached main;
+#: the digest reads its copies from the Actions API instead.
+RECORD_FOR = ('nhl-daily.yml', 'nba-daily.yml')
 #: How long a record keeps an entry.
 RECORD_DAYS = 60
 #: A dispatched run this long after the last slot is not serving it.
