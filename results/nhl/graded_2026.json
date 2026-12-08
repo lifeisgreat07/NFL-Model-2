@@ -2516,13 +2516,13 @@
  {
   "game_id": "2026020483",
   "pick": "TBL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-07T21:01:48Z"
  },
  {
   "game_id": "2026020484",
   "pick": "NJD",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-07T21:01:48Z"
  },
  {
