@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-09",
  "games": [
   {
    "game_id": "401909088",
@@ -4427,10 +4427,10 @@
    "start_utc": "2026-12-09T00:00:00Z",
    "home": "ATL",
    "away": "BOS",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 97,
+   "away_score": 111,
    "neutral_site": false,
    "time_valid": true
   },
@@ -4440,10 +4440,10 @@
    "start_utc": "2026-12-09T02:30:00Z",
    "home": "MEM",
    "away": "SA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 91,
+   "away_score": 109,
    "neutral_site": false,
    "time_valid": true
   },
@@ -4614,6 +4614,19 @@
    "home_score": null,
    "away_score": null,
    "neutral_site": false,
+   "time_valid": true
+  },
+  {
+   "game_id": "401909456",
+   "slate": "2026-12-11",
+   "start_utc": "2026-12-12T01:00:00Z",
+   "home": "BOS",
+   "away": "SA",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": true,
    "time_valid": true
   },
   {
