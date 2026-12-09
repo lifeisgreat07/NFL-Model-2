@@ -6429,11 +6429,11 @@
    "start_utc": "2026-12-09T03:00:00Z",
    "home": "SJS",
    "away": "SEA",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 5,
+   "away_score": 4,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
