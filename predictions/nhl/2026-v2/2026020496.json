@@ -1,0 +1,41 @@
+{
+ "game_id": "2026020496",
+ "season": 2026,
+ "slate": "2026-12-09",
+ "start_utc": "2026-12-10T00:00:00Z",
+ "home": "NJD",
+ "away": "DET",
+ "model_a": 0.6726,
+ "model_b": 0.6299,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": 1.109127,
+  "shot_matchup": 3.2357
+ },
+ "goalies": {
+  "home": 8476945,
+  "away": 8476434,
+  "used": false
+ },
+ "market": {
+  "home_price": -198.0,
+  "away_price": 164.0,
+  "home_prob": 0.6369,
+  "read_utc": "2026-12-09T21:01:39Z"
+ },
+ "saved_utc": "2026-12-09T21:01:39Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14898,
+  "training_games_priced": 7833,
+  "training_ids_sha256": "5e914e73fcc8659b5adbbc8727965693ab53927d0d6cebb1ebb93034ea81b125"
+ }
+}
