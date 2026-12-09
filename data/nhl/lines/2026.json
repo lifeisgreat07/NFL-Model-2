@@ -5614,5 +5614,29 @@
   "home_prob": 0.5514,
   "read_utc": "2026-12-08T21:01:43Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020489",
+  "start_utc": "2026-12-09T00:30:00Z",
+  "home": "PIT",
+  "away": "CHI",
+  "book": "DraftKings",
+  "home_price": -238.0,
+  "away_price": 195.0,
+  "home_prob": 0.675,
+  "read_utc": "2026-12-09T00:29:34Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020495",
+  "start_utc": "2026-12-09T03:00:00Z",
+  "home": "SJS",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -142.0,
+  "away_price": 120.0,
+  "home_prob": 0.5635,
+  "read_utc": "2026-12-09T00:29:34Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
