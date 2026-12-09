@@ -5338,5 +5338,17 @@
   "home_price": 312.0,
   "away_price": -395.0,
   "home_prob": 0.2332
+ },
+ {
+  "game_id": "401937080",
+  "home": "MEM",
+  "away": "SA",
+  "start_utc": "2026-12-09T02:30:00Z",
+  "read_utc": "2026-12-09T01:30:24Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 322.0,
+  "away_price": -410.0,
+  "home_prob": 0.2277
  }
 ]
