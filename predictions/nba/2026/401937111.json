@@ -1,0 +1,84 @@
+{
+ "game_id": "401937111",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:30:00Z",
+ "home": "MIA",
+ "away": "CLE",
+ "model_a": 0.6226,
+ "model_b": 0.5131,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.8506
+ },
+ "features": {
+  "point_matchup": -0.112845,
+  "efficiency_matchup": -0.027586,
+  "availability_matchup": 0.14942
+ },
+ "market": {
+  "game_id": "401937111",
+  "home": "MIA",
+  "away": "CLE",
+  "start_utc": "2026-12-11T00:30:00Z",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -120.0,
+  "away_price": 101.0,
+  "home_prob": 0.523
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "3032977",
+    "name": "Giannis Antetokounmpo",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4701233",
+    "name": "Craig Porter Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432158",
+    "name": "Evan Mobley",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5041951",
+    "name": "Meleek Thomas",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4702134",
+    "name": "Norchad Omier",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14400,
+  "training_games_priced": 14359,
+  "training_ids_sha256": "2657912d78f2a34adc3136c496aa58cd45aaf032e24cdadd9a3959a1207da758"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "e0cd657837525b6eaf981942d44162f476f11eeb"
+}
