@@ -1,0 +1,115 @@
+{
+ "game_id": "2026020499",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "BUF",
+ "away": "EDM",
+ "model_a": 0.5007,
+ "model_b": 0.4488,
+ "pick": "EDM",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.370195,
+  "shot_matchup": -0.402056,
+  "goalie_matchup_2000": -0.000917
+ },
+ "market": {
+  "game_id": "2026020499",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "home": "BUF",
+  "away": "EDM",
+  "book": "DraftKings",
+  "home_price": 110.0,
+  "away_price": -130.0,
+  "home_prob": 0.4573,
+  "read_utc": "2026-12-10T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481551,
+   "name": "Colten Ellis",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MatthewFairburn/status/2131066571145478421?a=pGkkG-YF99Dm9lhF4Ow&s=20"
+  },
+  "away": {
+   "player_id": 8477465,
+   "name": "Tristan Jarry",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/GenePrincipe/status/2131068046110240909"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-10",
+  "read_utc": "2026-12-10T21:01:42Z",
+  "home": [
+   {
+    "name": "Josh Norris",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Matt Grzelcyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyson Kozak",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Alec Regula",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Janmark",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-09",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14901,
+  "training_games_priced": 7845,
+  "training_ids_sha256": "633ef5cc967f8a3638dbe2e24b9075954beab1ed10606a213d140be8fda8764f"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "478edbd792bf48b2287b5d03633e117233d9c7d5"
+}

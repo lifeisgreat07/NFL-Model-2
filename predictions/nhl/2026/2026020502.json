@@ -1,0 +1,110 @@
+{
+ "game_id": "2026020502",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "TBL",
+ "away": "BOS",
+ "model_a": 0.6197,
+ "model_b": 0.6303,
+ "pick": "TBL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.199394,
+  "shot_matchup": 4.621151,
+  "goalie_matchup_2000": 0.001565
+ },
+ "market": {
+  "game_id": "2026020502",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "home": "TBL",
+  "away": "BOS",
+  "book": "DraftKings",
+  "home_price": -166.0,
+  "away_price": 140.0,
+  "home_prob": 0.5996,
+  "read_utc": "2026-12-10T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476883,
+   "name": "Andrei Vasilevskiy",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8480022,
+   "name": "Michael DiPietro",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/globejimmcbride/status/2131072707475259581?a=NaKT6mCrSLR25tZKb6Q&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-10",
+  "read_utc": "2026-12-10T21:01:42Z",
+  "home": [
+   {
+    "name": "Anthony Cirelli",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Brandon Hagel",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Conor Geekie",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Emil Lilleberg",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Kucherov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Pontus Holmberg",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Sam O'Reilly",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "David Pastrnak",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-09",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14901,
+  "training_games_priced": 7845,
+  "training_ids_sha256": "633ef5cc967f8a3638dbe2e24b9075954beab1ed10606a213d140be8fda8764f"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "478edbd792bf48b2287b5d03633e117233d9c7d5"
+}

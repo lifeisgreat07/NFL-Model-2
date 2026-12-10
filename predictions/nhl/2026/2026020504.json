@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020504",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "NYI",
+ "away": "CGY",
+ "model_a": 0.6317,
+ "model_b": 0.6125,
+ "pick": "NYI",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.797282,
+  "shot_matchup": 0.370757,
+  "goalie_matchup_2000": 0.005808
+ },
+ "market": {
+  "game_id": "2026020504",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "home": "NYI",
+  "away": "CGY",
+  "book": "DraftKings",
+  "home_price": -180.0,
+  "away_price": 150.0,
+  "home_prob": 0.6164,
+  "read_utc": "2026-12-10T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8478009,
+   "name": "Ilya Sorokin",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/stefen_rosner/status/2131050886507958542"
+  },
+  "away": {
+   "player_id": 8481692,
+   "name": "Dustin Wolf",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/dwillsnhl/status/2131065513422024886"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-10",
+  "read_utc": "2026-12-10T21:01:42Z",
+  "home": [
+   {
+    "name": "Adam Pelech",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Alexander Romanov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Anthony Duclair",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Palmieri",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Pulock",
+    "position": "D",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-09",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14901,
+  "training_games_priced": 7845,
+  "training_ids_sha256": "633ef5cc967f8a3638dbe2e24b9075954beab1ed10606a213d140be8fda8764f"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "478edbd792bf48b2287b5d03633e117233d9c7d5"
+}
