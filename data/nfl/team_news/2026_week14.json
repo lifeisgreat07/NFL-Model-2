@@ -1,0 +1,348 @@
+{
+  "season": 2026,
+  "week": 14,
+  "read_at": "2026-12-10T11:03:31Z",
+  "sources": {
+    "injuries": "nflverse injury report, via nflreadpy.load_injuries",
+    "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
+    "depth_chart_snapshot": "2026-12-10T07:01:10Z"
+  },
+  "teams": {
+    "NE": {
+      "qb": {
+        "name": "Tommy DeVito",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "MIN": {
+      "qb": {
+        "name": "Kirk Cousins",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [
+        {
+          "name": "Isaiah Rodgers",
+          "position": "CB",
+          "injury": "Thigh"
+        }
+      ],
+      "doubtful": [],
+      "questionable_starters": 1
+    },
+    "BAL": {
+      "qb": {
+        "name": "Jacoby Brissett",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "TB": {
+      "qb": {
+        "name": "Baker Mayfield",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "CAR": {
+      "qb": {
+        "name": "Bryce Young",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "NO": {
+      "qb": {
+        "name": "Spencer Rattler",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "CLE": {
+      "qb": {
+        "name": "Shedeur Sanders",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "ATL": {
+      "qb": {
+        "name": "Andy Dalton",
+        "basis": "override",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "DET": {
+      "qb": {
+        "name": "Jared Goff",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "TEN": {
+      "qb": {
+        "name": "Cam Ward",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "MIA": {
+      "qb": {
+        "name": "Kyle McCord",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "CHI": {
+      "qb": {
+        "name": "Caleb Williams",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "NYJ": {
+      "qb": {
+        "name": "Geno Smith",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "DEN": {
+      "qb": {
+        "name": "Bo Nix",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "PHI": {
+      "qb": {
+        "name": "Joe Milton III",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "IND": {
+      "qb": {
+        "name": "Anthony Richardson",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "WAS": {
+      "qb": {
+        "name": "Jayden Daniels",
+        "basis": "announced",
+        "changed_from": "M.Mariota"
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "HOU": {
+      "qb": {
+        "name": "C.J. Stroud",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "LV": {
+      "qb": {
+        "name": "Fernando Mendoza",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "LAC": {
+      "qb": {
+        "name": "Justin Herbert",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "CIN": {
+      "qb": {
+        "name": "Joe Burrow",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "KC": {
+      "qb": {
+        "name": "Patrick Mahomes",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "SEA": {
+      "qb": {
+        "name": "Sam Darnold",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "NYG": {
+      "qb": {
+        "name": "J.J. McCarthy",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "SF": {
+      "qb": {
+        "name": "Brock Purdy",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "LA": {
+      "qb": {
+        "name": "Matthew Stafford",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "GB": {
+      "qb": {
+        "name": "Jordan Love",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "BUF": {
+      "qb": {
+        "name": "Josh Allen",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "JAX": {
+      "qb": {
+        "name": "Trevor Lawrence",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    },
+    "PIT": {
+      "qb": {
+        "name": "Mason Rudolph",
+        "basis": "announced",
+        "changed_from": null
+      },
+      "injury_report": "published",
+      "out": [],
+      "doubtful": [],
+      "questionable_starters": 0
+    }
+  }
+}

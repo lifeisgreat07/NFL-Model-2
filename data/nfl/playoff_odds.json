@@ -167,18 +167,6 @@
       "division_win_pct": 0.3
     },
     {
-      "team": "ARI",
-      "division": "NFC West",
-      "playoff_pct": 0.0,
-      "division_win_pct": 0.0
-    },
-    {
-      "team": "IND",
-      "division": "AFC South",
-      "playoff_pct": 0.0,
-      "division_win_pct": 0.0
-    },
-    {
       "team": "MIA",
       "division": "AFC East",
       "playoff_pct": 0.0,
@@ -191,8 +179,20 @@
       "division_win_pct": 0.0
     },
     {
+      "team": "IND",
+      "division": "AFC South",
+      "playoff_pct": 0.0,
+      "division_win_pct": 0.0
+    },
+    {
       "team": "TEN",
       "division": "AFC South",
+      "playoff_pct": 0.0,
+      "division_win_pct": 0.0
+    },
+    {
+      "team": "ARI",
+      "division": "NFC West",
       "playoff_pct": 0.0,
       "division_win_pct": 0.0
     }

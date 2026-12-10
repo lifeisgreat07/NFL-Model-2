@@ -1,0 +1,248 @@
+{
+  "reads": [
+    "2026-12-10T11:03:29Z"
+  ],
+  "changes": [],
+  "games": [
+    {
+      "elias": "2026121000",
+      "networks": [
+        "Prime Video"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "MIN",
+      "home": "NE",
+      "territory": "NATIONAL",
+      "listed": [
+        "Prime Video"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121300",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "TB",
+      "home": "BAL",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121301",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "NO",
+      "home": "CAR",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121302",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "ATL",
+      "home": "CLE",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121303",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "TEN",
+      "home": "DET",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121304",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "CHI",
+      "home": "MIA",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121305",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "DEN",
+      "home": "NYJ",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121306",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "IND",
+      "home": "PHI",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121307",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "HOU",
+      "home": "WAS",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121309",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "KC",
+      "home": "CIN",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121308",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "LAC",
+      "home": "LV",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121310",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "NYG",
+      "home": "SEA",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121311",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "LA",
+      "home": "SF",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121312",
+      "networks": [
+        "NBC"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "BUF",
+      "home": "GB",
+      "territory": "NATIONAL",
+      "listed": [
+        "NBC"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    },
+    {
+      "elias": "2026121400",
+      "networks": [
+        "ESPN"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "PIT",
+      "home": "JAX",
+      "territory": "NATIONAL",
+      "listed": [
+        "ESPN"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-14",
+      "read_at": "2026-12-10T11:03:29Z"
+    }
+  ]
+}
