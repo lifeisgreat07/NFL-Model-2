@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "games": [
   {
    "game_id": "2026020001",
@@ -6481,11 +6481,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "BUF",
    "away": "EDM",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6494,11 +6494,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "MTL",
    "away": "ANA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 4,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
@@ -6507,11 +6507,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "OTT",
    "away": "VGK",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 5,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6520,11 +6520,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "TBL",
    "away": "BOS",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6533,11 +6533,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "FLA",
    "away": "PIT",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 0,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6546,11 +6546,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "NYI",
    "away": "CGY",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6559,11 +6559,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "CBJ",
    "away": "MIN",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 7,
+   "away_score": 4,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6572,11 +6572,11 @@
    "start_utc": "2026-12-11T00:00:00Z",
    "home": "WPG",
    "away": "CHI",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 5,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6585,11 +6585,11 @@
    "start_utc": "2026-12-11T02:00:00Z",
    "home": "UTA",
    "away": "STL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6598,11 +6598,11 @@
    "start_utc": "2026-12-11T02:00:00Z",
    "home": "VAN",
    "away": "NSH",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6611,11 +6611,11 @@
    "start_utc": "2026-12-11T02:30:00Z",
    "home": "SEA",
    "away": "WSH",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 6,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
