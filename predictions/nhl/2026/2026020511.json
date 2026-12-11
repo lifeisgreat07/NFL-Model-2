@@ -1,0 +1,90 @@
+{
+ "game_id": "2026020511",
+ "season": 2026,
+ "slate": "2026-12-11",
+ "start_utc": "2026-12-12T00:00:00Z",
+ "home": "PHI",
+ "away": "CGY",
+ "model_a": 0.5863,
+ "model_b": 0.6637,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.470295,
+  "shot_matchup": 1.835733,
+  "goalie_matchup_2000": -0.002751
+ },
+ "market": {
+  "game_id": "2026020511",
+  "start_utc": "2026-12-12T00:00:00Z",
+  "home": "PHI",
+  "away": "CGY",
+  "book": "DraftKings",
+  "home_price": -205.0,
+  "away_price": 170.0,
+  "home_prob": 0.6447,
+  "read_utc": "2026-12-11T21:01:45Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JHallNBCS/status/2131412818712739885"
+  },
+  "away": {
+   "player_id": 8482445,
+   "name": "Devin Cooley",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/NHLAdamK/status/2131438175658655968?a=5tQIuXUJCEyjfHKTo90&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-11",
+  "read_utc": "2026-12-11T21:01:45Z",
+  "home": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Porter Martone",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-11T21:01:45Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-10",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14912,
+  "training_games_priced": 7856,
+  "training_ids_sha256": "983f8a56d580304ff044d219ba0e5a0110cb2f98aeb1a7a3cdbeae3c7ba402b0"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "daf946b42dc7c1c527766296c9f17838f76440a0"
+}
