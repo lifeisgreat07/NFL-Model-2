@@ -166,5 +166,26 @@
     "home": "SF",
     "away": "LA",
     "spread_line": 5.5
+  },
+  {
+    "captured_date": "2026-12-11",
+    "captured_utc": "2026-12-11T05:17:46Z",
+    "home": "PHI",
+    "away": "IND",
+    "spread_line": 3.0
+  },
+  {
+    "captured_date": "2026-12-11",
+    "captured_utc": "2026-12-11T05:17:46Z",
+    "home": "LV",
+    "away": "LAC",
+    "spread_line": 3.0
+  },
+  {
+    "captured_date": "2026-12-11",
+    "captured_utc": "2026-12-11T05:17:46Z",
+    "home": "SEA",
+    "away": "NYG",
+    "spread_line": 8.5
   }
 ]

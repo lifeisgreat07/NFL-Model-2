@@ -2,14 +2,14 @@
   "season": 2026,
   "week": 14,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-10T11:03:15Z",
+  "read_at": "2026-12-11T05:17:45Z",
   "games": [
     {
       "away": "MIN",
       "home": "NE",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 10,
+      "home_score": 9,
       "spread_line": -4.5,
       "neutral_site": false,
       "venue": "Gillette Stadium"
@@ -80,7 +80,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 2.5,
+      "spread_line": 3.0,
       "neutral_site": false,
       "venue": "Lincoln Financial Field"
     },
@@ -100,7 +100,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 2.5,
+      "spread_line": 3.0,
       "neutral_site": false,
       "venue": "Allegiant Stadium"
     },
@@ -120,7 +120,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 7.5,
+      "spread_line": 8.5,
       "neutral_site": false,
       "venue": "Lumen Field"
     },
