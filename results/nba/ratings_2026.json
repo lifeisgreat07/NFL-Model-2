@@ -1,155 +1,155 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "teams": [
   {
    "team": "SA",
-   "point": 7.4491,
-   "efficiency": 7.314
+   "point": 7.4579,
+   "efficiency": 7.3249
   },
   {
    "team": "BOS",
-   "point": 6.17,
-   "efficiency": 6.2394
+   "point": 6.2076,
+   "efficiency": 6.2729
   },
   {
    "team": "HOU",
-   "point": 5.3891,
-   "efficiency": 5.4296
+   "point": 5.5596,
+   "efficiency": 5.5824
   },
   {
    "team": "OKC",
-   "point": 4.6839,
-   "efficiency": 4.5172
-  },
-  {
-   "team": "MIN",
-   "point": 4.4696,
-   "efficiency": 4.3324
-  },
-  {
-   "team": "NY",
-   "point": 4.3874,
-   "efficiency": 4.4761
+   "point": 4.9151,
+   "efficiency": 4.7725
   },
   {
    "team": "DET",
-   "point": 4.2704,
-   "efficiency": 4.2496
+   "point": 4.5081,
+   "efficiency": 4.497
+  },
+  {
+   "team": "NY",
+   "point": 4.4261,
+   "efficiency": 4.5344
+  },
+  {
+   "team": "MIN",
+   "point": 4.1668,
+   "efficiency": 4.0396
   },
   {
    "team": "LAL",
-   "point": 2.7406,
-   "efficiency": 2.6567
+   "point": 2.5843,
+   "efficiency": 2.5073
   },
   {
    "team": "POR",
-   "point": 2.4474,
-   "efficiency": 2.4267
-  },
-  {
-   "team": "DEN",
-   "point": 1.5547,
-   "efficiency": 1.4487
-  },
-  {
-   "team": "ATL",
-   "point": 1.5068,
-   "efficiency": 1.5035
-  },
-  {
-   "team": "TOR",
-   "point": 1.1645,
-   "efficiency": 0.9448
-  },
-  {
-   "team": "CLE",
-   "point": 0.6853,
-   "efficiency": 0.5584
+   "point": 1.6688,
+   "efficiency": 1.6879
   },
   {
    "team": "MIA",
-   "point": 0.5724,
-   "efficiency": 0.5308
+   "point": 1.6101,
+   "efficiency": 1.5433
+  },
+  {
+   "team": "ATL",
+   "point": 1.5406,
+   "efficiency": 1.5364
+  },
+  {
+   "team": "TOR",
+   "point": 1.2281,
+   "efficiency": 1.0137
+  },
+  {
+   "team": "DEN",
+   "point": 1.0232,
+   "efficiency": 0.9363
   },
   {
    "team": "MEM",
-   "point": 0.5636,
-   "efficiency": 0.5799
-  },
-  {
-   "team": "PHI",
-   "point": 0.0564,
-   "efficiency": -0.0193
-  },
-  {
-   "team": "ORL",
-   "point": -0.2767,
-   "efficiency": -0.2572
-  },
-  {
-   "team": "PHX",
-   "point": -0.537,
-   "efficiency": -0.628
+   "point": 0.5281,
+   "efficiency": 0.5461
   },
   {
    "team": "GS",
-   "point": -0.6687,
-   "efficiency": -0.659
+   "point": -0.1401,
+   "efficiency": -0.1509
   },
   {
-   "team": "LAC",
-   "point": -1.2176,
-   "efficiency": -1.2488
+   "team": "CLE",
+   "point": -0.1767,
+   "efficiency": -0.2799
+  },
+  {
+   "team": "PHI",
+   "point": -0.2496,
+   "efficiency": -0.3321
+  },
+  {
+   "team": "ORL",
+   "point": -0.4549,
+   "efficiency": -0.4365
+  },
+  {
+   "team": "PHX",
+   "point": -0.8551,
+   "efficiency": -0.9702
   },
   {
    "team": "DAL",
-   "point": -1.7159,
-   "efficiency": -1.6414
+   "point": -0.9261,
+   "efficiency": -0.8931
+  },
+  {
+   "team": "LAC",
+   "point": -1.373,
+   "efficiency": -1.3887
   },
   {
    "team": "CHA",
-   "point": -2.1706,
-   "efficiency": -2.1542
+   "point": -2.2856,
+   "efficiency": -2.29
   },
   {
    "team": "IND",
-   "point": -2.6105,
-   "efficiency": -2.5335
+   "point": -2.6602,
+   "efficiency": -2.5819
   },
   {
    "team": "CHI",
-   "point": -4.3507,
-   "efficiency": -4.0946
-  },
-  {
-   "team": "NO",
-   "point": -4.3576,
-   "efficiency": -4.341
+   "point": -4.1853,
+   "efficiency": -3.9283
   },
   {
    "team": "UTAH",
-   "point": -4.5136,
-   "efficiency": -4.3452
+   "point": -4.3274,
+   "efficiency": -4.1673
+  },
+  {
+   "team": "NO",
+   "point": -4.4704,
+   "efficiency": -4.4469
   },
   {
    "team": "MIL",
-   "point": -5.527,
-   "efficiency": -5.5267
+   "point": -5.6536,
+   "efficiency": -5.6541
   },
   {
    "team": "BKN",
-   "point": -5.8677,
-   "efficiency": -5.817
+   "point": -5.7411,
+   "efficiency": -5.6966
   },
   {
    "team": "WSH",
-   "point": -6.545,
-   "efficiency": -6.3327
+   "point": -6.4392,
+   "efficiency": -6.2302
   },
   {
    "team": "SAC",
-   "point": -7.7525,
-   "efficiency": -7.6094
+   "point": -7.4861,
+   "efficiency": -7.3482
   }
  ]
 }
