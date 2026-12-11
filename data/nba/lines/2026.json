@@ -5506,5 +5506,17 @@
   "home_price": 319.0,
   "away_price": -405.0,
   "home_prob": 0.2293
+ },
+ {
+  "game_id": "401909456",
+  "home": "BOS",
+  "away": "SA",
+  "start_utc": "2026-12-12T01:00:00Z",
+  "read_utc": "2026-12-11T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 110.0,
+  "away_price": -130.0,
+  "home_prob": 0.4573
  }
 ]
