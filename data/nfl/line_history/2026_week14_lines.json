@@ -187,5 +187,19 @@
     "home": "SEA",
     "away": "NYG",
     "spread_line": 8.5
+  },
+  {
+    "captured_date": "2026-12-11",
+    "captured_utc": "2026-12-11T21:58:09Z",
+    "home": "DET",
+    "away": "TEN",
+    "spread_line": 10.0
+  },
+  {
+    "captured_date": "2026-12-11",
+    "captured_utc": "2026-12-11T21:58:09Z",
+    "home": "SEA",
+    "away": "NYG",
+    "spread_line": 9.5
   }
 ]

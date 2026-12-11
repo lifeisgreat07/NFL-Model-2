@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 14,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-11T05:17:45Z",
+  "read_at": "2026-12-11T21:58:08Z",
   "games": [
     {
       "away": "MIN",
@@ -50,7 +50,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 9.5,
+      "spread_line": 10.0,
       "neutral_site": false,
       "venue": "Ford Field"
     },
@@ -120,7 +120,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 8.5,
+      "spread_line": 9.5,
       "neutral_site": false,
       "venue": "Lumen Field"
     },
