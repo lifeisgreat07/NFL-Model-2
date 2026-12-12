@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-12",
  "games": [
   {
    "game_id": "401909088",
@@ -4622,10 +4622,10 @@
    "start_utc": "2026-12-12T01:00:00Z",
    "home": "BOS",
    "away": "SA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 94,
+   "away_score": 84,
    "neutral_site": true,
    "time_valid": true
   },
@@ -5202,11 +5202,11 @@
    "time_valid": true
   },
   {
-   "game_id": "401910134",
+   "game_id": "401910135",
    "slate": "2026-12-18",
    "start_utc": "2026-12-19T00:00:00Z",
-   "home": "MIA",
-   "away": "LAC",
+   "home": "WSH",
+   "away": "NY",
    "status": "scheduled",
    "game_type": "regular",
    "home_score": null,
@@ -5215,11 +5215,11 @@
    "time_valid": true
   },
   {
-   "game_id": "401910135",
+   "game_id": "401910139",
    "slate": "2026-12-18",
    "start_utc": "2026-12-19T00:00:00Z",
-   "home": "WSH",
-   "away": "NY",
+   "home": "TOR",
+   "away": "GS",
    "status": "scheduled",
    "game_type": "regular",
    "home_score": null,
@@ -5267,11 +5267,11 @@
    "time_valid": true
   },
   {
-   "game_id": "401910139",
+   "game_id": "401910134",
    "slate": "2026-12-18",
-   "start_utc": "2026-12-19T00:30:00Z",
-   "home": "TOR",
-   "away": "GS",
+   "start_utc": "2026-12-19T01:00:00Z",
+   "home": "MIA",
+   "away": "LAC",
    "status": "scheduled",
    "game_type": "regular",
    "home_score": null,
