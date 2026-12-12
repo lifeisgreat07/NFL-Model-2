@@ -2698,5 +2698,29 @@
   "pick": "LAK",
   "result": "wrong",
   "saved_utc": "2026-12-11T21:01:45Z"
+ },
+ {
+  "game_id": "2026020514",
+  "pick": "NJD",
+  "result": "pending",
+  "saved_utc": "2026-12-12T14:01:39Z"
+ },
+ {
+  "game_id": "2026020515",
+  "pick": "CBJ",
+  "result": "pending",
+  "saved_utc": "2026-12-12T14:01:39Z"
+ },
+ {
+  "game_id": "2026020516",
+  "pick": "TBL",
+  "result": "pending",
+  "saved_utc": "2026-12-12T14:01:39Z"
+ },
+ {
+  "game_id": "2026020517",
+  "pick": "MIN",
+  "result": "pending",
+  "saved_utc": "2026-12-12T14:01:39Z"
  }
 ]

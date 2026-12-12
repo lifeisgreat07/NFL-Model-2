@@ -1,0 +1,94 @@
+{
+ "game_id": "2026020517",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-12T20:30:00Z",
+ "home": "MIN",
+ "away": "WPG",
+ "model_a": 0.6349,
+ "model_b": null,
+ "pick": "MIN",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.663588,
+  "shot_matchup": 2.357744,
+  "goalie_matchup_2000": 0.003419
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8482661,
+   "name": "Jesper Wallstedt",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JoeSmithNHL/status/2131464570657288555?a=xj_61xDR1hqoGVLXhDU&s=20"
+  },
+  "away": {
+   "player_id": 8482076,
+   "name": "Nico Daws",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T14:01:39Z",
+  "home": [
+   {
+    "name": "Jonas Brodin",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Nick Foligno",
+    "position": "LW",
+    "status": "Out"
+   },
+   {
+    "name": "Olli Maatta",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yakov Trenin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Alex Iafallo",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Dylan DeMelo",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mario Ferraro",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Nick Bjugstad",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T14:01:39Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "0b35b02406c3f5b55e1f71569e6c110613132d33"
+}
