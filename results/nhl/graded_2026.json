@@ -2678,25 +2678,25 @@
  {
   "game_id": "2026020510",
   "pick": "DET",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-11T21:01:45Z"
  },
  {
   "game_id": "2026020511",
   "pick": "PHI",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-11T21:01:45Z"
  },
  {
   "game_id": "2026020512",
   "pick": "CAR",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-11T21:01:45Z"
  },
  {
   "game_id": "2026020513",
   "pick": "LAK",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-11T21:01:45Z"
  }
 ]
