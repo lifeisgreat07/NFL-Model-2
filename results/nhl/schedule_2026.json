@@ -6845,11 +6845,11 @@
    "start_utc": "2026-12-13T18:00:00Z",
    "home": "CAR",
    "away": "BOS",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": false
   },
   {

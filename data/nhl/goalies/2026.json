@@ -15403,5 +15403,35 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020535",
   "start_utc": "2026-12-15T03:00:00Z"
+ },
+ {
+  "date": "2026-12-13",
+  "home": "NYR",
+  "home_goalie": "Dylan Garand",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/ColinSNewsday/status/2132139838115578300",
+  "away": "CBJ",
+  "away_goalie": "Jet Greaves",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/DMaetzMedia/status/2132213024156987426",
+  "read_utc": "2026-12-13T21:01:29Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020528",
+  "start_utc": "2026-12-13T23:00:00Z"
+ },
+ {
+  "date": "2026-12-14",
+  "home": "OTT",
+  "home_goalie": "Linus Ullmark",
+  "home_status": null,
+  "home_report": null,
+  "away": "BUF",
+  "away_goalie": "Colten Ellis",
+  "away_status": null,
+  "away_report": null,
+  "read_utc": "2026-12-13T21:01:29Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020531",
+  "start_utc": "2026-12-14T19:00:00Z"
  }
 ]

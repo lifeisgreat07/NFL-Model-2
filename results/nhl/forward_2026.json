@@ -2,14 +2,14 @@
  "sport": "nhl",
  "season": 2026,
  "registered": "experiments/nhl/stage58/registry.json",
- "graded_picks": 463,
- "through": "2026-12-12",
+ "graded_picks": 464,
+ "through": "2026-12-13",
  "scores": {
   "model_a": {
-   "games": 463,
-   "log_loss": 0.6563776806863195,
-   "brier": 0.23232684593952482,
-   "accuracy": 0.6112311015118791
+   "games": 464,
+   "log_loss": 0.6556079335043781,
+   "brier": 0.2319702664439655,
+   "accuracy": 0.6120689655172413
   },
   "model_b": {
    "games": 410,
@@ -24,10 +24,10 @@
    "accuracy": 0.6268292682926829
   },
   "base_rate": {
-   "games": 463,
-   "log_loss": 0.6939514685791986,
-   "brier": 0.25039988359270715,
-   "accuracy": 0.5140388768898488
+   "games": 464,
+   "log_loss": 0.6937930117572907,
+   "brier": 0.25032080597888673,
+   "accuracy": 0.5150862068965517
   }
  },
  "by_market_source": {
@@ -64,11 +64,11 @@
  },
  "comparisons": {
   "model_a_minus_base_rate": {
-   "games": 463,
-   "days": 65,
-   "diff": -0.037573787892879025,
-   "low": -0.05849564092269206,
-   "high": -0.013404220102072536,
+   "games": 464,
+   "days": 66,
+   "diff": -0.03818507825291248,
+   "low": -0.05999473919467437,
+   "high": -0.01527560530788964,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
@@ -90,20 +90,20 @@
  },
  "calibration": {
   "model_a": {
-   "games": 463,
-   "days": 65,
+   "games": 464,
+   "days": 66,
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.09087623448099816,
-    "low": -0.33039993799626316,
-    "high": 0.1605893929265517,
+    "value": -0.08836935283730134,
+    "low": -0.330744978024982,
+    "high": 0.1519672673907695,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.2853346980821707,
-    "low": 0.769689321511182,
-    "high": 1.8182628519315231,
+    "value": 1.295906398834766,
+    "low": 0.7974624833778902,
+    "high": 1.8415134144184402,
     "draws_unfit": 0
    }
   },

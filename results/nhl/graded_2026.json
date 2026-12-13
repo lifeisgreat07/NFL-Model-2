@@ -2780,7 +2780,25 @@
  {
   "game_id": "2026020527",
   "pick": "CAR",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-13T14:01:41Z"
+ },
+ {
+  "game_id": "2026020528",
+  "pick": "NYR",
+  "result": "pending",
+  "saved_utc": "2026-12-13T21:01:29Z"
+ },
+ {
+  "game_id": "2026020529",
+  "pick": "TOR",
+  "result": "pending",
+  "saved_utc": "2026-12-13T21:01:29Z"
+ },
+ {
+  "game_id": "2026020530",
+  "pick": "TBL",
+  "result": "pending",
+  "saved_utc": "2026-12-13T21:01:29Z"
  }
 ]
