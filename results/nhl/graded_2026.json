@@ -2768,13 +2768,13 @@
  {
   "game_id": "2026020525",
   "pick": "LAK",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-12T21:01:40Z"
  },
  {
   "game_id": "2026020526",
   "pick": "NSH",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-12T21:01:40Z"
  }
 ]

@@ -6819,11 +6819,11 @@
    "start_utc": "2026-12-13T03:00:00Z",
    "home": "LAK",
    "away": "VAN",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -6832,11 +6832,11 @@
    "start_utc": "2026-12-13T03:00:00Z",
    "home": "SEA",
    "away": "NSH",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 3,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
