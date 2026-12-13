@@ -5662,5 +5662,53 @@
   "home_price": -121.0,
   "away_price": 103.0,
   "home_prob": 0.5264
+ },
+ {
+  "game_id": "401910100",
+  "home": "IND",
+  "away": "DET",
+  "start_utc": "2026-12-13T22:00:00Z",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -103.0,
+  "away_price": -115.0,
+  "home_prob": 0.4868
+ },
+ {
+  "game_id": "401910101",
+  "home": "CHI",
+  "away": "HOU",
+  "start_utc": "2026-12-13T23:00:00Z",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 330.0,
+  "away_price": -421.0,
+  "home_prob": 0.2235
+ },
+ {
+  "game_id": "401910102",
+  "home": "SA",
+  "away": "LAC",
+  "start_utc": "2026-12-14T00:00:00Z",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -257.0,
+  "away_price": 211.0,
+  "home_prob": 0.6912
+ },
+ {
+  "game_id": "401910103",
+  "home": "SAC",
+  "away": "NO",
+  "start_utc": "2026-12-14T02:00:00Z",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 150.0,
+  "away_price": -179.0,
+  "home_prob": 0.384
  }
 ]
