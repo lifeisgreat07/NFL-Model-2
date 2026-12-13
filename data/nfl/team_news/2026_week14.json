@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 14,
-  "read_at": "2026-12-12T20:42:43Z",
+  "read_at": "2026-12-13T21:47:38Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-12T17:01:02Z"
+    "depth_chart_snapshot": "2026-12-13T17:01:11Z"
   },
   "teams": {
     "NE": {
@@ -467,9 +467,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Parker Washington",
+          "position": "WR",
+          "injury": "Shoulder"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "PIT": {
       "qb": {
