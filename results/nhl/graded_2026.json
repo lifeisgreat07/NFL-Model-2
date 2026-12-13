@@ -2776,5 +2776,11 @@
   "pick": "NSH",
   "result": "correct",
   "saved_utc": "2026-12-12T21:01:40Z"
+ },
+ {
+  "game_id": "2026020527",
+  "pick": "CAR",
+  "result": "pending",
+  "saved_utc": "2026-12-13T14:01:41Z"
  }
 ]
