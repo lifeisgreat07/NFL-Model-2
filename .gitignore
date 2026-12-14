@@ -54,6 +54,8 @@ src/dashboard/*.swp
 # The scheduled jobs' recent runs, written by the deploy job only
 # (src/sports/nfl/recent_runs.py) and never committed.
 data/recent_runs.json
+# The last 90 days of alerts, written by the deploy job only (src/core/incidents.py, Stage 116) and never committed.
+data/incidents.json
 # Written by src/sports/nfl/picks_csv.py for the site build (Stage 46 item 7).
 /picks.csv
 # Written by src/sports/nfl/lock_proof.py in the site build (Stage 46 item 5).

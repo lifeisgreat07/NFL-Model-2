@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-site-ops>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/ops/">
+<meta name="theme-color" content="#0B0D10">
+<title>Operations · Sportalytics</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="How Sportalytics' unattended runs are doing: how current each sport's data is, each job's recent runs, and every alert of the last 90 days.">
+<style>
+{% include "styles.css" %}
+</style>
+<style id="font-faces">
+__FONT_FACES__
+</style>
+<style id="ops-styles">
+{% include "ops.css" %}
+</style>
+</head>
+<body>
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('site:theme');
+      if(!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) saved = 'light';
+      if(saved === 'light') document.documentElement.setAttribute('data-theme','light');
+    }catch(e){}
+  })();
+</script>
+<a href="#ops-main" class="skip-link">Skip to main content</a>
+<!-- Stage 116 (Mark, 2026-12-13): option A, the status board, of the rendered
+     "Operations page layout options". -->
+<header class="ops-bar">
+  <a class="ops-brand" href="../">Sporta<span class="wm-accent">lytics</span></a>
+  <nav class="ops-nav" aria-label="Site"><a href="../">Home</a><a href="../nfl/">NFL</a><a href="../nhl/">NHL</a><a href="../nba/">NBA</a></nav>
+</header>
+<main id="ops-main" class="ops-main">
+<section class="page active ops-page" id="page-ops">
+  <h1 class="ops-title">Operations</h1>
+  <p class="ops-sub">The picks are made, saved and graded by jobs that run with nobody watching. This page shows how they are doing: how current each sport's data is, each job's recent runs, and every alert they raised.</p>
+  <h2 class="ops-h">Freshness</h2>
+  <div class="ops-tiles" id="ops-fresh"></div>
+  <h2 class="ops-h">Recent runs</h2>
+  <p class="ops-note" id="ops-runs-note"></p>
+  <div class="ops-runs" id="ops-runs"></div>
+  <h2 class="ops-h">Incidents</h2>
+  <p class="ops-note" id="ops-inc-note"></p>
+  <div class="ops-inc" id="ops-inc"></div>
+  <p class="ops-updated" id="ops-updated"></p>
+  <footer class="ops-links">
+    <a href="../nfl/#reliability">Checking the AI's work</a>
+    <a href="https://github.com/lifeisgreat07/NFL-Model-2/actions">Every run, on GitHub</a>
+    <a href="https://github.com/lifeisgreat07/NFL-Model-2/issues">Every alert, on GitHub</a>
+  </footer>
+</section>
+</main>
+<script id="ops-data" type="application/json">__OPS_JSON__</script>
+<script>
+{% include "ops.js" %}
+</script>
+</body>
+</html>

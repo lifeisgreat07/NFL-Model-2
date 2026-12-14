@@ -9,6 +9,8 @@ The site the deploy publishes:
     nba/index.html        the NBA's pages
     march/index.html      the March Madness bracket, only from its lock to
                           the middle of April (Stage 103 item 4)
+    ops/index.html        the Operations page (Stage 116, src/site/ops.py):
+                          freshness, each job's recent runs, the alerts
     og-card.png, assets/  shared by every page; .nojekyll
 
 **Each sport builds on its own.** A builder runs in a process of its own, so
@@ -315,6 +317,31 @@ def build_home(out: Path, runner: Runner = run, unpublished: tuple[str, ...] = (
         res.error = str(exc)
         page.write_text(redirect_page(), encoding='utf-8')
         res.kept_live = True
+    return res
+
+
+OPS = 'ops'
+
+
+def build_ops(out: Path, runner: Runner = run) -> SportResult:
+    """The Operations page (Stage 116), in a process of its own. Its failure is reported like a sport's and leaves
+    the site without the page; every other page publishes as usual."""
+    res = SportResult(OPS)
+    page = out / OPS / 'index.html'
+    cmd = [sys.executable, '-B', '-m', 'src.site.ops', '--out', str(page)]
+    try:
+        code = runner(cmd)
+        res.log.append(f'src.site.ops: exit {code}')
+        if code != 0:
+            raise RuntimeError(f'src.site.ops exited {code}')
+        html = page.read_text(encoding='utf-8') if page.exists() else ''
+        if not html.strip() or unfilled(html):
+            raise RuntimeError(f'ops/index.html is empty or unfilled: {unfilled(html)}')
+        res.built = True
+        return res
+    except Exception as exc:  # the Operations page's failure, and only its own
+        res.error = str(exc)
+    shutil.rmtree(out / OPS, ignore_errors=True)
     return res
 
 
@@ -670,6 +697,7 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
     if march.built or march.error:  # no page to build is not a failure, so not reported
         results.append(march)
     results.append(build_home(out, runner, unpublished, lock))
+    results.append(build_ops(out, runner))
     add_strip(out, results)
     add_search(out, results)
     add_menu(out, results)

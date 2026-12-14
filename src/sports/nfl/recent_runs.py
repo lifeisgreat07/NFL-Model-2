@@ -60,6 +60,8 @@ WATCHED = {
 #: unattended, so only those are listed (Stage 81 item 6).
 EVENT = {'browser-checks.yml': 'schedule'}
 SHOWN = 30
+#: The Operations page's history per job (Stage 116 item 25): its last 14 runs, from the same reads.
+PER_WORKFLOW = 14
 WORKFLOWS = Path(__file__).resolve().parents[3] / '.github' / 'workflows'
 API = 'https://api.github.com'
 
@@ -104,17 +106,29 @@ def row(run, shown_name, crons=()):
     }
 
 
-def fetch(repo, token=None, get=_get, shown=SHOWN):
-    """The `shown` most recent runs across WATCHED, newest first."""
-    rows = []
+def fetch_all(repo, token=None, get=_get, shown=SHOWN):
+    """Each WATCHED job's runs as read, newest first: one read per job, of up to `shown` runs."""
+    out = {}
     for file, name in WATCHED.items():
         event = f'&event={EVENT[file]}' if file in EVENT else ''
         data = get(f'{API}/repos/{repo}/actions/workflows/{file}/runs?per_page={shown}{event}', token)
         path = WORKFLOWS / file
         crons = cron_lines(path.read_text(encoding='utf-8')) if path.exists() else []
-        rows.extend(row(r, name, crons) for r in data.get('workflow_runs', []))
+        rows = [row(r, name, crons) for r in data.get('workflow_runs', [])]
+        out[name] = sorted(rows, key=lambda r: r['started_utc'] or '', reverse=True)
+    return out
+
+
+def newest(by_workflow, shown=SHOWN):
+    """The `shown` most recent runs across every job, newest first."""
+    rows = [r for runs in by_workflow.values() for r in runs]
     rows.sort(key=lambda r: r['started_utc'] or '', reverse=True)
     return rows[:shown]
+
+
+def fetch(repo, token=None, get=_get, shown=SHOWN):
+    """The `shown` most recent runs across WATCHED, newest first."""
+    return newest(fetch_all(repo, token, get, shown), shown)
 
 
 def main(argv=None, get=_get, now=None):
@@ -124,14 +138,16 @@ def main(argv=None, get=_get, now=None):
     args = ap.parse_args(argv)
     token = os.environ.get('GITHUB_TOKEN')
     try:
-        runs = fetch(args.repo, token, get)
+        by_workflow = fetch_all(args.repo, token, get)
+        runs = newest(by_workflow)
     except Exception as exc:  # any failure to read: the build goes on without it
         print(f'recent runs not read ({type(exc).__name__}: {exc}); the page will say so')
         return 0
     now = now or datetime.now(UTC)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({'read_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'runs': runs},
+    out.write_text(json.dumps({'read_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'runs': runs,
+                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()}},
                               indent=2) + '\n', encoding='utf-8')
     print(f'{len(runs)} recent runs written to {out}')
     return 0
