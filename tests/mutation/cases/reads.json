@@ -1,0 +1,63 @@
+{
+  "target": "src/core/reads.py",
+  "tests": "tests/test_reads.py",
+  "cases": [
+    {
+      "id": "reads-always-on",
+      "why": "with no folder set the reader is still wrapped and writes into the working folder, so every local run and test leaves files behind.",
+      "find": "    if not where:\n        return get\n",
+      "replace": "    if not where:\n        where = '.'\n",
+      "expect_caught_by": "test_without_a_folder_the_reader_is_untouched"
+    },
+    {
+      "id": "reads-failed-read-swallowed",
+      "why": "a failed read is noted and then hidden, so the run goes on as if the source had answered with nothing.",
+      "find": "            note({'at': at, 'url': url, 'error': type(exc).__name__})\n            raise\n",
+      "replace": "            note({'at': at, 'url': url, 'error': type(exc).__name__})\n            return b''\n",
+      "expect_caught_by": "test_a_failed_read_is_noted_and_still_fails"
+    },
+    {
+      "id": "reads-body-not-kept",
+      "why": "only the fingerprint is kept, so there is nothing to replay.",
+      "find": "        if not path.exists():\n            path.write_bytes(body)\n",
+      "replace": "",
+      "expect_caught_by": "test_every_body_is_kept_once_under_its_fingerprint_with_a_line_per_read"
+    },
+    {
+      "id": "reads-replay-first-only",
+      "why": "a replay serves an address's first body every time, so a page read twice in a run (a retry that worked) replays as the failure.",
+      "find": "        i = min(served.get(url, 0), len(queue[url]) - 1)",
+      "replace": "        i = 0",
+      "expect_caught_by": "test_a_replay_serves_each_address_in_the_order_it_was_read"
+    },
+    {
+      "id": "reads-replay-invents",
+      "why": "a replay answers an address the run never read with nothing, so a replayed run quietly differs from the real one.",
+      "find": "        if url not in queue:\n            raise KeyError(f'the recorded run did not read {url}')\n",
+      "replace": "        if url not in queue:\n            return b''\n",
+      "expect_caught_by": "test_a_replay_serves_each_address_in_the_order_it_was_read"
+    },
+    {
+      "id": "reads-verify-trusts-the-file",
+      "why": "verification only checks a body exists, so a changed one passes.",
+      "find": "        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:",
+      "replace": "        if not path.exists():",
+      "expect_caught_by": "test_a_changed_or_missing_body_fails_verification"
+    },
+    {
+      "id": "reads-commit-rewrites-the-month",
+      "why": "the month's fingerprint file is rewritten by each run, so only the last run's reads survive.",
+      "find": "        with out.open('a', encoding='utf-8') as fh:",
+      "replace": "        with out.open('w', encoding='utf-8') as fh:",
+      "expect_caught_by": "test_the_fingerprints_are_appended_by_each_reads_month"
+    },
+    {
+      "id": "reads-nhl-box-scores-unrecorded",
+      "target": "src/sports/nhl/daily.py",
+      "why": "the NHL's box scores are read without being kept, so a replay cannot rebuild the history the picks were fitted on.",
+      "find": "    current = refresh_season(season, sched, get=reads.record(history.fetch))\n",
+      "replace": "    current = refresh_season(season, sched)\n",
+      "expect_caught_by": "test_the_nhls_box_scores_are_recorded_too"
+    }
+  ]
+}

@@ -51,6 +51,8 @@ SHARED_WORKFLOWS = frozenset({
     'run-tests.yml', 'scout-preflight.yml',
     # Line Judge's diagnosis and weekly digest serve every sport's judged runs.
     'line-judge-diagnose.yml', 'line-judge-digest.yml',
+    # The monthly fault drill tests the alert path every sport's jobs report through (Stage 116).
+    'fault-drill.yml',
     # Spotter takes pictures of every sport's pages for a pull request (ADR 0007).
     'spotter.yml',
     # The day sports' daily-run safety net watches the NHL's and the NBA's runs alike (Stage 115).

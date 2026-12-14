@@ -40,10 +40,19 @@ def policy(connect):
 CSP = policy("'none'")
 SPORT_PAGES = ['src/dashboard/page.html', 'src/sports/nhl/pages/page.html', 'src/sports/nba/pages/page.html']
 # MLB's board (Stage 100) reaches no host until its live scores come with Stage 101.
-PAGES = SPORT_PAGES + ['src/site/home/page.html', 'src/sports/ncaam/pages/page.html', 'src/sports/mlb/pages/page.html']
+PAGES = SPORT_PAGES + ['src/site/home/page.html', 'src/sports/ncaam/pages/page.html', 'src/sports/mlb/pages/page.html',
+                       'src/site/ops/page.html']
+
+
+# The Operations page (Stage 116) shows no logo, has no manifest and starts no service worker, so its
+# policy names none of them: narrower than the other pages', never wider.
+OPS_CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; "
+           "font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'")
 
 
 def meta(rel):
+    if rel == 'src/site/ops/page.html':
+        return f'<meta http-equiv="Content-Security-Policy" content="{OPS_CSP}">'
     return f'<meta http-equiv="Content-Security-Policy" content="{policy(SCORES_HOST) if rel in SPORT_PAGES else CSP}">'
 LOADS = re.compile(r'<(?:script|style|link)\b', re.I)
 
