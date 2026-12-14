@@ -2800,5 +2800,11 @@
   "pick": "TBL",
   "result": "correct",
   "saved_utc": "2026-12-13T21:01:29Z"
+ },
+ {
+  "game_id": "2026020531",
+  "pick": "OTT",
+  "result": "pending",
+  "saved_utc": "2026-12-14T14:01:43Z"
  }
 ]
