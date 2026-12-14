@@ -27,8 +27,9 @@
     {
       "id": "nhl-rat-leak-same-day",
       "why": "the day's own games are in its training rows, so features know the results they are meant to predict.",
-      "find": "        train = games[games['day'] < day]",
-      "replace": "        train = games[games['day'] <= day]",
+      "target": "src/core/day_ratings.py",
+      "find": "        end = int(np.searchsorted(stamps, n, side='left'))",
+      "replace": "        end = int(np.searchsorted(stamps, n, side='right'))",
       "expect_caught_by": "test_a_days_features_ignore_that_day_and_everything_after"
     },
     {
@@ -49,8 +50,8 @@
     {
       "id": "nhl-rat-min-games",
       "why": "features start with fewer than a hundred earlier games, from ratings fitted on a handful.",
-      "find": "        if len(train) < 100:",
-      "replace": "        if len(train) < 10:",
+      "find": "        if played < 100:",
+      "replace": "        if played < 10:",
       "expect_caught_by": "test_no_features_until_there_are_a_hundred_earlier_games"
     }
   ]

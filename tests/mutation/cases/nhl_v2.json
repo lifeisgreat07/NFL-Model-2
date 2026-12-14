@@ -19,8 +19,8 @@
     {
       "id": "nhl-v2-unusable-box-trains",
       "why": "a box marked unusable still trains the ratings, so item 29 marks it and changes nothing.",
-      "find": "    usable = games[~games['game_id'].astype(str).isin(unusable)]\n",
-      "replace": "    usable = games\n",
+      "find": "train=games[~games['game_id'].astype(str).isin(unusable)])",
+      "replace": "train=games)",
       "expect_caught_by": "test_item_29_an_unusable_box_never_trains_the_ratings_but_is_still_forecast"
     },
     {
