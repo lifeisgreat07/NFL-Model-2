@@ -144,6 +144,61 @@ function renderRecentRuns(){
   </div>`;
 }
 
+/* Stage 119 item 68: the method, hands on. One game of the latest locked week,
+   Model A's pick taken apart into the parts the card's "numbers behind this"
+   list (the saved `why`, each in log-odds), and a switch per part: the chance
+   is worked out again from the starting point (home edge and the model's
+   intercept, the pick's log-odds less its parts) plus the parts left on. Only
+   numbers the pick was saved with; nothing is refitted. */
+const EXPLAIN_PARTS = [['off_matchup', 'Offense edge'], ['def_matchup', 'Defense edge'], ['qb_matchup', 'QB edge'],
+  ['qb_change', 'QB change'], ['ol_continuity', 'O-line continuity']];
+function explainGames(){
+  const keys = Object.keys(weeks).filter(k => !weeks[k].preview)
+    .sort((a, b) => (weeks[a].season - weeks[b].season) || (weeks[a].week - weeks[b].week));
+  for(let i = keys.length - 1; i >= 0; i--){
+    const games = (weeks[keys[i]].games || []).filter(g => g.why && typeof g.fbA_home === 'number' && g.fbA_home > 0 && g.fbA_home < 100);
+    if(games.length) return {week: weeks[keys[i]], games};
+  }
+  return null;
+}
+function explainChance(g, on){
+  const p = g.fbA_home / 100, all = Math.log(p / (1 - p));
+  const parts = EXPLAIN_PARTS.filter(([k]) => typeof g.why[k] === 'number');
+  const start = all - parts.reduce((s, [k]) => s + g.why[k], 0);
+  const z = start + parts.filter(([k]) => on[k]).reduce((s, [k]) => s + g.why[k], 0);
+  return 100 / (1 + Math.exp(-z));
+}
+function explainSide(pct, g){
+  return pct >= 50 ? `${escapeHtml(g.home)} ${Math.round(pct)}%` : `${escapeHtml(g.away)} ${Math.round(100 - pct)}%`;
+}
+function explainerHtml(found, idx, on){
+  if(!found) return stateHtml('missing', 'No locked week to try it on yet', 'This works on the picks of the latest locked week, and this build has none with their parts saved.');
+  const g = found.games[idx] || found.games[0];
+  const parts = EXPLAIN_PARTS.filter(([k]) => typeof g.why[k] === 'number');
+  const none = Object.fromEntries(parts.map(([k]) => [k, false]));
+  const options = found.games.map((x, i) => `<option value="${i}"${x === g ? ' selected' : ''}>${escapeHtml(x.away)} at ${escapeHtml(x.home)}</option>`).join('');
+  const boxes = parts.map(([k, label]) => `<label class="explain-part"><input type="checkbox" data-part="${k}"${on[k] ? ' checked' : ''}> ${label} <span class="explain-val">${g.why[k] > 0 ? `toward ${escapeHtml(g.home)}` : g.why[k] < 0 ? `toward ${escapeHtml(g.away)}` : 'no effect here'}</span></label>`).join('');
+  return `<p>Model A starts every game from the same point, the home side's edge, then adds one part per thing it measures. Pick a game from week ${found.week.week} and switch the parts on and off.</p>
+    <label class="explain-game">Game <select id="explain-game">${options}</select></label>
+    <p class="explain-start">With every part off: <b>${explainSide(explainChance(g, none), g)}</b>, the home edge alone.</p>
+    <div class="explain-parts">${boxes}</div>
+    <p class="explain-now" aria-live="polite">With the parts switched on: <b>${explainSide(explainChance(g, on), g)}</b>${parts.every(([k]) => on[k]) ? `, Model A's saved pick` : ''}.</p>`;
+}
+function renderMethodExplainer(){
+  const el = document.getElementById('method-explainer');
+  if(!el) return;
+  const found = explainGames();
+  let idx = 0, on = {};
+  const all = () => Object.fromEntries(EXPLAIN_PARTS.map(([k]) => [k, true]));
+  on = all();
+  const draw = () => { el.innerHTML = explainerHtml(found, idx, on); };
+  draw();
+  el.addEventListener('change', e => {
+    if(e.target.id === 'explain-game'){ idx = Number(e.target.value) || 0; on = all(); }
+    else if(e.target.dataset.part){ on[e.target.dataset.part] = e.target.checked; }
+    draw();
+  });
+}
 function renderChangelog(){
   const content = document.getElementById('changelog-content');
   const badge = document.getElementById('changelog-badge');
@@ -180,6 +235,7 @@ function renderChangelog(){
 renderAgentLog();
 renderRecentRuns();
 renderChangelog();
+renderMethodExplainer();
 
 /* ---------- Hash routes (Stage 13) ----------
    Every page, a Week Board week, a team and a Model Lab experiment have an

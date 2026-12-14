@@ -181,6 +181,7 @@
   "tests/test_march_build.py": "isolated behavioural",
   "tests/test_matchup_cvd_comment.py": "isolated behavioural",
   "tests/test_meta_and_og.py": "mixed",
+  "tests/test_method_explainer.py": "template/JS",
   "tests/test_methodology_merge.py": "isolated behavioural",
   "tests/test_missed_days.py": "isolated behavioural",
   "tests/test_missed_dispatch.py": "mixed",

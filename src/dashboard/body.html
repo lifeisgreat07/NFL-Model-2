@@ -492,6 +492,11 @@
       <p><span class="model-chip b">Model B (market-blended)</span> takes everything Model A knows and adds the current Vegas spread as an additional input. The spread reflects information Model A structurally can't see — injuries our data doesn't capture, weather forecasts, sharp money, line moves in response to breaking news. In our backtest of 1,087 games, Model B beats Model A on the proper scoring rules this project judges by: <b data-claim="b-vs-a" style="color:var(--text)">log loss 0.606 against 0.650, and Brier 0.209 against 0.229</b>, and a paired bootstrap puts both gaps clearly below zero (log loss &minus;0.044, 95% interval &minus;0.059 to &minus;0.029; Brier &minus;0.019, &minus;0.026 to &minus;0.013). Accuracy points the same way, 68.3% against 62.7%, but on its own it cannot carry a comparison this close. The gap is there because the market prices in real-world information our football-only features are blind to. The honest tradeoff: Model B's edge comes mostly from the market itself, not from our own modeling — so it's the stronger predictor, but leaning on it means leaning on Vegas, not on what's unique about this project.</p>
     </div>
 
+    <div class="method-block" id="method-try">
+      <h4>Try it: one pick, a part at a time</h4>
+      <div id="method-explainer"></div>
+    </div>
+
     <div class="method-block">
       <h4>Data</h4>
       <p>Real nflverse play-by-play, filtered to regular-season pass/rush attempts with valid EPA, used to fit opponent-adjusted team ratings and per-QB ratings.</p>
