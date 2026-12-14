@@ -48,6 +48,7 @@
   "tests/test_booth_timeout.py": "workflow/docs/tests-of-tests",
   "tests/test_booth_verdict.py": "isolated behavioural",
   "tests/test_bootstrap_brier_gap.py": "isolated behavioural",
+  "tests/test_branch_rules.py": "isolated behavioural",
   "tests/test_browser_checks.py": "mixed",
   "tests/test_build_artifacts_exist.py": "workflow/docs/tests-of-tests",
   "tests/test_calibration.py": "isolated behavioural",
