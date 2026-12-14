@@ -603,6 +603,19 @@ function cardSiteLine(g){
   return `Neutral site${where}. The models gave ${escapeHtml(g.home)} the home edge (picks saved before v2.6).`;
 }
 
+/* Stage 119 item 62: on a graded game, who played better by expected points
+   added per play on runs and passes (src/sports/nfl/deserved.py), which can
+   differ from who won. Context only: it changes no grade. */
+function deservedLine(g){
+  const d = g.deserved;
+  if(!g.graded || !d || d.home_epa_play === null || d.home_epa_play === undefined) return '';
+  const sign = v => `${v > 0 ? '+' : v < 0 ? '&minus;' : ''}${Math.abs(v).toFixed(2)}`;
+  const per = `${escapeHtml(g.away)} ${sign(d.away_epa_play)}, ${escapeHtml(g.home)} ${sign(d.home_epa_play)} expected points a play`;
+  if(!d.deserved) return `Played about even (${per}).`;
+  const won = g.actual_home_win === null || g.actual_home_win === undefined ? null : (g.actual_home_win ? g.home : g.away);
+  const tail = won === null ? '' : won === d.deserved ? ', and won' : `, though ${escapeHtml(won)} won`;
+  return `${escapeHtml(d.deserved)} played better (${per})${tail}.`;
+}
 function cardStatusLine(g){
   const hasScore = gameHasScore(g);
   // Just the score. Until 2026-09-28 an ungraded final also said when the
@@ -1132,6 +1145,7 @@ function renderGames(){
       <div class="market-ref">Vegas line: <b>${spreadText}</b></div>
       ${qbLine ? `<div class="card-qbs">${qbLine}</div>` : ''}
       ${newsLine ? `<div class="card-news">${newsLine}</div>` : ''}
+      ${deservedLine(g) ? `<div class="card-news">${deservedLine(g)}</div>` : ''}
       ${trackRecordHtml(g.mktB_home, 'card')}
       ${whyHtml}
       ${(g.notes && g.notes.length) ? `<button class="btn btn-link toggle-flag" data-idx="${idSafe}" aria-expanded="false" aria-controls="flag-${idSafe}">+ view context (${g.notes.length})</button>

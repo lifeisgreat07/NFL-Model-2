@@ -98,6 +98,7 @@
   "tests/test_dependabot.py": "workflow/docs/tests-of-tests",
   "tests/test_dependency_audit.py": "workflow/docs/tests-of-tests",
   "tests/test_deploy_paths.py": "workflow/docs/tests-of-tests",
+  "tests/test_deserved.py": "mixed",
   "tests/test_direction.py": "isolated behavioural",
   "tests/test_disclosure_aria.py": "isolated behavioural",
   "tests/test_dispatch_inputs.py": "workflow/docs/tests-of-tests",
