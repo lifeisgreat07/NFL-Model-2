@@ -76,7 +76,7 @@ def main(season: int, week: int) -> None:
 
     if graded:
         n = len(graded)
-        def summarize(key):
+        def summarize(key: str) -> str:
             vals = [g[key] for g in graded if g.get(key) is not None]
             return f"{sum(vals)}/{len(vals)}" if vals else "n/a"
         log.info(f"Graded {n} games.")

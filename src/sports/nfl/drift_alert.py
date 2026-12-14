@@ -27,6 +27,7 @@ sometimes fire by chance.
 """
 import argparse
 import io
+from collections.abc import Callable
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -38,7 +39,7 @@ CAUTION = ("This flag is on Model A's log loss against the 2022-2025 backtest "
            'per-game losses before acting.')
 
 
-def run_check(check):
+def run_check(check: Callable[[], int]) -> tuple[int, str]:
     """(exit code, printed output) of the drift check."""
     buf = io.StringIO()
     with redirect_stdout(buf):
@@ -46,12 +47,14 @@ def run_check(check):
     return code, buf.getvalue()
 
 
-def main(argv=None, check=None, raise_alert=None):
+def main(argv: list[str] | None = None, check: Callable[[], int] | None = None,
+         raise_alert: Callable[[str, str], tuple[str, object]] | None = None) -> int:
     ap = argparse.ArgumentParser(description='Run the drift check; alert on a flag.')
     ap.add_argument('--report', default=None, help='also write the drift output here')
     args = ap.parse_args(argv)
     if check is None:
-        from src.sports.nfl.check_drift import main as check
+        from src.sports.nfl import check_drift
+        check = check_drift.main
     code, text = run_check(check)
     print(text, end='')
     if args.report:
@@ -60,7 +63,8 @@ def main(argv=None, check=None, raise_alert=None):
         return 0
     body = f'The drift check flagged after grading.\n\n```\n{text.strip()}\n```\n\n{CAUTION}\n'
     if raise_alert is None:
-        from src.core.alerts import open_or_comment as raise_alert
+        from src.core import alerts
+        raise_alert = alerts.open_or_comment
     action, ref = raise_alert(TITLE, body)
     print(f'drift alert {action}: {ref}')
     return 0

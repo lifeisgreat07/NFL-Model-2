@@ -268,6 +268,7 @@
   "tests/test_ncaam_ratings.py": "isolated behavioural",
   "tests/test_ncaam_seeds.py": "isolated behavioural",
   "tests/test_neutral_site.py": "template/JS",
+  "tests/test_nfl_strict.py": "workflow/docs/tests-of-tests",
   "tests/test_page_tabs.py": "template/JS",
   "tests/test_properties_day.py": "isolated behavioural",
   "tests/test_sidebar_scroll.py": "template/JS",
