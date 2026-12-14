@@ -110,6 +110,7 @@ def test_nothing_is_written_when_no_close_is_found(tmp_path):
 def test_the_summary_counts_moves_and_scores_three_forecasts_on_the_same_games():
     picks = [pick('1', 's', picked='AAA', lock=0.50, prob=0.60), pick('2', 's', picked='BBB', lock=0.50, prob=0.40),
              pick('3', 's', picked='AAA', lock=0.50, prob=0.55), pick('4', 's', picked='AAA', lock=0.5)]
+    picks[0]['model_a'] = 0.9  # only the pick's own model (Model B, 0.60) gives the loss below
     closes = {'1': {'close_prob': 0.55}, '2': {'close_prob': 0.55}, '3': {'close_prob': 0.50}}
     s = closing.summary(picks, closes, {'1': 1, '2': 0})
     assert (s['picks_with_close'], s['toward_model'], s['against_model'], s['no_move']) == (3, 1, 1, 1)
@@ -145,7 +146,7 @@ def test_each_day_sport_collects_closes_after_grading(sport):
     text = (ROOT / 'src' / 'sports' / sport / 'daily.py').read_text(encoding='utf-8')
     assert "after_save.guarded('closing prices', write_closing)" in text
     assert text.index("after_save.guarded('grading', write_grades)") < text.index("after_save.guarded('closing prices'")
-    assert f"PATHS.data / 'closing' / f'{{season}}.json'" in text and "f'clv_{season}.json'" in text
+    assert "PATHS.data / 'closing' / f'{season}.json'" in text and "f'clv_{season}.json'" in text
     workflow = (ROOT / '.github' / 'workflows' / f'{sport}-daily.yml').read_text(encoding='utf-8')
     assert f'git add data/{sport}' in workflow and f'git add results/{sport}' in workflow
 
