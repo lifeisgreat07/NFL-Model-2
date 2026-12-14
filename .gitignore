@@ -56,6 +56,9 @@ src/dashboard/*.swp
 data/recent_runs.json
 # The last 90 days of alerts, written by the deploy job only (src/core/incidents.py, Stage 116) and never committed.
 data/incidents.json
+# The bodies a daily run read (src/core/reads.py, Stage 116 item 17): kept as the run's artifact, never
+# committed; their fingerprints are, in data/<sport>/reads/<YYYY-MM>.jsonl.
+data/*/reads/run/
 # Written by src/sports/nfl/picks_csv.py for the site build (Stage 46 item 7).
 /picks.csv
 # Written by src/sports/nfl/lock_proof.py in the site build (Stage 46 item 5).
