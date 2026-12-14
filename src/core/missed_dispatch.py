@@ -82,6 +82,7 @@ NOT_DISPATCHED: dict[str, str] = {
     'ncaam-collect.yml': 'reads the last three days, so a late or missed run is caught up by the next',
     'mlb-spring-probables.yml': 'a late read only sees a naming later, which errs toward later run times',
     'mlb-canary.yml': 'reads and writes nothing, so a late start costs nothing',
+    'fault-drill.yml': 'a monthly drill run a few hours late costs nothing',
 }
 
 Fetch = Callable[[str, datetime], list[datetime]]

@@ -55,6 +55,7 @@ WATCHED = {
     'ncaam-collect.yml': 'NCAAM results collector',
     'mlb-spring-probables.yml': 'MLB spring probables',
     'mlb-canary.yml': 'MLB nightly canary',
+    'fault-drill.yml': 'Monthly fault drill',
 }
 #: Watched workflows that also run on pull requests: only their timed runs are
 #: unattended, so only those are listed (Stage 81 item 6).

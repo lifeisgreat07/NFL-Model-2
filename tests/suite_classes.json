@@ -110,6 +110,7 @@
   "tests/test_empty_week.py": "isolated behavioural",
   "tests/test_expand_all.py": "template/JS",
   "tests/test_failure_body.py": "workflow/docs/tests-of-tests",
+  "tests/test_fault_drill.py": "isolated behavioural",
   "tests/test_favicon.py": "mixed",
   "tests/test_favourite_teams.py": "template/JS",
   "tests/test_filter_button_scope.py": "mixed",

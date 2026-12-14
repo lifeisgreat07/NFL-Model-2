@@ -1,0 +1,52 @@
+{
+  "target": "src/core/fault_drill.py",
+  "tests": "tests/test_fault_drill.py",
+  "cases": [
+    {
+      "id": "drill-never-looks-for-its-issue",
+      "why": "the drill trusts that the issue it asked for was opened, so a token that can no longer open issues passes.",
+      "find": "    if number is None:\n        problems.append(",
+      "replace": "    if number is None and False:\n        problems.append(",
+      "expect_caught_by": "test_an_alert_that_cannot_be_opened_is_the_finding"
+    },
+    {
+      "id": "drill-never-checks-the-close",
+      "why": "the drill does not look again after resolving, so a path that can no longer close issues passes, and every recovered job leaves its alert open.",
+      "find": "    if alerts.find_open_issue(TITLE, run) is not None:\n        problems.append('the drill alert is still open after it was resolved')\n",
+      "replace": "",
+      "expect_caught_by": "test_an_alert_that_cannot_be_closed_is_the_finding"
+    },
+    {
+      "id": "drill-stale-issue-kept",
+      "why": "a drill issue left open by last month's broken run is not closed first, so this month's drill only comments on it and is reported as not opened.",
+      "find": "        alerts.close_open_issue(TITLE, 'Closed before a new drill: the last drill did not finish.', run)\n",
+      "replace": "        pass\n",
+      "expect_caught_by": "test_a_drill_left_open_last_month_is_closed_before_this_one"
+    },
+    {
+      "id": "drill-errors-pass",
+      "why": "an alert path that raises (gh missing, a token refused) is reported as a pass.",
+      "find": "    return 1 if problems else 0\n",
+      "replace": "    return 0\n",
+      "expect_caught_by": "test_a_broken_path_fails_the_run_and_a_working_one_passes"
+    },
+    {
+      "id": "nhl-canary-injuries-unknown-ignored",
+      "target": "src/sports/nhl/canary.py",
+      "tests": "tests/test_canary_steps.py",
+      "why": "a club the injury list names that no club matches passes the night, so a renamed club drops its players from every pick unseen.",
+      "find": "    if got.unknown:\n        raise ValueError(f'clubs the injury list names that no club matches: {got.unknown}')\n",
+      "replace": "",
+      "expect_caught_by": "test_the_nhl_canary_reads_the_injury_list_and_fails_on_a_club_it_cannot_name"
+    },
+    {
+      "id": "nhl-canary-injuries-step-dropped",
+      "target": "src/sports/nhl/canary.py",
+      "tests": "tests/test_nhl_canary.py",
+      "why": "the injury step is written but never run, so the one feed it was added for is still unchecked.",
+      "find": "    ('market', step_market), ('goalies', step_goalies), ('roster', step_roster), ('injuries', step_injuries),\n",
+      "replace": "    ('market', step_market), ('goalies', step_goalies), ('roster', step_roster),\n",
+      "expect_caught_by": "test_every_read_the_daily_run_makes_has_a_step"
+    }
+  ]
+}
