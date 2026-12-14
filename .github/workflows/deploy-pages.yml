@@ -260,3 +260,53 @@ jobs:
         run: |
           printf 'Recovered: the deploy at %s succeeded.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
           python3 -m src.core.alerts --resolve --title "Pages: the site was not published" --body-file recovered.md
+
+  # Stage 118 item 44: a signed statement of where the published site came
+  # from -- this repository, this workflow, this commit -- kept by GitHub and
+  # checkable by anyone with `gh attestation verify` (docs/operations.md).
+  # Its own job, so neither the build job (which runs installed packages on
+  # scraped inputs) nor the deploy job gets the attestations scope; it reads
+  # the very artifact the deploy job published. It does not hold the deploy
+  # up, and a failure here opens its own issue.
+  attest:
+    needs: build
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+      issues: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download the published artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: pages-artifact
+      - name: Attest where it was built
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: pages-artifact/artifact.tar
+
+      - name: Check out repo, for the alert steps
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Raise an alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'The site was built but its provenance was not attested, so gh attestation verify will not find this build.\nRun: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > failure.md
+          python3 -m src.core.alerts --title "Pages: the published site was not attested" --body-file failure.md
+
+      - name: Close the alert if this run recovered
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the attestation at %s succeeded.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python3 -m src.core.alerts --resolve --title "Pages: the published site was not attested" --body-file recovered.md
