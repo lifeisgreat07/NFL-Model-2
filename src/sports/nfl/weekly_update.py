@@ -47,7 +47,7 @@ from sklearn.linear_model import LogisticRegression
 
 from src.core.atomic_write import write_json_atomic
 from src.core.model_specs import MODEL_SPECS
-from src.sports.nfl import override_check, ratings_snapshot
+from src.sports.nfl import override_check, preview_changes, ratings_snapshot
 from src.sports.nfl.config import MIN_PLAYS_FOR_RATING, MODEL_VERSION, TRAIN_SEASONS
 from src.sports.nfl.data_loader import load_plays, load_schedule
 from src.sports.nfl.data_quality import enforce as enforce_data_quality
@@ -1271,6 +1271,16 @@ def save_week(predictions: list[Pick], season: int, week: int, preview: bool) ->
         # the workflow's predictions/nfl/** pattern stages the deletion.
         stale = PREVIEW_DIR / f'{season}_week{week}.json'
         if stale.exists():
+            # Stage 119 item 66: what moved between the last preview and this lock, kept before the
+            # preview goes (src/sports/nfl/preview_changes.py). The picks are already saved above, so a
+            # failure here only loses that comparison and says so; it never stops the lock.
+            try:
+                kept = preview_changes.record(season, week, json.loads(stale.read_text(encoding='utf-8')),
+                                              predictions, pd.Timestamp.now(tz='UTC').isoformat())
+                if kept:
+                    log.info(f"Kept what changed since the preview in results/nfl/preview_changes_{season}.json.")
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                log.warning(f"WARNING: what changed since the preview was not kept: {exc}")
             stale.unlink()
             log.info(f"Removed predictions/nfl/preview/{stale.name}: the week is locked now.")
         log.info(f"Saved {len(predictions)} predictions to {out_path}")
