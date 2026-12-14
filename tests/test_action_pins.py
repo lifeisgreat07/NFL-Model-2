@@ -59,7 +59,7 @@ WORKFLOWS = ROOT / '.github' / 'workflows'
 PINNED = {
     'anthropics/claude-code-action': 4,
     'stefanzweifel/git-auto-commit-action': 3,
-    'actions/checkout': 50,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1) and nfl-override-check-alert.yml (Stage 106 item 2)
+    'actions/checkout': 51,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1), nfl-override-check-alert.yml (Stage 106 item 2), day-net.yml (Stage 115) and fault-drill.yml (Stage 116)
     'actions/setup-python': 43,  # with nfl-lock-net.yml (Stage 109), day-net.yml (Stage 115) and fault-drill.yml (Stage 116)
     'actions/setup-node': 4,
     'actions/cache': 1,
