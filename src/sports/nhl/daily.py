@@ -60,6 +60,7 @@ import pandas as pd
 from src.core import (
     after_save,
     forward_test,
+    pick_parts,
     priced,
     request_budget,
     schedule_guard,
@@ -235,9 +236,12 @@ def pick_record(game: pd.Series, feats: dict[str, float], k: float, model_a: Any
     x = pd.DataFrame([feats])[a_cols]
     p_a = float(model_a.predict_proba(x)[0, 1])
     p_b = None
+    # Stage 119 item 61: each model's pick split into a starting point and one term per feature.
+    parts: dict[str, Any] = {'model_a': pick_parts.parts(model_a, x), 'model_b': None}
     if line is not None:
         xb = x.assign(market_logit=np.log(line['home_prob'] / (1 - line['home_prob'])))
         p_b = float(model_b.predict_proba(xb)[0, 1])
+        parts['model_b'] = pick_parts.parts(model_b, xb)
     lead = p_b if p_b is not None else p_a
     return {
         'game_id': str(game['game_id']), 'season': int(game['season']), 'slate': str(game['slate']),
@@ -247,6 +251,7 @@ def pick_record(game: pd.Series, feats: dict[str, float], k: float, model_a: Any
         'pick': game['home'] if lead >= 0.5 else game['away'],
         'pick_model': 'model_b' if p_b is not None else 'model_a',
         'features': {key: round(v, 6) for key, v in feats.items()},
+        'parts': parts,
         'market': line, 'goalies': goalie_notes, 'injuries': injury_list,
         'saved_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'code': CODE_VERSION,
     }

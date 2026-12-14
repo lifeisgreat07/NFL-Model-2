@@ -91,6 +91,8 @@ def slim_pick(p: Json, graded: dict[str, str]) -> dict[str, Any]:
     out: dict[str, Any] = {
         'a': p.get('model_a'), 'b': p.get('model_b'), 'pick': p.get('pick'), 'by': p.get('pick_model'),
         'saved': p.get('saved_utc'), 'result': graded.get(p['game_id'], 'pending'),
+        # Stage 119 item 61: the lead model's pick in parts, when the pick was saved with them.
+        'parts': (p.get('parts') or {}).get(p.get('pick_model') or 'model_a'),
         'colours': bar_colours(p['away'], p['home']),
         'goalies': {side: slim_goalie((p.get('goalies') or {}).get(side, {})) for side in ('home', 'away')},
     }

@@ -230,6 +230,11 @@ function shareAttr(g, p){
 const SHARE_BUTTON = '<button type="button" class="btn btn-link share-btn" data-share-card>Share image</button>';
 /* Stage 80 item 64 (V2): the picked side's logo, faint and grey, in the card's corner (styles.css). */
 function watermark(src){ return src && /^https:\/\//.test(src) ? ` style="--wm:url('${src}')"` : ''; }
+/* Stage 119 item 61: the names the "Why" list gives Model A's and B's features. */
+function partLabel(k){
+  return {point_matchup: 'Points rating', efficiency_matchup: 'Efficiency rating',
+          availability_matchup: "Who's playing", market_logit: 'Betting market'}[k] || k;
+}
 function pickedCard(g, p){
   const vals = {b: p.b === null ? null : p.b * 100, a: p.a * 100, market: p.market ? p.market.prob * 100 : null};
   const lead = vals.b !== null ? vals.b : vals.a;
@@ -275,6 +280,7 @@ function pickedCard(g, p){
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
     <div class="market-ref">${marketText(g, p)}</div>
     <div class="card-qbs">${availText(g, p)}</div>
+    ${partsHtml(p.parts, g, partLabel, 'home court')}
     ${proofLine(g, p, BD.proof)}
     ${SHARE_BUTTON}
   </div>`;
