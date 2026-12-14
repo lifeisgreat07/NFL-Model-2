@@ -216,6 +216,27 @@ def load_agent_log() -> dict[str, Any] | None:
         return json.load(f)
 
 
+def audit_months(audits: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Stage 122 item 77: Booth's reviews month by month, oldest first. Counted as the summary is: the newest
+    review of each pull request, and only those with a verdict block (the claims and verdicts are read from
+    it)."""
+    months: dict[str, dict[str, Any]] = {}
+    for a in audits:
+        if a.get('superseded') or not a.get('has_verdict_block') or not a.get('posted_utc'):
+            continue
+        m = months.setdefault(str(a['posted_utc'])[:7], {'reviews': 0, 'claims': 0, 'discrepancies': 0,
+                                                        'unverifiable': 0, 'safe': 0, 'review': 0, 'do_not': 0})
+        m['reviews'] += 1
+        for k in ('claims', 'discrepancies', 'unverifiable'):
+            m[k] += int(a.get(k) or 0)
+        overall = str(a.get('overall') or '')
+        key = 'safe' if overall.startswith('SAFE') else 'review' if overall.startswith('NEEDS') else \
+            'do_not' if overall.startswith('DO NOT') else None
+        if key:
+            m[key] += 1
+    return [{'month': k, **v} for k, v in sorted(months.items())]
+
+
 def agent_log_for_page(log: dict[str, Any] | None) -> dict[str, Any] | None:
     """The part of Booth's audit log the page reads: the summary and when it
     was collected. The per-audit records (`audits`) were most of the log and
@@ -225,6 +246,7 @@ def agent_log_for_page(log: dict[str, Any] | None) -> dict[str, Any] | None:
     if log is None:
         return None
     page = {k: log.get(k) for k in ('generated_utc', 'summary')}
+    page['months'] = audit_months(log.get('audits') or [])
     if 'recent' in log:
         page['recent'] = log['recent']  # Stage 90 item 3: the agents at work
     return page

@@ -198,6 +198,8 @@ RENDERERS = {
     'renderAgentLog': 'reliability',
     # Stage 90 item 3: the agents-at-work list, inside renderAgentLog's section.
     'agentsAtWork': 'reliability',
+    # Stage 122 item 77: the reviews by month.
+    'auditMonthsHtml': 'reliability',
     'renderRecentRuns': 'reliability',
     # Stage 46 item 6: the Late by cell of the runs table.
     'lateText': 'reliability',
