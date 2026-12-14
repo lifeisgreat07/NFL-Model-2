@@ -76,3 +76,15 @@ def test_the_nba_names_its_own_features_and_home_court() -> None:
 def test_both_boards_draw_it_on_the_picked_card() -> None:
     assert "${partsHtml(p.parts, g, partLabel, 'home ice')}" in NHL
     assert "${partsHtml(p.parts, g, partLabel, 'home court')}" in NBA
+
+
+@pytest.mark.parametrize('sport', ['nhl', 'nba'])
+def test_the_site_sends_the_lead_models_parts(sport: str) -> None:
+    import importlib
+    site = importlib.import_module(f'src.sports.{sport}.site')
+    a, b = {'base': 0.1, 'terms': {'x': 0.2}}, {'base': 0.3, 'terms': {'x': -0.1}}
+    p = {'game_id': '1', 'home': 'MTL' if sport == 'nhl' else 'NY', 'away': 'ANA' if sport == 'nhl' else 'CHA',
+         'pick': 'MTL', 'pick_model': 'model_b', 'model_a': 0.57, 'model_b': 0.6, 'parts': {'model_a': a, 'model_b': b}}
+    assert site.slim_pick(p, {})['parts'] == b
+    assert site.slim_pick({**p, 'pick_model': 'model_a'}, {})['parts'] == a
+    assert site.slim_pick({k: v for k, v in p.items() if k != 'parts'}, {})['parts'] is None

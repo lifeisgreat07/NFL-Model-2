@@ -68,8 +68,8 @@ def test_parts_that_do_not_add_up_are_caught() -> None:
 
 
 def test_alone_is_each_terms_chance_from_the_starting_point() -> None:
-    got = pick_parts.alone({'base': 0.0, 'terms': {'a': np.log(3), 'b': -np.log(3)}})
-    assert got == {'base': 50.0, 'a': 75.0, 'b': 25.0}
+    got = pick_parts.alone({'base': np.log(3), 'terms': {'a': np.log(3), 'b': -np.log(3)}})
+    assert got == {'base': 75.0, 'a': 90.0, 'b': 50.0}
 
 
 def test_the_nhl_pick_carries_both_models_parts_and_they_add_up() -> None:
