@@ -2,7 +2,7 @@
 .ops-brand{font-weight:600;font-size:var(--fs-20);color:var(--text);text-decoration:none}
 .ops-nav{display:flex;gap:var(--s4);font-size:var(--fs-14)}
 .ops-nav a{color:var(--text-2);text-decoration:none}
-.ops-nav a:hover{color:var(--text)}
+@media (hover: hover){.ops-nav a:hover{color:var(--text)}}
 .ops-main{max-width:880px;margin:0 auto;padding:var(--s5)}
 .ops-title{font-size:var(--fs-32);margin:var(--s2) 0 var(--s2)}
 .ops-sub{color:var(--text-2);margin:0 0 var(--s5);line-height:var(--lh-body)}
