@@ -92,6 +92,7 @@
   "tests/test_data_quality.py": "isolated behavioural",
   "tests/test_day_board.py": "template/JS",
   "tests/test_day_line_judge.py": "mixed",
+  "tests/test_day_net.py": "mixed",
   "tests/test_dead_code.py": "workflow/docs/tests-of-tests",
   "tests/test_degraded_inputs.py": "mixed",
   "tests/test_dependabot.py": "workflow/docs/tests-of-tests",

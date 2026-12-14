@@ -53,6 +53,8 @@ SHARED_WORKFLOWS = frozenset({
     'line-judge-diagnose.yml', 'line-judge-digest.yml',
     # Spotter takes pictures of every sport's pages for a pull request (ADR 0007).
     'spotter.yml',
+    # The day sports' daily-run safety net watches the NHL's and the NBA's runs alike (Stage 115).
+    'day-net.yml',
 })
 
 
