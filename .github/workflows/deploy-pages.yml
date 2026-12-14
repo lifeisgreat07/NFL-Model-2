@@ -273,8 +273,8 @@ jobs:
     permissions:
       id-token: write
       attestations: write
-      contents: read
       issues: write
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
