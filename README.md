@@ -1,5 +1,9 @@
 # Sportalytics
 
+[![mutation cases](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fmutation.json)](tests/mutation/)
+[![CI workflows](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fworkflows.json)](.github/workflows/)
+[![NFL log loss, model vs market](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fnfl-log-loss.json)](https://lifeisgreat07.github.io/NFL-Model-2/nfl/#accuracy)
+
 Backtested win-probability picks for the NFL (weekly), the NHL and the NBA
 (daily), each saved before the game and graded in public. Not heuristics:
 every model was registered, tuned and confirmed on held-out seasons before

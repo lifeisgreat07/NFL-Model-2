@@ -32,6 +32,7 @@
   "tests/test_backfill_game_dates.py": "isolated behavioural",
   "tests/test_backtest_figures_tie.py": "mixed",
   "tests/test_backtest_reruns.py": "mixed",
+  "tests/test_badges.py": "isolated behavioural",
   "tests/test_board_first.py": "mixed",
   "tests/test_board_lede.py": "template/JS",
   "tests/test_board_picks_reads_picks_only.py": "workflow/docs/tests-of-tests",
