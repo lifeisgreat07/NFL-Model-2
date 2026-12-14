@@ -1,0 +1,65 @@
+{
+  "target": "src/core/day_ratings.py",
+  "tests": "tests/test_carried_ratings.py",
+  "cases": [
+    {
+      "id": "carried-fit-never-decays",
+      "why": "the carried sums are not scaled down between game days, so an old game weighs as much as last night's and the ratings stop following the half-life.",
+      "find": "            self.xtwx *= factor\n",
+      "replace": "",
+      "expect_caught_by": "test_the_nba_features_carried_day_to_day_are_the_ones_refitted_each_day"
+    },
+    {
+      "id": "carried-fit-weighs-new-games-equally",
+      "why": "games added after a gap all weigh 1, though some were played days before the day they are added for.",
+      "find": "        w = np.power(0.5, (self.day - self.days[lo:hi]).astype(float) / self.half_life)\n        xtw = x.T * w",
+      "replace": "        xtw = x.T * np.ones(hi - lo)",
+      "expect_caught_by": "test_the_nba_features_carried_day_to_day_are_the_ones_refitted_each_day"
+    },
+    {
+      "id": "carried-fit-penalises-the-home-edge",
+      "why": "the carried fit's ridge penalty falls on the home term too, so its home edge shrinks with lambda where the registered fit's does not.",
+      "find": "        penalty = np.where(self.present, alpha, 1.0)\n        penalty[0] = 0.0",
+      "replace": "        penalty = np.where(self.present, alpha, 1.0)\n        penalty[0] = alpha",
+      "expect_caught_by": "test_the_carried_penalty_falls_on_the_teams_only"
+    },
+    {
+      "id": "carried-fit-rates-teams-not-yet-playing",
+      "why": "a team with no game yet is returned with a rating of zero, as if it had played and been average.",
+      "find": "for t, i in self.idx.items() if self.present[i]}",
+      "replace": "for t, i in self.idx.items()}",
+      "expect_caught_by": "test_a_carried_fit_is_the_ridge_fit_with_the_same_teams_and_home_edge"
+    },
+    {
+      "id": "carried-rows-added-twice",
+      "why": "the walk forgets which rows it has handed over, so every earlier game is added again each day.",
+      "find": "                c.add(start, end)\n            start = end",
+      "replace": "                c.add(0, end)\n            start = end",
+      "expect_caught_by": "test_the_nba_features_carried_day_to_day_are_the_ones_refitted_each_day"
+    },
+    {
+      "id": "carried-goalies-never-decay",
+      "target": "src/sports/nhl/ratings.py",
+      "why": "each goalie's carried shots and goals are not scaled down between game days while the league's are, so his rating drifts from the registered one.",
+      "find": "            self.sa *= factor\n            self.ga *= factor\n",
+      "replace": "",
+      "expect_caught_by": "test_the_nhl_features_carried_day_to_day_are_the_ones_refitted_each_day"
+    },
+    {
+      "id": "carried-goalies-unknown-id-is-a-goalie",
+      "target": "src/sports/nhl/ratings.py",
+      "why": "a start with no goalie id is filed under the last goalie listed, so his rating takes on someone else's shots and goals.",
+      "find": "            known = slot >= 0\n",
+      "replace": "            known = slot >= -1\n",
+      "expect_caught_by": "test_the_carried_goalie_terms_are_the_ones_summed_from_scratch"
+    },
+    {
+      "id": "carried-goalies-league-from-known-only",
+      "target": "src/sports/nhl/ratings.py",
+      "why": "the league save rate leaves out starts with no goalie id, which the registered goalie terms count.",
+      "find": "            self.league_sa += float((w * sa).sum())\n            self.league_ga += float((w * ga).sum())\n            known = slot >= 0\n",
+      "replace": "            known = slot >= 0\n            self.league_sa += float((w * sa)[known].sum())\n            self.league_ga += float((w * ga)[known].sum())\n",
+      "expect_caught_by": "test_the_carried_goalie_terms_are_the_ones_summed_from_scratch"
+    }
+  ]
+}

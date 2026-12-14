@@ -22,15 +22,18 @@ ESPN's abbreviations are stable from 2015-16 on (the registration's team
 identity), so no franchise map is needed.
 
 Every feature for a game day uses only games that ended before that day:
-the rows each day fits on are selected by `day < today` and nothing else.
+the rows each day's carried ratings hold are the rows dated before it and
+nothing else (`src/core/day_ratings.py`, `carried`).
 """
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from typing import Any
 
 import pandas as pd
 
+from src.core.day_ratings import RollingFit, carried
 from src.core.day_ratings import ridge_ratings as ridge_ratings
 from src.core.day_ratings import weights as weights
 
@@ -150,14 +153,17 @@ def features(games: pd.DataFrame, minutes: pd.DataFrame, half_life: float, alpha
     days = sorted(games['day'].unique())
     if first_day is not None:
         days = [d for d in days if d >= pd.Timestamp(first_day)]
+    # Stage 117 item 32: day_ratings' fit for each day, carried from one day to the next.
+    fit = RollingFit(['point_margin', 'efficiency_margin'], half_life)
+    on_day: dict[pd.Timestamp, list[Any]] = {}
+    for g in games.itertuples():
+        on_day.setdefault(pd.Timestamp(g.day), []).append(g)
     out = []
-    for day in days:
-        day = pd.Timestamp(day)
-        train = games[games['day'] < day]
-        if len(train) < MIN_TRAIN:
+    for day, played in carried(games, days, [fit]):
+        if played < MIN_TRAIN:
             continue
-        rated = day_ratings(train, day, half_life, alpha)
-        for g in games[games['day'] == day].itertuples():
+        rated = DayRatings(fit.ratings('point_margin', alpha)[1], fit.ratings('efficiency_margin', alpha)[1])
+        for g in on_day[day]:
             row: dict[str, object] = {'game_id': g.game_id, 'day': day, 'season': g.season,
                                       'game_type': g.game_type, 'home': g.home, 'away': g.away,
                                       'home_win': g.home_win}

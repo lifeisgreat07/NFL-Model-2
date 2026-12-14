@@ -63,6 +63,7 @@
   "tests/test_card_reveal.py": "template/JS",
   "tests/test_card_status.py": "template/JS",
   "tests/test_card_v2.py": "template/JS",
+  "tests/test_carried_ratings.py": "isolated behavioural",
   "tests/test_case_studies.py": "mixed",
   "tests/test_chart_labels.py": "isolated behavioural",
   "tests/test_chart_style.py": "template/JS",
