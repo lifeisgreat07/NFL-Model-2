@@ -11,7 +11,8 @@ what it was given. This keeps the answer:
   lines to
   `data/<sport>/reads/<YYYY-MM>.jsonl` (`commit_index`), so the fingerprints outlive the bodies.
 - `replayer(folder)` is a reader that serves those bodies back, by address, in the order they were read, and refuses
-  an address the run never read. `python -m src.sports.nhl.daily` with it re-does the run on exactly what it read.
+  an address the run never read. `src.sports.nhl.daily.main(now=<the run's start>, get=replayer(folder))` re-does
+  the run on exactly what it read (the NHL's box scores are read through `history.fetch`, so patch that too).
 - `verify(folder)` checks every saved body against its fingerprint.
 
 Without `READS_DIR` (a local run, a test) `record` returns the reader unchanged and nothing is written.

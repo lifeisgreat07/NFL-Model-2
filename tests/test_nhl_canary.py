@@ -42,7 +42,9 @@ def test_a_clean_night_passes(tmp_path, monkeypatch):
 
 
 def test_every_read_the_daily_run_makes_has_a_step():
-    assert [name for name, _ in canary.STEPS] == ['schedule', 'lock', 'box score', 'market', 'goalies', 'roster']
+    # The injury list since Stage 116 item 18: the one read the daily run made that no step did.
+    assert [name for name, _ in canary.STEPS] == ['schedule', 'lock', 'box score', 'market', 'goalies', 'roster',
+                                                  'injuries']
 
 
 # --- the box score step, 2026-10-16 (issue 495) ------------------------------------------
