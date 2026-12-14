@@ -63,7 +63,7 @@ PINNED = {
     'actions/setup-python': 41,  # with nfl-lock-net.yml (Stage 109)
     'actions/setup-node': 4,
     'actions/cache': 1,
-    'actions/upload-artifact': 9,
+    'actions/upload-artifact': 10,
     'actions/download-artifact': 6,
     'actions/upload-pages-artifact': 1,
     'actions/deploy-pages': 1,
