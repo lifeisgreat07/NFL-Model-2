@@ -26,7 +26,7 @@ from src.core.template_parts import read_template
 # generate_picks_pdf below there is nothing here for a module-level import to
 # take down. It resolves the same way run as `python -m` or imported by a
 # test: both put the repository root on the path.
-from src.sports.nfl import ratings_snapshot
+from src.sports.nfl import ratings_snapshot, version_record
 from src.sports.nfl.config import MODEL_VERSION, TRAIN_SEASONS, VERSION_HISTORY
 
 # generate_picks_pdf is imported lazily, inside the PDF loop in main() --
@@ -1114,8 +1114,10 @@ def main() -> None:
         '__LOCK_PROOF_JSON__': safe_json(lock_proof, **COMPACT),
         # The Changelog page is rendered from config.VERSION_HISTORY, so the
         # release notes on the site and the constant the model actually runs under
-        # cannot drift apart -- they are the same object.
-        '__VERSION_HISTORY_JSON__': safe_json(VERSION_HISTORY, **COMPACT),
+        # cannot drift apart -- they are the same entries. Each one also carries its
+        # record on the live picks saved under it (Stage 119 item 65).
+        '__VERSION_HISTORY_JSON__': safe_json(
+            version_record.with_records(VERSION_HISTORY, version_record.by_version(all_graded)), **COMPACT),
         '__MODEL_VERSION__': safe_json(MODEL_VERSION),
         '__SIDEBAR_FOOT__': foot_html,
         '__BOARD_UPDATED__': updated_html,
