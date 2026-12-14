@@ -141,6 +141,7 @@ the NFL page's "Checking the AI's work" counts them live from
 
 - [docs/README.md](docs/README.md): where to start, by what you want to know.
 - [docs/architecture.md](docs/architecture.md): the whole system on one diagram.
+- [docs/overview.md](docs/overview.md): the whole project in one page: the problem, the approach, what it shows.
 - [docs/decisions/](docs/decisions/README.md): the seven decisions the rest rests on, one page each.
 - [docs/case-studies/](docs/case-studies/): real problems, how they were found and what they cost.
 - [docs/operations.md](docs/operations.md): running it, the scheduled jobs, and what to do when an alert opens.
