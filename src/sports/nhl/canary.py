@@ -119,8 +119,17 @@ def step_market(state: dict[str, Any]) -> str:
 
 
 def step_goalies(state: dict[str, Any]) -> str:
+    """Daily Faceoff's page for today, read as the daily run reads it: a fetch that fails is tried
+    again after 60 and 60 seconds (`daily.read_goalie_page`). Stage 113: the page answers GitHub's
+    runners with a 403 now and then, and a single read failed the canary on 2026-12-02 and 12-04
+    (#870, #874): a block, not a change of shape, which is what the canary is for. A block that
+    outlasts the re-reads still fails the night, as does a page `parse_faceoff` refuses."""
+    # The daily run's reader, imported here: daily is the heavier module, and only this step needs it.
+    from src.sports.nhl import daily
+
     day = pd.Timestamp(state['now']).tz_convert('America/New_York').strftime('%Y-%m-%d')
-    rows = goalies.parse_faceoff(state['get'](f'{goalies.SOURCE}/{day}').decode('utf-8', 'replace'), state['now'])
+    page = daily.read_goalie_page(state['get'], day, sleep=state.get('sleep'))
+    rows = goalies.parse_faceoff(page.decode('utf-8', 'replace'), state['now'])
     attached = goalies.attach_games(rows, state['schedule'][state['schedule']['slate'] == day].to_dict('records'))
     return f'{len(attached)} games with projected goalies'
 
@@ -139,9 +148,10 @@ STEPS: list[tuple[str, Step]] = [
 
 
 def run(now: datetime, get: Callable[[str], bytes] = history.fetch,
-        steps: list[tuple[str, Step]] | None = None) -> tuple[list[str], list[str]]:
-    """(errors, notes) for one night."""
-    state: dict[str, Any] = {'now': now, 'get': get}
+        steps: list[tuple[str, Step]] | None = None,
+        sleep: Callable[[float], None] | None = None) -> tuple[list[str], list[str]]:
+    """(errors, notes) for one night. `sleep` is the goalie step's wait between reads (tests pass one)."""
+    state: dict[str, Any] = {'now': now, 'get': get, 'sleep': sleep}
     errors, notes = [], []
     for name, step in steps or STEPS:
         try:

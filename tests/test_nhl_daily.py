@@ -38,12 +38,80 @@ def test_a_name_off_the_roster_or_missing_is_reported_not_guessed():
     assert 'matches 2 goalies' in roster.match('Andrei Vasilevskiy', twins)[1]
 
 
-def test_the_fallback_is_each_clubs_last_starter_by_franchise():
-    box = pd.DataFrame([
-        {'game_id': '1', 'game_date': '2024-04-01', 'home': 'TBL', 'away': 'UTA', 'home_goalie_id': 10, 'away_goalie_id': 20},
-        {'game_id': '2', 'game_date': '2024-04-03', 'home': 'ARI', 'away': 'TBL', 'home_goalie_id': 21, 'away_goalie_id': 11},
-    ])
-    assert daily.last_starters(box) == {'TBL': 11, 'UTA': 21}
+# --- the fallback goalie (Stage 113) --------------------------------------------
+
+def box_of(*games):
+    """(day, home, away, home goalie, away goalie) rows as the box-score history."""
+    return pd.DataFrame([{'game_id': str(i), 'game_date': d, 'home': h, 'away': a, 'home_goalie_id': hg,
+                          'away_goalie_id': ag} for i, (d, h, a, hg, ag) in enumerate(games)])
+
+
+def test_the_fallback_is_each_clubs_usual_starter_by_franchise():
+    """Most frequent in the club's last ten starts, not the last one; Arizona's starts count for Utah."""
+    box = box_of(('2024-04-01', 'ARI', 'TBL', 21, 10), ('2024-04-03', 'TBL', 'UTA', 10, 21),
+                 ('2024-04-05', 'UTA', 'TBL', 22, 11))
+    # Utah started 21 (as Arizona), 21, then 22: its usual starter is 21, though 22 started last.
+    assert daily.rule_starters(box, pd.Timestamp('2024-04-10')) == {'TBL': (10, 'usual'), 'UTA': (21, 'usual')}
+
+
+def test_a_tie_goes_to_the_goalie_who_started_most_recently():
+    box = box_of(('2024-04-01', 'TBL', 'BOS', 10, 1), ('2024-04-03', 'TBL', 'BOS', 11, 1))
+    assert daily.rule_starters(box, pd.Timestamp('2024-04-10'))['TBL'] == (11, 'usual')
+
+
+def test_the_second_night_of_a_back_to_back_names_the_other_goalie():
+    box = box_of(('2024-04-01', 'TBL', 'BOS', 10, 1), ('2024-04-03', 'TBL', 'BOS', 11, 1),
+                 ('2024-04-05', 'TBL', 'BOS', 10, 1), ('2024-04-09', 'TBL', 'BOS', 10, 1))
+    rule = daily.rule_starters(box, pd.Timestamp('2024-04-10'))
+    assert rule['TBL'] == (11, 'back_to_back')
+    assert rule['BOS'] == (1, 'usual')  # one goalie only: no other to name, so his usual starter
+
+
+def test_the_rule_reads_only_games_before_the_slate_day():
+    box = box_of(('2024-04-01', 'TBL', 'BOS', 10, 1), ('2024-04-10', 'TBL', 'BOS', 11, 2))
+    assert daily.rule_starters(box, pd.Timestamp('2024-04-10')) == {'TBL': (10, 'usual'), 'BOS': (1, 'usual')}
+
+
+def test_the_rule_looks_back_ten_starts_and_twenty_for_the_backup():
+    """Goalie 11 started the club's first five games, 10 the next ten: ten starts back sees only 10."""
+    games = [(f'2024-01-{d:02d}', 'TBL', 'BOS', 11 if d <= 5 else 10, 1) for d in range(1, 16)]
+    rule = daily.rule_starters(box_of(*games), pd.Timestamp('2024-01-20'))
+    assert rule['TBL'] == (10, 'usual')
+    b2b = daily.rule_starters(box_of(*games), pd.Timestamp('2024-01-16'))
+    assert b2b['TBL'] == (11, 'back_to_back')  # 11's starts are within the last twenty
+
+
+def test_the_committed_measurement_is_the_rule_on_the_committed_box_scores():
+    """experiments/nhl/measurements/stage113.json, recomputed for the finished seasons (2026's grows daily)."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    box = pd.concat([pd.read_csv(root / 'data' / 'nhl' / 'history' / f'boxscores_{s}.csv', dtype={'game_id': str})
+                     for s in range(2015, 2026)], ignore_index=True)
+    committed = json.loads((root / 'experiments' / 'nhl' / 'measurements' / 'stage113.json').read_text(encoding='utf-8'))
+    got = daily.measure_rule(box, range(2023, 2026))
+    for season in ('2023', '2024', '2025'):
+        assert got[season] == committed['by_season'][season], season
+        assert got[season]['rule_rate'] > got[season]['last_rate'] + 0.15
+
+
+def test_measuring_counts_back_to_backs_and_both_rules():
+    """Tampa Bay starts 11, then 10, then 11 on the second night of a back-to-back: the rule names 11 there
+    (the other goalie) and is right, the last starter (10) is wrong. Boston's one goalie is right either way."""
+    box = box_of(('2024-01-01', 'TBL', 'BOS', 11, 1), ('2024-01-03', 'TBL', 'BOS', 10, 1),
+                 ('2024-01-04', 'TBL', 'BOS', 11, 1))
+    box['season'] = 2024
+    m = daily.measure_rule(box, [2024])['2024']
+    assert (m['team_games'], m['back_to_backs']) == (4, 2)  # each club's 2nd and 3rd start; the 3rd is a back-to-back
+    assert (m['rule_right'], m['last_right'], m['b2b_rule_right'], m['b2b_last_right']) == (3, 2, 2, 1)
+    assert (m['rule_rate'], m['last_rate']) == (0.75, 0.5)
+
+
+def test_a_gap_in_the_goalie_column_is_skipped_and_ids_are_ints():
+    box = box_of(('2024-04-01', 'TBL', 'BOS', 10.0, None), ('2024-04-03', 'TBL', 'BOS', None, 1.0))
+    rule = daily.rule_starters(box, pd.Timestamp('2024-04-10'))
+    assert rule == {'TBL': (10, 'usual'), 'BOS': (1, 'usual')}
+    assert all(type(v[0]) is int for v in rule.values())
 
 
 # --- saving --------------------------------------------------------------------

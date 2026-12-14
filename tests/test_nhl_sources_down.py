@@ -100,14 +100,15 @@ def test_read_market_answers_no_prices_for_a_feed_it_cannot_read(answer):
 
 @pytest.mark.slow
 def test_a_roster_that_cannot_be_read_still_saves_every_pick(tmp_path, monkeypatch, capsys):
-    """Each club falls back to its last starter, and the reason on the pick
+    """Each club falls back to the rule's goalie (Stage 113), and the reason on the pick
     is the true one: not 'not a goalie on the current roster', which would
     accuse a goalie of not being on a roster nobody read."""
     out, picks = drive(tmp_path, monkeypatch, capsys, roster_down=True, projected=True)
-    assert 'not read, its last starter is used' in out
+    assert "not read, the rule's goalie is used" in out
     for rec in picks:
         for side, name in (('home', 'Home Keeper'), ('away', 'Away Keeper')):
-            assert rec['goalies'][side]['basis'] == 'last_start'
+            assert rec['goalies'][side]['basis'] == 'rule'
+            assert rec['goalies'][side]['rule'] in ('usual', 'back_to_back')
             assert rec['goalies'][side]['note'] == f'{name} is projected, but the roster was not read'
 
 

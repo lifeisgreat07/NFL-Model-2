@@ -117,6 +117,14 @@
    "before_any_result": false,
    "seen": "Written on 2026-11-11, after these looks had been made and read: 100 graded picks over 16 game days: lower bound 0.6026 drawing single games, 0.6049 drawing whole days, against 0.6736; 200 graded picks over 31 game days: lower bound 0.6203 drawing single games, 0.6223 drawing whole days, against 0.6768. Every look stays unflagged.",
    "change": "drift.amended_2026_11_11_days: whole game days resampled in each look's bootstrap."
+  },
+  {
+   "date": "2026-12-07",
+   "by": "Claude, under Mark's approval of 2026-12-07 (Stage 113: switch the live fallback to the rule, disclosed)",
+   "entry": "goalie fallback",
+   "before_any_result": false,
+   "seen": "Written after reading the saved 2026 picks against the box scores: the 29 goalies that fell back to the club's last starter were the actual starter 7 times; projected goalies labelled Confirmed (456) and Likely (155) every time; projected with no report, 164 of 196. Over the 2023 to 2026 seasons the rule names the actual starter for 62% to 66% of team-games against 40% to 45% for the last starter (experiments/nhl/measurements/stage113.json).",
+   "change": "When no projected starter can be used (the page was not read, named no goalie, or no roster matched him), the pick takes the goalie src/sports/nhl/daily.py rule_starters names: on the second night of a back-to-back the club's most frequent other goalie in its last 20 starts, else its most frequent starter in its last 10 (a tie to the most recent), from its games before the slate day. Before, it took the club's last starter. The pick records basis 'rule' and the reason ('back_to_back' or 'usual'); a pick saved before this amendment keeps its 'last_start' goalie and is never rewritten. Model A, Model B, the features and every look are unchanged; a projected starter is used exactly as before."
   }
  ],
  "disclosures": [

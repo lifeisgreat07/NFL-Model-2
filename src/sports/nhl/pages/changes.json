@@ -1,4 +1,7 @@
 [
+ {"date": "2026-12-07", "title": "When no projected goalie can be used, the usual starter",
+  "text": "A pick whose projected goalie could not be used (the starting-goalie page was not read, named no one, or no roster matched him) used to take the club's last starter, who was the actual starter for 7 of the 29 saved picks that fell back to him. It now takes the club's most frequent starter in its last ten starts, or, on the second night of a back-to-back, its most frequent other goalie in its last twenty: right for 62% to 66% of games over the 2023 to 2026 seasons, against 40% to 45% (experiments/nhl/stage58/registry.json, the goalie fallback amendment; experiments/nhl/measurements/stage113.json). A pick made with a projected goalie is unchanged, and no saved pick is rewritten.",
+  "amendments": ["2026-12-07 goalie fallback"]},
  {"date": "2026-11-11", "title": "The drift check compares like with like, a day at a time",
   "text": "Each of the drift check's five looks is now held to the backtest's log loss over as many games into a season, not to its whole-season figure, and its bootstrap resamples whole game days, because games on one night share that night's news and prices (experiments/nhl/stage58/registry.json, drift.amended_2026_11_11 and drift.amended_2026_11_11_days).",
   "amendments": ["2026-11-11 drift"]},

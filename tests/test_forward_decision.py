@@ -72,7 +72,8 @@ def test_the_nba_amendments_are_the_rule_and_then_the_disclosure():
                                                               'availability', 'models', 'drift', 'drift',
                                                               'disclosures', 'drift', 'drift']
     assert [a['entry'] for a in reg('nhl')['amendments']] == ['forward_test.decision', 'deviation', 'models',
-                                                              'drift', 'disclosures', 'drift', 'drift']
+                                                              'drift', 'disclosures', 'drift', 'drift',
+                                                              'goalie fallback']  # Stage 113
 
 
 # --- Stage 84 items 8 and 9: two sentences on the NBA pages ----------------------------------

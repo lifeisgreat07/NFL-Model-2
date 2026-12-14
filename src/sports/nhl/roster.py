@@ -7,7 +7,7 @@ from the league (`ROSTER`), `goalies_of` lists its goalies, and `match` finds th
 accents, case and punctuation as `teams.abbr_for` does for clubs.
 
 A name that matches no goalie on the club, or more than one, is reported
-rather than guessed: the pick then falls back to the club's last starter,
+rather than guessed: the pick then falls back to the rule's goalie (Stage 113),
 with a note, as the NFL falls back to last game's quarterback.
 """
 from __future__ import annotations

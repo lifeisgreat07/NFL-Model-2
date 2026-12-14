@@ -98,6 +98,13 @@ def test_a_pick_carries_each_goalie_with_his_status_and_basis(nhl_root: Path) ->
     assert goalies['away'] == {'name': 'Away Goalie', 'status': None, 'basis': 'last_start'}
 
 
+def test_a_rule_goalie_keeps_the_rules_reason_and_others_have_none() -> None:
+    """Stage 113: the card says "Back-to-back backup" or "Usual starter" from it."""
+    rule = {'player_id': 3, 'name': 'Back Up', 'basis': 'rule', 'rule': 'back_to_back', 'note': 'x'}
+    assert site.slim_goalie(rule) == {'name': 'Back Up', 'status': None, 'basis': 'rule', 'rule': 'back_to_back'}
+    assert 'rule' not in site.slim_goalie({'name': 'A', 'status': 'Likely', 'basis': 'projected'})
+
+
 def test_a_missing_schedule_stops_the_build(nhl_root: Path) -> None:
     (nhl_root / 'results' / 'nhl' / 'schedule_2026.json').unlink()
     with pytest.raises(FileNotFoundError, match='schedule'):
