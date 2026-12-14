@@ -1,0 +1,50 @@
+{
+ "target": "src/sports/nfl/outside_stamp.py",
+ "tests": "tests/test_outside_stamp.py",
+ "cases": [
+  {
+   "id": "stamp-no-fork-mark",
+   "why": "two calendars' replies run together, so the proof file no longer parses.",
+   "find": "    return MAGIC + VERSION_AND_SHA256 + digest + b''.join(FORK + r for r in replies[:-1]) + replies[-1]\n",
+   "replace": "    return MAGIC + VERSION_AND_SHA256 + digest + b''.join(replies)\n",
+   "expect_caught_by": "test_the_proof_is_the_header_the_digest_and_each_reply_as_a_branch"
+  },
+  {
+   "id": "stamp-one-calendar",
+   "why": "only the first calendar is asked, so one calendar down loses the week's stamp.",
+   "find": "            continue\n        if reply:\n",
+   "replace": "            break\n        if reply:\n",
+   "expect_caught_by": "test_one_calendar_down_still_stamps_and_none_up_writes_nothing"
+  },
+  {
+   "id": "stamp-overwrites",
+   "why": "a later run replaces a week's proof with one for whatever the file says now.",
+   "find": "    if out.exists():\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_a_proof_is_never_rewritten"
+  },
+  {
+   "id": "stamp-empty-proof",
+   "why": "a run where no calendar answered writes a proof with nothing in it.",
+   "find": "    if not replies:\n        print(f'{path.name}: no calendar answered, so this week has no outside timestamp')\n        return None\n",
+   "replace": "",
+   "expect_caught_by": "test_one_calendar_down_still_stamps_and_none_up_writes_nothing"
+  },
+  {
+   "id": "stamp-previews-too",
+   "why": "a Tuesday preview or a skipped week is stamped as though it were a lock.",
+   "find": "    return [root / p for p in out.split() if '/' not in p.removeprefix('predictions/nfl/')\n",
+   "replace": "    return [root / p for p in out.split() if True\n",
+   "expect_caught_by": "test_only_newly_written_locked_weeks_are_stamped"
+  },
+  {
+   "id": "stamp-step-can-fail-the-run",
+   "why": "a calendar outage fails the weekly run after the lock.",
+   "find": "        continue-on-error: true\n        run: python -m src.sports.nfl.outside_stamp --new\n",
+   "replace": "        run: python -m src.sports.nfl.outside_stamp --new\n",
+   "expect_caught_by": "test_the_weekly_run_stamps_right_after_the_lock_and_cannot_fail_for_it",
+   "target": ".github/workflows/nfl-weekly-update.yml",
+   "tests": "tests/test_outside_stamp.py"
+  }
+ ]
+}

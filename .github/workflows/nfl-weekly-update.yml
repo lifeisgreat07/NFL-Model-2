@@ -161,6 +161,16 @@ jobs:
         shell: bash
         run: python -m src.sports.nfl.weekly_update --season ${{ steps.season.outputs.season }} 2>&1 | tee weekly-update.log
 
+      # Stage 119 item 64: the week this run locked, timestamped outside GitHub by two
+      # OpenTimestamps calendars (src/sports/nfl/outside_stamp.py); the proof is committed
+      # with the picks under data/nfl/stamps/. Evidence about a pick, never a reason to
+      # lose one, so it cannot fail the run.
+      - name: Timestamp the locked week outside GitHub
+        timeout-minutes: 3
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.outside_stamp --new
+
       # Stage 86 item 5 (the 2026-11-02 review). The run checks, after writing
       # them, that data/nfl/current_ratings.json is the latest week of the
       # season's team history (src/sports/nfl/ratings_snapshot.py); a mismatch

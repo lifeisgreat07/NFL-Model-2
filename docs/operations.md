@@ -221,3 +221,23 @@ code.claude.com/docs/en/routines):
 - The model does not beat the betting market on its own. Model B only
   matches it, within noise. Treating Model A as an edge against a market
   price would be a misreading of the table above.
+
+### Checking a locked week's outside timestamp
+
+The run that locks an NFL week sends the picks file's SHA-256 to two public
+OpenTimestamps calendars and commits their proof beside the data, as
+`data/nfl/stamps/<season>_week<N>.json.ots` (Stage 119 item 64). Within a few
+hours the calendars commit it into Bitcoin, after which anyone can check that
+the file existed, byte for byte, before that block, trusting neither this
+project nor GitHub:
+
+1. Install the client: `pip install opentimestamps-client`.
+2. From a clone of the repository, run
+   `ots upgrade data/nfl/stamps/2026_week15.json.ots` (it fetches the Bitcoin
+   part from the calendars), then
+   `ots verify -f predictions/nfl/2026_week15.json data/nfl/stamps/2026_week15.json.ots`.
+3. It prints the Bitcoin block and its time. Or drop both files on
+   https://opentimestamps.org to check them in a browser.
+
+A week with no proof file locked while neither calendar answered; the run's
+log says so.
