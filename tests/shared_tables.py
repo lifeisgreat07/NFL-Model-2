@@ -43,11 +43,13 @@ def content_key(games: pd.DataFrame) -> str:
 
 
 def remembering(features: Callable[..., pd.DataFrame]) -> Callable[..., pd.DataFrame]:
-    def wrapped(games: pd.DataFrame, half_life: float, ks: Any, first_day: str | None = None) -> pd.DataFrame:
+    # `train` since Stage 117: NHL v2 hands its usable rows to ratings.features rather than keeping a loop of its own.
+    def wrapped(games: pd.DataFrame, half_life: float, ks: Any, first_day: str | None = None,
+                train: pd.DataFrame | None = None) -> pd.DataFrame:
         ks = tuple(ks)
-        key = (content_key(games), float(half_life), ks, first_day)
+        key = (content_key(games), float(half_life), ks, first_day, None if train is None else content_key(train))
         if key not in _TABLES:
-            _TABLES[key] = features(games, half_life, ks, first_day)
+            _TABLES[key] = features(games, half_life, ks, first_day, train=train)
         return _TABLES[key].copy()
     wrapped.__wrapped__ = features  # type: ignore[attr-defined]
     return wrapped
