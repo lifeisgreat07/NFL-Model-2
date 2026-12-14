@@ -132,6 +132,7 @@
   "tests/test_git_history.py": "workflow/docs/tests-of-tests",
   "tests/test_goalie_pill_words.py": "template/JS",
   "tests/test_golden_numbers.py": "isolated behavioural",
+  "tests/test_golden_pages.py": "template/JS",
   "tests/test_grade_edges.py": "isolated behavioural",
   "tests/test_graded_colour_scope.py": "mixed",
   "tests/test_grading_and_drift.py": "mixed",

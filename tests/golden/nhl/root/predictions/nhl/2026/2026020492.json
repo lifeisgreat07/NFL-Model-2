@@ -1,0 +1,74 @@
+{
+ "game_id": "2026020492",
+ "season": 2026,
+ "slate": "2026-12-08",
+ "start_utc": "2026-12-09T00:00:00Z",
+ "home": "WPG",
+ "away": "PHI",
+ "model_a": 0.5672,
+ "model_b": 0.5347,
+ "pick": "WPG",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.25853,
+  "shot_matchup": 0.181225,
+  "goalie_matchup_2000": 0.00118
+ },
+ "market": {
+  "game_id": "2026020492",
+  "start_utc": "2026-12-09T00:00:00Z",
+  "home": "WPG",
+  "away": "PHI",
+  "book": "DraftKings",
+  "home_price": -130.0,
+  "away_price": 110.0,
+  "home_prob": 0.5427,
+  "read_utc": "2026-12-08T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482076,
+   "name": "Nico Daws",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/SportsTalkWPG/status/2130367354424967676"
+  },
+  "away": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/NHLFlyers/status/2130337616306245786?a=7tfoVyOFTVcbw2HU0zU&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-08",
+  "read_utc": "2026-12-08T21:01:43Z",
+  "home": [],
+  "away": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noel Acciari",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-08T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-07",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14888,
+  "training_games_priced": 7832,
+  "training_ids_sha256": "16ae595328ecc82410593ef90583210a00c8354d7b1cb509c0bc4d0f741d5420"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "c83a95e7a5abfc3f22ed731d4462dbdc979af70e"
+}
