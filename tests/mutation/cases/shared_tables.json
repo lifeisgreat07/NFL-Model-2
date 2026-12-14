@@ -5,8 +5,8 @@
     {
       "id": "shared-table-key-ignores-content",
       "why": "the key leaves out the games' content, so a test whose history differs is handed another test's table",
-      "find": "        key = (content_key(games), float(half_life), ks, first_day)\n",
-      "replace": "        key = (len(games), float(half_life), ks, first_day)\n",
+      "find": "        key = (content_key(games), float(half_life), ks, first_day, None if train is None else content_key(train))\n",
+      "replace": "        key = (len(games), float(half_life), ks, first_day, None if train is None else content_key(train))\n",
       "expect_caught_by": "test_any_difference_in_content_or_settings_is_computed_again"
     },
     {
@@ -43,6 +43,13 @@
       "find": "    for module in (ratings, v2):\n",
       "replace": "    for module in (ratings,):\n",
       "expect_caught_by": "test_the_v2_shadows_tables_are_remembered_too"
+    },
+    {
+      "id": "shared-table-key-ignores-train",
+      "why": "the key leaves out v2's training rows, so the NHL v2 shadow's table is handed out for the registered model's, or the reverse.",
+      "find": "        key = (content_key(games), float(half_life), ks, first_day, None if train is None else content_key(train))\n",
+      "replace": "        key = (content_key(games), float(half_life), ks, first_day)\n",
+      "expect_caught_by": "test_different_training_rows_are_computed_again"
     }
   ]
 }
