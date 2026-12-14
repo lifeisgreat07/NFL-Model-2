@@ -43,6 +43,15 @@
       "find": "            'serialNumber': f'urn:uuid:{uuid.UUID(digest[:32])}', 'version': 1,",
       "replace": "            'serialNumber': f'urn:uuid:{uuid.uuid4()}', 'version': 1,",
       "expect_caught_by": "test_the_projects_sbom_lists_every_locked_package_and_is_reproducible"
+    },
+    {
+      "id": "sbom-ops-link-dropped",
+      "target": "src/site/ops/page.html",
+      "tests": "tests/test_sbom.py",
+      "why": "the Operations page stops pointing at the published bill of materials.",
+      "find": "    <a href=\"../sbom.cdx.json\">Software bill of materials</a>\n",
+      "replace": "",
+      "expect_caught_by": "test_the_operations_page_links_the_published_bill_of_materials"
     }
   ]
-}
+}

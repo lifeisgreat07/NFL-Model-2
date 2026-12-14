@@ -63,3 +63,8 @@ def test_the_site_publishes_it_at_its_root(tmp_path):
     assert build.add_sbom(tmp_path)
     doc = json.loads((tmp_path / build.SBOM).read_text(encoding='utf-8'))
     assert doc['components'] and doc == json.loads(json.dumps(sbom.bom(ROOT), sort_keys=True))
+
+
+def test_the_operations_page_links_the_published_bill_of_materials():
+    page = (Path(__file__).resolve().parents[1] / 'src' / 'site' / 'ops' / 'page.html').read_text(encoding='utf-8')
+    assert '<a href="../sbom.cdx.json">Software bill of materials</a>' in page
