@@ -71,6 +71,7 @@
   "tests/test_check_drift_log_loss.py": "isolated behavioural",
   "tests/test_chip_state.py": "isolated behavioural",
   "tests/test_claude_md_freshness.py": "workflow/docs/tests-of-tests",
+  "tests/test_closing.py": "mixed",
   "tests/test_collect_agent_log.py": "mixed",
   "tests/test_collect_agent_log_unchanged.py": "isolated behavioural",
   "tests/test_compare_data_sources.py": "isolated behavioural",
