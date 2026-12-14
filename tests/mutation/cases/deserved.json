@@ -83,6 +83,42 @@
    "expect_caught_by": "test_the_card_draws_it_and_the_weekly_run_writes_it_without_risking_the_run",
    "target": ".github/workflows/nfl-weekly-update.yml",
    "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-nhl-shots-swapped",
+   "target": "src/sports/nhl/site.py",
+   "tests": "tests/test_deserved.py",
+   "why": "the NHL page swaps the two sides' shots.",
+   "find": "                out[str(r['game_id'])] = [int(r['away_sog']), int(r['home_sog'])]\n",
+   "replace": "                out[str(r['game_id'])] = [int(r['home_sog']), int(r['away_sog'])]\n",
+   "expect_caught_by": "test_the_nhl_site_reads_each_games_shots_from_the_box_scores"
+  },
+  {
+   "id": "deserved-nhl-line-before-grading",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "shots show on a game not graded yet.",
+   "find": "  if(!p || !p.result || p.result === 'pending' || !sog || sog.length !== 2) return '';\n",
+   "replace": "  if(!p || !sog || sog.length !== 2) return '';\n",
+   "expect_caught_by": "test_the_nhl_line_waits_for_a_grade_and_the_shots"
+  },
+  {
+   "id": "deserved-nhl-line-never-says-who-won",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "the line never says the side that outshot the other lost.",
+   "find": "  const tail = !won ? '' : won === more ? ', and won' : `, though ${escapeHtml(won)} won`;\n",
+   "replace": "  const tail = '';\n",
+   "expect_caught_by": "test_the_nhl_line_names_who_outshot_whom_and_whether_they_won"
+  },
+  {
+   "id": "deserved-nhl-not-drawn",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "the NHL card never draws the shots.",
+   "find": "    ${shotsLine(g, p, (DATA.shots || {})[g.id])}\n",
+   "replace": "",
+   "expect_caught_by": "test_the_nhl_card_draws_it"
   }
  ]
 }

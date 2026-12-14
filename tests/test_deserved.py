@@ -119,3 +119,52 @@ def test_the_card_draws_it_and_the_weekly_run_writes_it_without_risking_the_run(
     step = wf[wf.index('- name: Who deserved to win'):wf.index('- name: Check for model drift')]
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.deserved' in step
     assert wf.index('- name: Grade any completed weeks') < wf.index('- name: Who deserved to win')
+
+
+# --- the NHL: shots on goal beside a graded result -----------------------------------
+
+NHL = (ROOT / 'src' / 'sports' / 'nhl' / 'pages' / 'nhl.js').read_text(encoding='utf-8').replace('\r\n', '\n')
+
+
+def test_the_nhl_site_reads_each_games_shots_from_the_box_scores(tmp_path, monkeypatch):
+    from src.core.sport import SportPaths
+    from src.sports.nhl import site
+    hist = tmp_path / 'data' / 'nhl' / 'history'
+    hist.mkdir(parents=True)
+    (hist / 'boxscores_2026.csv').write_text(
+        'game_id,home_sog,away_sog\n2026020001,35,22\n2026020002,,30\n', encoding='utf-8')
+    monkeypatch.setattr(site, 'PATHS', SportPaths('nhl', root=tmp_path))
+    assert site.shots(2026) == {'2026020001': [22, 35]}
+    assert site.shots(2025) == {}
+    src = (ROOT / 'src' / 'sports' / 'nhl' / 'site.py').read_text(encoding='utf-8')
+    assert "'shots': {gid: v for gid, v in shots(season).items() if gid in picks}," in src
+
+
+def shots_line(g, p, sog):
+    esc = (ROOT / 'src' / 'core' / 'escape.js').read_text(encoding='utf-8')
+    day = (ROOT / 'src' / 'core' / 'day_board.js').read_text(encoding='utf-8').replace('\r\n', '\n')
+    fns = [re.search(rf'^function {n}\(.*?\n\}}\n', src, re.S | re.M) for n, src in (('shotsLine', NHL), ('winnerOf', day))]
+    assert all(fns), 're-anchor this guard'
+    code = esc + ''.join(f.group(0) for f in fns) + f'console.log(shotsLine({json.dumps(g)}, {json.dumps(p)}, {json.dumps(sog)}));'
+    r = subprocess.run([require_tool('node'), '-e', code], capture_output=True, encoding='utf-8')
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+NG = {'home': 'BOS', 'away': 'TOR', 'status': 'final', 'hs': 3, 'as': 2}
+
+
+def test_the_nhl_line_names_who_outshot_whom_and_whether_they_won():
+    assert shots_line(NG, {'result': 'correct'}, [35, 22]) == (
+        '<div class="nhl-shots">TOR outshot BOS by 13 (TOR 35, BOS 22), though BOS won.</div>')
+    assert shots_line(NG, {'result': 'missed'}, [20, 31]).endswith('BOS outshot TOR by 11 (TOR 20, BOS 31), and won.</div>')
+    assert 'Shots on goal even' in shots_line(NG, {'result': 'correct'}, [25, 25])
+
+
+@pytest.mark.parametrize('p, sog', [({'result': 'pending'}, [30, 20]), ({'result': 'correct'}, None), (None, [30, 20])])
+def test_the_nhl_line_waits_for_a_grade_and_the_shots(p, sog):
+    assert shots_line(NG, p, sog) == ''
+
+
+def test_the_nhl_card_draws_it():
+    assert '${shotsLine(g, p, (DATA.shots || {})[g.id])}' in NHL

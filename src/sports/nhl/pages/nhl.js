@@ -201,6 +201,7 @@ function pickedCard(g, p){
     ${status ? `<div class="nhl-card-status score-off">${status}</div>` : ''}
     <div class="nhl-card-status score-on" data-score-slot="line"></div>
     ${resultLine(g, p)}
+    ${shotsLine(g, p, (DATA.shots || {})[g.id])}
     ${tag ? `<div class="game-top"><div class="tag-row">${tag}</div></div>` : ''}
     <div class="card-hl">${headline}</div>
     <div class="card-viz">
@@ -265,6 +266,17 @@ function lockNote(g, nowMs){
   return `The pick locks ${whenEt(run)}, at the last run before puck drop.`;
 }
 /* A played game: the winner, and each model's side with right or wrong. */
+/* Stage 119 item 62: on a graded game, the shots on goal side by side (DATA.shots, from the box
+   scores), which can tell a different story from the score. Context only: it changes no grade. */
+function shotsLine(g, p, sog){
+  if(!p || !p.result || p.result === 'pending' || !sog || sog.length !== 2) return '';
+  const [a, h] = sog, won = winnerOf(g);
+  const per = `${escapeHtml(g.away)} ${a}, ${escapeHtml(g.home)} ${h}`;
+  if(a === h) return `<div class="nhl-shots">Shots on goal even (${per}).</div>`;
+  const more = h > a ? g.home : g.away, by = Math.abs(h - a);
+  const tail = !won ? '' : won === more ? ', and won' : `, though ${escapeHtml(won)} won`;
+  return `<div class="nhl-shots">${escapeHtml(more)} outshot ${escapeHtml(more === g.home ? g.away : g.home)} by ${by} (${per})${tail}.</div>`;
+}
 function resultLine(g, p){
   const won = winnerOf(g);
   if(!won) return '';
