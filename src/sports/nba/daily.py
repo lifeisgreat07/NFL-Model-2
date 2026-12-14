@@ -48,9 +48,11 @@ import pandas as pd
 
 from src.core import (
     after_save,
+    closing,
     day_picks,
     forward_test,
     priced,
+    reads,
     request_budget,
     schedule_guard,
     season_prices,
@@ -315,6 +317,8 @@ def read_kalshi(get: Callable[[str], bytes]) -> dict[Any, Any] | None:
 
 def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetch) -> int:
     now = now or datetime.now(UTC)
+    # Stage 116 item 17: with READS_DIR set (the workflow), every body read is kept for a replay.
+    get = reads.record(get)
     season = nba_schedule.current_season(now)
     # Stage 93 item 18: under a budget, so a slow feed stops cleanly inside the step's timeout.
     sched = nba_schedule.load_schedule(season, get=request_budget.Budget().wrap(lambda u: json.loads(get(u))))
@@ -462,9 +466,28 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
                           fit=fit_models, report_availability=availability_for)
         print(f"M2: {m2_out['graded']} graded games")
 
+    def write_closing() -> None:
+        # Stage 114: each final game's closing price from ESPN, read once after the game, and the
+        # picks' closing line value (src/core/closing.py). The game id is ESPN's event id.
+        picks = forward_test.read_picks(folder)
+        finals = sched[sched['status'] == GameStatus.FINAL.value]
+        path = PATHS.data / 'closing' / f'{season}.json'
+
+        def read(p: dict[str, Any]) -> dict[str, Any] | None:
+            odds = json.loads(get(market.ESPN_ODDS.format(e=p['game_id'])))
+            return closing.espn_close(odds, (p.get('market') or {}).get('provider'))
+
+        added, tried = closing.collect(picks, set(finals['game_id'].astype(str)), path, read)
+        outcomes = {str(r.game_id): int(r.home_win) for r in finals.itertuples() if not pd.isna(r.home_win)}
+        out = closing.write_summary(PATHS.results / f'clv_{season}.json', 'nba', season, picks,
+                                    closing.read_closes(path), outcomes)
+        print(f'closing prices: {added} added of {tried} read; {out["picks_with_close"]} picks with a close, '
+              f'mean closing line value {out["mean_clv_points"]} points')
+
     # Stage 91 item 3: each step below runs after the picks are saved; a failure prints
     # DEGRADED (which raises an issue) and the run goes on to commit the picks.
     graded = after_save.guarded('grading', write_grades) or []
+    after_save.guarded('closing prices', write_closing)
     after_save.guarded('drift check', write_drift)
     after_save.guarded('forward test', write_forward)
     after_save.guarded('M2', write_m2)

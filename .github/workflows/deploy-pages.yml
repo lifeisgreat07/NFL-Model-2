@@ -149,6 +149,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m src.sports.nfl.recent_runs --repo "${{ github.repository }}" --out data/recent_runs.json
 
+      # The alerts of the last 90 days, for the Operations page (Stage 116 item
+      # 28): read from GitHub's issues API into a gitignored file, by the same
+      # rule as the runs above (src/core/incidents.py): a failed read writes
+      # nothing and exits 0, and the page says the log was not read.
+      - name: Read the last 90 days of alerts
+        timeout-minutes: 3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m src.core.incidents --repo "${{ github.repository }}" --out data/incidents.json
+
       # Every sport's page, each built in a process of its own
       # (src/site/build.py): the NFL's board (generate_dashboard, then
       # check_build's data check) at nfl/, the NHL's at nhl/, the NBA's at

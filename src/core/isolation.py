@@ -55,8 +55,12 @@ SHARED_WORKFLOWS = frozenset({
     'runner-trial.yml',
     # The OpenSSF Scorecard scores the repository as a whole (Stage 118).
     'scorecard.yml',
+    # The monthly fault drill tests the alert path every sport's jobs report through (Stage 116).
+    'fault-drill.yml',
     # Spotter takes pictures of every sport's pages for a pull request (ADR 0007).
     'spotter.yml',
+    # The day sports' daily-run safety net watches the NHL's and the NBA's runs alike (Stage 115).
+    'day-net.yml',
 })
 
 

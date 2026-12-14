@@ -1,0 +1,82 @@
+name: Day sports daily-run safety net
+
+# Stage 115. The NHL's and NBA's daily runs save each game's pick once, before it starts, and
+# never rewrite one, so running a daily run again is always safe. When one ends without success,
+# this starts it once more for the same slot, watches it, and then starts the page build
+# (src/core/day_net.py says when, and when not). A second failure raises an alert for a run by
+# hand. workflow_run fires only from the copy of this file on the default branch.
+on:
+  workflow_run:
+    workflows: ["NHL daily run", "NBA daily run"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      workflow:
+        description: 'The daily workflow to look at: nhl-daily.yml or nba-daily.yml'
+        required: true
+        type: choice
+        options: [nhl-daily.yml, nba-daily.yml]
+
+# One net per daily workflow at a time; the NHL's and the NBA's do not wait for each other.
+concurrency:
+  group: day-net-${{ inputs.workflow || github.event.workflow_run.path }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # To start the daily run and the page build (workflow_dispatch).
+  actions: write
+  # For the alert.
+  issues: write
+
+jobs:
+  net:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      # Python only: the net is the standard library and `gh`, so nothing is installed.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Re-run the daily run's slot if no run of it succeeded
+        timeout-minutes: 45
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WORKFLOW: ${{ inputs.workflow }}
+        run: python -m src.core.day_net decide ${WORKFLOW:+--workflow "$WORKFLOW"}
+
+      # If the net itself breaks, nobody learns that a slot was left without its picks.
+      - name: Raise an alert
+        if: failure()
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # day_net.py writes net-alert.md when it knows why; otherwise the net itself broke.
+          if [ ! -s net-alert.md ]; then
+            printf 'The daily-run safety net failed. Check that the NHL and NBA daily runs saved their picks; a saved pick is never rewritten, so a run by hand is safe.\nRun: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > net-alert.md
+          fi
+          python -m src.core.alerts --title "Day sports: the daily-run safety net could not save the slot" --body-file net-alert.md
+
+      # Stage 83 item 1: a run that succeeds closes the alert, if one is open.
+      - name: Close the alert if this run recovered
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the net at %s found the slot saved or saved it.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python -m src.core.alerts --resolve --title "Day sports: the daily-run safety net could not save the slot" --body-file recovered.md

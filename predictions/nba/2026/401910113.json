@@ -1,0 +1,94 @@
+{
+ "game_id": "401910113",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T02:00:00Z",
+ "home": "UTAH",
+ "away": "MIN",
+ "model_a": 0.3429,
+ "model_b": 0.3648,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.952,
+  "away": 0.7549
+ },
+ "features": {
+  "point_matchup": -8.841996,
+  "efficiency_matchup": -8.542241,
+  "availability_matchup": 0.197107
+ },
+ "market": {
+  "game_id": "401910113",
+  "home": "UTAH",
+  "away": "MIN",
+  "start_utc": "2026-12-15T02:00:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 159.0,
+  "away_price": -191.0,
+  "home_prob": 0.3704
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4277961",
+    "name": "Jaren Jackson Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4594268",
+    "name": "Anthony Edwards",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934673",
+    "name": "Donte DiVincenzo",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432247",
+    "name": "Jaylen Clark",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279133",
+    "name": "Joan Beringer",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4432816",
+    "name": "LaMelo Ball",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432847",
+    "name": "Terrence Shannon Jr.",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

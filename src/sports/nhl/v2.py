@@ -94,22 +94,7 @@ def features(games: pd.DataFrame, half_life: float, ks: Iterable[float],
              unusable: AbstractSet[str] = frozenset()) -> pd.DataFrame:
     """`ratings.features`, except item 29: a game in `unusable` is never in the ratings' training rows. It is still
     a row here, forecast from the games before its day."""
-    ks = list(ks)
-    usable = games[~games['game_id'].astype(str).isin(unusable)]
-    out = []
-    for day in sorted(games['day'].unique()):
-        day = pd.Timestamp(day)
-        train = usable[usable['day'] < day]
-        if len(train) < 100:
-            continue
-        rated = ratings.day_ratings(train, day, half_life)
-        for g in games[games['day'] == day].itertuples():
-            row: dict[str, object] = {'game_id': g.game_id, 'day': day, 'season': g.season,
-                                      'game_type': g.game_type, 'home': g.home, 'away': g.away,
-                                      'home_win': g.home_win}
-            row.update(rated.matchup(g.home, g.away, g.home_goalie_id, g.away_goalie_id, ks))
-            out.append(row)
-    return pd.DataFrame(out)
+    return ratings.features(games, half_life, ks, train=games[~games['game_id'].astype(str).isin(unusable)])
 
 
 def walk_forward(table: pd.DataFrame, columns: Sequence[str], seasons: Sequence[int],

@@ -24,7 +24,11 @@ A run GitHub's cron started always serves a slot. A dispatched run (by
 cron-job.org at a slot, or by hand) serves one only if it started within
 `OFF_SLOT_HOURS` of it; later than that it was started by hand for its own
 reason, and the line says so instead of calling it a day late, with no
-warning.
+warning. A run started by anything else (another run ending, `workflow_run`,
+or a push) serves no slot however soon after one it starts (Stage 116): the
+lock safety net runs whenever a Weekly update ends, and one set off by
+GitHub's late copy of a Thursday run was called "10h 28m after the Tue 11:45
+UTC slot" and warned about, though no slot of the net's was late.
 
 Run with: python -m src.core.start_delay .github/workflows/<file>.yml
 """
@@ -56,6 +60,9 @@ RECORD_FOR = ('nhl-daily.yml', 'nba-daily.yml')
 RECORD_DAYS = 60
 #: A dispatched run this long after the last slot is not serving it.
 OFF_SLOT_HOURS = 12
+#: The events that start a run for a slot: GitHub's cron, cron-job.org's
+#: dispatch, and (no event) a local or hand run of the step.
+SLOT_EVENTS = ('schedule', 'workflow_dispatch', None)
 #: How far back to look for a slot: every workflow here runs at least weekly.
 LOOKBACK = timedelta(days=8)
 CRON_LINE = re.compile(r'''^\s*-\s*cron:\s*['"]([^'"]+)['"]''', re.M)
@@ -135,8 +142,11 @@ def latest_slot(exprs: list[str], now: datetime) -> tuple[datetime, str] | None:
 
 def served_delay(exprs: list[str], started: datetime, event: str | None) -> timedelta | None:
     """How late a run started for the slot it served, or None when it served
-    none: no slot found, or a dispatched run more than OFF_SLOT_HOURS after
-    the last one."""
+    none: no slot found, a run started by another event than a slot's
+    (`SLOT_EVENTS`), or a dispatched run more than OFF_SLOT_HOURS after the
+    last one."""
+    if event not in SLOT_EVENTS:
+        return None
     slot = latest_slot(exprs, started)
     if slot is None:
         return None
@@ -170,6 +180,8 @@ def report(workflow_text: str, now: datetime, event: str | None,
     at, expr = slot
     delay = now - at
     by = f', started by {event}' if event else ''
+    if event not in SLOT_EVENTS:
+        return f'Start delay: none; started by {event}, not for a slot, so it serves no slot.', False
     if served_delay(exprs, now, event) is None:
         return (f"Start delay: none; started by {event or 'hand'} {hm(delay)} after the last slot "
                 f"({at:%a %H:%M} UTC), so it serves no slot."), False

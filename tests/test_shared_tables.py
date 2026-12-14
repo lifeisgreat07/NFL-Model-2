@@ -14,8 +14,8 @@ def games(day='2026-10-10'):
 def counting():
     calls = []
 
-    def features(g, half_life, ks, first_day=None):
-        calls.append((len(g), half_life, tuple(ks), first_day))
+    def features(g, half_life, ks, first_day=None, train=None):
+        calls.append((len(g), half_life, tuple(ks), first_day, None if train is None else len(train)))
         return pd.DataFrame({'game_id': g['game_id'], 'x': [half_life] * len(g)})
     return features, calls
 
@@ -100,3 +100,16 @@ def test_the_nba_end_to_end_tests_use_it():
     root = Path(__file__).resolve().parents[1]
     for name, n in (('test_nba_sources_down.py', 1), ('test_daily_end_to_end.py', 1), ('test_after_save.py', 1)):
         assert (root / 'tests' / name).read_text(encoding='utf-8').count('    share_nba_tables(monkeypatch)\n') == n, name
+
+def test_different_training_rows_are_computed_again():
+    """Stage 117: NHL v2 hands its usable rows to ratings.features as `train`; a table fitted on other rows is
+    another table."""
+    features, calls = counting()
+    st._TABLES.clear()
+    remembered = st.remembering(features)
+    g = pd.DataFrame({'game_id': ['1', '2', '3']})
+    remembered(g, 60.0, [500])
+    remembered(g, 60.0, [500], train=g.iloc[:2])
+    remembered(g, 60.0, [500], train=g.iloc[1:])
+    remembered(g, 60.0, [500], train=g.iloc[1:])
+    assert [c[-1] for c in calls] == [None, 2, 2], 'a table fitted on other training rows was handed out'
