@@ -53,6 +53,8 @@ SHARED_WORKFLOWS = frozenset({
     'line-judge-diagnose.yml', 'line-judge-digest.yml',
     # The runner image trial runs every sport's tests and pages on a new image (Stage 118).
     'runner-trial.yml',
+    # The OpenSSF Scorecard scores the repository as a whole (Stage 118).
+    'scorecard.yml',
     # Spotter takes pictures of every sport's pages for a pull request (ADR 0007).
     'spotter.yml',
 })

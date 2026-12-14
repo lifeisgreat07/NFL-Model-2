@@ -59,14 +59,17 @@ WORKFLOWS = ROOT / '.github' / 'workflows'
 PINNED = {
     'anthropics/claude-code-action': 4,
     'stefanzweifel/git-auto-commit-action': 3,
-    'actions/checkout': 51,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1) and nfl-override-check-alert.yml (Stage 106 item 2)
-    'actions/setup-python': 43,  # with nfl-lock-net.yml (Stage 109)
+    'actions/checkout': 53,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1) and nfl-override-check-alert.yml (Stage 106 item 2)
+    'actions/setup-python': 44,  # with nfl-lock-net.yml (Stage 109)
     'actions/setup-node': 5,
     'actions/cache': 1,
-    'actions/upload-artifact': 9,
+    'actions/upload-artifact': 10,
     'actions/download-artifact': 6,
     'actions/upload-pages-artifact': 1,
     'actions/deploy-pages': 1,
+    # Stage 118 item 42, scorecard.yml.
+    'ossf/scorecard-action': 1,
+    'github/codeql-action/upload-sarif': 1,
 }
 # action -> the majors it may be pinned to: the ones whose action.yml says
 # `using: node24` (or composite, for claude-code-action, whose steps the action
@@ -85,6 +88,10 @@ NODE24_MAJORS = {
     'actions/download-artifact': {'v7', 'v8'},
     'actions/upload-pages-artifact': {'v5'},
     'actions/deploy-pages': {'v5'},
+    # Read on 2026-12-13: upload-sarif v4.39.6's action.yml says `using: node24`; scorecard-action v2.6.0 is a
+    # Docker action (`using: docker`), which runs no Node at all.
+    'github/codeql-action/upload-sarif': {'v4'},
+    'ossf/scorecard-action': {'v2'},
 }
 USES = re.compile(r'^\s*(?:-\s*)?uses:\s*(\S+?)@(\S+)(.*)$', re.M)
 VERSION = re.compile(r'\s+#\s+(v\d+)\.\d+\.\d+\s*')
