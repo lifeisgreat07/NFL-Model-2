@@ -474,7 +474,7 @@
   "tests/test_step_timeouts.py": "workflow/docs/tests-of-tests",
   "tests/test_sticky_header_offset.py": "template/JS",
   "tests/test_surface_tokens.py": "isolated behavioural",
-  "tests/test_survivor.py": "fast",
+  "tests/test_survivor.py": "template/JS",
   "tests/test_switch_s1.py": "workflow/docs/tests-of-tests",
   "tests/test_synthetic_league.py": "workflow/docs/tests-of-tests",
   "tests/test_table_alignment.py": "isolated behavioural",
