@@ -168,6 +168,7 @@ RENDERERS = {
     'againstMarketHtml': 'accuracy',
     # Stage 114: the NFL's closing line value.
     'nflClvHtml': 'accuracy',
+    'spreadErrorHtml': 'accuracy',
     'buildCalibrationChart': 'accuracy',
     # Added when the trend chart gained a not-enough-data message. It used to
     # return '' in that case and so rendered no prose at all; the moment it

@@ -9,7 +9,9 @@ week is graded holds the close.
 For each graded pick with both numbers: how far the spread moved toward the picked side, in points, and
 the same move in the market's chance (src/core/closing.clv), and the log loss of the pick's lead model, the
 market at the lock and the market at the close on the same games (src/core/closing.summary, so the page
-reads it as it reads the NHL's and NBA's). Written to results/nfl/clv_<season>.json by the weekly update
+reads it as it reads the NHL's and NBA's). Item 2 too: each forecast read as a spread (the model's chance
+turned back into points on the same scale) against the final margin, so the model's error in points sits
+beside the opening (lock) and closing spreads' errors. Written to results/nfl/clv_<season>.json by the weekly update
 after grading; a forecaster's measure, never a bet, and it changes no pick or grade.
 
     python -m src.sports.nfl.closing_line --season 2026
@@ -35,6 +37,12 @@ def spread_prob(home_spread: float) -> float:
     return 1 / (1 + math.exp(-home_spread / SPREAD_SCALE))
 
 
+def implied_spread(home_prob: float) -> float:
+    """The home spread a chance stands for on the weekly run's scale: spread_prob's inverse."""
+    p = min(max(home_prob, 1e-3), 1 - 1e-3)
+    return SPREAD_SCALE * math.log(p / (1 - p))
+
+
 def lead_model(p: Mapping[str, Any]) -> tuple[str, float | None]:
     b = p.get('model_b_home_win_prob')
     if b is not None:
@@ -43,8 +51,10 @@ def lead_model(p: Mapping[str, Any]) -> tuple[str, float | None]:
     return 'model_a', None if a is None else float(a)
 
 
-def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, str, str], float]) -> list[dict[str, Any]]:
-    """Each graded pick with a lock spread and a closing spread, in src/core/closing's shape."""
+def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, str, str], float],
+         margins: Mapping[tuple[int, int, str, str], float] | None = None) -> list[dict[str, Any]]:
+    """Each graded pick with a lock spread and a closing spread, in src/core/closing's shape; with the
+    final home margin and the model's spread when `margins` has the game."""
     out = []
     for g in graded:
         lock = g.get('spread_line')
@@ -59,7 +69,21 @@ def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, st
                     'pick_model': model, model: prob, 'market': {'home_prob': round(spread_prob(float(lock)), 4)},
                     'close_prob': round(spread_prob(float(close)), 4), 'points_moved': round(moved, 1),
                     'home_win': g.get('actual_home_win')})
+        if margins is not None and key in margins:
+            out[-1].update(margin=float(margins[key]), model_spread=round(implied_spread(prob), 1),
+                           lock_spread=float(lock), close_spread=float(close))
     return out
+
+
+def spread_error(rs: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Mean absolute error in points of the model's spread, the lock spread and the closing spread against
+    the final margin, on the same games (item 2). None before a game has a margin."""
+    have = [r for r in rs if 'margin' in r]
+    if not have:
+        return None
+    mae = {k: round(sum(abs(r[f'{k}_spread'] - r['margin']) for r in have) / len(have), 2)
+           for k in ('model', 'lock', 'close')}
+    return {'n': len(have), **mae}
 
 
 def summary(rs: list[dict[str, Any]]) -> dict[str, Any]:
@@ -68,6 +92,7 @@ def summary(rs: list[dict[str, Any]]) -> dict[str, Any]:
     out = closing.summary(rs, closes, outcomes)
     moved = [r['points_moved'] for r in rs]
     out['mean_points_moved'] = round(sum(moved) / len(moved), 2) if moved else None
+    out['spread_error'] = spread_error(rs)
     return out
 
 
@@ -81,6 +106,17 @@ def closing_spreads(sched: Any) -> dict[tuple[int, int, str, str], float]:
     return out
 
 
+def final_margins(sched: Any) -> dict[tuple[int, int, str, str], float]:
+    """Each played game's final margin, home score minus away score (the spread's sign)."""
+    out = {}
+    for r in sched.itertuples():
+        hs, as_ = getattr(r, 'home_score', None), getattr(r, 'away_score', None)
+        if hs is None or as_ is None or hs != hs or as_ != as_:
+            continue
+        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(hs) - float(as_)
+    return out
+
+
 def graded_picks(season: int, results_dir: Path | None = None) -> list[dict[str, Any]]:
     folder = RESULTS_DIR if results_dir is None else results_dir
     out: list[dict[str, Any]] = []
@@ -91,8 +127,9 @@ def graded_picks(season: int, results_dir: Path | None = None) -> list[dict[str,
 
 
 def write(season: int, graded: list[dict[str, Any]], closes: Mapping[tuple[int, int, str, str], float],
-          results_dir: Path | None = None) -> dict[str, Any]:
-    out = {'sport': 'nfl', 'season': season, **summary(rows(graded, closes)),
+          results_dir: Path | None = None,
+          margins: Mapping[tuple[int, int, str, str], float] | None = None) -> dict[str, Any]:
+    out = {'sport': 'nfl', 'season': season, **summary(rows(graded, closes, margins)),
            'note': ("Closing line value: how far the point spread moved toward the picked side between the lock "
                     "and kickoff, in points and in the market's chance. A forecaster's measure, not a bet.")}
     path = (RESULTS_DIR if results_dir is None else results_dir) / f'clv_{season}.json'
@@ -106,7 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--season', type=int, required=True)
     args = ap.parse_args(argv)
     from src.sports.nfl.data_loader import load_schedule
-    out = write(args.season, graded_picks(args.season), closing_spreads(load_schedule(args.season)))
+    sched = load_schedule(args.season)
+    out = write(args.season, graded_picks(args.season), closing_spreads(sched), margins=final_margins(sched))
     print(f"NFL closing line value: {out['picks_with_close']} picks with a close, mean {out['mean_points_moved']} "
           f"points toward the picks")
     return 0

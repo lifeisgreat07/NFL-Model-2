@@ -73,7 +73,8 @@ def test_the_file_is_written_and_the_dashboard_reads_the_latest(tmp_path):
 
 
 def html(c):
-    fn = re.search(r'^function nflClvHtml\(c\)\{.*?\n\}\n', APP, re.S | re.M).group(0)
+    fn = ''.join(re.search(rf'^function {name}\(.*?\n\}}\n', APP, re.S | re.M).group(0)
+                 for name in ('nflClvHtml', 'spreadErrorHtml'))
     r = subprocess.run([require_tool('node'), '-e', fn + f'console.log(JSON.stringify(nflClvHtml({json.dumps(c)})));'],
                        capture_output=True, encoding='utf-8')
     assert r.returncode == 0, r.stderr
@@ -98,3 +99,31 @@ def test_the_weekly_run_writes_it_after_grading_without_risking_the_run():
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.closing_line' in step
     assert wf.index('- name: Grade any completed weeks') < wf.index('- name: Closing line value')
     assert '+ againstMarketHtml(accuracy.against_market);\n  el.innerHTML += nflClvHtml(accuracy.clv);' in APP
+
+
+MARGINS = {(2026, 13, 'KC', 'DEN'): -7.0, (2026, 13, 'NE', 'MIN'): 3.0}
+
+
+def test_each_forecast_is_read_as_a_spread_against_the_final_margin():
+    assert abs(cl.implied_spread(cl.spread_prob(-3.0)) + 3.0) < 1e-9
+    rs = {r['home']: r for r in cl.rows(GRADED, CLOSES, MARGINS)}
+    assert rs['KC']['model_spread'] == round(cl.implied_spread(0.45), 1) and rs['KC']['margin'] == -7.0
+    e = cl.spread_error(list(rs.values()))
+    # KC: model -1.1 vs -7 -> 5.9, lock -3 -> 4, close -4.5 -> 2.5; NE: model 2.2 vs 3 -> 0.8, lock 2 -> 1, close 1 -> 2
+    assert e == {'n': 2, 'model': round((abs(round(cl.implied_spread(0.45), 1) + 7) + abs(round(cl.implied_spread(0.6), 1) - 3)) / 2, 2),
+                 'lock': 2.5, 'close': 2.25}
+    assert cl.spread_error(cl.rows(GRADED, CLOSES)) is None
+
+
+def test_only_finished_games_give_a_margin():
+    sched = pd.DataFrame([{'season': 2026, 'week': 13, 'home_team': 'KC', 'away_team': 'DEN', 'home_score': 20.0,
+                           'away_score': 27.0},
+                          {'season': 2026, 'week': 15, 'home_team': 'KC', 'away_team': 'LV', 'home_score': float('nan'),
+                           'away_score': float('nan')}])
+    assert cl.final_margins(sched) == {(2026, 13, 'KC', 'DEN'): -7.0}
+
+
+def test_the_section_says_each_forecasts_miss_in_points():
+    out = html(cl.summary(cl.rows(GRADED, CLOSES, MARGINS)))
+    assert 'the spread when the pick was saved by <b>2.5</b>' in out and 'at kickoff by <b>2.3</b>' in out
+    assert 'Fewer points is closer' not in html(cl.summary(cl.rows(GRADED, CLOSES)))

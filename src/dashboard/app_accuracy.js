@@ -791,7 +791,12 @@ function nflClvHtml(c){
     <tr><th scope="row">The market at kickoff</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
   return `<div class="method-block"><h3>Did the spread move toward the picks?</h3>
     <p>Between the lock and kickoff the spread moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'}: on average <b>${signed}</b> points toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games graded, the three forecasts scored as below, on the same forecast score as above; the closing spread is the strongest forecast there is.` : ''}</p>
-    ${table}</div>`;
+    ${table}${spreadErrorHtml(c.spread_error)}</div>`;
+}
+/* Stage 114 item 2: each forecast as a spread against the final margin. */
+function spreadErrorHtml(e){
+  if(!e || !e.n) return '';
+  return `<p>Read as a point spread, the pick&#39;s model missed the final margin by <b>${e.model.toFixed(1)}</b> points a game on average, the spread when the pick was saved by <b>${e.lock.toFixed(1)}</b>, and the spread at kickoff by <b>${e.close.toFixed(1)}</b>, over the same ${e.n} game${e.n === 1 ? '' : 's'}. Fewer points is closer.</p>`;
 }
 function againstMarketHtml(m){
   if(!m) return '';

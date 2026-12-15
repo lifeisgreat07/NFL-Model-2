@@ -54,6 +54,36 @@
    "find": "  el.innerHTML += nflClvHtml(accuracy.clv);\n",
    "replace": "\n",
    "expect_caught_by": "test_the_weekly_run_writes_it_after_grading_without_risking_the_run"
+  },
+  {
+   "id": "nfl-clv-spread-error-against-the-lock-only",
+   "why": "the closing spread's error is worked out from the lock spread, so the close looks exactly as good as the lock (Stage 114 item 2).",
+   "find": "                           lock_spread=float(lock), close_spread=float(close))\n",
+   "replace": "                           lock_spread=float(lock), close_spread=float(lock))\n",
+   "expect_caught_by": "test_each_forecast_is_read_as_a_spread_against_the_final_margin"
+  },
+  {
+   "id": "nfl-clv-margin-from-the-away-side",
+   "why": "the final margin is taken from the away side, against the spread's sign, so every forecast's miss is measured backwards (Stage 114 item 2).",
+   "find": "        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(hs) - float(as_)\n",
+   "replace": "        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(as_) - float(hs)\n",
+   "expect_caught_by": "test_only_finished_games_give_a_margin"
+  },
+  {
+   "id": "nfl-clv-implied-spread-unscaled",
+   "why": "the model's chance is turned into points without the weekly run's scale, so its spread is a fifth the size and its miss looks huge (Stage 114 item 2).",
+   "find": "    return SPREAD_SCALE * math.log(p / (1 - p))\n",
+   "replace": "    return math.log(p / (1 - p))\n",
+   "expect_caught_by": "test_each_forecast_is_read_as_a_spread_against_the_final_margin"
+  },
+  {
+   "id": "nfl-clv-spread-error-not-shown",
+   "target": "src/dashboard/app_accuracy.js",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the spreads' misses are worked out but never shown on Season Accuracy (Stage 114 item 2).",
+   "find": "    ${table}${spreadErrorHtml(c.spread_error)}</div>`;\n",
+   "replace": "    ${table}</div>`;\n",
+   "expect_caught_by": "test_the_section_says_each_forecasts_miss_in_points"
   }
  ]
 }
