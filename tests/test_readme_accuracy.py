@@ -39,7 +39,7 @@ OPS_TEXT = OPS.read_text(encoding='utf-8')
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
          'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11,
          'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16,
-         'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty': 30}
+         'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50}
 
 
 def number_word(word):
@@ -47,7 +47,7 @@ def number_word(word):
     parts = word.lower().split('-')
     if len(parts) == 1:
         return WORDS.get(parts[0])
-    if len(parts) == 2 and parts[0] in ('twenty', 'thirty') and WORDS.get(parts[1], 10) < 10:
+    if len(parts) == 2 and parts[0] in ('twenty', 'thirty', 'forty', 'fifty') and WORDS.get(parts[1], 10) < 10:
         return WORDS[parts[0]] + WORDS[parts[1]]
     return None
 

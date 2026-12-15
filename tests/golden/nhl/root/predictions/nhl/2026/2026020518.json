@@ -1,0 +1,95 @@
+{
+ "game_id": "2026020518",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-13T00:00:00Z",
+ "home": "BUF",
+ "away": "ANA",
+ "model_a": 0.5586,
+ "model_b": 0.5243,
+ "pick": "BUF",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.358779,
+  "shot_matchup": -1.809112,
+  "goalie_matchup_2000": 0.003052
+ },
+ "market": {
+  "game_id": "2026020518",
+  "start_utc": "2026-12-13T00:00:00Z",
+  "home": "BUF",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -130.0,
+  "away_price": 110.0,
+  "home_prob": 0.5427,
+  "read_utc": "2026-12-12T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480045,
+   "name": "Ukko-Pekka Luukkonen",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/rachelmlenzi/status/2131774083293761917"
+  },
+  "away": {
+   "player_id": 8478024,
+   "name": "Ville Husso",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T21:01:40Z",
+  "home": [
+   {
+    "name": "Josh Norris",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Matt Grzelcyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "a2de465c683c184ffd7672faf514d6ab84b7c08c"
+}

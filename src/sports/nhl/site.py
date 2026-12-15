@@ -136,6 +136,8 @@ def payload(season: int, now: datetime) -> dict[str, Any]:
         'spread': _read(PATHS.experiments / 'stage56' / 'results' / 'model_a_by_season.json'),
         # Stage 84 item 2: the registered forward test (src/core/forward_test.py).
         'forward': _read(PATHS.results / f'forward_{season}.json'),
+        # Stage 114: closing line value (src/core/closing.py); absent until the daily run first writes it.
+        'clv': _read(PATHS.results / f'clv_{season}.json'),
         # Stage 84 item 4: Stage 56's M2 on the live season (src/sports/nhl/m2.py).
         'm2': _read(PATHS.results / f'm2_{season}.json'),
         'backtest': confirmation,

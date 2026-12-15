@@ -185,3 +185,20 @@ function accSummaryHtml(games, total){
 function accuracyHtml(games){
   return accRaceHtml(games) + accTrendHtml(games) + accDiagramHtml(games);
 }
+/* Stage 114: closing line value, from results/<sport>/clv_<season>.json (src/core/closing.py). Whether the
+   market moved toward each pick between the price it was saved at and the game's closing price, and the
+   three forecasts' log loss on the same games. Nothing until a pick has a closing price. */
+function clvHtml(c, sport){
+  if(!c || !c.picks_with_close) return '';
+  const n = c.picks_with_close, pts = c.mean_clv_points;
+  const signed = pts === null ? '–' : `${pts > 0 ? '+' : pts < 0 ? '&minus;' : ''}${Math.abs(pts).toFixed(2)}`;
+  const ll = c.log_loss || {}, f = v => (v === null || v === undefined) ? '–' : v.toFixed(4);
+  const table = c.graded_with_close ? `<div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Log loss on the games with a closing price</caption>
+    <thead><tr><th scope="col">Forecast</th><th scope="col" class="num">Log loss (lower is better)</th></tr></thead>
+    <tbody><tr><th scope="row">The pick&#39;s model</th><td class="num">${f(ll.model)}</td></tr>
+    <tr><th scope="row">The market when the pick was saved</th><td class="num">${f(ll.lock_price)}</td></tr>
+    <tr><th scope="row">The market at the close</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
+  return `<h2 class="section-title">Did the market move toward the picks?</h2>
+    <p class="${sport}-lede">Between the moment a pick was saved and the start, the market moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'} with a closing price. On average it moved <b>${signed}</b> points of chance toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games already graded, the three forecasts scored as below; the closing price is the strongest forecast there is.` : ''}</p>
+    ${table}`;
+}

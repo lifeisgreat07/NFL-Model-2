@@ -1,0 +1,68 @@
+name: Monthly fault drill
+# Stage 116 item 27 (src/core/fault_drill.py). Once a month a real alert is
+# raised, found, resolved and found closed, so the path every job reports
+# trouble through is known to work. A failed drill fails this run, which shows
+# red on the Operations page and is mailed to the owner by GitHub: neither
+# depends on the alert path being tested.
+#
+# The 1st of each month at 09:17 UTC. GitHub's cron alone, not cron-job.org:
+# a drill run a few hours late costs nothing (missed_dispatch.NOT_DISPATCHED).
+
+on:
+  schedule:
+    - cron: '17 9 1 * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      # Stage 42 item 1: how late this run started, against its own cron lines.
+      - name: Record the start delay
+        timeout-minutes: 5
+        run: python -m src.core.start_delay .github/workflows/fault-drill.yml
+      - name: Run the drill
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: python -m src.core.fault_drill 2>&1 | tee drill.log
+
+      # Stage 83 item 1: a run that succeeds closes the failure issue below, if
+      # one is open. continue-on-error: closing an issue must never fail a run.
+      - name: Close the alert if this run recovered
+        timeout-minutes: 5
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the drill at %s passed.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python -m src.core.alerts --resolve --title "Monthly fault drill failing" --body-file recovered.md
+
+      # The usual alert as well, for a drill that finds a fault the path can still
+      # report (a resolve that closes the wrong issue). If the path itself is
+      # broken this step fails too, and the red run and GitHub's mail remain.
+      - name: Raise an alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'The monthly fault drill failed.\n\nRun: %s\n' \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > drill-report.md
+          python -m src.core.alerts --title "Monthly fault drill failing" --body-file drill-report.md --log drill.log

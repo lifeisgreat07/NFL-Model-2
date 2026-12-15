@@ -59,9 +59,11 @@ import pandas as pd
 
 from src.core import (
     after_save,
+    closing,
     forward_test,
     pick_parts,
     priced,
+    reads,
     request_budget,
     schedule_guard,
     season_prices,
@@ -367,6 +369,20 @@ def read_goalie_page(get: Callable[[str], bytes], day: str, sleep: Callable[[flo
     return get(f'{goalies.SOURCE}/{day}')
 
 
+def espn_events(scoreboard: Any) -> dict[tuple[str, str], str]:
+    """ESPN's event id for each game on one day's scoreboard, by (home, away) in the league's codes
+    (Stage 114: the closing price is read by ESPN's id)."""
+    out: dict[tuple[str, str], str] = {}
+    for ev in (scoreboard or {}).get('events') or []:
+        comp = (ev.get('competitions') or [{}])[0]
+        teams = {c.get('homeAway'): ((c.get('team') or {}).get('abbreviation') or '') for c in comp.get('competitors') or []}
+        if 'home' in teams and 'away' in teams:
+            home = history.ESPN_ABBR.get(teams['home'], teams['home'])
+            away = history.ESPN_ABBR.get(teams['away'], teams['away'])
+            out[(home, away)] = str(ev['id'])
+    return out
+
+
 def read_rosters(clubs: set[str], get: Callable[[str], bytes]) -> dict[str, list[tuple[int, str]] | None]:
     """Each club's goalies, or None for a club whose roster cannot be read:
     that club's goalie falls back to the rule's goalie, and the pick says why."""
@@ -452,6 +468,8 @@ def write_page_inputs(sched: pd.DataFrame, games: pd.DataFrame, folder: Path, h:
 
 def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetch) -> int:
     now = now or datetime.now(UTC)
+    # Stage 116 item 17: with READS_DIR set (the workflow), every body read is kept for a replay.
+    get = reads.record(get)
     season = nhl_schedule.current_season(now)
     # Stage 93 item 18: retried like the history and odds reads, and under a budget.
     sched = nhl_schedule.load_schedule(season, get=request_budget.Budget().wrap(lambda u: json.loads(get(u))))
@@ -459,7 +477,7 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
     schedule_guard.check(len(sched), PATHS.results / f'schedule_{season}.json')
     first = backtest.registry()['protocol']['training_from_season']
     past = backtest.load_history(first, season - 1)
-    current = refresh_season(season, sched)
+    current = refresh_season(season, sched, get=reads.record(history.fetch))
     # Stage 85 item 5: this season's games enter Model B's training rows with
     # the price the runs recorded, the last read before each game started.
     recorded = season_prices.read(PATHS.data / 'lines' / f'{season}.json')
@@ -620,7 +638,34 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
 
     # Stage 91 item 3: each step below runs after the picks are saved; a failure prints
     # DEGRADED (which raises an issue) and the run goes on to commit the picks.
+    def write_closing() -> None:
+        # Stage 114: each final game's closing price from ESPN, read once after the game, and the
+        # picks' closing line value (src/core/closing.py). ESPN names a game by its own event id,
+        # found on that day's scoreboard by both clubs, as the market history was (history.espn_season).
+        picks = forward_test.read_picks(folder)
+        finals = sched[sched['status'] == GameStatus.FINAL.value]
+        path = PATHS.data / 'closing' / f'{season}.json'
+        events: dict[str, dict[tuple[str, str], str]] = {}
+
+        def read(p: dict[str, Any]) -> dict[str, Any] | None:
+            day = str(p['slate'])
+            if day not in events:
+                events[day] = espn_events(json.loads(get(history.ESPN_SCOREBOARD.format(d=day.replace('-', '')))))
+            event = events[day].get((p['home'], p['away']))
+            if event is None:
+                return None
+            odds = json.loads(get(history.ESPN_ODDS.format(e=event)))
+            return closing.espn_close(odds, (p.get('market') or {}).get('book'))
+
+        added, tried = closing.collect(picks, set(finals['game_id'].astype(str)), path, read)
+        outcomes = {str(r.game_id): int(r.home_win) for r in finals.itertuples() if not pd.isna(r.home_win)}
+        out = closing.write_summary(PATHS.results / f'clv_{season}.json', 'nhl', season, picks,
+                                    closing.read_closes(path), outcomes)
+        print(f'closing prices: {added} added of {tried} read; {out["picks_with_close"]} picks with a close, '
+              f'mean closing line value {out["mean_clv_points"]} points')
+
     graded = after_save.guarded('grading', write_grades) or []
+    after_save.guarded('closing prices', write_closing)
     after_save.guarded('page inputs', write_page_inputs, sched, games, folder, h, k, today, season)
     after_save.guarded('drift check', write_drift)
     after_save.guarded('forward test', write_forward)

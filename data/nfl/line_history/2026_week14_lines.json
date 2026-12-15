@@ -236,5 +236,19 @@
     "home": "SF",
     "away": "LA",
     "spread_line": 4.5
+  },
+  {
+    "captured_date": "2026-12-14",
+    "captured_utc": "2026-12-14T05:37:46Z",
+    "home": "JAX",
+    "away": "PIT",
+    "spread_line": 6.0
+  },
+  {
+    "captured_date": "2026-12-14",
+    "captured_utc": "2026-12-14T23:13:45Z",
+    "home": "JAX",
+    "away": "PIT",
+    "spread_line": 5.5
   }
 ]
