@@ -2019,6 +2019,7 @@ function refreshPickTotals(myPicks){
     : recordBadgeText(t);
 
   renderPicksStreak(myPicks, times);
+  renderSurvivor();
 }
 
 function renderPicksStreak(myPicks, times){
@@ -2058,6 +2059,63 @@ function renderPicksStreak(myPicks, times){
       </div>
       ${streakLabel ? `<span class="streak-label ${streakType}">${streakLabel}</span>` : ''}
     </div>`;
+}
+
+/* ---------- Survivor pool helper (Stage 124 item 99) ----------
+   In a survivor pool you pick one team a week to win and may never pick the
+   same team twice. This lists the week's teams you have not used yet, most
+   likely winner first by Model B's chance, and keeps the teams you mark as
+   used in this browser only, like the picks above. It is a reading of the
+   model's chances, not a pick of its own. */
+const SURVIVOR_KEY = 'nfl_survivor_used';
+const SURVIVOR_SHOWN = 5;
+function loadSurvivorUsed(){
+  try{ const v = JSON.parse(localStorage.getItem(SURVIVOR_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+  catch(e){ return []; }
+}
+function saveSurvivorUsed(used){
+  try{ localStorage.setItem(SURVIVOR_KEY, JSON.stringify(used)); }
+  catch(e){ console.warn('Could not save survivor teams locally', e); }
+}
+/* Each side of each game with Model B's chance for it, unused teams only,
+   most likely first; a game without Model B's number, or one `started`
+   says has kicked off, is left out. */
+function survivorOptions(gamesList, used, started){
+  const out = [];
+  (gamesList || []).forEach(g => {
+    if(typeof g.mktB_home !== 'number' || (started && started(g))) return;
+    out.push({team: g.home, opp: g.away, home: true, chance: g.mktB_home});
+    out.push({team: g.away, opp: g.home, home: false, chance: 100 - g.mktB_home});
+  });
+  const gone = new Set(used || []);
+  return out.filter(o => !gone.has(o.team)).sort((a, b) => b.chance - a.chance || a.team.localeCompare(b.team));
+}
+function survivorHtml(gamesList, used, started){
+  const opts = survivorOptions(gamesList, used, started).slice(0, SURVIVOR_SHOWN);
+  const rows = opts.map(o => `<li class="survivor-row"><span class="survivor-team">${escapeHtml(o.team)}</span>
+      <span class="survivor-game">${o.home ? 'vs' : 'at'} ${escapeHtml(o.opp)}</span>
+      <span class="survivor-chance">${Math.round(o.chance)}%</span>
+      <button type="button" class="btn survivor-use" data-act="survivor-use" data-team="${escapeHtml(o.team)}">Mark used</button></li>`).join('');
+  const usedHtml = (used || []).length ? `<p class="survivor-used">Used: ${used.map(t =>
+      `<button type="button" class="survivor-chip" data-act="survivor-unuse" data-team="${escapeHtml(t)}" aria-label="Give ${escapeHtml(t)} back">${escapeHtml(t)} &times;</button>`).join(' ')}</p>` : '';
+  return `<div class="method-block survivor">
+      <h3>Survivor pool helper</h3>
+      <p>One team a week, never the same team twice. The teams you have not used yet this week, most likely to win first by Model B&#39;s chance. Mark a team used once you pick it; it is kept in this browser only.</p>
+      ${rows ? `<ol class="survivor-list">${rows}</ol>` : '<p>No unused team has a game still to start this week.</p>'}
+      ${usedHtml}
+    </div>`;
+}
+function renderSurvivor(){
+  const el = document.getElementById('survivor-helper');
+  if(!el) return;
+  const weekData = weeks[currentPicksWeek];
+  el.innerHTML = sharedPicksView || !weekData ? '' : survivorHtml(weekData.games, loadSurvivorUsed(), g => isPickLocked(g, Date.now()));
+}
+function survivorToggle(team, use){
+  const used = loadSurvivorUsed().filter(t => t !== team);
+  if(use) used.push(team);
+  saveSurvivorUsed(used);
+  renderSurvivor();
 }
 
 let lastPickChange = null;
