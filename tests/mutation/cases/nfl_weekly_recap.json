@@ -1,0 +1,63 @@
+{
+ "target": "src/sports/nfl/recap.py",
+ "tests": "tests/test_nfl_weekly_recap.py",
+ "cases": [
+  {
+   "id": "recap-any-number-passes",
+   "why": "the check stops comparing numbers, so an invented record is published as fact (Stage 122 item 71).",
+   "find": "    bad = sorted({n for n in NUMBER.findall(text) if n not in ok}, key=lambda s: float(s))\n",
+   "replace": "    bad: list[str] = []\n",
+   "expect_caught_by": "test_an_invented_number_is_refused"
+  },
+  {
+   "id": "recap-betting-words-pass",
+   "why": "betting language is published, which this project never writes (Stage 122 item 71).",
+   "find": "    if BANNED.search(text):\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_betting_words_links_and_length_are_refused"
+  },
+  {
+   "id": "recap-links-pass",
+   "why": "a link or @ mention from the agent reaches the page (Stage 122 item 71).",
+   "find": "    if LINKISH.search(text):\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_betting_words_links_and_length_are_refused"
+  },
+  {
+   "id": "recap-cli-publishes-anyway",
+   "why": "a recap that fails the check is published all the same (Stage 122 item 71).",
+   "find": "    if problems:\n        print('The recap was not published:",
+   "replace": "    if problems and False:\n        print('The recap was not published:",
+   "expect_caught_by": "test_the_cli_refuses_and_publishes_nothing"
+  },
+  {
+   "id": "recap-week-is-the-empty-one",
+   "why": "the recap is of the newest file even when it has no graded games yet, so Monday's empty week is recapped (Stage 122 item 71).",
+   "find": "        if m and rows:\n",
+   "replace": "        if m:\n",
+   "expect_caught_by": "test_the_facts_are_the_latest_week_with_games"
+  },
+  {
+   "id": "recap-miss-is-the-least-confident",
+   "why": "the 'most confident miss' is the least confident one (Stage 122 item 71).",
+   "find": "        'most_confident_miss': max(misses, key=lambda p: p['chance']) if misses else None,\n",
+   "replace": "        'most_confident_miss': min(misses, key=lambda p: p['chance']) if misses else None,\n",
+   "expect_caught_by": "test_the_facts_are_the_latest_week_with_games"
+  },
+  {
+   "id": "recap-against-market-counts-all",
+   "why": "every pick counts as against the market (Stage 122 item 71).",
+   "find": "    against = [p for p in picks if p['market_side'] and p['market_side'] != p['pick']]\n",
+   "replace": "    against = [p for p in picks if p['market_side']]\n",
+   "expect_caught_by": "test_the_facts_are_the_latest_week_with_games"
+  },
+  {
+   "id": "recap-page-unescaped",
+   "target": "src/dashboard/app_accuracy.js",
+   "why": "the agent's text reaches the page as HTML (Stage 122 item 71).",
+   "find": "    ${r.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}\n",
+   "replace": "    ${r.paragraphs.map(p => `<p>${p}</p>`).join('')}\n",
+   "expect_caught_by": "test_the_page_shows_it_escaped"
+  }
+ ]
+}

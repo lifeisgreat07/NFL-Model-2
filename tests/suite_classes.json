@@ -286,6 +286,7 @@
   "tests/test_nfl_options_pdf.py": "template/JS",
   "tests/test_nfl_phone_rows.py": "template/JS",
   "tests/test_nfl_schedule_probe.py": "mixed",
+  "tests/test_nfl_weekly_recap.py": "mixed",
   "tests/test_nhl_before_launch.py": "template/JS",
   "tests/test_nhl_board_states.py": "template/JS",
   "tests/test_nhl_browser_sample.py": "workflow/docs/tests-of-tests",

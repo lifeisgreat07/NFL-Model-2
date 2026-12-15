@@ -57,14 +57,14 @@ WORKFLOWS = ROOT / '.github' / 'workflows'
 
 # action -> how many uses the scan must find
 PINNED = {
-    'anthropics/claude-code-action': 4,
-    'stefanzweifel/git-auto-commit-action': 3,
-    'actions/checkout': 56,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1), nfl-override-check-alert.yml (Stage 106 item 2), day-net.yml (Stage 115), fault-drill.yml (Stage 116) and Stage 118's workflows
-    'actions/setup-python': 46,  # with nfl-lock-net.yml (Stage 109), day-net.yml (Stage 115), fault-drill.yml (Stage 116) and Stage 118's workflows
+    'anthropics/claude-code-action': 5,  # with nfl-weekly-recap.yml (Stage 122 item 71)
+    'stefanzweifel/git-auto-commit-action': 4,
+    'actions/checkout': 58,  # with nfl-override-check.yml (Stage 88 item 4), deploy-pages' alert job (Stage 93 item 14), nfl-override-automerge.yml (Stage 90 item 4), mlb-data-probe.yml (Stage 97 item 1), nfl-override-check-alert.yml (Stage 106 item 2), day-net.yml (Stage 115), fault-drill.yml (Stage 116) and Stage 118's workflows
+    'actions/setup-python': 48,  # with nfl-lock-net.yml (Stage 109), day-net.yml (Stage 115), fault-drill.yml (Stage 116) and Stage 118's workflows
     'actions/setup-node': 5,
     'actions/cache': 1,
-    'actions/upload-artifact': 12,
-    'actions/download-artifact': 7,
+    'actions/upload-artifact': 13,
+    'actions/download-artifact': 8,
     'actions/upload-pages-artifact': 1,
     'actions/deploy-pages': 1,
     # Stage 118 item 42, scorecard.yml.
