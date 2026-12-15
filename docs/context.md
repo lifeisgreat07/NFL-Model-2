@@ -4,7 +4,7 @@
 One screen, present tense, no history; history lives in `memory/`.
 If this contradicts CLAUDE.md, this file wins.
 
-Last updated: 2026-12-14 (session 1214: Monday with Mark; #890 to #894)
+Last updated: 2026-12-15 (session 1214: Monday into Tuesday with Mark; #890 to #900)
 
 ---
 
@@ -22,7 +22,7 @@ Last updated: 2026-12-14 (session 1214: Monday with Mark; #890 to #894)
 **Mutation scope = every case whose own target or tests file the branch changes** (scope_by_target.py; full_prep.ps1 -Scope). Name the cases a scoped file holds but the scope leaves out (the session archive's scope-left script), or Booth counts the whole file and calls it a discrepancy.
 **Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`; every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl, src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once** (CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
 
-**Single next action:** Mark's decision on **#894** (Stage 118, supply chain: Scorecard, SBOM, attestations). Booth said NEEDS HUMAN REVIEW with 0 discrepancies and every check green, but its one unverifiable item is that the new attest and Scorecard jobs (`id-token: write`, `attestations: write`) have never run, which is outside the merge rule, so it is his call. Once it merges, watch the first deploy's attest job and the first Scorecard run, then take s117b through prep, PR, Booth and merge, then the built branches in the order the table gives. Nothing MLB can do before spring: after 2027-03-21 run `python -m src.sports.mlb.probables_timing choose`, then the MLB daily workflow and 'mlb' in `build.SPORTS`. March Madness locks by hand on Selection Sunday 2027 (`python -m src.sports.ncaam.bracket lock 2027 <days> <semifinal pairs>`).
+**Single next action:** finish Stage 119's preview-to-lock changes (branch s119-preview-changes): read its sharded mutation results (`NEXT_SESSION_NFL.md` has where), then its description, Scout, the pull request, Booth and the merge. The other built branches follow one at a time in the order the handoff file lists; Stages 114, 117 and 118 are merged (#890, #900, #894).
 
 ## Open work, and what each is waiting on
 
@@ -32,8 +32,7 @@ Last updated: 2026-12-14 (session 1214: Monday with Mark; #890 to #894)
 | MLB Stage 101 | Registered (#831); spring probables measurement scheduled Feb-Mar (#832); lock #833, drift #834, market #835, daily run #836 with its forward-test file #838 and page files #839, all run by hand only; nightly canary (#837) started at 07:10 UTC by the cron-job.org job "MLB canary" from 2026-11-29 (GitHub's own cron starts it 9 to 11 hours late); the board shows saved picks as the NBA's does (#842, Mark's choice). Left: the daily workflow, MLB in `tests/browser/check_board_picks.py` once it has picks, going live (`build.SPORTS`, the strip's names, the home layout of four cards), and removing mlb-spring-probables.yml after `choose` | The run times (after 2027-03-21), the drift baselines (Stage 99's confirmation), Opening Day 2027 (Thu Mar 25) |
 | v2 and v3 shadows (Stage 95, Stage 105) | Writers live | Decided once after the 2026 regular season |
 | NCAAM Stage 103 | Everything built | The lock between Selection Sunday and the First Four |
-| Stage 118 (#894, branch s118-supply-chain, head 25a58538) | Booth NEEDS HUMAN REVIEW, 0 discrepancies, all green; attest/Scorecard jobs never run | Mark: merge or not |
-| Stage 117b (wt s117b, 54d0ad60, local) | Merged s118's branch in; nightly-mutation report steps timed; golden pages; `tasks.py mutation-slice --sample 90`; Spotter rule for tests/golden | #894, then prep, PR, Booth |
+| Dependency update (branch deps-dec-2026) | Python group and claude-code-action 1.0.295; replaces Dependabot #866 and #879 | pyarrow must stay 25.0.1 (26 needs NumPy 2); lock, suite, PR |
 | Stage 119 (local branches s119, s119b to s119f) | Items 61, 66, 65, 62, 64, 68 built, each with its cases caught; s119 needs `golden --update` after s117b | One at a time after s117b. Items 67 and 63: Mark picks from the rendered options (A/B/C) |
 | Stage 120 (s120a, local) | Item 59 flat-stake view built; 56, 58, 57, 60, 51 already existed | Item 53: where the percentile bars go (Mark); 54, 55 Mark |
 | Stage 121 shadows | Not started | Registrations before any result |
