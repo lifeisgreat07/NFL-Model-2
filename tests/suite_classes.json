@@ -357,6 +357,7 @@
   "tests/test_paths.py": "mixed",
   "tests/test_pbp_cache.py": "mixed",
   "tests/test_per_100_plays.py": "template/JS",
+  "tests/test_percentile_bars.py": "fast",
   "tests/test_phone_card_guide.py": "template/JS",
   "tests/test_phone_chart_text.py": "isolated behavioural",
   "tests/test_phone_print.py": "isolated behavioural",

@@ -175,6 +175,7 @@ RENDERERS = {
     # The trend chart's end-labels, placed once every line is drawn (Stage 19).
     'endLabels': 'accuracy',
     'renderTeamDive': 'teamdive',
+    'percentileHtml': 'teamdive',
     # Stage 19's offense/defense line beside each history row.
     'diveSplitHtml': 'teamdive',
     'diveTeamHtml': 'teamdive',
