@@ -215,3 +215,14 @@ def test_the_runner_restores_even_when_the_mutation_survives():
 
 if __name__ == '__main__':
     sys.exit(pytest.main([__file__, '-v']))
+
+
+PINNED = re.compile(r'uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40}')
+
+
+def test_no_anchor_quotes_an_actions_pinned_commit():
+    """Stage 118: an anchor that quotes an action's pinned commit stops matching on every Dependabot bump (its
+    #879 broke four at once), and the case then tests nothing until someone re-anchors it. Anchor on the part of
+    the line a bump does not change (``uses: owner/action@``) instead."""
+    quoting = sorted(c['id'] for c in CASES if PINNED.search(c['find']))
+    assert not quoting, f'these anchors break on the next version bump: {quoting}'
