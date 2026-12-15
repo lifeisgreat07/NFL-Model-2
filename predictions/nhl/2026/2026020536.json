@@ -1,0 +1,95 @@
+{
+ "game_id": "2026020536",
+ "season": 2026,
+ "slate": "2026-12-15",
+ "start_utc": "2026-12-16T00:00:00Z",
+ "home": "BOS",
+ "away": "FLA",
+ "model_a": 0.4856,
+ "model_b": 0.4448,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.004779,
+  "shot_matchup": -3.786135,
+  "goalie_matchup_2000": -0.001133
+ },
+ "market": {
+  "game_id": "2026020536",
+  "start_utc": "2026-12-16T00:00:00Z",
+  "home": "BOS",
+  "away": "FLA",
+  "book": "DraftKings",
+  "home_price": 100.0,
+  "away_price": -120.0,
+  "home_prob": 0.4783,
+  "read_utc": "2026-12-15T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480280,
+   "name": "Jeremy Swayman",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/smclaughlin9/status/2132874960872104206?a=bLEUiDkD5nnf3pl_kSo&s=20"
+  },
+  "away": {
+   "player_id": 8474593,
+   "name": "Jacob Markstrom",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/GeorgeRichards/status/2132535980062396568"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-15",
+  "read_utc": "2026-12-15T21:01:40Z",
+  "home": [
+   {
+    "name": "David Pastrnak",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Matthew Tkachuk",
+    "position": "LW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-15T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-14",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14938,
+  "training_games_priced": 7876,
+  "training_ids_sha256": "38e7c7353666fb169aedae8053a8d91f60b4231007bb3369b04669f4c98e561b"
+ },
+ "code_sha256": "7d15eab64c59f1ac9c2e19c4f2f7b7197407f1ebea0c3d668cbd99a3dd1e37bb",
+ "code_commit": "43df33f5fe6d001694c14a92e03678b4abad4901"
+}
