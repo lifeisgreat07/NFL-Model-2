@@ -153,7 +153,7 @@ def check_every_week(schedule: pd.DataFrame, locked: Iterable[int], skipped: Ite
     return out
 
 
-def check_before_kickoff(week: int, saved: datetime, picks: list[dict], games: pd.DataFrame,
+def check_before_kickoff(week: int, saved: datetime, picks: list[dict[str, Any]], games: pd.DataFrame,
                          cancelled: set[tuple[str, str]]) -> list[Finding]:
     saved_at = pd.Timestamp(saved)
     picked = {_pair(p['home'], p['away']) for p in picks}
@@ -173,7 +173,7 @@ def check_before_kickoff(week: int, saved: datetime, picks: list[dict], games: p
     return out
 
 
-def check_graded(week: int, picks: list[dict], games: pd.DataFrame, graded: list[dict] | None,
+def check_graded(week: int, picks: list[dict[str, Any]], games: pd.DataFrame, graded: list[dict[str, Any]] | None,
                  cancelled: set[tuple[str, str]]) -> list[Finding]:
     by_pair = {_pair(g['home_team'], g['away_team']): g for _, g in games.iterrows()}
     due = []
@@ -196,7 +196,7 @@ def check_graded(week: int, picks: list[dict], games: pd.DataFrame, graded: list
     return []
 
 
-def check_snapshot(week: int, picks: list[dict], games: pd.DataFrame, snapshot: dict | None,
+def check_snapshot(week: int, picks: list[dict[str, Any]], games: pd.DataFrame, snapshot: dict[str, Any] | None,
                    cancelled: set[tuple[str, str]]) -> list[Finding]:
     """The page's snapshot of one kept week against the schedule."""
     if snapshot is None:

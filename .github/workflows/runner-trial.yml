@@ -1,0 +1,63 @@
+name: Runner image trial
+# Stage 118 item 30 (Mark's Stage 112). Every job here is pinned to
+# ubuntu-24.04 (tests/test_runner_image.py), the image every published number
+# was made on. GitHub made ubuntu-26.04 generally available on 2026-09-17 and
+# moved ubuntu-latest to it in November; 24.04 will be retired in its turn.
+#
+# Moving is a deliberate change: run the suite and a full site build on the
+# new image first. This workflow does that, by hand, on the image named
+# (ubuntu-26.04 unless another is given), and writes nothing: no commit, no
+# publish, no issue. It is the one workflow whose runner is not ubuntu-24.04,
+# and tests/test_runner_image.py lets it be so for this reason only.
+#
+# To run it: Actions -> Runner image trial -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'The runner image to try'
+        default: 'ubuntu-26.04'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: ${{ inputs.image }}
+    timeout-minutes: 35
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Set up node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: pip install --require-hashes -r requirements-dev.lock
+      - name: The suite, as run-tests.yml runs it
+        run: python -m pytest tests/ -q -p no:cacheprovider
+
+  site:
+    runs-on: ${{ inputs.image }}
+    timeout-minutes: 20
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install --require-hashes -r requirements.lock
+      - name: Build the whole site, published nowhere
+        run: python -m src.site.build --out _site --report site-report.json

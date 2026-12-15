@@ -1,0 +1,37 @@
+{
+  "target": "src/sports/nhl/site.py",
+  "tests": "tests/test_golden_pages.py",
+  "cases": [
+    {
+      "id": "golden-nhl-game-loses-its-last-period",
+      "why": "the NHL board is sent no game's last period, so an overtime or shootout result reads as a regulation one; no other test looks at that field's value on real games",
+      "find": "            'lp': g.get('last_period')}",
+      "replace": "            'lp': None}",
+      "expect_caught_by": "test_the_frozen_week_builds_the_golden_payload"
+    },
+    {
+      "id": "golden-nba-start-time-always-unconfirmed",
+      "why": "every NBA game is sent as having no confirmed tip time, so the board says TBD for a week of games with real start times",
+      "target": "src/sports/nba/site.py",
+      "find": "            'tv': g.get('time_valid')}",
+      "replace": "            'tv': None}",
+      "expect_caught_by": "test_the_frozen_week_builds_the_golden_payload"
+    },
+    {
+      "id": "golden-nba-title-changed",
+      "why": "the NBA page's title changes and nothing that reads the page is told; the golden page is the one test that sees every byte a visitor is sent",
+      "target": "src/sports/nba/pages/page.html",
+      "find": "<title>NBA Day Board — Sportalytics</title>",
+      "replace": "<title>NBA Day Board | Sportalytics</title>",
+      "expect_caught_by": "test_the_frozen_week_builds_the_golden_page"
+    },
+    {
+      "id": "golden-template-comments-shipped",
+      "why": "the template's comments are no longer stripped, so every visitor downloads the notes written for this repository's maintainers",
+      "target": "src/core/page_render.py",
+      "find": "    return csp.harden(fill(strip_page_comments(template), fills))",
+      "replace": "    return csp.harden(fill(template, fills))",
+      "expect_caught_by": "test_the_frozen_week_builds_the_golden_page"
+    }
+  ]
+}

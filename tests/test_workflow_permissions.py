@@ -36,7 +36,11 @@ USES = {
     ('pull-requests', 'read'): ('gh pr', '/pulls', '/issues/comments', 'src.sports.nfl.override_watch --after-lock',
                                 'src.sports.nfl.override_watch --check-event'),
     ('pages', 'write'): ('actions/deploy-pages',),
-    ('id-token', 'write'): ('actions/deploy-pages',),
+    ('id-token', 'write'): ('actions/deploy-pages', 'ossf/scorecard-action', 'actions/attest-build-provenance'),
+    # Stage 118 item 44: the site's build provenance, signed and kept by GitHub.
+    ('attestations', 'write'): ('actions/attest-build-provenance',),
+    # Stage 118 item 42: the Scorecard's findings, sent to code scanning.
+    ('security-events', 'write'): ('github/codeql-action/upload-sarif',),
     # line_judge_digest counts runs and their jobs; the Line Judge diagnosis
     # reads each finished job's log (src.core.job_logs).
     ('actions', 'read'): ('src.sports.nfl.recent_runs', 'src.core.missed_dispatch',
