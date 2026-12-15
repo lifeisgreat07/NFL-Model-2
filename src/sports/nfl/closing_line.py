@@ -51,8 +51,13 @@ def lead_model(p: Mapping[str, Any]) -> tuple[str, float | None]:
     return 'model_a', None if a is None else float(a)
 
 
+def nflverse_id(season: int, week: int, home: str, away: str) -> str:
+    return f'{season}_{week:02d}_{away}_{home}'
+
+
 def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, str, str], float],
-         margins: Mapping[tuple[int, int, str, str], float] | None = None) -> list[dict[str, Any]]:
+         margins: Mapping[tuple[int, int, str, str], float] | None = None,
+         consensus: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
     """Each graded pick with a lock spread and a closing spread, in src/core/closing's shape; with the
     final home margin and the model's spread when `margins` has the game."""
     out = []
@@ -72,7 +77,30 @@ def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, st
         if margins is not None and key in margins:
             out[-1].update(margin=float(margins[key]), model_spread=round(implied_spread(prob), 1),
                            lock_spread=float(lock), close_spread=float(close))
+        seen = (consensus or {}).get(nflverse_id(*key))
+        if seen and seen.get('first'):
+            out[-1].update(consensus_spread=float(seen['first']['spread']), consensus_books=int(seen['first']['books']))
     return out
+
+
+def consensus_check(rs: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Stage 114 items 12 and 19: the several-book consensus at the lock as the outside check. How often
+    the pick's side was the consensus favourite, the model's record when it went against the consensus, and
+    each forecast's miss in points on the games with a consensus and a final margin."""
+    have = [r for r in rs if 'consensus_spread' in r]
+    if not have:
+        return None
+    def favourite(r: Mapping[str, Any]) -> str | None:
+        s = r['consensus_spread']
+        return None if s == 0 else (r['home'] if s > 0 else r['away'])
+    against = [r for r in have if favourite(r) not in (None, r['pick'])]
+    won = [r for r in against if r['home_win'] in (0, 1) and (r['home_win'] == 1) == (r['pick'] == r['home'])]
+    lost = [r for r in against if r['home_win'] in (0, 1) and (r['home_win'] == 1) != (r['pick'] == r['home'])]
+    done = [r for r in have if 'margin' in r]
+    miss = None if not done else {'n': len(done), **{k: round(sum(abs(r[f'{k}_spread'] - r['margin']) for r in done) / len(done), 2)
+                                                     for k in ('model', 'lock', 'consensus')}}
+    return {'n': len(have), 'with_consensus': len(have) - len(against), 'against_consensus': len(against),
+            'against_won': len(won), 'against_lost': len(lost), 'miss': miss}
 
 
 def spread_error(rs: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -93,6 +121,7 @@ def summary(rs: list[dict[str, Any]]) -> dict[str, Any]:
     moved = [r['points_moved'] for r in rs]
     out['mean_points_moved'] = round(sum(moved) / len(moved), 2) if moved else None
     out['spread_error'] = spread_error(rs)
+    out['consensus'] = consensus_check(rs)
     return out
 
 
@@ -128,8 +157,9 @@ def graded_picks(season: int, results_dir: Path | None = None) -> list[dict[str,
 
 def write(season: int, graded: list[dict[str, Any]], closes: Mapping[tuple[int, int, str, str], float],
           results_dir: Path | None = None,
-          margins: Mapping[tuple[int, int, str, str], float] | None = None) -> dict[str, Any]:
-    out = {'sport': 'nfl', 'season': season, **summary(rows(graded, closes, margins)),
+          margins: Mapping[tuple[int, int, str, str], float] | None = None,
+          consensus: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    out = {'sport': 'nfl', 'season': season, **summary(rows(graded, closes, margins, consensus)),
            'note': ("Closing line value: how far the point spread moved toward the picked side between the lock "
                     "and kickoff, in points and in the market's chance. A forecaster's measure, not a bet.")}
     path = (RESULTS_DIR if results_dir is None else results_dir) / f'clv_{season}.json'
@@ -144,7 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     from src.sports.nfl.data_loader import load_schedule
     sched = load_schedule(args.season)
-    out = write(args.season, graded_picks(args.season), closing_spreads(sched), margins=final_margins(sched))
+    from src.sports.nfl import consensus as outside
+    out = write(args.season, graded_picks(args.season), closing_spreads(sched), margins=final_margins(sched),
+                consensus=outside.read(args.season))
     print(f"NFL closing line value: {out['picks_with_close']} picks with a close, mean {out['mean_points_moved']} "
           f"points toward the picks")
     return 0

@@ -791,7 +791,15 @@ function nflClvHtml(c){
     <tr><th scope="row">The market at kickoff</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
   return `<div class="method-block"><h3>Did the spread move toward the picks?</h3>
     <p>Between the lock and kickoff the spread moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'}: on average <b>${signed}</b> points toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games graded, the three forecasts scored as below, on the same forecast score as above; the closing spread is the strongest forecast there is.` : ''}</p>
-    ${table}${spreadErrorHtml(c.spread_error)}</div>`;
+    ${table}${spreadErrorHtml(c.spread_error)}${consensusHtml(c.consensus)}</div>`;
+}
+/* Stage 114 items 12 and 19: the several-book consensus at the lock as the
+   outside check (src/sports/nfl/consensus.py). Nothing until a game has one. */
+function consensusHtml(k){
+  if(!k || !k.n) return '';
+  const graded = k.against_won + k.against_lost;
+  const miss = k.miss ? ` Read as a spread over the ${k.miss.n} of these games played, the model missed the final margin by <b>${k.miss.model.toFixed(1)}</b> points, the single book&#39;s line by <b>${k.miss.lock.toFixed(1)}</b> and the consensus by <b>${k.miss.consensus.toFixed(1)}</b>.` : '';
+  return `<p>Checked against the middle of several sportsbooks&#39; lines when the pick was saved: the pick was the consensus favourite <b>${k.with_consensus}</b> of ${k.n} times and went against it <b>${k.against_consensus}</b>${graded ? `, winning <b>${k.against_won}</b> of the ${graded} of those graded` : ''}.${miss}</p>`;
 }
 /* Stage 114 item 2: each forecast as a spread against the final margin. */
 function spreadErrorHtml(e){

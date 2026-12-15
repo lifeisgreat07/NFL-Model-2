@@ -74,7 +74,7 @@ def test_the_file_is_written_and_the_dashboard_reads_the_latest(tmp_path):
 
 def html(c):
     fn = ''.join(re.search(rf'^function {name}\(.*?\n\}}\n', APP, re.S | re.M).group(0)
-                 for name in ('nflClvHtml', 'spreadErrorHtml'))
+                 for name in ('nflClvHtml', 'spreadErrorHtml', 'consensusHtml'))
     r = subprocess.run([require_tool('node'), '-e', fn + f'console.log(JSON.stringify(nflClvHtml({json.dumps(c)})));'],
                        capture_output=True, encoding='utf-8')
     assert r.returncode == 0, r.stderr

@@ -161,6 +161,18 @@ jobs:
         shell: bash
         run: python -m src.sports.nfl.weekly_update --season ${{ steps.season.outputs.season }} 2>&1 | tee weekly-update.log
 
+      # Stage 114 item 12: the middle of several sportsbooks' spreads for the
+      # games not yet started, right after the lock, so the first one kept is
+      # the lock's (src/sports/nfl/consensus.py). Without the ODDS_API_KEY
+      # secret it does nothing; it cannot cost a pick.
+      - name: Read the consensus line
+        timeout-minutes: 5
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m src.sports.nfl.consensus --season ${{ steps.season.outputs.season }}
+
       # Stage 86 item 5 (the 2026-11-02 review). The run checks, after writing
       # them, that data/nfl/current_ratings.json is the latest week of the
       # season's team history (src/sports/nfl/ratings_snapshot.py); a mismatch
