@@ -215,6 +215,7 @@ function pickedCard(g, p){
       <span class="card-end">${badge(p.pick === g.home, p.result)}${endTeam(g.home)}${favStar('nhl', g.home, escapeHtml(teamName(g.home)))}</span>
     </div>
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
+    ${likeThisHtml(pickChance(p, g), gradedPoolNow(), g.id)}
     <div class="market-ref">${market}</div>
     <div class="card-qbs">Goalies: ${goalieText(g.away, p.goalies.away, g.status !== 'scheduled')} · ${goalieText(g.home, p.goalies.home, g.status !== 'scheduled')}</div>
     ${proofLine(g, p, DATA.proof)}
@@ -390,7 +391,11 @@ let replaceRoute = () => {};
 /* The rows open on the board, by their card's id (one per game), kept
    across every redraw (Stage 75 item 4). */
 const OPEN_ROWS = new Set();
+/* Stage 119 items 63 and 67: the season's graded picks, read once. */
+let POOL_NOW = null;
+function gradedPoolNow(){ return POOL_NOW || (POOL_NOW = gradedPool(DATA.picks, DATA.games, pickChance)); }
 function renderBoard(){
+  document.getElementById('board-record').innerHTML = seasonRecordHtml(gradedPoolNow());
   const games = (WEEKS[currentWeek] || []).slice().sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.id.localeCompare(b.id));
   const label = document.getElementById('week-step-label');
   label.textContent = `Week of ${FMT_MONTHDAY.format(dayDate(currentWeek))} · ${games.length} game${games.length === 1 ? '' : 's'}`;
