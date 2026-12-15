@@ -35,7 +35,7 @@ from typing import Any
 import pandas as pd
 
 from src.core.sport import GameStatus
-from src.sports.nhl import goalies, history, market, roster
+from src.sports.nhl import goalies, history, injuries, market, roster
 from src.sports.nhl import schedule as nhl_schedule
 from src.sports.nhl.lock import GameLock
 
@@ -141,9 +141,20 @@ def step_roster(state: dict[str, Any]) -> str:
     return f'{len(gs)} goalies on a roster'
 
 
+def step_injuries(state: dict[str, Any]) -> str:
+    """Stage 116 item 18: the injury list is the one feed the daily run reads that this did not. Its shape is
+    `injuries.latest`'s to check (a parquet file, its columns, rows, clubs it can name). A club it cannot name fails
+    the step here, where the daily run only says DEGRADED and leaves that club's players out: a renamed club is the
+    drift this is for."""
+    got = injuries.latest(state['get'](injuries.source(nhl_schedule.current_season(state['now']))))
+    if got.unknown:
+        raise ValueError(f'clubs the injury list names that no club matches: {got.unknown}')
+    return f'{len(got.table)} players listed on {got.day}'
+
+
 STEPS: list[tuple[str, Step]] = [
     ('schedule', step_schedule), ('lock', step_lock), ('box score', step_box_score),
-    ('market', step_market), ('goalies', step_goalies), ('roster', step_roster),
+    ('market', step_market), ('goalies', step_goalies), ('roster', step_roster), ('injuries', step_injuries),
 ]
 
 

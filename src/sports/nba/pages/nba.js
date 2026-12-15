@@ -659,6 +659,7 @@ function renderAccuracy(){
   el.innerHTML = `<p class="nba-lede"><b>${right} of ${graded.length}</b> picks right (${pct(right / graded.length, 1)}). The pick is Model B&#39;s where the game had a price when it was saved, Model A&#39;s otherwise. This is a small sample that grows every game day, so the record alone says little: the forward test, next, is judged on log loss, not on picks right.</p>
     <h2 class="section-title">The forward test so far</h2>
     ${forwardHtml(BD.forward, 'nba')}
+    ${clvHtml(BD.clv, 'nba')}
     ${accuracyHtml(accGames(graded))}
     ${calibrationHtml(graded)}
     ${gradedListHtml(list, 'nba')}`;

@@ -1,0 +1,99 @@
+{
+  "target": "src/site/ops.py",
+  "tests": "tests/test_ops_page.py",
+  "cases": [
+    {
+      "id": "ops-nfl-weeks-as-text",
+      "why": "the NFL's weeks are compared as text, so week 9 counts as newer than week 14 and the tile reports a week from October.",
+      "find": "            weeks[(int(m.group(1)), int(m.group(2)))] = p",
+      "replace": "            weeks[(int(m.group(1)), m.group(2))] = p",
+      "expect_caught_by": "test_the_nfls_dates_are_its_newest_locked_and_graded_weeks"
+    },
+    {
+      "id": "ops-last-game-from-the-future",
+      "why": "the last game is the schedule's latest, played or not, so a sport mid-season counts its games as already played and one between seasons never reads as quiet.",
+      "find": "            'last_game_utc': max((s for s in starts if s <= stamp), default=None),",
+      "replace": "            'last_game_utc': max(starts, default=None),",
+      "expect_caught_by": "test_a_day_sports_dates_come_from_its_own_files"
+    },
+    {
+      "id": "ops-old-runs-file-read",
+      "why": "a runs file without each job's history is handed to the page, which then draws no bars and does not say the runs were not read.",
+      "find": "            'runs': None if recent is None or 'by_workflow' not in recent\n",
+      "replace": "            'runs': None if recent is None\n",
+      "expect_caught_by": "test_a_runs_file_without_the_per_job_history_is_not_read"
+    },
+    {
+      "id": "ops-incidents-past-ninety-days",
+      "target": "src/core/incidents.py",
+      "why": "the log does not stop at 90 days, so old alerts fill the table and every page is read.",
+      "find": "            if opened is not None and opened < since:\n                return out\n",
+      "replace": "",
+      "expect_caught_by": "test_the_log_stops_at_ninety_days_and_keeps_open_and_closed_alerts"
+    },
+    {
+      "id": "ops-incidents-include-pull-requests",
+      "target": "src/core/incidents.py",
+      "why": "pull requests, which the issues API lists too, are counted as incidents.",
+      "find": "    if 'pull_request' in issue or not KEY_MARK.search(issue.get('body') or ''):",
+      "replace": "    if not KEY_MARK.search(issue.get('body') or ''):",
+      "expect_caught_by": "test_only_issues_an_alert_opened_are_incidents"
+    },
+    {
+      "id": "ops-incidents-any-issue",
+      "target": "src/core/incidents.py",
+      "why": "an issue a person opened counts as an alert the jobs raised.",
+      "find": "    if 'pull_request' in issue or not KEY_MARK.search(issue.get('body') or ''):",
+      "replace": "    if 'pull_request' in issue:",
+      "expect_caught_by": "test_only_issues_an_alert_opened_are_incidents"
+    },
+    {
+      "id": "ops-runs-per-job-unbounded",
+      "target": "src/sports/nfl/recent_runs.py",
+      "why": "each job's whole read is kept, so the bars run to 30 for some jobs and the page's last-14 note is wrong.",
+      "find": "                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()}},",
+      "replace": "                               'by_workflow': by_workflow},",
+      "expect_caught_by": "test_each_job_keeps_its_last_fourteen_runs_newest_first"
+    },
+    {
+      "id": "ops-day-sport-never-late",
+      "target": "src/site/ops/ops.js",
+      "why": "a day sport two days behind still reads as fresh.",
+      "find": "  if(behind <= 1) return ['ok', 'Fresh'];",
+      "replace": "  if(behind <= 2) return ['ok', 'Fresh'];",
+      "expect_caught_by": "test_a_day_sport_goes_late_then_stale_as_its_schedule_ages_on_the_visitors_clock"
+    },
+    {
+      "id": "ops-day-sport-never-quiet",
+      "target": "src/site/ops/ops.js",
+      "why": "between seasons a day sport reads as stale, red for months, when nothing is wrong.",
+      "find": "  if(last > 3 * DAY && next > 3 * DAY) return ['quiet', 'No games now'];\n",
+      "replace": "",
+      "expect_caught_by": "test_a_day_sport_with_no_games_either_side_is_quiet_not_stale"
+    },
+    {
+      "id": "ops-nfl-never-stale",
+      "target": "src/site/ops/ops.js",
+      "why": "an NFL week that never locked after the last one ended still reads as fresh.",
+      "find": "  if(lastKick !== null && NOW - lastKick > 9 * DAY) return ['bad', 'No week locked since week ' + f.locked_week];\n",
+      "replace": "",
+      "expect_caught_by": "test_the_nfl_is_stale_when_no_week_has_locked_for_nine_days_after_its_last_kickoff"
+    },
+    {
+      "id": "ops-nfl-grading-unchecked",
+      "target": "src/site/ops/ops.js",
+      "why": "grading two weeks behind the newest lock is not flagged.",
+      "find": "  if(f.graded_week !== null && f.graded_week < f.locked_week - 1",
+      "replace": "  if(f.graded_week !== null && f.graded_week < f.locked_week - 2",
+      "expect_caught_by": "test_the_nfl_is_late_when_grading_falls_two_weeks_behind"
+    },
+    {
+      "id": "ops-failed-page-left-behind",
+      "target": "src/site/build.py",
+      "why": "a failed Operations page is left in the site half written.",
+      "find": "    shutil.rmtree(out / OPS, ignore_errors=True)\n",
+      "replace": "",
+      "expect_caught_by": "test_the_build_puts_the_page_at_ops_and_its_failure_costs_only_it"
+    }
+  ]
+}

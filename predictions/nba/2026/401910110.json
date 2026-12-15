@@ -1,0 +1,104 @@
+{
+ "game_id": "401910110",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T01:00:00Z",
+ "home": "MEM",
+ "away": "GS",
+ "model_a": 0.5741,
+ "model_b": 0.5023,
+ "pick": "MEM",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8535,
+  "away": 0.9396
+ },
+ "features": {
+  "point_matchup": 0.906447,
+  "efficiency_matchup": 0.925103,
+  "availability_matchup": -0.086053
+ },
+ "market": {
+  "game_id": "401910110",
+  "home": "MEM",
+  "away": "GS",
+  "start_utc": "2026-12-15T01:00:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -110.0,
+  "away_price": -107.0,
+  "home_prob": 0.5033
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "5041935",
+    "name": "Cameron Boozer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105550",
+    "name": "GG Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5231919",
+    "name": "Karim Lopez",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105462",
+    "name": "Richie Saunders",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065733",
+    "name": "Ty Jerome",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6589",
+    "name": "Draymond Green",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3134903",
+    "name": "Gary Payton II",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

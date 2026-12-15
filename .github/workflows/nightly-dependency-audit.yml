@@ -120,6 +120,26 @@ jobs:
           elif [ "$code" != "0" ]; then
             python -m src.core.alerts --title "Credentials register cannot be read" --body-file credentials-report.md
           fi
+      # Stage 118 item 47: main must refuse force pushes and deletion, or its
+      # history of saved picks could be rewritten in one step (src/core/branch_rules.py).
+      - name: Check that main cannot be rewritten
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set +e
+          python -m src.core.branch_rules --repo "$GITHUB_REPOSITORY" --report branch-rules.md
+          code=$?
+          set -e
+          if [ "$code" = "1" ]; then
+            python -m src.core.alerts --title "main can be rewritten" --body-file branch-rules.md
+          elif [ "$code" = "0" ]; then
+            printf 'main refuses force pushes and deletion again.\n' > rules-ok.md
+            python -m src.core.alerts --resolve --title "main can be rewritten" --body-file rules-ok.md
+          else
+            exit "$code"
+          fi
       # Stage 83 item 1: a run that succeeds closes the failure issue below, if
       # one is open. continue-on-error: closing an issue must never fail a run.
       - name: Close the alert if this run recovered
