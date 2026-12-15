@@ -1,0 +1,74 @@
+{
+ "game_id": "2026020527",
+ "season": 2026,
+ "slate": "2026-12-13",
+ "start_utc": "2026-12-13T18:00:00Z",
+ "home": "CAR",
+ "away": "BOS",
+ "model_a": 0.7414,
+ "model_b": null,
+ "pick": "CAR",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 1.133937,
+  "shot_matchup": 10.493969,
+  "goalie_matchup_2000": -0.000114
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8481611,
+   "name": "Pyotr Kochetkov",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8480022,
+   "name": "Michael DiPietro",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-13",
+  "read_utc": "2026-12-13T14:01:41Z",
+  "home": [
+   {
+    "name": "Nikolaj Ehlers",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "David Pastrnak",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-13T14:01:41Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-12",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14929,
+  "training_games_priced": 7869,
+  "training_ids_sha256": "164dd84df894c1e46d6ddba6dc57451f93ec006e14460b38c0c005a2dc408b0b"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "4722ce1eae412feda580389b8cb769e6456bc903"
+}

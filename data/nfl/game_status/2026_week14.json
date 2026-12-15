@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 14,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-14T05:37:44Z",
+  "read_at": "2026-12-14T23:13:44Z",
   "games": [
     {
       "away": "MIN",
@@ -150,7 +150,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 6.0,
+      "spread_line": 5.5,
       "neutral_site": false,
       "venue": "EverBank Stadium"
     }

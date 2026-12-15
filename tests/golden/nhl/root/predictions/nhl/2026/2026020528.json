@@ -1,0 +1,94 @@
+{
+ "game_id": "2026020528",
+ "season": 2026,
+ "slate": "2026-12-13",
+ "start_utc": "2026-12-13T23:00:00Z",
+ "home": "NYR",
+ "away": "CBJ",
+ "model_a": 0.4979,
+ "model_b": 0.544,
+ "pick": "NYR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.094138,
+  "shot_matchup": -2.591279,
+  "goalie_matchup_2000": -0.000137
+ },
+ "market": {
+  "game_id": "2026020528",
+  "start_utc": "2026-12-13T23:00:00Z",
+  "home": "NYR",
+  "away": "CBJ",
+  "book": "DraftKings",
+  "home_price": -130.0,
+  "away_price": 110.0,
+  "home_prob": 0.5427,
+  "read_utc": "2026-12-13T21:01:29Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ColinSNewsday/status/2132139838115578300"
+  },
+  "away": {
+   "player_id": 8482982,
+   "name": "Jet Greaves",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/DMaetzMedia/status/2132213024156987426"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-13",
+  "read_utc": "2026-12-13T21:01:29Z",
+  "home": [
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Eeli Tolvanen",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Dorofeyev",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-13T21:01:29Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-12",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14929,
+  "training_games_priced": 7869,
+  "training_ids_sha256": "164dd84df894c1e46d6ddba6dc57451f93ec006e14460b38c0c005a2dc408b0b"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "1c50db8bb843cc37ac5a090782bcf40ef4c443f0"
+}

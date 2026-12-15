@@ -76,7 +76,27 @@ jobs:
       - name: Run the NBA's daily run
         timeout-minutes: 25
         shell: bash
+        env:
+          # Stage 116 item 17: every body the run reads is kept here (src/core/reads.py).
+          READS_DIR: data/nba/reads/run
         run: python -m src.sports.nba.daily 2>&1 | tee nba-daily.log
+
+      # Stage 116 item 17: the fingerprint of everything the run read goes into the
+      # commit (data/nba/reads/<YYYY-MM>.jsonl) and the bodies into an artifact, so a
+      # run can be replayed on exactly what it was given (src/core/reads.py `replayer`).
+      - name: Keep the fingerprints of what the run read
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: python -m src.core.reads commit data/nba/reads/run data/nba
+
+      - name: Keep what the run read
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nba-reads-${{ github.run_id }}
+          path: data/nba/reads/run
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Pull before committing
         # A fetch and a rebase: minutes at most, so a hung remote fails here, not at the job's limit.

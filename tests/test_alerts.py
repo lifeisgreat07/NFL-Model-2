@@ -251,10 +251,11 @@ def test_every_unattended_workflow_opens_an_issue_when_it_fails():
 
 
 def test_every_job_of_the_pages_deploy_alerts():
-    """Two jobs: a build that fails and a deploy that fails must each raise."""
+    """Three jobs: a build, a deploy and an attestation (Stage 118 item 44) that fails must each raise.
+    Each job is cut out on its own, so one job's alert can never stand in for another's."""
     text = (WORKFLOWS / 'deploy-pages.yml').read_text(encoding='utf-8')
-    jobs = re.split(r'(?m)^  (?=build:|deploy:)', text.split('\njobs:\n', 1)[1])[1:]
-    assert [j.split(':')[0] for j in jobs] == ['build', 'deploy']
+    jobs = re.split(r'(?m)^  (?=build:|deploy:|attest:)', text.split('\njobs:\n', 1)[1])[1:]
+    assert [j.split(':')[0] for j in jobs] == ['build', 'deploy', 'attest']
     assert all(raises_an_alert_on_failure(j) for j in jobs)
 
 

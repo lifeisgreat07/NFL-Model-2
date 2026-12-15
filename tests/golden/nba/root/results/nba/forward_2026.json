@@ -1,0 +1,136 @@
+{
+ "sport": "nba",
+ "season": 2026,
+ "registered": "experiments/nba/stage65/registry.json",
+ "graded_picks": 364,
+ "through": "2026-12-12",
+ "scores": {
+  "model_a": {
+   "games": 364,
+   "log_loss": 0.6375429759499466,
+   "brier": 0.22337640450549448,
+   "accuracy": 0.6401098901098901
+  },
+  "model_b": {
+   "games": 364,
+   "log_loss": 0.6026724366825859,
+   "brier": 0.2086326236263736,
+   "accuracy": 0.6675824175824175
+  },
+  "market": {
+   "games": 364,
+   "log_loss": 0.6026518983343883,
+   "brier": 0.20866227280219776,
+   "accuracy": 0.6675824175824175
+  },
+  "base_rate": {
+   "games": 364,
+   "log_loss": 0.7003578366523615,
+   "brier": 0.25357221182099815,
+   "accuracy": 0.5054945054945055
+  }
+ },
+ "by_market_source": {
+  "espn": {
+   "model_a": {
+    "games": 364,
+    "log_loss": 0.6375429759499466,
+    "brier": 0.22337640450549448,
+    "accuracy": 0.6401098901098901
+   },
+   "model_b": {
+    "games": 364,
+    "log_loss": 0.6026724366825859,
+    "brier": 0.2086326236263736,
+    "accuracy": 0.6675824175824175
+   },
+   "market": {
+    "games": 364,
+    "log_loss": 0.6026518983343883,
+    "brier": 0.20866227280219776,
+    "accuracy": 0.6675824175824175
+   },
+   "base_rate": {
+    "games": 364,
+    "log_loss": 0.7003578366523615,
+    "brier": 0.25357221182099815,
+    "accuracy": 0.5054945054945055
+   }
+  }
+ },
+ "market_price": {
+  "kind": "lock",
+  "said": "The market here is the price read at the run that saved each pick, hours before the start; the backtest's market was the closing price, so the two are not the same instrument."
+ },
+ "comparisons": {
+  "model_a_minus_base_rate": {
+   "games": 364,
+   "days": 51,
+   "diff": -0.06281486070241488,
+   "low": -0.11148207760244043,
+   "high": -0.016171384903317175,
+   "level": 0.9833333333333333
+  },
+  "model_b_minus_model_a": {
+   "games": 364,
+   "days": 51,
+   "diff": -0.034870539267360626,
+   "low": -0.05648569428578544,
+   "high": -0.011103095046719403,
+   "level": 0.9833333333333333
+  },
+  "model_b_minus_market": {
+   "games": 364,
+   "days": 51,
+   "diff": 2.0538348197650775e-05,
+   "low": -0.0010893907138744645,
+   "high": 0.0012005529633150767,
+   "level": 0.9833333333333333
+  }
+ },
+ "calibration": {
+  "model_a": {
+   "games": 364,
+   "days": 51,
+   "level": 0.9833333333333333,
+   "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
+   "intercept": {
+    "value": -0.261955110954647,
+    "low": -0.5275552473418565,
+    "high": 0.005240932322369139,
+    "draws_unfit": 0
+   },
+   "slope": {
+    "value": 0.8730760365362978,
+    "low": 0.5949226014978515,
+    "high": 1.2137700813368195,
+    "draws_unfit": 0
+   }
+  },
+  "model_b": {
+   "games": 364,
+   "days": 51,
+   "level": 0.9833333333333333,
+   "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
+   "intercept": {
+    "value": -0.14629601257400593,
+    "low": -0.4078690136746837,
+    "high": 0.11481759738079346,
+    "draws_unfit": 0
+   },
+   "slope": {
+    "value": 1.0833822401938074,
+    "low": 0.765394122692756,
+    "high": 1.4943915840445472,
+    "draws_unfit": 0
+   }
+  }
+ },
+ "interval_rule": {
+  "level": 0.9833333333333333,
+  "resamples": 5000,
+  "seed": 20261006,
+  "blocks": "whole game days, paired",
+  "judged": false
+ }
+}

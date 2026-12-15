@@ -1,0 +1,95 @@
+{
+ "game_id": "2026020521",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-13T00:00:00Z",
+ "home": "DET",
+ "away": "FLA",
+ "model_a": 0.4475,
+ "model_b": 0.3317,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.831778,
+  "shot_matchup": -0.574481,
+  "goalie_matchup_2000": -0.004052
+ },
+ "market": {
+  "game_id": "2026020521",
+  "start_utc": "2026-12-13T00:00:00Z",
+  "home": "DET",
+  "away": "FLA",
+  "book": "DraftKings",
+  "home_price": 170.0,
+  "away_price": -205.0,
+  "home_prob": 0.3553,
+  "read_utc": "2026-12-12T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476434,
+   "name": "John Gibson",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8474593,
+   "name": "Jacob Markstrom",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/FlaPanthers/status/2131800451511456222"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T21:01:40Z",
+  "home": [
+   {
+    "name": "Mason Appleton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Rasmussen",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Garnet Hathaway",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Lars Eller",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "a2de465c683c184ffd7672faf514d6ab84b7c08c"
+}

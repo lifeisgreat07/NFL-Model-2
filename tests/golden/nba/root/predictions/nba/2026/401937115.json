@@ -1,0 +1,79 @@
+{
+ "game_id": "401937115",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T03:00:00Z",
+ "home": "LAL",
+ "away": "UTAH",
+ "model_a": 0.7964,
+ "model_b": 0.6776,
+ "pick": "LAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.884,
+  "away": 0.8426
+ },
+ "features": {
+  "point_matchup": 7.254169,
+  "efficiency_matchup": 7.001996,
+  "availability_matchup": 0.041325
+ },
+ "market": {
+  "game_id": "401937115",
+  "home": "LAL",
+  "away": "UTAH",
+  "start_utc": "2026-12-11T03:00:00Z",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -248.0,
+  "away_price": 205.0,
+  "home_prob": 0.6849
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "3945274",
+    "name": "Luka Doncic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4277961",
+    "name": "Jaren Jackson Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066336",
+    "name": "Lauri Markkanen",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133602",
+    "name": "Svi Mykhailiuk",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14400,
+  "training_games_priced": 14359,
+  "training_ids_sha256": "2657912d78f2a34adc3136c496aa58cd45aaf032e24cdadd9a3959a1207da758"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "e0cd657837525b6eaf981942d44162f476f11eeb"
+}

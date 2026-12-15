@@ -11,7 +11,12 @@ of the linemen's individual talent -- this is a real, established finding
 in sports analytics, unlike rest/weather/travel/divisional-game effects
 which we tested and rejected the same night.
 """
+from collections.abc import Mapping
+
 import pandas as pd
+
+#: (team, season, week) -> how many of that week's starting five also started the week before.
+Lookup = Mapping[tuple[str, int, int], int]
 
 OL_POSITIONS = {'C', 'C/G', 'G', 'G/C', 'G/OT', 'G/T', 'OG', 'OL', 'OT', 'T', 'T/G'}
 # Deliberately excludes FB/T -- a fullback occasionally used at tackle in
@@ -19,7 +24,7 @@ OL_POSITIONS = {'C', 'C/G', 'G', 'G/C', 'G/OT', 'G/T', 'OG', 'OL', 'OT', 'T', 'T
 # add noise, not signal.
 
 
-def compute_ol_continuity_lookup(snap_counts_df):
+def compute_ol_continuity_lookup(snap_counts_df: pd.DataFrame) -> dict[tuple[str, int, int], int]:
     """Returns {(team, season, week): continuity_score} where the score is
     how many of that week's starting-5 O-linemen (by offense_snaps) were
     also in the starting 5 the immediately preceding week (same team, same
@@ -39,7 +44,7 @@ def compute_ol_continuity_lookup(snap_counts_df):
 
     starters_lookup = sw.set_index(['team', 'season', 'week'])['starters'].to_dict()
 
-    continuity_lookup = {}
+    continuity_lookup: dict[tuple[str, int, int], int] = {}
     for (team, season, week), starters in starters_lookup.items():
         prev_key = (team, season, week - 1)
         if prev_key not in starters_lookup:
@@ -51,14 +56,16 @@ def compute_ol_continuity_lookup(snap_counts_df):
     return continuity_lookup
 
 
-def get_continuity(lookup, team, season, week, default=None):
+def get_continuity(lookup: Lookup, team: str, season: int, week: int,
+                   default: float | None = None) -> float | None:
     """Look up a team's continuity score for a given week, with an
     explicit, honest default (None or 0) when unavailable -- never
     silently fabricated."""
     return lookup.get((team, season, week), default)
 
 
-def get_most_recent_continuity(lookup, team, season, before_week, default=0.0):
+def get_most_recent_continuity(lookup: Lookup, team: str, season: int, before_week: int,
+                               default: float = 0.0) -> float:
     """For 'current' predictions: find this team's continuity score from
     the most recent week strictly before `before_week` in this season.
     Falls back to `default` (neutral, 0.0) if nothing found -- e.g. it's

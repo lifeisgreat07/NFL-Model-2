@@ -26,8 +26,8 @@
     {
       "id": "run-tests-without-node",
       "why": "node is not installed, so every test that runs template code in node skips green instead of running",
-      "find": "        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0",
-      "replace": "        uses: actions/setup-python@v5",
+      "find": "        uses: actions/setup-node@",
+      "replace": "        uses: actions/setup-python@v5 # was ",
       "expect_caught_by": "test_it_installs_node"
     },
     {
