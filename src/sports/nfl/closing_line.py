@@ -1,0 +1,116 @@
+"""Closing line value for the NFL's picks (Stage 114, second part; items 1 and 2 for the NFL).
+
+The NHL and NBA read each game's closing moneyline (src/core/closing.py). The NFL's market is the point
+spread: each pick saves the spread it was made with (`spread_line`, + = home favoured, nflverse's
+convention) and the market's chance from it (weekly_update.market_prob). nflverse keeps moving a game's
+`spread_line` until kickoff and leaves the closing number there afterwards, so the schedule read after a
+week is graded holds the close.
+
+For each graded pick with both numbers: how far the spread moved toward the picked side, in points, and
+the same move in the market's chance (src/core/closing.clv), and the log loss of the pick's lead model, the
+market at the lock and the market at the close on the same games (src/core/closing.summary, so the page
+reads it as it reads the NHL's and NBA's). Written to results/nfl/clv_<season>.json by the weekly update
+after grading; a forecaster's measure, never a bet, and it changes no pick or grade.
+
+    python -m src.sports.nfl.closing_line --season 2026
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+from src.core import closing
+from src.sports.nfl.paths import RESULTS_DIR
+
+#: weekly_update.market_prob: the market's home chance from a home spread.
+SPREAD_SCALE = 5.5
+
+
+def spread_prob(home_spread: float) -> float:
+    return 1 / (1 + math.exp(-home_spread / SPREAD_SCALE))
+
+
+def lead_model(p: Mapping[str, Any]) -> tuple[str, float | None]:
+    b = p.get('model_b_home_win_prob')
+    if b is not None:
+        return 'model_b', float(b)
+    a = p.get('model_a_home_win_prob')
+    return 'model_a', None if a is None else float(a)
+
+
+def rows(graded: Iterable[Mapping[str, Any]], closes: Mapping[tuple[int, int, str, str], float]) -> list[dict[str, Any]]:
+    """Each graded pick with a lock spread and a closing spread, in src/core/closing's shape."""
+    out = []
+    for g in graded:
+        lock = g.get('spread_line')
+        key = (int(g['season']), int(g['week']), str(g['home']), str(g['away']))
+        close = closes.get(key)
+        model, prob = lead_model(g)
+        if lock is None or close is None or prob is None:
+            continue
+        pick = g['home'] if prob >= 0.5 else g['away']
+        moved = (float(close) - float(lock)) * (1 if pick == g['home'] else -1)
+        out.append({'game_id': '{}_{}_{}_{}'.format(*key), 'home': g['home'], 'away': g['away'], 'pick': pick,
+                    'pick_model': model, model: prob, 'market': {'home_prob': round(spread_prob(float(lock)), 4)},
+                    'close_prob': round(spread_prob(float(close)), 4), 'points_moved': round(moved, 1),
+                    'home_win': g.get('actual_home_win')})
+    return out
+
+
+def summary(rs: list[dict[str, Any]]) -> dict[str, Any]:
+    closes = {r['game_id']: {'close_prob': r['close_prob']} for r in rs}
+    outcomes = {r['game_id']: int(r['home_win']) for r in rs if r['home_win'] in (0, 1)}
+    out = closing.summary(rs, closes, outcomes)
+    moved = [r['points_moved'] for r in rs]
+    out['mean_points_moved'] = round(sum(moved) / len(moved), 2) if moved else None
+    return out
+
+
+def closing_spreads(sched: Any) -> dict[tuple[int, int, str, str], float]:
+    """nflverse's schedule: each played game's spread_line, which is its closing number once played."""
+    out = {}
+    for r in sched.itertuples():
+        if getattr(r, 'home_score', None) is None or r.home_score != r.home_score or r.spread_line != r.spread_line:
+            continue
+        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(r.spread_line)
+    return out
+
+
+def graded_picks(season: int, results_dir: Path | None = None) -> list[dict[str, Any]]:
+    folder = RESULTS_DIR if results_dir is None else results_dir
+    out: list[dict[str, Any]] = []
+    for f in sorted(folder.glob(f'{season}_week*_graded.json')):
+        if re.fullmatch(rf'{season}_week\d+_graded', f.stem):
+            out += json.loads(f.read_text(encoding='utf-8'))
+    return out
+
+
+def write(season: int, graded: list[dict[str, Any]], closes: Mapping[tuple[int, int, str, str], float],
+          results_dir: Path | None = None) -> dict[str, Any]:
+    out = {'sport': 'nfl', 'season': season, **summary(rows(graded, closes)),
+           'note': ("Closing line value: how far the point spread moved toward the picked side between the lock "
+                    "and kickoff, in points and in the market's chance. A forecaster's measure, not a bet.")}
+    path = (RESULTS_DIR if results_dir is None else results_dir) / f'clv_{season}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1) + '\n', encoding='utf-8')
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--season', type=int, required=True)
+    args = ap.parse_args(argv)
+    from src.sports.nfl.data_loader import load_schedule
+    out = write(args.season, graded_picks(args.season), closing_spreads(load_schedule(args.season)))
+    print(f"NFL closing line value: {out['picks_with_close']} picks with a close, mean {out['mean_points_moved']} "
+          f"points toward the picks")
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

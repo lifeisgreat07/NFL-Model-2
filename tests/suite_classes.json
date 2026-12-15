@@ -276,6 +276,7 @@
   "tests/test_reads.py": "isolated behavioural",
   "tests/test_sidebar_scroll.py": "template/JS",
   "tests/test_neutral_site_rule.py": "isolated behavioural",
+  "tests/test_nfl_closing_line.py": "mixed",
   "tests/test_nfl_flag_legend.py": "template/JS",
   "tests/test_touch_targets.py": "template/JS",
   "tests/test_sport_menu.py": "isolated behavioural",

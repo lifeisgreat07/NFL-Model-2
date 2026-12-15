@@ -775,6 +775,24 @@ function forecastScoreHtml(s){
    favourite. Few games a season, so it leads with the interval and says
    plainly when there is none; the rate alone would read as a finding it
    is not. Numbers are Python's (build_against_market). */
+/* Stage 114: closing line value (src/sports/nfl/closing_line.py): how far
+   the spread moved toward each pick between the lock and kickoff, and the
+   three forecasts' log loss on the same games. Nothing until a pick has a
+   close. The NHL's and NBA's pages say the same of their moneylines. */
+function nflClvHtml(c){
+  if(!c || !c.picks_with_close) return '';
+  const n = c.picks_with_close, pts = c.mean_points_moved;
+  const signed = pts === null || pts === undefined ? '–' : `${pts > 0 ? '+' : pts < 0 ? '&minus;' : ''}${Math.abs(pts).toFixed(2)}`;
+  const ll = c.log_loss || {}, f = v => (v === null || v === undefined) ? '–' : v.toFixed(4);
+  const table = c.graded_with_close ? `<div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Forecast score on the games with a closing spread; lower is better</caption>
+    <thead><tr><th scope="col">Forecast</th><th scope="col" class="num">Score (lower is better)</th></tr></thead>
+    <tbody><tr><th scope="row">The pick&#39;s model</th><td class="num">${f(ll.model)}</td></tr>
+    <tr><th scope="row">The market when the pick was saved</th><td class="num">${f(ll.lock_price)}</td></tr>
+    <tr><th scope="row">The market at kickoff</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
+  return `<div class="method-block"><h3>Did the spread move toward the picks?</h3>
+    <p>Between the lock and kickoff the spread moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'}: on average <b>${signed}</b> points toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games graded, the three forecasts scored as below, on the same forecast score as above; the closing spread is the strongest forecast there is.` : ''}</p>
+    ${table}</div>`;
+}
 function againstMarketHtml(m){
   if(!m) return '';
   const row = (label, r) => {
@@ -879,6 +897,7 @@ function renderAccuracy(){
 
   el.innerHTML = cardsHtml + forecastScoreHtml(accuracy.forecast_score) + cumulativeChartHtml + weeklyHtml + calibHtml
     + againstMarketHtml(accuracy.against_market);
+  el.innerHTML += nflClvHtml(accuracy.clv);
 }
 renderAccuracy();
 /* Stage 79 item 49: the trend redrawn at its box's width whenever that

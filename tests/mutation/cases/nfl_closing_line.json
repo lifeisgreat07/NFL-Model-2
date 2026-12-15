@@ -1,0 +1,59 @@
+{
+ "target": "src/sports/nfl/closing_line.py",
+ "tests": "tests/test_nfl_closing_line.py",
+ "cases": [
+  {
+   "id": "nfl-clv-sign-ignores-the-pick",
+   "why": "the move is measured toward the home side whatever was picked, so an away pick the market came round to reads as a miss (Stage 114).",
+   "find": "        moved = (float(close) - float(lock)) * (1 if pick == g['home'] else -1)\n",
+   "replace": "        moved = (float(close) - float(lock))\n",
+   "expect_caught_by": "test_each_pick_is_measured_toward_its_own_side_in_points_and_in_chance"
+  },
+  {
+   "id": "nfl-clv-pick-ignores-model-b",
+   "why": "the pick is read from Model A even when Model B, the lead model, has a number, so the side measured is not the side shown (Stage 114).",
+   "find": "    b = p.get('model_b_home_win_prob')\n",
+   "replace": "    b = None\n",
+   "expect_caught_by": "test_each_pick_is_measured_toward_its_own_side_in_points_and_in_chance"
+  },
+  {
+   "id": "nfl-clv-spread-scale-drifts",
+   "why": "the spread is read on another scale from the weekly run's, so the lock and closing chances disagree with the market chance the site shows (Stage 114).",
+   "find": "SPREAD_SCALE = 5.5\n",
+   "replace": "SPREAD_SCALE = 6.5\n",
+   "expect_caught_by": "test_the_spread_reads_as_the_weekly_runs_market_chance"
+  },
+  {
+   "id": "nfl-clv-mean-sums",
+   "why": "the mean points moved is the sum, so it grows with the season instead of saying how far a typical pick's line moved (Stage 114).",
+   "find": "    out['mean_points_moved'] = round(sum(moved) / len(moved), 2) if moved else None\n",
+   "replace": "    out['mean_points_moved'] = round(sum(moved), 2) if moved else None\n",
+   "expect_caught_by": "test_the_summary_counts_both_moves_and_the_mean_in_points"
+  },
+  {
+   "id": "nfl-clv-unplayed-game-closes",
+   "why": "a game not yet played gives a 'close', which is only the spread today, so a pick is scored against a line that has not closed (Stage 114).",
+   "find": "        if getattr(r, 'home_score', None) is None or r.home_score != r.home_score or r.spread_line != r.spread_line:\n",
+   "replace": "        if r.spread_line != r.spread_line:\n",
+   "expect_caught_by": "test_only_played_games_give_a_close"
+  },
+  {
+   "id": "nfl-clv-dashboard-reads-the-oldest-season",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the dashboard reads the first season's closing-line file instead of the latest, so Season Accuracy shows last year's numbers all season (Stage 114).",
+   "find": "    return json.loads(files[-1].read_text(encoding='utf-8')) if files else None\n",
+   "replace": "    return json.loads(files[0].read_text(encoding='utf-8')) if files else None\n",
+   "expect_caught_by": "test_the_file_is_written_and_the_dashboard_reads_the_latest"
+  },
+  {
+   "id": "nfl-clv-section-not-shown",
+   "target": "src/dashboard/app_accuracy.js",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the closing-line section is built but never drawn on Season Accuracy (Stage 114).",
+   "find": "  el.innerHTML += nflClvHtml(accuracy.clv);\n",
+   "replace": "\n",
+   "expect_caught_by": "test_the_weekly_run_writes_it_after_grading_without_risking_the_run"
+  }
+ ]
+}
