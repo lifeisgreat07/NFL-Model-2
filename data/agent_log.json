@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-14T22:22:31Z",
+  "generated_utc": "2026-12-15T03:07:25Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 886,
+    "audits_total": 887,
     "audits_superseded": 157,
-    "pull_requests_audited": 729,
+    "pull_requests_audited": 730,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5285,
+    "claims_checked": 5291,
     "discrepancies_found": 41,
-    "unverifiable": 609,
+    "unverifiable": 610,
     "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 47
   },
@@ -15636,9 +15636,47 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 894,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/894#issuecomment-7717620515",
+      "posted_utc": "2026-12-14T23:37:23Z",
+      "head": "25a5853",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 6,
+      "confirmed": 5,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "NEEDS HUMAN REVIEW",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 894,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/894#issuecomment-7717620515",
+      "when": "2026-12-14T23:37:23Z",
+      "says": "NEEDS HUMAN REVIEW: 5 of 6 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "pr": 894,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/894#issuecomment-7717157277",
+      "when": "2026-12-14T23:16:33Z",
+      "agent": "Spotter",
+      "says": "#### What changed - `nfl-1440x900-dark-base` vs `nfl-1440x900-dark-head`: in the base picture a first-visit tour popover (\"1 of 3 - Step through the weeks\", with \"Skip the tour\" and \"Next\") is open,\u2026"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49417059207",
+      "when": "2026-12-14T23:13:22Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 892,
@@ -15729,27 +15767,6 @@
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49188538393",
       "when": "2026-12-14T00:58:36Z",
       "says": "found nothing to fix in the description"
-    },
-    {
-      "pr": 879,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/879#issuecomment-7516164581",
-      "when": "2026-12-08T11:58:16Z",
-      "agent": "Spotter",
-      "says": "Spotter did not post a reading this run: - Spotter produced no reading this run"
-    },
-    {
-      "agent": "Scout",
-      "pr": 879,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/48054504991",
-      "when": "2026-12-08T11:55:47Z",
-      "says": "found the description needs fixing before an audit"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/48054487046",
-      "when": "2026-12-08T11:55:40Z",
-      "says": "found the description needs fixing before an audit"
     }
   ]
 }
