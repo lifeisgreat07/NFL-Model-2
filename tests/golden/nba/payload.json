@@ -85,6 +85,7 @@
   ]
  },
  "board": {
+  "clv": null,
   "drift": {
    "baseline": 0.5988137770781771,
    "flagged": false,

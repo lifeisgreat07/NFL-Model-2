@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-JfsXzTYgMfS+0GbQpRuJc2R+gveLGtCXkYDX+sCVgpA='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-loJsw3BLJpjrgSf8MkG84VUm5eiyoQX6nsHXCAFi2ns='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -1686,6 +1686,20 @@ function accSummaryHtml(games, total){
 function accuracyHtml(games){
   return accRaceHtml(games) + accTrendHtml(games) + accDiagramHtml(games);
 }
+function clvHtml(c, sport){
+  if(!c || !c.picks_with_close) return '';
+  const n = c.picks_with_close, pts = c.mean_clv_points;
+  const signed = pts === null ? '–' : `${pts > 0 ? '+' : pts < 0 ? '&minus;' : ''}${Math.abs(pts).toFixed(2)}`;
+  const ll = c.log_loss || {}, f = v => (v === null || v === undefined) ? '–' : v.toFixed(4);
+  const table = c.graded_with_close ? `<div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Log loss on the games with a closing price</caption>
+    <thead><tr><th scope="col">Forecast</th><th scope="col" class="num">Log loss (lower is better)</th></tr></thead>
+    <tbody><tr><th scope="row">The pick&#39;s model</th><td class="num">${f(ll.model)}</td></tr>
+    <tr><th scope="row">The market when the pick was saved</th><td class="num">${f(ll.lock_price)}</td></tr>
+    <tr><th scope="row">The market at the close</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
+  return `<h2 class="section-title">Did the market move toward the picks?</h2>
+    <p class="${sport}-lede">Between the moment a pick was saved and the start, the market moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'} with a closing price. On average it moved <b>${signed}</b> points of chance toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games already graded, the three forecasts scored as below; the closing price is the strongest forecast there is.` : ''}</p>
+    ${table}`;
+}
 const FAV_KEY = 'site:favs';
 const FAV_STAR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 function favsAll(){
@@ -2564,6 +2578,7 @@ function renderAccuracy(){
   el.innerHTML = `<p class="nhl-lede"><b>${right} of ${graded.length}</b> picks right (${pct(right / graded.length, 1)}). The pick is Model B&#39;s where the market had a price when it was saved, Model A&#39;s otherwise. The forward test, next, is judged on log loss, not on picks right.</p>
     <h2 class="section-title">The forward test so far</h2>
     ${forwardHtml(DATA.forward, 'nhl')}
+    ${clvHtml(DATA.clv, 'nhl')}
     ${accuracyHtml(accGames(graded))}
     ${calibrationHtml(graded)}
     ${gradedListHtml(list, 'nhl')}`;
