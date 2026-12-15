@@ -110,7 +110,7 @@ jobs:
       # should have started, asks whether it did, and opens an issue if not.
       - name: Did cron-job.org start this slot?
         # In the report job, so the night asks once, not once per shard.
-        timeout-minutes: 10
+        timeout-minutes: 3
         if: github.event_name == 'schedule'
         env:
           CRON_SCHEDULE: ${{ github.event.schedule }}
@@ -128,7 +128,7 @@ jobs:
       # Stage 83 item 1: a run that succeeds closes the failure issue below, if
       # one is open. continue-on-error: closing an issue must never fail a run.
       - name: Close the alert if this run recovered
-        timeout-minutes: 10
+        timeout-minutes: 3
         if: success() && needs.slice.result == 'success'
         continue-on-error: true
         env:
