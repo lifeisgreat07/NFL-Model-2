@@ -1,0 +1,20 @@
+{
+  "target": "src/core/flaky.py",
+  "tests": "tests/test_flaky.py",
+  "cases": [
+    {
+      "id": "flaky-cancelled-counts-as-failed",
+      "why": "a cancelled run counts as a failure, so every superseded pull request run reads as a flaky test.",
+      "find": "FAILED = {'failure', 'timed_out'}",
+      "replace": "FAILED = {'failure', 'timed_out', 'cancelled'}",
+      "expect_caught_by": "test_a_cancelled_or_unfinished_run_says_nothing"
+    },
+    {
+      "id": "flaky-broken-counts-as-flaky",
+      "why": "a commit that only ever failed is listed as flaky, so a broken change is reported as noise.",
+      "find": "        if sides['failed'] and sides['passed']:",
+      "replace": "        if sides['failed']:",
+      "expect_caught_by": "test_a_cancelled_or_unfinished_run_says_nothing"
+    }
+  ]
+}

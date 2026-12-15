@@ -144,7 +144,7 @@
       "target": "tasks.py",
       "tests": "tests/test_tasks.py",
       "why": "the slice task draws a different number of cases from the nightly job, so replaying a night's seed by hand runs a different slice from the one that failed (Stage 31 item 13).",
-      "find": "'--sample', '30',",
+      "find": "'--sample', '90',",
       "replace": "'--sample', '20',",
       "expect_caught_by": "test_the_mutation_slice_is_the_nightly_slice"
     },

@@ -1,0 +1,89 @@
+{
+ "game_id": "401910090",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-12T22:00:00Z",
+ "home": "MEM",
+ "away": "MIL",
+ "model_a": 0.7695,
+ "model_b": 0.7492,
+ "pick": "MEM",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8516,
+  "away": 0.8253
+ },
+ "features": {
+  "point_matchup": 6.16402,
+  "efficiency_matchup": 6.181762,
+  "availability_matchup": 0.026317
+ },
+ "market": {
+  "game_id": "401910090",
+  "home": "MEM",
+  "away": "MIL",
+  "start_utc": "2026-12-12T22:00:00Z",
+  "read_utc": "2026-12-12T16:01:46Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -360.0,
+  "away_price": 287.0,
+  "home_prob": 0.7518
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-12T16:01:46Z",
+  "home": [
+   {
+    "athlete_id": "5041935",
+    "name": "Cameron Boozer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105550",
+    "name": "GG Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105462",
+    "name": "Richie Saunders",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065733",
+    "name": "Ty Jerome",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4277843",
+    "name": "Gary Trent Jr.",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T16:01:46Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14414,
+  "training_games_priced": 14373,
+  "training_ids_sha256": "f62ed8c153b73a4137d8418be989f8000246ea0586c15135216266727ac5764c"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "bb6b410e625935d77766ef94f3f2cb4b94a4a364"
+}
