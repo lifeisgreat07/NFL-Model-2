@@ -1,0 +1,95 @@
+{
+ "game_id": "2026020532",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T00:00:00Z",
+ "home": "PHI",
+ "away": "FLA",
+ "model_a": 0.4723,
+ "model_b": 0.4733,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.505785,
+  "shot_matchup": -2.350641,
+  "goalie_matchup_2000": 0.000704
+ },
+ "market": {
+  "game_id": "2026020532",
+  "start_utc": "2026-12-15T00:00:00Z",
+  "home": "PHI",
+  "away": "FLA",
+  "book": "DraftKings",
+  "home_price": 102.0,
+  "away_price": -122.0,
+  "home_prob": 0.4739,
+  "read_utc": "2026-12-14T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/NHLFlyers/status/2132499875397075166?a=hYTGzbbnvCDKFPYoGoY&s=20"
+  },
+  "away": {
+   "player_id": 8481033,
+   "name": "Akira Schmid",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/darraghfla/status/2132527103610609920?a=riKduOm1Uq6j1J2z344&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-14",
+  "read_utc": "2026-12-14T21:01:42Z",
+  "home": [
+   {
+    "name": "Cam York",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Porter Martone",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Travis Konecny",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Lars Eller",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Matthew Tkachuk",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14933,
+  "training_games_priced": 7872,
+  "training_ids_sha256": "de3964b57667439204a297bcf8120391bb7c67f974ed8bcdee42fd781e1e850e"
+ },
+ "code_sha256": "9d1337fbbda72f0fdf0cc67557f02833c5ef1ff9f0d862889b98a8541773aa25",
+ "code_commit": "a70771a6ea080fdbaa8041066af34d55cce4cea5"
+}

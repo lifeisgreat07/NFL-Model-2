@@ -53,6 +53,16 @@ def test_a_hand_run_long_after_a_slot_is_not_called_late():
     assert line.startswith('Start delay: none; started by workflow_dispatch') and not warn
 
 
+@pytest.mark.parametrize('event', ['workflow_run', 'push'])
+def test_a_run_another_event_started_serves_no_slot_however_soon_after_one(event):
+    """Stage 116: the lock net set off by GitHub's late copy of a Weekly update was called 10h 28m late."""
+    net = "on:\n  schedule:\n    - cron: '45 11 * * 2'\n"
+    for when in ('2026-12-08T11:50:00', '2026-12-08T22:12:52'):
+        line, warn = sd.report(net, at(when), event)
+        assert line == f'Start delay: none; started by {event}, not for a slot, so it serves no slot.' and not warn
+        assert sd.served_delay(sd.crons(net), at(when), event) is None
+
+
 def test_a_cron_run_is_always_measured_however_late():
     line, warn = sd.report(REFRESH, at('2026-10-09T18:00:00'), 'schedule')
     assert line.startswith('Start delay: 12h 43m') and warn

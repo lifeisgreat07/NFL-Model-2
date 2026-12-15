@@ -95,9 +95,9 @@ TASKS = {
                                  [PY, 'tests/browser/check_page.py', str(STATES / MLB_PAGE), *_axe()],
                                  [PY, '-m', 'src.site.home', '--out', str(STATES / HOME_PAGE)],
                                  [PY, 'tests/browser/check_page.py', str(STATES / HOME_PAGE), *_axe()]]),
-    'mutation-slice': ('30 mutation cases chosen by a date seed, as the nightly job runs '
+    'mutation-slice': ('90 mutation cases chosen by a date seed, the nightly job\'s three shards in one run '
                        '(--seed YYYYMMDD to replay a night)',
-                       lambda a: [[PY, '-B', 'tests/mutation/runner.py', '--sample', '30',
+                       lambda a: [[PY, '-B', 'tests/mutation/runner.py', '--sample', '90',
                                    '--seed', _slice_seed(a)]]),
     'mutation-all': ('every mutation case; well over an hour, and nothing else may use '
                      'the checkout while it runs',

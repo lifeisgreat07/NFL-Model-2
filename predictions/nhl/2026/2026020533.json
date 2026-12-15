@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020533",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T00:30:00Z",
+ "home": "MTL",
+ "away": "EDM",
+ "model_a": 0.4923,
+ "model_b": 0.5277,
+ "pick": "MTL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.466996,
+  "shot_matchup": 0.2275,
+  "goalie_matchup_2000": -0.002791
+ },
+ "market": {
+  "game_id": "2026020533",
+  "start_utc": "2026-12-15T00:30:00Z",
+  "home": "MTL",
+  "away": "EDM",
+  "book": "DraftKings",
+  "home_price": -115.0,
+  "away_price": -105.0,
+  "home_prob": 0.5108,
+  "read_utc": "2026-12-14T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482487,
+   "name": "Jakub Dobes",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/renlavoietva/status/2132504410249187526?a=z4wBkv62vCMT5KOJuE8&s=20"
+  },
+  "away": {
+   "player_id": 8482221,
+   "name": "Devon Levi",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JasonGregor/status/2132514739972694265?a=1lBMWOhMP96uD1CD8TQ&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-14",
+  "read_utc": "2026-12-14T21:01:42Z",
+  "home": [
+   {
+    "name": "Chris Kreider",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Janmark",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14933,
+  "training_games_priced": 7872,
+  "training_ids_sha256": "de3964b57667439204a297bcf8120391bb7c67f974ed8bcdee42fd781e1e850e"
+ },
+ "code_sha256": "9d1337fbbda72f0fdf0cc67557f02833c5ef1ff9f0d862889b98a8541773aa25",
+ "code_commit": "a70771a6ea080fdbaa8041066af34d55cce4cea5"
+}

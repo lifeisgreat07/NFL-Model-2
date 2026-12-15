@@ -62,6 +62,7 @@ from src.core import (
     closing,
     forward_test,
     priced,
+    reads,
     request_budget,
     schedule_guard,
     season_prices,
@@ -462,6 +463,8 @@ def write_page_inputs(sched: pd.DataFrame, games: pd.DataFrame, folder: Path, h:
 
 def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetch) -> int:
     now = now or datetime.now(UTC)
+    # Stage 116 item 17: with READS_DIR set (the workflow), every body read is kept for a replay.
+    get = reads.record(get)
     season = nhl_schedule.current_season(now)
     # Stage 93 item 18: retried like the history and odds reads, and under a budget.
     sched = nhl_schedule.load_schedule(season, get=request_budget.Budget().wrap(lambda u: json.loads(get(u))))
@@ -469,7 +472,7 @@ def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetc
     schedule_guard.check(len(sched), PATHS.results / f'schedule_{season}.json')
     first = backtest.registry()['protocol']['training_from_season']
     past = backtest.load_history(first, season - 1)
-    current = refresh_season(season, sched)
+    current = refresh_season(season, sched, get=reads.record(history.fetch))
     # Stage 85 item 5: this season's games enter Model B's training rows with
     # the price the runs recorded, the last read before each game started.
     recorded = season_prices.read(PATHS.data / 'lines' / f'{season}.json')

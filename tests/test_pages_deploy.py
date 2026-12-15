@@ -137,3 +137,24 @@ def test_it_does_not_commit_anything(lines):
 
 if __name__ == '__main__':
     sys.exit(pytest.main([__file__, '-v']))
+
+
+def _job(text, name):
+    """The lines of one top-level job, from its key to the next job's."""
+    start = text.index(f'\n  {name}:\n')
+    nxt = re.search(r'\n  [a-z][a-z-]*:\n', text[start + 1:])
+    return text[start:start + 1 + nxt.start()] if nxt else text[start:]
+
+
+def test_the_attest_job_signs_the_artifact_the_deploy_publishes():
+    """Stage 118 item 44: provenance is attested for the github-pages artifact the build uploaded,
+    from a job of its own; only that job holds attestations: write."""
+    text = WORKFLOW.read_text(encoding='utf-8')
+    attest = _job(text, 'attest')
+    assert 'needs: build' in attest
+    assert re.search(r'name: github-pages\n\s+path: pages-artifact\n', attest), 'it does not download the published artifact'
+    assert 'subject-path: pages-artifact/artifact.tar' in attest
+    assert 'attestations: write' in attest and 'id-token: write' in attest
+    for other in ('build', 'deploy'):
+        assert 'attestations: write' not in _job(text, other), f'the {other} job holds attestations: write'
+

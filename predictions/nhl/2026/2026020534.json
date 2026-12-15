@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020534",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T02:00:00Z",
+ "home": "COL",
+ "away": "UTA",
+ "model_a": 0.673,
+ "model_b": 0.5654,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.949955,
+  "shot_matchup": 3.629177,
+  "goalie_matchup_2000": 0.004156
+ },
+ "market": {
+  "game_id": "2026020534",
+  "start_utc": "2026-12-15T02:00:00Z",
+  "home": "COL",
+  "away": "UTA",
+  "book": "DraftKings",
+  "home_price": -155.0,
+  "away_price": 130.0,
+  "home_prob": 0.583,
+  "read_utc": "2026-12-14T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8475809,
+   "name": "Scott Wedgewood",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/baileyycurtis/status/2132545603632775655"
+  },
+  "away": {
+   "player_id": 8478872,
+   "name": "Karel Vejmelka",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/UtahMammoth_PR/status/2132555729647358313"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-14",
+  "read_utc": "2026-12-14T21:01:42Z",
+  "home": [
+   {
+    "name": "Brock Nelson",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "position": "G",
+    "status": "Out"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zachary L'Heureux",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Maveric Lamoureux",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Carcone",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mikhail Sergachev",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14933,
+  "training_games_priced": 7872,
+  "training_ids_sha256": "de3964b57667439204a297bcf8120391bb7c67f974ed8bcdee42fd781e1e850e"
+ },
+ "code_sha256": "9d1337fbbda72f0fdf0cc67557f02833c5ef1ff9f0d862889b98a8541773aa25",
+ "code_commit": "a70771a6ea080fdbaa8041066af34d55cce4cea5"
+}

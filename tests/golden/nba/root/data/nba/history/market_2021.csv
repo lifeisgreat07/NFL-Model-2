@@ -1,0 +1,26 @@
+game_id,season,home,away,provider,home_price,away_price,closing,home_prob
+401358773,2021,MIL,BKN,Caesars Sportsbook,-110.0,-110.0,False,0.5
+401358774,2021,LAL,GS,Caesars Sportsbook,-155.0,135.0,False,0.588212
+401359833,2021,CHA,IND,Caesars Sportsbook,-105.0,-115.0,False,0.489166
+401359834,2021,DET,CHI,Caesars Sportsbook,180.0,-210.0,False,0.345212
+401358775,2021,NY,BOS,Caesars Sportsbook,-140.0,120.0,False,0.562044
+401359835,2021,TOR,WSH,Caesars Sportsbook,-125.0,105.0,False,0.532468
+401359836,2021,MEM,CLE,Caesars Sportsbook,-280.0,240.0,False,0.714715
+401359837,2021,MIN,HOU,Caesars Sportsbook,-245.0,205.0,False,0.684138
+401359838,2021,NO,PHI,Caesars Sportsbook,150.0,-170.0,False,0.388489
+401359839,2021,SA,ORL,Caesars Sportsbook,-265.0,225.0,False,0.702345
+401359840,2021,UTAH,OKC,Caesars Sportsbook,-1200.0,750.0,False,0.886957
+401358776,2021,PHX,DEN,Caesars Sportsbook,-250.0,210.0,False,0.688889
+401359841,2021,POR,SAC,Caesars Sportsbook,-260.0,220.0,False,0.697987
+401358777,2021,ATL,DAL,Caesars Sportsbook,-135.0,115.0,False,0.552594
+401359842,2021,MIA,MIL,Caesars Sportsbook,-140.0,120.0,False,0.562044
+401358778,2021,GS,LAC,Caesars Sportsbook,-175.0,155.0,False,0.618718
+401359843,2021,CLE,CHA,Caesars Sportsbook,120.0,-140.0,False,0.437956
+401359844,2021,ORL,NY,Caesars Sportsbook,290.0,-350.0,False,0.247934
+401359845,2021,WSH,IND,Caesars Sportsbook,105.0,-125.0,False,0.467532
+401358779,2021,PHI,BKN,Caesars Sportsbook,100.0,-120.0,False,0.478261
+401359846,2021,BOS,TOR,Caesars Sportsbook,-270.0,230.0,False,0.706582
+401359847,2021,CHI,NO,Caesars Sportsbook,-260.0,220.0,False,0.697987
+401359848,2021,HOU,OKC,Caesars Sportsbook,-150.0,130.0,False,0.579832
+401359849,2021,DEN,SA,Caesars Sportsbook,-320.0,260.0,False,0.732824
+401358780,2021,LAL,PHX,Caesars Sportsbook,-105.0,-115.0,False,0.489166
