@@ -365,6 +365,7 @@
   "tests/test_pick_track_record.py": "isolated behavioural",
   "tests/test_picks_card.py": "template/JS",
   "tests/test_picks_csv.py": "isolated behavioural",
+  "tests/test_picks_feed.py": "fast",
   "tests/test_picks_only_grow.py": "mixed",
   "tests/test_picks_pdf.py": "isolated behavioural",
   "tests/test_picks_surgical_update.py": "isolated behavioural",
