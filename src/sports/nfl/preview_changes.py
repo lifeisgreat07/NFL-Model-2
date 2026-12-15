@@ -15,7 +15,7 @@ a pick; it only describes two files that already exist.
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -80,7 +80,7 @@ def read(season: int, results_dir: Path | None = None) -> dict[str, Any]:
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
-def record(season: int, week: int, preview: list[Pick], locked: list[Pick], locked_utc: str,
+def record(season: int, week: int, preview: Sequence[Pick], locked: Sequence[Pick], locked_utc: str,
            results_dir: Path | None = None, rebuilt: str | None = None) -> bool:
     """Add the week's comparison to the season's file; False (and nothing written) when the week is
     already there or there was no preview. `rebuilt` names where a past week's files were read from."""
