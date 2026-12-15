@@ -65,7 +65,8 @@ def test_the_workflow_runs_nightly_with_the_date_as_the_seed():
     wf = WORKFLOW.read_text(encoding='utf-8')
     assert re.search(r"schedule:\s*\n\s*- cron: '\d+ \d+ \* \* \*'", wf), 'no nightly schedule'
     assert 'seed="$(date -u +%Y%m%d)"' in wf
-    assert re.search(r'runner\.py --sample \d+ --rotate --seed "\$seed" --summary "\$GITHUB_STEP_SUMMARY"', wf)
+    assert re.search(r'runner\.py --sample \d+ --rotate --seed "\$seed" (--shard "\$\{\{ matrix\.shard \}\}/3" )?'
+                     r'--summary "\$GITHUB_STEP_SUMMARY"', wf)
 
 
 def test_the_workflow_cannot_write_to_the_repository():
@@ -81,7 +82,7 @@ def test_a_failed_night_opens_its_own_issue():
     canary's issue, and a replay line with the night's seed."""
     wf = WORKFLOW.read_text(encoding='utf-8')
     assert 'python -m src.core.alerts --title "Nightly mutation slice failing"' in wf
-    assert '--sample 30 --rotate --seed %s' in wf, 'the issue does not say how to replay the night'
+    assert '--sample 90 --rotate --seed %s' in wf, 'the issue does not say how to replay the night'
 
 
 def test_the_workflow_installs_node_for_the_guards_that_need_it():
@@ -131,3 +132,37 @@ def test_the_real_corpus_rotates_every_core_and_sport_case_in_28_nights():
 def test_a_rotation_without_a_seed_is_refused():
     with pytest.raises(SystemExit):
         runner.main(['--rotate', '--list'])
+
+
+def test_the_shards_of_a_night_share_no_case_and_together_are_the_night():
+    """Stage 117 item 34."""
+    night = runner.sample_cases(CASES, 90, 20261214)
+    parts = [runner.shard_cases(night, i, 3) for i in range(3)]
+    got = [c['id'] for part in parts for c in part]
+    assert len(got) == len(set(got)) == len(night), 'a case runs twice, or not at all'
+    assert max(len(p) for p in parts) - min(len(p) for p in parts) <= 1
+    shuffled = list(reversed(night))
+    for i in range(3):
+        assert set(ids(runner.shard_cases(shuffled, i, 3))) == set(ids(parts[i])), 'the shard depends on load order'
+
+
+def test_the_workflow_runs_three_shards_and_reports_once_after_them():
+    wf = WORKFLOW.read_text(encoding='utf-8')
+    assert 'shard: [0, 1, 2]' in wf and 'fail-fast: false' in wf
+    assert '--shard "${{ matrix.shard }}/3"' in wf
+    report = wf[wf.index('  report:'):]
+    assert 'needs: slice' in report and 'if: ${{ always() }}' in report
+    assert "needs.slice.result == 'success'" in report and "needs.slice.result != 'success'" in report
+    assert 'python -m src.core.alerts' not in wf[:wf.index('  report:')], 'a shard closes or raises the alert alone'
+
+
+def test_the_shard_option_runs_only_its_share(capsys, monkeypatch):
+    """--shard i/n with --list prints only that shard's cases, and a bad shard is refused."""
+    corpus = [dict(c, target='src/x.py', expect_caught_by='test_x') for c in CASES]
+    monkeypatch.setattr(runner, 'load_corpus', lambda *a, **k: list(corpus))
+    runner.main(['--list', '--shard', '1/4'])
+    listed = [line.split()[0] for line in capsys.readouterr().out.splitlines() if line.strip().startswith('case-')]
+    assert listed and set(listed) == set(ids(runner.shard_cases(CASES, 1, 4)))
+    with pytest.raises(SystemExit):
+        runner.main(['--list', '--shard', '4/4'])
+

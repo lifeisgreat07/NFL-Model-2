@@ -1,0 +1,99 @@
+{
+ "game_id": "401938765",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T01:00:00Z",
+ "home": "DAL",
+ "away": "POR",
+ "model_a": 0.4961,
+ "model_b": 0.5157,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9918,
+  "away": 0.803
+ },
+ "features": {
+  "point_matchup": -4.163321,
+  "efficiency_matchup": -4.068089,
+  "availability_matchup": 0.188772
+ },
+ "market": {
+  "game_id": "401938765",
+  "home": "DAL",
+  "away": "POR",
+  "start_utc": "2026-12-11T01:00:00Z",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -119.0,
+  "away_price": 101.0,
+  "home_prob": 0.522
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4896372",
+    "name": "Walter Clayton Jr.",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3995",
+    "name": "Jrue Holiday",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14400,
+  "training_games_priced": 14359,
+  "training_ids_sha256": "2657912d78f2a34adc3136c496aa58cd45aaf032e24cdadd9a3959a1207da758"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "e0cd657837525b6eaf981942d44162f476f11eeb"
+}

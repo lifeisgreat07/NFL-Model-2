@@ -1,0 +1,13 @@
+{
+  "target": ".github/workflows/run-tests.yml",
+  "tests": "tests/test_nfl_strict.py",
+  "cases": [
+    {
+      "id": "nfl-strict-module-dropped",
+      "why": "a module is dropped from the strict step and named nowhere, so it can lose its types again unseen.",
+      "find": " src/sports/nfl/line_judge.py src/sports/nfl/lock_net.py",
+      "replace": " src/sports/nfl/lock_net.py",
+      "expect_caught_by": "test_every_nfl_module_is_strict_or_named_as_not_yet"
+    }
+  ]
+}
