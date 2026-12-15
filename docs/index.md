@@ -106,6 +106,7 @@ notes elsewhere still describe them as files you can open in the repository.
 | Path | What it does |
 |---|---|
 | `docs/case-studies/` | One write-up per real problem, for a technical reader. `README.md` there is the index. |
+| `docs/blog/` | Short posts on the hard problems for a general technical reader: the late scheduler and the slot guard, the lock safety net, registering before results (Stage 123 item 84). `README.md` there is the index. |
 | `src/sports/nfl/research/measure_qb_leak.py` | Measures what the QB rating leak did to the backtest, on today's code. Writes `data/nfl/qb_leak_effect.json`. |
 | `docs/pandas-2-plan.md` | The plan for moving off pandas 1.5.3: the decisions to make first, the steps, and every published figure to regenerate as part of it (Stage 88 item 7). Not started. |
 | `docs/architecture.md` | The whole system on one diagram, with the file behind each box. |
