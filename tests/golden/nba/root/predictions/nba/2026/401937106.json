@@ -1,0 +1,94 @@
+{
+ "game_id": "401937106",
+ "season": 2026,
+ "slate": "2026-12-07",
+ "start_utc": "2026-12-08T01:00:00Z",
+ "home": "NO",
+ "away": "GS",
+ "model_a": 0.4796,
+ "model_b": 0.4104,
+ "pick": "GS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9293,
+  "away": 0.819
+ },
+ "features": {
+  "point_matchup": -3.781631,
+  "efficiency_matchup": -3.779609,
+  "availability_matchup": 0.110335
+ },
+ "market": {
+  "game_id": "401937106",
+  "home": "NO",
+  "away": "GS",
+  "start_utc": "2026-12-08T01:00:00Z",
+  "read_utc": "2026-12-07T21:31:37Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 130.0,
+  "away_price": -155.0,
+  "home_prob": 0.417
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-07T21:31:37Z",
+  "home": [
+   {
+    "athlete_id": "4683634",
+    "name": "Bennedict Mathurin",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683742",
+    "name": "Julian Reese",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4997538",
+    "name": "Karlo Matkovic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "3134903",
+    "name": "Gary Payton II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-07T21:31:37Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-06",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14394,
+  "training_games_priced": 14353,
+  "training_ids_sha256": "044bc2b140308ed33f70edf0dd2789f0f05abaa3395633a55b66397371da83a0"
+ },
+ "code_sha256": "ed3e89358d4e403fd52986f46ceb9596f477f1051009e3d9a25cc8f991191a34",
+ "code_commit": "642d20fa2fe408b38999a6f74042085bff9f9b05"
+}

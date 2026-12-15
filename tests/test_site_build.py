@@ -67,7 +67,8 @@ def no_network(url):
 def test_every_sport_lands_in_its_own_folder(root_page, tmp_path):
     out = tmp_path / 'site'
     results = build.build_site(out, LIVE, runner=FakeRunner(out), fetcher=no_network)
-    assert [(r.sport, r.built) for r in results] == [('nfl', True), ('nhl', True), ('nba', True), ('home', True)]
+    assert [(r.sport, r.built) for r in results] == [('nfl', True), ('nhl', True), ('nba', True), ('home', True),
+                                                     ('ops', True)]
     for sport in build.SPORTS:
         assert (out / sport / 'index.html').read_text(encoding='utf-8') == PAGE.format(sport=sport)
     assert (out / 'nfl' / 'dist' / 'picks_2026_week5.pdf').exists()

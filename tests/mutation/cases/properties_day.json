@@ -1,0 +1,36 @@
+{
+  "target": "src/sports/nhl/market.py",
+  "tests": "tests/test_properties_day.py",
+  "cases": [
+    {
+      "id": "prop-no-vig-not-margin-free",
+      "why": "the home side's margin is left in, so the two sides' probabilities no longer add to one and a coin-flip price reads as better than even for the home team.",
+      "find": "    return h / (h + a)\n",
+      "replace": "    return h\n",
+      "expect_caught_by": "test_the_margin_free_home_probability_is_a_probability_and_mirrors"
+    },
+    {
+      "id": "prop-implied-plus-price-flipped",
+      "why": "a plus price is read as if it were minus, so an underdog's price implies a favourite's chance.",
+      "find": "    return -price / (-price + 100) if price < 0 else 100 / (price + 100)\n",
+      "replace": "    return -price / (-price + 100) if price < 0 else price / (price + 100)\n",
+      "expect_caught_by": "test_a_price_implies_a_probability_and_a_shorter_price_never_less"
+    },
+    {
+      "id": "prop-availability-unbounded",
+      "target": "src/sports/nba/ratings.py",
+      "why": "the share is taken over the minutes of the players who play, not of everyone expected, so availability can pass one.",
+      "find": "    return sum(v for p, v in expected.items() if p in plays) / total\n",
+      "replace": "    return sum(v for p, v in expected.items() if p in plays) / max(1e-9, sum(v for p, v in expected.items() if p in plays and v < 24))\n",
+      "expect_caught_by": "test_availability_is_a_share_and_whole_when_everyone_plays"
+    },
+    {
+      "id": "prop-carried-decay-off-by-a-day",
+      "target": "src/core/day_ratings.py",
+      "why": "the decay between game days counts one day too many, so every carried rating drifts from the registered fit by a little more each day.",
+      "find": "            factor = 0.5 ** ((day - self.day) / self.half_life)\n            self.xtwx *= factor\n",
+      "replace": "            factor = 0.5 ** ((day - self.day + 1) / self.half_life)\n            self.xtwx *= factor\n",
+      "expect_caught_by": "test_the_carried_fit_is_the_ridge_fit_on_any_history"
+    }
+  ]
+}

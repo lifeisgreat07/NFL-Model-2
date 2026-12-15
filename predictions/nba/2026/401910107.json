@@ -1,0 +1,89 @@
+{
+ "game_id": "401910107",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T00:30:00Z",
+ "home": "BOS",
+ "away": "WSH",
+ "model_a": 0.8613,
+ "model_b": 0.7148,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7441,
+  "away": 0.9296
+ },
+ "features": {
+  "point_matchup": 12.791988,
+  "efficiency_matchup": 12.67392,
+  "availability_matchup": -0.185531
+ },
+ "market": {
+  "game_id": "401910107",
+  "home": "BOS",
+  "away": "WSH",
+  "start_utc": "2026-12-15T00:30:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -296.0,
+  "away_price": 241.0,
+  "home_prob": 0.7182
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4065648",
+    "name": "Jayson Tatum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4351852",
+    "name": "Mitchell Robinson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066354",
+    "name": "Payton Pritchard",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5174563",
+    "name": "Kyshawn George",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

@@ -18,3 +18,10 @@ pythonpath = ["."]
 # quick` leaves these out while iterating; the full suite, CI and the
 # wrap-up gate still run every one.
 markers = ["slow: drives a whole daily run; `python tasks.py quick` leaves it out"]
+# Stage 117 item 38: pandas 1.5 calls numpy's deprecated np.find_common_type inside
+# its own code, about 1,580 times a suite, which buried any warning this project's
+# own code raises. pandas 2 no longer does; the pin to pandas 1 is held, and
+# requirements.txt says why. Only that message, only from pandas' own modules.
+filterwarnings = [
+    "ignore:np.find_common_type is deprecated:DeprecationWarning:pandas",
+]

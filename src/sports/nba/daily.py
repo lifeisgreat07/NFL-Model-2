@@ -52,6 +52,7 @@ from src.core import (
     day_picks,
     forward_test,
     priced,
+    reads,
     request_budget,
     schedule_guard,
     season_prices,
@@ -316,6 +317,8 @@ def read_kalshi(get: Callable[[str], bytes]) -> dict[Any, Any] | None:
 
 def main(now: datetime | None = None, get: Callable[[str], bytes] = history.fetch) -> int:
     now = now or datetime.now(UTC)
+    # Stage 116 item 17: with READS_DIR set (the workflow), every body read is kept for a replay.
+    get = reads.record(get)
     season = nba_schedule.current_season(now)
     # Stage 93 item 18: under a budget, so a slow feed stops cleanly inside the step's timeout.
     sched = nba_schedule.load_schedule(season, get=request_budget.Budget().wrap(lambda u: json.loads(get(u))))
