@@ -48,7 +48,27 @@ function renderAgentLog(){
     <p class="rel-prov">${s.audits_total} review${s.audits_total===1?'':'s'} in total,
     ${s.audits_superseded} of them replaced by a later run of the same review and not counted.
     Collected ${agentLog.generated_utc ? runStartedText(agentLog.generated_utc) + ' ET' : 'at an unknown time'}.</p>
-  </div>${agentsAtWork(agentLog.recent)}`;
+  </div>${agentsAtWork(agentLog.recent)}${agentTimeHtml(recentRuns && recentRuns.agents)}`;
+}
+
+/* Stage 122 item 80: what each agent's runs take, read with the scheduled
+   jobs' runs when the site is built (src/sports/nfl/recent_runs.py
+   agent_time). Time is the whole cost that can be shown: the agents run on a
+   subscription, not a metered key, so a run has no price of its own. */
+function agentTimeHtml(times){
+  if(!times || !Object.keys(times).length) return '';
+  const rows = Object.entries(times).map(([name, t]) => `<tr><th scope="row">${escapeHtml(name)}</th>`
+    + `<td class="num">${Number(t.runs)}</td><td class="num">${Number(t.median_minutes).toFixed(1)}</td>`
+    + `<td class="num">${Math.round(Number(t.total_minutes))}</td></tr>`).join('');
+  return `<div class="method-block">
+    <h3>What the agents' work takes</h3>
+    <p>Each agent's last runs that finished, read from GitHub when this page was built. Some end in seconds, when a change gives the agent nothing to read, so the minutes in all say more than the median. They run on a subscription,
+    not a metered key, so a run has no price of its own: the time below is the whole cost that can be shown.</p>
+    <div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Time each agent's runs take</caption>
+      <thead><tr><th scope="col">Agent</th><th scope="col" class="num">Runs</th><th scope="col" class="num">Median minutes</th>
+      <th scope="col" class="num">Minutes in all</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+  </div>`;
 }
 
 /* Stage 90 item 3: the four agents at work. Booth audits each change, Scout
