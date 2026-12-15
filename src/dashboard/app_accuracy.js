@@ -775,6 +775,25 @@ function forecastScoreHtml(s){
    favourite. Few games a season, so it leads with the interval and says
    plainly when there is none; the rate alone would read as a finding it
    is not. Numbers are Python's (build_against_market). */
+/* Stage 124 item 69: each week's playoff and division chances, registered
+   before the games they forecast and graded only after the regular season,
+   against a forecaster that gives every team the same chance. */
+function seasonPredictionsHtml(s){
+  if(!s || !s.count) return '';
+  const day = iso => new Date(iso).toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const head = '<h3>Playoff chances, registered in advance</h3>';
+  if(!s.graded){
+    return `<div class="method-block season-predictions">${head}
+      <p>Every week since ${day(s.first)}, each team&#39;s chance to make the playoffs and to win its division has been kept as it stood: ${s.count} registration${s.count === 1 ? '' : 's'} so far, the latest on ${day(s.last)}. None can change, and all are graded once the regular season is over, against a forecaster that gives every team the same chance.</p></div>`;
+  }
+  const f = v => (v === undefined || v === null) ? '&ndash;' : v.toFixed(3);
+  const rows = s.rows.map(r => `<tr><td>${day(r.registered_at)}</td><td class="num">${r.games_played}</td><td class="num">${f(r.playoff)}</td><td class="num">${f(r.division)}</td></tr>`).join('');
+  return `<div class="method-block season-predictions">${head}
+    <p>Each week&#39;s registered chances, scored now that the regular season is over (lower is better). Giving every team the same chance scores ${f(s.graded.flat.playoff)} for the playoffs and ${f(s.graded.flat.division)} for the divisions.</p>
+    <div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Score of each registration; lower is better</caption>
+      <thead><tr><th scope="col">Registered</th><th scope="col" class="num">Games played</th><th scope="col" class="num">Playoffs</th><th scope="col" class="num">Divisions</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`;
+}
 function againstMarketHtml(m){
   if(!m) return '';
   const row = (label, r) => {
@@ -879,6 +898,7 @@ function renderAccuracy(){
 
   el.innerHTML = cardsHtml + forecastScoreHtml(accuracy.forecast_score) + cumulativeChartHtml + weeklyHtml + calibHtml
     + againstMarketHtml(accuracy.against_market);
+  el.insertAdjacentHTML('beforeend', seasonPredictionsHtml(accuracy.season_predictions));
 }
 renderAccuracy();
 /* Stage 79 item 49: the trend redrawn at its box's width whenever that

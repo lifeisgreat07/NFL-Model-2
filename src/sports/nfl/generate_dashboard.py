@@ -661,6 +661,25 @@ def build_games_js(preds: list[Pick], graded_lookup_by_key: dict[tuple[str, str]
     return games
 
 
+def season_predictions_summary(data_dir: Path | None = None) -> dict[str, Any] | None:
+    """The latest season's registered playoff and division chances: how many, when, and their grades
+    once the regular season is over. None before the first registration."""
+    folder = (DATA_DIR if data_dir is None else data_dir) / 'season_predictions'
+    files = sorted(folder.glob('*.json')) if folder.is_dir() else []
+    if not files:
+        return None
+    saved = json.loads(files[-1].read_text(encoding='utf-8'))
+    regs = saved.get('registrations', {})
+    if not regs:
+        return None
+    order = sorted(regs, key=int)
+    return {'season': saved.get('season'), 'count': len(regs),
+            'first': regs[order[0]]['registered_at'], 'last': regs[order[-1]]['registered_at'],
+            'graded': saved.get('graded'),
+            'rows': [{'games_played': int(k), 'registered_at': regs[k]['registered_at'],
+                      **((saved.get('graded') or {}).get('by_registration', {}).get(k, {}))} for k in order]}
+
+
 def build_accuracy_summary(all_graded: dict[WeekKey, list[Pick]]) -> dict[str, Any]:
     """Aggregate every graded week into a season-level record + a
     per-week trend + calibration buckets (predicted probability vs
@@ -1059,6 +1078,8 @@ def main() -> None:
 
     print("Building season accuracy summary...")
     accuracy_js = build_accuracy_summary(all_graded)
+    # Stage 124 item 69: the registered season predictions (src/sports/nfl/season_predictions.py).
+    accuracy_js['season_predictions'] = season_predictions_summary()
 
     calibration_js = load_calibration()
     if calibration_js is None:

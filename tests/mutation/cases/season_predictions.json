@@ -1,0 +1,29 @@
+{
+ "target": "src/sports/nfl/season_predictions.py",
+ "tests": "tests/test_season_predictions.py",
+ "cases": [
+  {"id": "season-pred-registration-overwritten", "why": "a later run with the same games played rewrites the registration, so a registered forecast can change after the fact (Stage 124 item 69).",
+   "find": "    if key in saved.get('registrations', {}) or int(odds['games_remaining']) == 0:\n", "replace": "    if int(odds['games_remaining']) == 0:\n",
+   "expect_caught_by": "test_each_week_is_registered_once_and_never_changed"},
+  {"id": "season-pred-registers-after-the-end", "why": "a 'forecast' made with nothing left to play is registered and graded as if it had been a prediction (Stage 124 item 69).",
+   "find": "    if key in saved.get('registrations', {}) or int(odds['games_remaining']) == 0:\n", "replace": "    if key in saved.get('registrations', {}):\n",
+   "expect_caught_by": "test_nothing_is_registered_once_the_season_is_over"},
+  {"id": "season-pred-graded-early", "why": "registrations are graded against a simulation that still has games to play, before the outcome exists (Stage 124 item 69).",
+   "find": "    if int(odds['games_remaining']) != 0:\n        return None\n", "replace": "",
+   "expect_caught_by": "test_the_outcome_waits_for_the_last_game"},
+  {"id": "season-pred-brier-unsquared", "why": "the score uses the absolute miss instead of its square, so it is no longer the Brier score the page names (Stage 124 item 69).",
+   "find": "    return round(sum((chances[t][which] / 100 - result[t][which]) ** 2 for t in teams) / len(teams), 4)\n",
+   "replace": "    return round(sum(abs(chances[t][which] / 100 - result[t][which]) for t in teams) / len(teams), 4)\n",
+   "expect_caught_by": "test_the_brier_score_and_the_flat_forecaster"},
+  {"id": "season-pred-flat-is-half", "why": "the flat forecaster gives every team a coin flip for the playoffs, a weaker baseline than the league's real share (Stage 124 item 69).",
+   "find": "FLAT = {'playoff': 14 / 32, 'division': 1 / 4}\n", "replace": "FLAT = {'playoff': 1 / 2, 'division': 1 / 4}\n",
+   "expect_caught_by": "test_the_brier_score_and_the_flat_forecaster"},
+  {"id": "season-pred-columns-swapped", "why": "the division chance is read as the playoff chance (Stage 124 item 69).",
+   "find": "    teams = {t['team']: [round(float(t['playoff_pct']), 1), round(float(t['division_win_pct']), 1)] for t in odds['teams']}\n",
+   "replace": "    teams = {t['team']: [round(float(t['division_win_pct']), 1), round(float(t['playoff_pct']), 1)] for t in odds['teams']}\n",
+   "expect_caught_by": "test_each_week_is_registered_once_and_never_changed"},
+  {"id": "season-pred-not-shown", "target": "src/dashboard/app_accuracy.js", "why": "the registrations are kept but never shown on Season Accuracy (Stage 124 item 69).",
+   "find": "  el.insertAdjacentHTML('beforeend', seasonPredictionsHtml(accuracy.season_predictions));\n", "replace": "",
+   "expect_caught_by": "test_the_weekly_run_registers_without_risking_a_pick_and_the_page_draws_it"}
+ ]
+}
