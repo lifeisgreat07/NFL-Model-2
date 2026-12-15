@@ -1,0 +1,155 @@
+{
+ "as_of": "2026-12-13",
+ "teams": [
+  {
+   "team": "SA",
+   "point": 7.2595,
+   "efficiency": 7.1147
+  },
+  {
+   "team": "BOS",
+   "point": 6.3671,
+   "efficiency": 6.4468
+  },
+  {
+   "team": "HOU",
+   "point": 5.5455,
+   "efficiency": 5.5673
+  },
+  {
+   "team": "OKC",
+   "point": 4.8825,
+   "efficiency": 4.7391
+  },
+  {
+   "team": "DET",
+   "point": 4.5057,
+   "efficiency": 4.4952
+  },
+  {
+   "team": "MIN",
+   "point": 4.3301,
+   "efficiency": 4.2062
+  },
+  {
+   "team": "NY",
+   "point": 4.2375,
+   "efficiency": 4.3405
+  },
+  {
+   "team": "LAL",
+   "point": 2.5699,
+   "efficiency": 2.4937
+  },
+  {
+   "team": "MIA",
+   "point": 1.7331,
+   "efficiency": 1.6752
+  },
+  {
+   "team": "ATL",
+   "point": 1.7029,
+   "efficiency": 1.6947
+  },
+  {
+   "team": "POR",
+   "point": 1.4825,
+   "efficiency": 1.5057
+  },
+  {
+   "team": "DEN",
+   "point": 1.241,
+   "efficiency": 1.1348
+  },
+  {
+   "team": "TOR",
+   "point": 1.2026,
+   "efficiency": 0.9891
+  },
+  {
+   "team": "MEM",
+   "point": 1.0388,
+   "efficiency": 1.0378
+  },
+  {
+   "team": "GS",
+   "point": 0.1351,
+   "efficiency": 0.1156
+  },
+  {
+   "team": "ORL",
+   "point": -0.0668,
+   "efficiency": -0.0492
+  },
+  {
+   "team": "CLE",
+   "point": -0.4019,
+   "efficiency": -0.498
+  },
+  {
+   "team": "PHI",
+   "point": -0.6388,
+   "efficiency": -0.7183
+  },
+  {
+   "team": "DAL",
+   "point": -0.9176,
+   "efficiency": -0.8848
+  },
+  {
+   "team": "PHX",
+   "point": -1.0176,
+   "efficiency": -1.1382
+  },
+  {
+   "team": "LAC",
+   "point": -1.3449,
+   "efficiency": -1.3615
+  },
+  {
+   "team": "CHA",
+   "point": -2.1977,
+   "efficiency": -2.1904
+  },
+  {
+   "team": "IND",
+   "point": -2.6906,
+   "efficiency": -2.6123
+  },
+  {
+   "team": "CHI",
+   "point": -4.2028,
+   "efficiency": -3.946
+  },
+  {
+   "team": "NO",
+   "point": -4.4225,
+   "efficiency": -4.4011
+  },
+  {
+   "team": "UTAH",
+   "point": -4.5189,
+   "efficiency": -4.3418
+  },
+  {
+   "team": "BKN",
+   "point": -5.7298,
+   "efficiency": -5.6841
+  },
+  {
+   "team": "MIL",
+   "point": -6.1787,
+   "efficiency": -6.1595
+  },
+  {
+   "team": "WSH",
+   "point": -6.4699,
+   "efficiency": -6.2714
+  },
+  {
+   "team": "SAC",
+   "point": -7.4353,
+   "efficiency": -7.2996
+  }
+ ]
+}

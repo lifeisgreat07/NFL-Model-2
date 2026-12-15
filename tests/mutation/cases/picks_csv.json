@@ -19,8 +19,8 @@
     {
       "id": "picks-csv-fifty-percent-goes-away",
       "why": "a model at exactly 50% is listed as picking the away side, which is not the side the grading scored it on",
-      "find": "    return game['home'] if prob >= 0.5 else game['away']",
-      "replace": "    return game['home'] if prob > 0.5 else game['away']",
+      "find": "    side: str = game['home'] if prob >= 0.5 else game['away']",
+      "replace": "    side: str = game['home'] if prob > 0.5 else game['away']",
       "expect_caught_by": "test_a_pick_is_the_side_given_fifty_percent_or_more"
     },
     {
