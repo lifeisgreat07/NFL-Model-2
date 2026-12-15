@@ -19,7 +19,7 @@ import pytest
 from src.sports.nba import canary as nba_canary
 from src.sports.nba import history as nba_history
 from src.sports.nba import schedule as nba_schedule
-from src.sports.nhl import canary, goalies, history, market, roster
+from src.sports.nhl import canary, goalies, history, injuries, market, roster
 from src.sports.nhl import schedule as nhl_schedule
 from tests import test_nba_history as nba_h
 from tests import test_nba_schedule as nba_s
@@ -27,6 +27,26 @@ from tests import test_nhl_canary as nhl_c
 from tests import test_nhl_inputs as nhl_i
 from tests import test_nhl_schedule as nhl_s
 from tests.test_nhl_daily import ROSTER
+from tests.test_nhl_injuries import parquet
+from tests.test_nhl_injuries import row as injury_row
+
+
+def test_the_nhl_canary_reads_the_injury_list_and_fails_on_a_club_it_cannot_name():
+    """Stage 116 item 18: the one NHL feed the canary did not read."""
+    now = datetime(2026, 12, 13, 21, 0, tzinfo=UTC)
+    good = parquet([injury_row('2026-12-12', 'Toronto Maple Leafs', 'A'), injury_row('2026-12-13', 'Boston Bruins', 'B'),
+                    injury_row('2026-12-13', 'Utah Mammoth', 'C')])
+    asked = []
+
+    def get(url):
+        asked.append(url)
+        return good
+    assert canary.step_injuries({'now': now, 'get': get}) == '2 players listed on 2026-12-13'
+    assert asked == [injuries.source(2026)]
+    renamed = parquet([injury_row('2026-12-13', 'Boston Bruins', 'B'), injury_row('2026-12-13', 'Quebec Nordiques', 'Q')])
+    with pytest.raises(ValueError, match='Quebec Nordiques'):
+        canary.step_injuries({'now': now, 'get': lambda url: renamed})
+    assert ('injuries', canary.step_injuries) in canary.STEPS
 
 NOW = datetime(2026, 10, 5, 18, 0, tzinfo=UTC)
 TONIGHT = nhl_s.game(gid=2026020040, home='TBL', away='PHI', start='2026-10-05T23:00:00Z', day='2026-10-05')
@@ -47,6 +67,8 @@ def nhl_get(odds=None, games=(TONIGHT, EARLIER), projected=(nhl_i.fo_game(),)):
             return nhl_i.page(*projected).encode()
         if url in pages:
             return json.dumps(pages[url]).encode()
+        if url == injuries.source(2026):
+            return parquet([injury_row('2026-10-05', 'Tampa Bay Lightning', 'A')])
         for club in nhl_schedule.CLUBS:
             if url == nhl_schedule.CLUB_SEASON.format(club=club, season_id=nhl_schedule.season_id(2026)):
                 return json.dumps({'games': by_club.get(club, [])}).encode()
@@ -65,6 +87,7 @@ def test_the_nhl_night_runs_every_step_and_each_reads_its_source():
     assert by['market'] == 'market: 1 games priced'
     assert by['goalies'] == 'goalies: 1 games with projected goalies'
     assert by['roster'] == 'roster: 2 goalies on a roster'
+    assert by['injuries'] == 'injuries: 1 players listed on 2026-10-05'
 
 
 @pytest.mark.parametrize('odds', [nhl_i.feed(), {'bettingPartner': {'name': 'DraftKings'}, 'gameList': [nhl_i.odds_game()]}],

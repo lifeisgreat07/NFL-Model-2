@@ -157,6 +157,7 @@ SPORT_SHEETS = (
     ROOT / 'src' / 'sports' / 'nba' / 'pages' / 'nba.css',
     ROOT / 'src' / 'sports' / 'ncaam' / 'pages' / 'march.css',
     ROOT / 'src' / 'sports' / 'mlb' / 'pages' / 'mlb.css',
+    ROOT / 'src' / 'site' / 'ops' / 'ops.css',
 )
 
 

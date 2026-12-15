@@ -1,0 +1,99 @@
+{
+ "game_id": "401910109",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T01:00:00Z",
+ "home": "DAL",
+ "away": "MIL",
+ "model_a": 0.7963,
+ "model_b": 0.6956,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.992,
+  "away": 0.7666
+ },
+ "features": {
+  "point_matchup": 5.243962,
+  "efficiency_matchup": 5.257921,
+  "availability_matchup": 0.225403
+ },
+ "market": {
+  "game_id": "401910109",
+  "home": "DAL",
+  "away": "MIL",
+  "start_utc": "2026-12-15T01:00:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -279.0,
+  "away_price": 228.0,
+  "home_prob": 0.7071
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4701208",
+    "name": "Moussa Cisse",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

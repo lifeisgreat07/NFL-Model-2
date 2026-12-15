@@ -1,0 +1,104 @@
+{
+ "game_id": "401910106",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T00:00:00Z",
+ "home": "ORL",
+ "away": "PHI",
+ "model_a": 0.5517,
+ "model_b": 0.4516,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8042,
+  "away": 0.9216
+ },
+ "features": {
+  "point_matchup": 0.545688,
+  "efficiency_matchup": 0.642979,
+  "availability_matchup": -0.117394
+ },
+ "market": {
+  "game_id": "401910106",
+  "home": "ORL",
+  "away": "PHI",
+  "start_utc": "2026-12-15T00:00:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 112.0,
+  "away_price": -133.0,
+  "home_prob": 0.4525
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4566434",
+    "name": "Franz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4871141",
+    "name": "Ariel Hukporti",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3912848",
+    "name": "Dean Wade",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4870562",
+    "name": "Dominick Barlow",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3917376",
+    "name": "Jaylen Brown",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3059318",
+    "name": "Joel Embiid",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

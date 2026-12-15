@@ -1,0 +1,84 @@
+{
+ "game_id": "401910111",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-15T01:30:00Z",
+ "home": "HOU",
+ "away": "NY",
+ "model_a": 0.6143,
+ "model_b": 0.573,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9355,
+  "away": 0.9063
+ },
+ "features": {
+  "point_matchup": 0.952108,
+  "efficiency_matchup": 0.876744,
+  "availability_matchup": 0.029252
+ },
+ "market": {
+  "game_id": "401910111",
+  "home": "HOU",
+  "away": "NY",
+  "start_utc": "2026-12-15T01:30:00Z",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -150.0,
+  "away_price": 127.0,
+  "home_prob": 0.5766
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-14T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4871144",
+    "name": "Alperen Sengun",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2991230",
+    "name": "Fred VanVleet",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6585",
+    "name": "Andre Drummond",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3934672",
+    "name": "Jalen Brunson",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2528426",
+    "name": "Jordan Clarkson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431823",
+    "name": "Miles McBride",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14428,
+  "training_games_priced": 14387,
+  "training_ids_sha256": "3b73dc88a67d9cade324224e2d6d68295b191bf735f491b6e4974050897f8905"
+ },
+ "code_sha256": "989a87eccde782fdfa7b8725bc36fba78c4f8b080591e1ab356d336e56c1c799",
+ "code_commit": "6e37c21bb7ff639c951cc57838ec921dab22c136"
+}

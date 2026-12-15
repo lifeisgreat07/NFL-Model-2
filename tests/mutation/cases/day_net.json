@@ -1,0 +1,62 @@
+{
+ "target": "src/core/day_net.py",
+ "tests": "tests/test_day_net.py",
+ "cases": [
+  {
+   "id": "day-net-ignores-a-success",
+   "why": "a slot that a run already saved is started again after every later failure, a GitHub late copy's included (Stage 115).",
+   "find": "    if any(r.status == 'completed' and r.conclusion == 'success' for r in mine):\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_a_slot_with_a_successful_run_needs_nothing"
+  },
+  {
+   "id": "day-net-retries-for-ever",
+   "why": "the net forgets its own run, so a daily run that keeps failing is started again without end and nobody is asked to step in.",
+   "find": "    if any(r.actor == NET_ACTOR for r in mine):\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_the_net_never_re_runs_a_slot_twice"
+  },
+  {
+   "id": "day-net-runs-beside-a-running-run",
+   "why": "a run still going is read as failed, so a second daily run starts beside it.",
+   "find": "    going = [r for r in mine if r.status in ACTIVE]\n",
+   "replace": "    going: list[Run] = []\n",
+   "expect_caught_by": "test_a_running_slot_is_left_alone"
+  },
+  {
+   "id": "day-net-counts-earlier-slots",
+   "why": "this morning's success counts for tonight's slot, so tonight's failed run is never re-run.",
+   "find": "    mine = [r for r in runs if r.created >= slot]\n",
+   "replace": "    mine = list(runs)\n",
+   "expect_caught_by": "test_runs_of_an_earlier_slot_do_not_count"
+  },
+  {
+   "id": "day-net-skips-the-page-build",
+   "why": "the re-run's picks land on main and the page is never rebuilt, since a run started with the workflow token may start no workflow_run.",
+   "find": "    dispatch(repo, DEPLOY_FILE, gh)\n",
+   "replace": "",
+   "expect_caught_by": "test_a_failed_run_is_re_run_and_the_page_built"
+  },
+  {
+   "id": "day-net-calls-a-failed-re-run-a-success",
+   "why": "a re-run that failed builds the page and raises nothing, so a slot left without its picks is silent.",
+   "find": "    if ended is None or ended.conclusion != 'success':\n",
+   "replace": "    if ended is None:\n",
+   "expect_caught_by": "test_a_failed_re_run_alerts_and_builds_nothing"
+  },
+  {
+   "id": "day-net-reads-any-workflow-from-the-event",
+   "why": "any workflow named in the event is taken for a daily run, so the net would dispatch a workflow it was never meant to.",
+   "find": "    return name if name in WORKFLOWS else None\n",
+   "replace": "    return name or None\n",
+   "expect_caught_by": "test_the_workflow_is_read_from_the_event"
+  },
+  {
+   "id": "day-net-wrong-slot",
+   "why": "the slot is read from the NFL's Weekly update's cron lines instead of the daily run's own.",
+   "find": "    found = latest_slot(crons((ROOT / '.github' / 'workflows' / workflow).read_text(encoding='utf-8')), now)\n",
+   "replace": "    found = latest_slot(crons((ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')), now)\n",
+   "expect_caught_by": "test_the_slot_is_the_workflows_own_latest_cron_line"
+  }
+ ]
+}

@@ -46,6 +46,13 @@
       "target": ".github/workflows/nhl-daily.yml"
     },
     {
+      "id": "start-delay-any-event-serves-a-slot",
+      "why": "a run another run started is measured against the last slot, so the lock net set off by a late Weekly update copy is warned about as hours late.",
+      "find": "    if event not in SLOT_EVENTS:\n        return None\n",
+      "replace": "",
+      "expect_caught_by": "test_a_run_another_event_started_serves_no_slot_however_soon_after_one"
+    },
+    {
       "id": "start-delay-hand-run-late",
       "why": "a run started by hand on an off day is reported as days late and warned about.",
       "find": "    if event != 'schedule' and delay > timedelta(hours=OFF_SLOT_HOURS):",

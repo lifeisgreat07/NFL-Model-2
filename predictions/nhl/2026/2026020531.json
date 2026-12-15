@@ -1,0 +1,74 @@
+{
+ "game_id": "2026020531",
+ "season": 2026,
+ "slate": "2026-12-14",
+ "start_utc": "2026-12-14T19:00:00Z",
+ "home": "OTT",
+ "away": "BUF",
+ "model_a": 0.6285,
+ "model_b": null,
+ "pick": "OTT",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.43567,
+  "shot_matchup": 1.978707,
+  "goalie_matchup_2000": 0.006952
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8476999,
+   "name": "Linus Ullmark",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8481551,
+   "name": "Colten Ellis",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-14",
+  "read_utc": "2026-12-14T14:01:43Z",
+  "home": [
+   {
+    "name": "Warren Foegele",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Eklund",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-14T14:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-13",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14933,
+  "training_games_priced": 7872,
+  "training_ids_sha256": "de3964b57667439204a297bcf8120391bb7c67f974ed8bcdee42fd781e1e850e"
+ },
+ "code_sha256": "f79dbfe64487ad673e99e57cdcd1afc698d3fe764df13b9dd2df6cbb824d6e10",
+ "code_commit": "8cee4ff7d20803ad725dd219ef4367c98b54d3f0"
+}

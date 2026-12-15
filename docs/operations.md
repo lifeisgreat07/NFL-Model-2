@@ -24,8 +24,10 @@ the same job succeeds. What each title means and what to do:
 | `... Line Judge found ... left something wrong` | Line Judge's checks of what a run left behind found a problem; an agent's diagnosis follows as a comment. | Read the diagnosis, then fix the data or the code by pull request, before the next lock if picks are affected. |
 | `NFL: Nightly canary failing`, `NHL: nightly canary failing`, `NBA: nightly canary failing`, `NBA: <source> failing in the nightly canary`, `MLB: nightly canary failing`, `MLB: <source> failing in the nightly canary` | The nightly dry run of a sport's data path broke, usually a source changing shape. | Fix the reader before the next daily or weekly run; the canary closes the issue when it passes. |
 | `NFL: the lock safety net could not save the slot` | A Weekly update slot (Tuesday or Thursday 11:00 UTC) was still not served after the safety net (`.github/workflows/nfl-lock-net.yml`, Stage 109) re-ran it once, or the re-run failed, or the net itself broke. | Dispatch "NFL weekly update" by hand now (Actions, NFL weekly update, Run workflow, branch main): a run before a game's kickoff still locks it. Then read why both runs failed. The next net run that finds the slot served closes the issue. |
+| `Day sports: the daily-run safety net could not save the slot` | An NHL or NBA daily run failed, and the safety net (`.github/workflows/day-net.yml`, Stage 115) re-ran its slot once and that failed too, or the net itself broke. | A saved pick is never rewritten, so dispatch the daily run by hand now (Actions, NHL daily run or NBA daily run, Run workflow, branch main): a run before a game's start still saves it. Then read why the runs failed. The next net run that succeeds closes the issue. |
 | `cron-job.org did not start a scheduled run` | A slot that cron-job.org should have started was started only by GitHub's own, later cron. | Check the cron-job.org job for that workflow. GitHub's cron is the fallback, and it can run hours late. |
 | `Pages: the site was not published` | The site build or the deploy failed, so the live site is still the last one published. | Read the run named in the issue and fix the cause; the next deploy that succeeds closes the issue. Picks and results are on main either way: only the page is behind. |
+| `Pages: the published site was not attested` | The site deployed, but the step that signs where it was built failed (Stage 118 item 44). | The live site is fine; only `gh attestation verify` will not find this build. Read the run named in the issue; the next deploy whose attestation succeeds closes the issue. |
 | `NFL: QB override watch failed` | The workflow that opens the "override waiting to merge" issue failed on a QB override pull request, so that issue may not have been opened or closed. | Look at the pull request named in the issue before Thursday's lock: only an override merged to main is used. The next watch run that succeeds closes the issue. |
 | `Browser checks failing on main` | The page checks in Chromium failed on `main`. | Read the failed check's output; it says which page, width and rule. |
 | `Nightly mutation slice failing` | A mutation case was not caught by the test it names. | Replay the night with the seed in the issue (`python tests/mutation/runner.py --sample 90 --rotate --seed <seed>`; add `--shard 1/3` to replay one job's share), then fix the guard or the case. |
@@ -91,6 +93,24 @@ python -m src.sports.nfl.grade_predictions --season 2026 --week 2
 python -m src.sports.nfl.generate_dashboard
 ```
 
+### Checking where the published site came from
+
+Every deploy signs a statement that the site's artifact was built by
+`.github/workflows/deploy-pages.yml` in this repository, at a named commit
+(Stage 118 item 44). To check one:
+
+1. Open the repository's Actions tab, pick a "Deploy dashboard to Pages" run,
+   and download its `github-pages` artifact (a zip holding `artifact.tar`).
+2. Unzip it, then run, with the GitHub CLI signed in:
+
+```bash
+gh attestation verify artifact.tar --repo lifeisgreat07/NFL-Model-2
+```
+
+It prints the workflow and commit the file was built from, or fails if no
+attestation in this repository matches it. The site's software bill of
+materials is published beside the pages, at `/sbom.cdx.json`.
+
 ### Settings and the rules the code enforces
 
 The environment variables the code reads, all optional:
@@ -114,6 +134,7 @@ The environment variables the code reads, all optional:
 | `GITHUB_ACTIONS` | Read by `src/sports/nba/data_probe.py`: on a runner it adds one notice line summing up every source, readable from the run's annotations. Unset, the probe only prints. | GitHub Actions, on every runner. |
 | `GITHUB_RUN_ID` | Read by `src/sports/nfl/slot_guard.py`: stored with the slot it marks as served. Unset, the run id is stored as null. | GitHub Actions, on every runner. |
 | `GITHUB_SERVER_URL` | Read by `src/sports/nfl/lock_net.py`: the start of the net run's own link in its alert. Unset, `https://github.com`. | GitHub Actions, on every runner. |
+| `GITHUB_EVENT_PATH` | Read by `src/core/day_net.py`: the `workflow_run` event, which names the daily run that ended. Unset, the net needs `--workflow`. | GitHub Actions, on every runner. |
 
 Four rules that live in the code rather than in any one document:
 
