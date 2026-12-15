@@ -27,6 +27,7 @@ the same job succeeds. What each title means and what to do:
 | `Day sports: the daily-run safety net could not save the slot` | An NHL or NBA daily run failed, and the safety net (`.github/workflows/day-net.yml`, Stage 115) re-ran its slot once and that failed too, or the net itself broke. | A saved pick is never rewritten, so dispatch the daily run by hand now (Actions, NHL daily run or NBA daily run, Run workflow, branch main): a run before a game's start still saves it. Then read why the runs failed. The next net run that succeeds closes the issue. |
 | `cron-job.org did not start a scheduled run` | A slot that cron-job.org should have started was started only by GitHub's own, later cron. | Check the cron-job.org job for that workflow. GitHub's cron is the fallback, and it can run hours late. |
 | `Pages: the site was not published` | The site build or the deploy failed, so the live site is still the last one published. | Read the run named in the issue and fix the cause; the next deploy that succeeds closes the issue. Picks and results are on main either way: only the page is behind. |
+| `Pages: the published site was not attested` | The site deployed, but the step that signs where it was built failed (Stage 118 item 44). | The live site is fine; only `gh attestation verify` will not find this build. Read the run named in the issue; the next deploy whose attestation succeeds closes the issue. |
 | `NFL: QB override watch failed` | The workflow that opens the "override waiting to merge" issue failed on a QB override pull request, so that issue may not have been opened or closed. | Look at the pull request named in the issue before Thursday's lock: only an override merged to main is used. The next watch run that succeeds closes the issue. |
 | `Browser checks failing on main` | The page checks in Chromium failed on `main`. | Read the failed check's output; it says which page, width and rule. |
 | `Nightly mutation slice failing` | A mutation case was not caught by the test it names. | Replay the night with the seed in the issue (`python tests/mutation/runner.py --sample 30 --seed <seed>`), then fix the guard or the case. |
@@ -91,6 +92,24 @@ python -m src.sports.nfl.grade_predictions --season 2026 --week 2
 # rebuild the dashboard from whatever is in data/ and results/
 python -m src.sports.nfl.generate_dashboard
 ```
+
+### Checking where the published site came from
+
+Every deploy signs a statement that the site's artifact was built by
+`.github/workflows/deploy-pages.yml` in this repository, at a named commit
+(Stage 118 item 44). To check one:
+
+1. Open the repository's Actions tab, pick a "Deploy dashboard to Pages" run,
+   and download its `github-pages` artifact (a zip holding `artifact.tar`).
+2. Unzip it, then run, with the GitHub CLI signed in:
+
+```bash
+gh attestation verify artifact.tar --repo lifeisgreat07/NFL-Model-2
+```
+
+It prints the workflow and commit the file was built from, or fails if no
+attestation in this repository matches it. The site's software bill of
+materials is published beside the pages, at `/sbom.cdx.json`.
 
 ### Settings and the rules the code enforces
 

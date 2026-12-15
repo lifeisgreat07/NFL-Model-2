@@ -51,6 +51,10 @@ SHARED_WORKFLOWS = frozenset({
     'run-tests.yml', 'scout-preflight.yml',
     # Line Judge's diagnosis and weekly digest serve every sport's judged runs.
     'line-judge-diagnose.yml', 'line-judge-digest.yml',
+    # The runner image trial runs every sport's tests and pages on a new image (Stage 118).
+    'runner-trial.yml',
+    # The OpenSSF Scorecard scores the repository as a whole (Stage 118).
+    'scorecard.yml',
     # The monthly fault drill tests the alert path every sport's jobs report through (Stage 116).
     'fault-drill.yml',
     # Spotter takes pictures of every sport's pages for a pull request (ADR 0007).
