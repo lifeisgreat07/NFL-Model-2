@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020529",
+ "season": 2026,
+ "slate": "2026-12-13",
+ "start_utc": "2026-12-14T00:00:00Z",
+ "home": "TOR",
+ "away": "ANA",
+ "model_a": 0.5035,
+ "model_b": 0.5545,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.082724,
+  "shot_matchup": -4.052125,
+  "goalie_matchup_2000": 0.004929
+ },
+ "market": {
+  "game_id": "2026020529",
+  "start_utc": "2026-12-14T00:00:00Z",
+  "home": "TOR",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -135.0,
+  "away_price": 114.0,
+  "home_prob": 0.5514,
+  "read_utc": "2026-12-13T21:01:29Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8475683,
+   "name": "Sergei Bobrovsky",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8480843,
+   "name": "Lukas Dostal",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-13",
+  "read_utc": "2026-12-13T21:01:29Z",
+  "home": [
+   {
+    "name": "Cade Webber",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Chris Tanev",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elvis Merzlikins",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Marshall Rifai",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Ekman-Larsson",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "William Villeneuve",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-13T21:01:29Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-12",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14929,
+  "training_games_priced": 7869,
+  "training_ids_sha256": "164dd84df894c1e46d6ddba6dc57451f93ec006e14460b38c0c005a2dc408b0b"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "1c50db8bb843cc37ac5a090782bcf40ef4c443f0"
+}

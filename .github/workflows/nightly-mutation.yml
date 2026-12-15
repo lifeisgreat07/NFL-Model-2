@@ -4,18 +4,20 @@ name: Nightly mutation slice
 # later change quietly weakened, in a file that PR did not touch, stays
 # "caught" in the last table that mentioned it and is never run again.
 #
-# So every night a slice of the whole corpus runs: 30 cases, chosen by a
+# So every night a slice of the whole corpus runs: 30 cases (90 since Stage 117), chosen by a
 # seed that is the UTC date (YYYYMMDD). Each night's draw is independent, so
 # a given case comes up on average once every (corpus size / 30) nights --
 # no count here, because the corpus grows with every PR and a number in this
 # comment was stale within a day (Stage 30 item 7). Some cases come up much
 # later; this is a sampler, not a rotation through the corpus.
+# Stage 117 item 34: 90 cases since, in three jobs side by side (--shard), so
+# a night covers three times as much in the same time.
 # Stage 96 item 50 (audit 7, T6): beside it, a rotation. Every Python case
 # under src/core and src/sports comes up once in any 28 nights in a row
 # (`--rotate`, tests/mutation/runner.py's rotation_cases), about a 28th
 # of them a night, so no guard of the model's code waits months to be run.
 # Any one night is reproducible by hand with the seed from its run summary:
-#   python tests/mutation/runner.py --sample 30 --rotate --seed <seed>
+#   python tests/mutation/runner.py --sample 90 --rotate --seed <seed>
 # The counts by status go into the run summary. Anything but CAUGHT fails
 # the job, and a failed job opens the issue "Nightly mutation slice failing"
 # through src/core/alerts.py, or comments on it if it is already open -- the same
@@ -41,6 +43,12 @@ jobs:
   slice:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # Stage 117 item 34: each job runs a third of tonight's cases (--shard i/3);
+    # together they are the night, and no case runs twice.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     steps:
       - name: Check out repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,15 +67,6 @@ jobs:
         timeout-minutes: 40
         run: python -m src.core.start_delay .github/workflows/nightly-mutation.yml
 
-      # Stage 42 item 4: a run GitHub's cron started, for a slot cron-job.org
-      # should have started, asks whether it did, and opens an issue if not.
-      - name: Did cron-job.org start this slot?
-        timeout-minutes: 40
-        if: github.event_name == 'schedule'
-        env:
-          CRON_SCHEDULE: ${{ github.event.schedule }}
-          GH_TOKEN: ${{ github.token }}
-        run: python -m src.core.missed_dispatch .github/workflows/nightly-mutation.yml
       - name: Set up node
         # Guards that run template code in node skip without it, and a
         # skipped guard lets its mutation survive.
@@ -82,12 +81,55 @@ jobs:
         shell: bash
         run: |
           seed="$(date -u +%Y%m%d)"
-          python tests/mutation/runner.py --sample 30 --rotate --seed "$seed" --summary "$GITHUB_STEP_SUMMARY" 2>&1 | tee slice.log
+          python tests/mutation/runner.py --sample 90 --rotate --seed "$seed" --shard "${{ matrix.shard }}/3" --summary "$GITHUB_STEP_SUMMARY" 2>&1 | tee slice.log
+      # For the report job's alert, which carries every shard's log.
+      - name: Keep this shard's log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: slice-log-${{ matrix.shard }}
+          path: slice.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # The night's verdict, once all three shards are done: a shard that passed
+  # must not close an issue another shard's failure opened.
+  report:
+    needs: slice
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      # Stage 42 item 4: a run GitHub's cron started, for a slot cron-job.org
+      # should have started, asks whether it did, and opens an issue if not.
+      - name: Did cron-job.org start this slot?
+        # In the report job, so the night asks once, not once per shard.
+        timeout-minutes: 3
+        if: github.event_name == 'schedule'
+        env:
+          CRON_SCHEDULE: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m src.core.missed_dispatch .github/workflows/nightly-mutation.yml
+      # Each shard's slice.log lands in its own folder, slice-log-<shard>/.
+      - name: Gather the shards' logs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: slice-log-*
+      - name: One log of the night
+        shell: bash
+        run: cat slice-log-*/slice.log > slice.log 2>/dev/null || echo 'No shard wrote a log.' > slice.log
       # Stage 83 item 1: a run that succeeds closes the failure issue below, if
       # one is open. continue-on-error: closing an issue must never fail a run.
       - name: Close the alert if this run recovered
-        timeout-minutes: 40
-        if: success()
+        timeout-minutes: 3
+        if: success() && needs.slice.result == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,15 +139,15 @@ jobs:
           python -m src.core.alerts --resolve --title "Nightly mutation slice failing" --body-file recovered.md
 
       - name: Raise an alert
-        if: failure()
+        if: failure() || needs.slice.result != 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          # The table of statuses is in the run summary; the issue says where
-          # it is and how to replay the night. A failure before the slice ran
-          # (a broken install) gets the same issue: the job failing is the
-          # finding.
-          printf 'The nightly mutation slice failed (seed %s).\n\nRun: %s\n\nReplay: python tests/mutation/runner.py --sample 30 --rotate --seed %s\n' \
+          # The table of statuses is in each shard's run summary; the issue says
+          # where they are and how to replay the night (all three shards at once).
+          # A failure before the slice ran (a broken install) gets the same
+          # issue: the job failing is the finding.
+          printf 'The nightly mutation slice failed (seed %s).\n\nRun: %s\n\nReplay: python tests/mutation/runner.py --sample 90 --rotate --seed %s\n' \
             "$(date -u +%Y%m%d)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(date -u +%Y%m%d)" > slice-report.md
           python -m src.core.alerts --title "Nightly mutation slice failing" --body-file slice-report.md --log slice.log

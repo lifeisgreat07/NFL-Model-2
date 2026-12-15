@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020503",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "FLA",
+ "away": "PIT",
+ "model_a": 0.6106,
+ "model_b": 0.6584,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.466206,
+  "shot_matchup": 1.605591,
+  "goalie_matchup_2000": 0.003265
+ },
+ "market": {
+  "game_id": "2026020503",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "home": "FLA",
+  "away": "PIT",
+  "book": "DraftKings",
+  "home_price": -198.0,
+  "away_price": 164.0,
+  "home_prob": 0.6369,
+  "read_utc": "2026-12-10T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8474593,
+   "name": "Jacob Markstrom",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/FlaPanthers/status/2131054049667485856?a=z8U-7yqaT-LupnIAOZo&s=20"
+  },
+  "away": {
+   "player_id": 8481668,
+   "name": "Arturs Silovs",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/king_jemison/status/2131076430993723681"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-10",
+  "read_utc": "2026-12-10T21:01:42Z",
+  "home": [
+   {
+    "name": "Garnet Hathaway",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Lars Eller",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elmer Soderblom",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nick Robertson",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Graves",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-09",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14901,
+  "training_games_priced": 7845,
+  "training_ids_sha256": "633ef5cc967f8a3638dbe2e24b9075954beab1ed10606a213d140be8fda8764f"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "478edbd792bf48b2287b5d03633e117233d9c7d5"
+}

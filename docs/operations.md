@@ -30,7 +30,7 @@ the same job succeeds. What each title means and what to do:
 | `Pages: the published site was not attested` | The site deployed, but the step that signs where it was built failed (Stage 118 item 44). | The live site is fine; only `gh attestation verify` will not find this build. Read the run named in the issue; the next deploy whose attestation succeeds closes the issue. |
 | `NFL: QB override watch failed` | The workflow that opens the "override waiting to merge" issue failed on a QB override pull request, so that issue may not have been opened or closed. | Look at the pull request named in the issue before Thursday's lock: only an override merged to main is used. The next watch run that succeeds closes the issue. |
 | `Browser checks failing on main` | The page checks in Chromium failed on `main`. | Read the failed check's output; it says which page, width and rule. |
-| `Nightly mutation slice failing` | A mutation case was not caught by the test it names. | Replay the night with the seed in the issue (`python tests/mutation/runner.py --sample 30 --seed <seed>`), then fix the guard or the case. |
+| `Nightly mutation slice failing` | A mutation case was not caught by the test it names. | Replay the night with the seed in the issue (`python tests/mutation/runner.py --sample 90 --rotate --seed <seed>`; add `--shard 1/3` to replay one job's share), then fix the guard or the case. |
 | `Nightly shuffled suite failing` | A test passes in file order and fails in a shuffled order: it depends on what ran before it. | Replay with the seed in the issue and remove the dependence. |
 | `Dependency audit found known vulnerabilities`, `Dependency audit could not run` | pip-audit found a known vulnerability in what CI installs, or could not run. | Moving a pin is a decision (see the header of `requirements.txt`): update it, or accept it with a review date in `.github/accepted-vulnerabilities.json`. |
 | `Line Judge weekly digest failing` | Monday's digest of Line Judge's verdicts could not be written. | Read the run; the digest itself posts to the issue `Line Judge weekly digest`. |
@@ -166,7 +166,7 @@ The mutation corpus runs separately, one case at a time or a sample of
 it; a full run takes well over an hour:
 ```bash
 python tests/mutation/runner.py --id <case id>
-python tests/mutation/runner.py --sample 30 --seed 20260929
+python tests/mutation/runner.py --sample 90 --rotate --seed 20260929
 ```
 Every one of these, and the page build, the browser checks and the
 end-of-session gate, is also a task in `tasks.py`, which runs exactly what CI

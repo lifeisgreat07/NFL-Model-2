@@ -1,0 +1,3919 @@
+{
+ "backtest": {
+  "H_days": 120,
+  "K_shots": 2000,
+  "questions": {
+   "H1": {
+    "candidate": "model_a",
+    "days": 435,
+    "diff": -0.014316531775009349,
+    "games": 2792,
+    "high": -0.005344925969344086,
+    "incumbent": "base_rate",
+    "label": "ACCEPT",
+    "level": 0.9833,
+    "low": -0.023545135068760832
+   },
+   "H2": {
+    "candidate": "model_b",
+    "days": 345,
+    "diff": -0.00493754323247189,
+    "games": 2624,
+    "high": 0.0013423037520295697,
+    "incumbent": "model_a",
+    "label": "INCONCLUSIVE",
+    "level": 0.9833,
+    "low": -0.010953691525640841
+   },
+   "H3": {
+    "candidate": "model_b",
+    "days": 345,
+    "diff": 0.0011763720549788186,
+    "games": 2624,
+    "high": 0.003881258256799255,
+    "incumbent": "market",
+    "label": "INCONCLUSIVE",
+    "level": 0.9833,
+    "low": -0.0013750660915903504
+   },
+   "M1": {
+    "candidate": "model_a",
+    "days": 435,
+    "diff": -0.00023506841208083786,
+    "games": 2792,
+    "high": 0.0007755066713515053,
+    "incumbent": "model_a_no_goalie",
+    "level": 0.9833,
+    "low": -0.0012936172905159702
+   }
+  },
+  "scores": {
+   "base_rate": {
+    "accuracy": 0.5422636103151862,
+    "brier": 0.24824529677082582,
+    "games": 2792,
+    "log_loss": 0.6896339071526244
+   },
+   "market": {
+    "accuracy": 0.5819359756097561,
+    "brier": 0.2387485431598395,
+    "games": 2624,
+    "log_loss": 0.6699594128385823
+   },
+   "model_a": {
+    "accuracy": 0.5669770773638968,
+    "brier": 0.24130712031985788,
+    "games": 2792,
+    "log_loss": 0.6753173753776152
+   },
+   "model_a_no_goalie": {
+    "accuracy": 0.5669770773638968,
+    "brier": 0.24140434897177426,
+    "games": 2792,
+    "log_loss": 0.6755524437896959
+   },
+   "model_b": {
+    "accuracy": 0.5807926829268293,
+    "brier": 0.2393136814163577,
+    "games": 2624,
+    "log_loss": 0.6711357848935612
+   }
+  },
+  "seasons": [
+   2024,
+   2025
+  ]
+ },
+ "built_utc": "2026-12-13T15:00:00Z",
+ "changes": [
+  {
+   "amendments": [
+    "2026-12-07 goalie fallback"
+   ],
+   "date": "2026-12-07",
+   "text": "A pick whose projected goalie could not be used (the starting-goalie page was not read, named no one, or no roster matched him) used to take the club's last starter, who was the actual starter for 7 of the 29 saved picks that fell back to him. It now takes the club's most frequent starter in its last ten starts, or, on the second night of a back-to-back, its most frequent other goalie in its last twenty: right for 62% to 66% of games over the 2023 to 2026 seasons, against 40% to 45% (experiments/nhl/stage58/registry.json, the goalie fallback amendment; experiments/nhl/measurements/stage113.json). A pick made with a projected goalie is unchanged, and no saved pick is rewritten.",
+   "title": "When no projected goalie can be used, the usual starter"
+  },
+  {
+   "amendments": [
+    "2026-11-11 drift"
+   ],
+   "date": "2026-11-11",
+   "text": "Each of the drift check's five looks is now held to the backtest's log loss over as many games into a season, not to its whole-season figure, and its bootstrap resamples whole game days, because games on one night share that night's news and prices (experiments/nhl/stage58/registry.json, drift.amended_2026_11_11 and drift.amended_2026_11_11_days).",
+   "title": "The drift check compares like with like, a day at a time"
+  },
+  {
+   "amendments": [
+    "2026-11-05 disclosures"
+   ],
+   "date": "2026-11-05",
+   "text": "The registration now says that every priced pick saved before this date came from a Model B fitted on earlier seasons only, and that the live market is the price when the pick is saved while the backtest's is the closing price. No rule or pick changed (experiments/nhl/stage58/registry.json).",
+   "title": "Two disclosures about the market"
+  },
+  {
+   "amendments": [
+    "2026-11-04 drift"
+   ],
+   "date": "2026-11-04",
+   "text": "Instead of testing every graded pick at every run, the check looks at 100, 200, 400, 800 and 1,200 graded picks, each at one-sided 99%, the season's 95% shared among the five looks (experiments/nhl/stage58/registry.json, drift.amended_2026_11_04).",
+   "title": "The drift check looks five times a season"
+  },
+  {
+   "amendments": [
+    "2026-11-04 models"
+   ],
+   "date": "2026-11-04",
+   "text": "Each of this season's final games now enters Model B's training with the price the daily runs recorded before it started. Model A does not read the price and is unchanged. Picks saved before this date stay as saved (experiments/nhl/stage58/registry.json).",
+   "title": "Model B learns from this season's priced games"
+  },
+  {
+   "amendments": [
+    "2026-11-03 deviation",
+    "2026-11-03 forward_test.decision"
+   ],
+   "date": "2026-11-03",
+   "text": "Each run now refits the models on games played strictly before the day being picked, as the backtest does. Before this, a run after the day's first games had fitted on them before picking that day's later ones. A saved pick is never rewritten, so the picks affected stay as saved and are listed in the registration. The registration also now says when, and by which rule, the season's verdict is taken (experiments/nhl/stage58/registry.json).",
+   "title": "Models fitted only on earlier days"
+  },
+  {
+   "amendments": [],
+   "date": "2026-10-06",
+   "text": "The daily run (14:00 and 21:00 UTC) saves each game's pick by the last run before puck drop, with the projected goalies and the market price at that moment, and grades it once the game is final. The forward test and its drift check were registered first (experiments/nhl/stage58/registry.json).",
+   "title": "The NHL's picks go live"
+  },
+  {
+   "amendments": [],
+   "date": "2026-10-05",
+   "text": "Model A reads three differences between the clubs: goal ratings, shot ratings and starting goalies. Model B adds the market. Both were registered before either was fitted (experiments/nhl/stage56/registry.json), tuned on 2022-23 and 2023-24 and answered once on 2024-25 and 2025-26: Model A beats the base rate; Model B against Model A, and against the market, are inconclusive.",
+   "title": "Model A and Model B, registered and backtested"
+  }
+ ],
+ "clv": null,
+ "drift": {
+  "baseline": 0.6753173753776152,
+  "flagged": false,
+  "games": 464,
+  "leak": {
+   "better_than_spread": false,
+   "leaked_picks": 29,
+   "margin": 0.019709,
+   "spread_range": 0.02573782672847491
+  },
+  "looks": [
+   {
+    "baseline": 0.6735593554877858,
+    "flagged": false,
+    "games": 100,
+    "lower_bound": 0.6048974611770817
+   },
+   {
+    "baseline": 0.6767813444223963,
+    "flagged": false,
+    "games": 200,
+    "lower_bound": 0.6222704361902921
+   },
+   {
+    "baseline": 0.68579377843815,
+    "flagged": false,
+    "games": 400,
+    "lower_bound": 0.6373963327969004
+   }
+  ],
+  "mean_log_loss": 0.6556079335043784,
+  "next_look": 800
+ },
+ "drift_rule": {
+  "amended_by_look": "2026-11-11, Stage 95 item 31 (audit 7, M4; drift.amended_2026_11_11 in the registry): each look at n graded picks is held to the backtest over a season's first n games, not over whole seasons.",
+  "baseline": {
+   "label": "Model A on the 2024-25 and 2025-26 confirmation seasons, with each game's actual starting goalie",
+   "name": "stage56_confirmation",
+   "value": 0.6753173753776152
+  },
+  "baseline_by_look": {
+   "100": 0.6735593554877858,
+   "1200": 0.6765207446824816,
+   "200": 0.6767813444223963,
+   "400": 0.68579377843815,
+   "800": 0.6840424060355839
+  },
+  "by_look_source": "experiments/nhl/stage56/results/model_a_by_season.json, by_look: Model A's log loss over each confirmation season's first n games (the history orders a season's games by day, then game id), pooled",
+  "metric": "log_loss",
+  "model": "model_a",
+  "registered": "experiments/nhl/stage58/registry.json (registered 2026-10-05, before any NHL pick was saved)",
+  "rule": {
+   "amended": "2026-11-04, Stage 85 item 1 of the 2026-11-02 review (drift.amended_2026_11_04 in the registry). Until then the check tested every graded pick at one-sided 95% at every daily run once min_games picks were graded.",
+   "checkpoints": [
+    100,
+    200,
+    400,
+    800,
+    1200
+   ],
+   "flag_when": "at each checkpoint, the first that many graded picks in the order their games started: the lower end of the one-sided 99% bootstrap interval of mean per-game log loss is above the baseline. 99% is the one-sided 95% shared equally among the five checkpoints (Bonferroni: 5% / 5 = 1% each). A flag at any checkpoint stands for the season.",
+   "min_games": 100,
+   "n_resamples": 5000,
+   "one_sided_level": 0.95,
+   "per_look_level": 0.99,
+   "seed": 20261005
+  },
+  "source": "experiments/nhl/stage56/results/confirmation.json, scores.model_a.log_loss (2792 games)"
+ },
+ "forward": {
+  "by_market_source": {
+   "https://api-web.nhle.com/v1/partner-game/US/now": {
+    "base_rate": {
+     "accuracy": 0.5219512195121951,
+     "brier": 0.24979718316578126,
+     "games": 410,
+     "log_loss": 0.6927437272549755
+    },
+    "market": {
+     "accuracy": 0.6268292682926829,
+     "brier": 0.22914528875609755,
+     "games": 410,
+     "log_loss": 0.6501358768884504
+    },
+    "model_a": {
+     "accuracy": 0.6048780487804878,
+     "brier": 0.23432431682926827,
+     "games": 410,
+     "log_loss": 0.6606679343388661
+    },
+    "model_b": {
+     "accuracy": 0.6317073170731707,
+     "brier": 0.22611215699999998,
+     "games": 410,
+     "log_loss": 0.6436962920553525
+    }
+   }
+  },
+  "calibration": {
+   "model_a": {
+    "days": 66,
+    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
+    "games": 464,
+    "intercept": {
+     "draws_unfit": 0,
+     "high": 0.1519672673907695,
+     "low": -0.330744978024982,
+     "value": -0.08836935283730134
+    },
+    "level": 0.9833333333333333,
+    "slope": {
+     "draws_unfit": 0,
+     "high": 1.8415134144184402,
+     "low": 0.7974624833778902,
+     "value": 1.295906398834766
+    }
+   },
+   "model_b": {
+    "days": 65,
+    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
+    "games": 410,
+    "intercept": {
+     "draws_unfit": 0,
+     "high": 0.18733909443790456,
+     "low": -0.3081190525698374,
+     "value": -0.06016670720801055
+    },
+    "level": 0.9833333333333333,
+    "slope": {
+     "draws_unfit": 0,
+     "high": 2.102006399041401,
+     "low": 1.0049075495361157,
+     "value": 1.5220391641626951
+    }
+   }
+  },
+  "comparisons": {
+   "model_a_minus_base_rate": {
+    "days": 66,
+    "diff": -0.03818507825291248,
+    "games": 464,
+    "high": -0.01527560530788964,
+    "level": 0.9833333333333333,
+    "low": -0.05999473919467437
+   },
+   "model_b_minus_market": {
+    "days": 65,
+    "diff": -0.006439584833098021,
+    "games": 410,
+    "high": -0.0016364325830118488,
+    "level": 0.9833333333333333,
+    "low": -0.010946708376892376
+   },
+   "model_b_minus_model_a": {
+    "days": 65,
+    "diff": -0.016971642283513683,
+    "games": 410,
+    "high": -0.004122485577888093,
+    "level": 0.9833333333333333,
+    "low": -0.02951514134398097
+   }
+  },
+  "graded_picks": 464,
+  "interval_rule": {
+   "blocks": "whole game days, paired",
+   "judged": false,
+   "level": 0.9833333333333333,
+   "resamples": 5000,
+   "seed": 20261005
+  },
+  "market_price": {
+   "kind": "lock",
+   "said": "The market here is the price read at the run that saved each pick, hours before the start; the backtest's market was the closing price, so the two are not the same instrument."
+  },
+  "registered": "experiments/nhl/stage58/registry.json",
+  "scores": {
+   "base_rate": {
+    "accuracy": 0.5150862068965517,
+    "brier": 0.25032080597888673,
+    "games": 464,
+    "log_loss": 0.6937930117572907
+   },
+   "market": {
+    "accuracy": 0.6268292682926829,
+    "brier": 0.22914528875609755,
+    "games": 410,
+    "log_loss": 0.6501358768884504
+   },
+   "model_a": {
+    "accuracy": 0.6120689655172413,
+    "brier": 0.2319702664439655,
+    "games": 464,
+    "log_loss": 0.6556079335043781
+   },
+   "model_b": {
+    "accuracy": 0.6317073170731707,
+    "brier": 0.22611215699999998,
+    "games": 410,
+    "log_loss": 0.6436962920553525
+   }
+  },
+  "season": 2026,
+  "sport": "nhl",
+  "through": "2026-12-13"
+ },
+ "games": [
+  {
+   "as": 2,
+   "away": "COL",
+   "day": "2026-12-07",
+   "home": "NYI",
+   "hs": 1,
+   "id": "2026020482",
+   "lp": "SO",
+   "start": "2026-12-07T18:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "CBJ",
+   "day": "2026-12-07",
+   "home": "TBL",
+   "hs": 2,
+   "id": "2026020483",
+   "lp": "SO",
+   "start": "2026-12-08T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 9,
+   "away": "NJD",
+   "day": "2026-12-07",
+   "home": "NYR",
+   "hs": 2,
+   "id": "2026020484",
+   "lp": "REG",
+   "start": "2026-12-08T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 4,
+   "away": "WSH",
+   "day": "2026-12-07",
+   "home": "VAN",
+   "hs": 2,
+   "id": "2026020485",
+   "lp": "REG",
+   "start": "2026-12-08T02:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "VGK",
+   "day": "2026-12-08",
+   "home": "MTL",
+   "hs": 3,
+   "id": "2026020486",
+   "lp": "REG",
+   "start": "2026-12-09T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "ANA",
+   "day": "2026-12-08",
+   "home": "OTT",
+   "hs": 6,
+   "id": "2026020487",
+   "lp": "REG",
+   "start": "2026-12-09T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "BOS",
+   "day": "2026-12-08",
+   "home": "FLA",
+   "hs": 7,
+   "id": "2026020488",
+   "lp": "REG",
+   "start": "2026-12-09T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 0,
+   "away": "NYR",
+   "day": "2026-12-08",
+   "home": "CAR",
+   "hs": 6,
+   "id": "2026020490",
+   "lp": "REG",
+   "start": "2026-12-09T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "PHI",
+   "day": "2026-12-08",
+   "home": "WPG",
+   "hs": 4,
+   "id": "2026020492",
+   "lp": "REG",
+   "start": "2026-12-09T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "CHI",
+   "day": "2026-12-08",
+   "home": "PIT",
+   "hs": 5,
+   "id": "2026020489",
+   "lp": "REG",
+   "start": "2026-12-09T00:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "COL",
+   "day": "2026-12-08",
+   "home": "STL",
+   "hs": 5,
+   "id": "2026020491",
+   "lp": "REG",
+   "start": "2026-12-09T01:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "NSH",
+   "day": "2026-12-08",
+   "home": "CGY",
+   "hs": 6,
+   "id": "2026020493",
+   "lp": "REG",
+   "start": "2026-12-09T01:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "EDM",
+   "day": "2026-12-08",
+   "home": "MIN",
+   "hs": 1,
+   "id": "2026020494",
+   "lp": "REG",
+   "start": "2026-12-09T01:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 4,
+   "away": "SEA",
+   "day": "2026-12-08",
+   "home": "SJS",
+   "hs": 5,
+   "id": "2026020495",
+   "lp": "OT",
+   "start": "2026-12-09T03:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "DET",
+   "day": "2026-12-09",
+   "home": "NJD",
+   "hs": 7,
+   "id": "2026020496",
+   "lp": "REG",
+   "start": "2026-12-10T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 0,
+   "away": "TOR",
+   "day": "2026-12-09",
+   "home": "DAL",
+   "hs": 3,
+   "id": "2026020497",
+   "lp": "REG",
+   "start": "2026-12-10T00:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "SJS",
+   "day": "2026-12-09",
+   "home": "LAK",
+   "hs": 6,
+   "id": "2026020498",
+   "lp": "REG",
+   "start": "2026-12-10T02:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "EDM",
+   "day": "2026-12-10",
+   "home": "BUF",
+   "hs": 1,
+   "id": "2026020499",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 4,
+   "away": "ANA",
+   "day": "2026-12-10",
+   "home": "MTL",
+   "hs": 3,
+   "id": "2026020500",
+   "lp": "OT",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "VGK",
+   "day": "2026-12-10",
+   "home": "OTT",
+   "hs": 5,
+   "id": "2026020501",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "BOS",
+   "day": "2026-12-10",
+   "home": "TBL",
+   "hs": 1,
+   "id": "2026020502",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 0,
+   "away": "PIT",
+   "day": "2026-12-10",
+   "home": "FLA",
+   "hs": 2,
+   "id": "2026020503",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "CGY",
+   "day": "2026-12-10",
+   "home": "NYI",
+   "hs": 2,
+   "id": "2026020504",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 4,
+   "away": "MIN",
+   "day": "2026-12-10",
+   "home": "CBJ",
+   "hs": 7,
+   "id": "2026020505",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "CHI",
+   "day": "2026-12-10",
+   "home": "WPG",
+   "hs": 5,
+   "id": "2026020506",
+   "lp": "REG",
+   "start": "2026-12-11T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "STL",
+   "day": "2026-12-10",
+   "home": "UTA",
+   "hs": 3,
+   "id": "2026020507",
+   "lp": "REG",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "NSH",
+   "day": "2026-12-10",
+   "home": "VAN",
+   "hs": 1,
+   "id": "2026020508",
+   "lp": "REG",
+   "start": "2026-12-11T02:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 6,
+   "away": "WSH",
+   "day": "2026-12-10",
+   "home": "SEA",
+   "hs": 3,
+   "id": "2026020509",
+   "lp": "REG",
+   "start": "2026-12-11T02:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "NYR",
+   "day": "2026-12-11",
+   "home": "DET",
+   "hs": 4,
+   "id": "2026020510",
+   "lp": "OT",
+   "start": "2026-12-12T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 0,
+   "away": "CGY",
+   "day": "2026-12-11",
+   "home": "PHI",
+   "hs": 4,
+   "id": "2026020511",
+   "lp": "REG",
+   "start": "2026-12-12T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "NYI",
+   "day": "2026-12-11",
+   "home": "CAR",
+   "hs": 3,
+   "id": "2026020512",
+   "lp": "OT",
+   "start": "2026-12-12T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "LAK",
+   "day": "2026-12-11",
+   "home": "SJS",
+   "hs": 5,
+   "id": "2026020513",
+   "lp": "REG",
+   "start": "2026-12-12T03:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "NJD",
+   "day": "2026-12-12",
+   "home": "BOS",
+   "hs": 3,
+   "id": "2026020514",
+   "lp": "REG",
+   "start": "2026-12-12T18:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "MTL",
+   "day": "2026-12-12",
+   "home": "CBJ",
+   "hs": 2,
+   "id": "2026020515",
+   "lp": "REG",
+   "start": "2026-12-12T18:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "PIT",
+   "day": "2026-12-12",
+   "home": "TBL",
+   "hs": 1,
+   "id": "2026020516",
+   "lp": "SO",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "WPG",
+   "day": "2026-12-12",
+   "home": "MIN",
+   "hs": 3,
+   "id": "2026020517",
+   "lp": "REG",
+   "start": "2026-12-12T20:30:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "ANA",
+   "day": "2026-12-12",
+   "home": "BUF",
+   "hs": 3,
+   "id": "2026020518",
+   "lp": "OT",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "VGK",
+   "day": "2026-12-12",
+   "home": "TOR",
+   "hs": 4,
+   "id": "2026020519",
+   "lp": "OT",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "EDM",
+   "day": "2026-12-12",
+   "home": "OTT",
+   "hs": 0,
+   "id": "2026020520",
+   "lp": "OT",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 5,
+   "away": "FLA",
+   "day": "2026-12-12",
+   "home": "DET",
+   "hs": 4,
+   "id": "2026020521",
+   "lp": "SO",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 7,
+   "away": "UTA",
+   "day": "2026-12-12",
+   "home": "CHI",
+   "hs": 1,
+   "id": "2026020522",
+   "lp": "REG",
+   "start": "2026-12-13T00:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 4,
+   "away": "STL",
+   "day": "2026-12-12",
+   "home": "DAL",
+   "hs": 8,
+   "id": "2026020523",
+   "lp": "REG",
+   "start": "2026-12-13T01:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 2,
+   "away": "WSH",
+   "day": "2026-12-12",
+   "home": "COL",
+   "hs": 0,
+   "id": "2026020524",
+   "lp": "REG",
+   "start": "2026-12-13T02:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "VAN",
+   "day": "2026-12-12",
+   "home": "LAK",
+   "hs": 2,
+   "id": "2026020525",
+   "lp": "REG",
+   "start": "2026-12-13T03:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 3,
+   "away": "NSH",
+   "day": "2026-12-12",
+   "home": "SEA",
+   "hs": 2,
+   "id": "2026020526",
+   "lp": "OT",
+   "start": "2026-12-13T03:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": 1,
+   "away": "BOS",
+   "day": "2026-12-13",
+   "home": "CAR",
+   "hs": 4,
+   "id": "2026020527",
+   "lp": "REG",
+   "start": "2026-12-13T18:00:00Z",
+   "status": "final",
+   "type": "regular"
+  },
+  {
+   "as": null,
+   "away": "CBJ",
+   "day": "2026-12-13",
+   "home": "NYR",
+   "hs": null,
+   "id": "2026020528",
+   "lp": null,
+   "start": "2026-12-13T23:00:00Z",
+   "status": "scheduled",
+   "type": "regular"
+  },
+  {
+   "as": null,
+   "away": "ANA",
+   "day": "2026-12-13",
+   "home": "TOR",
+   "hs": null,
+   "id": "2026020529",
+   "lp": null,
+   "start": "2026-12-14T00:00:00Z",
+   "status": "scheduled",
+   "type": "regular"
+  },
+  {
+   "as": null,
+   "away": "TBL",
+   "day": "2026-12-13",
+   "home": "STL",
+   "hs": null,
+   "id": "2026020530",
+   "lp": null,
+   "start": "2026-12-14T01:00:00Z",
+   "status": "scheduled",
+   "type": "regular"
+  }
+ ],
+ "m2": {
+  "graded": 463,
+  "judged": false,
+  "measurement": "M2",
+  "model_a": {
+   "actual_minus_projected": {
+    "days": 65,
+    "diff": 0.00023136607197965113,
+    "games": 463,
+    "high": 0.0010914819796531358,
+    "level": 0.9833333333333333,
+    "low": -0.0005783079121224322
+   },
+   "log_loss_actual": 0.656601755219197,
+   "log_loss_projected": 0.6563703891472172
+  },
+  "printed_from": 50,
+  "refit": {
+   "of": 463,
+   "provenance_recorded": 437,
+   "reproduced_saved_model_a": 436
+  },
+  "registered": "experiments/nhl/stage56/registry.json",
+  "starters": {
+   "games_a_starter_differed": 52,
+   "games_both_started": 411,
+   "projected_started": 864,
+   "sides": 926
+  }
+ },
+ "picks": {
+  "2026020482": {
+   "a": 0.3503,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#B83A66",
+    "#F47D30"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    },
+    "home": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    }
+   },
+   "pick": "COL",
+   "result": "correct",
+   "saved": "2026-12-07T14:01:47Z"
+  },
+  "2026020483": {
+   "a": 0.6252,
+   "b": 0.5352,
+   "by": "model_b",
+   "colours": [
+    "#374D6F",
+    "#88A6DB"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Jet Greaves",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Andrei Vasilevskiy",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 114.0,
+    "book": "DraftKings",
+    "hp": -135.0,
+    "prob": 0.5514
+   },
+   "pick": "TBL",
+   "result": "wrong",
+   "saved": "2026-12-07T21:01:48Z"
+  },
+  "2026020484": {
+   "a": 0.4131,
+   "b": 0.3973,
+   "by": "model_b",
+   "colours": [
+    "#CE1126",
+    "#2F6BDB"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Connor Hellebuyck",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Joonas Korpisalo",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -148.0,
+    "book": "DraftKings",
+    "hp": 124.0,
+    "prob": 0.4279
+   },
+   "pick": "NJD",
+   "result": "correct",
+   "saved": "2026-12-07T21:01:48Z"
+  },
+  "2026020485": {
+   "a": 0.2903,
+   "b": 0.2696,
+   "by": "model_b",
+   "colours": [
+    "#C8102E",
+    "#00843D"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Logan Thompson",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Leevi Merilainen",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -285.0,
+    "book": "DraftKings",
+    "hp": 230.0,
+    "prob": 0.2905
+   },
+   "pick": "WSH",
+   "result": "correct",
+   "saved": "2026-12-07T21:01:48Z"
+  },
+  "2026020486": {
+   "a": 0.4854,
+   "b": 0.4981,
+   "by": "model_b",
+   "colours": [
+    "#B4975A",
+    "#C8273A"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Adin Hill",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jacob Fowler",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -112.0,
+    "book": "DraftKings",
+    "hp": -108.0,
+    "prob": 0.4957
+   },
+   "pick": "VGK",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020487": {
+   "a": 0.6462,
+   "b": 0.6469,
+   "by": "model_b",
+   "colours": [
+    "#A35225",
+    "#D6B572"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Lukas Dostal",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Linus Ullmark",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 160.0,
+    "book": "DraftKings",
+    "hp": -192.0,
+    "prob": 0.6309
+   },
+   "pick": "OTT",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020488": {
+   "a": 0.56,
+   "b": 0.5782,
+   "by": "model_b",
+   "colours": [
+    "#FFB81C",
+    "#B9975B"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Jeremy Swayman",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jacob Markstrom",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 114.0,
+    "book": "DraftKings",
+    "hp": -135.0,
+    "prob": 0.5514
+   },
+   "pick": "FLA",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020489": {
+   "a": 0.6826,
+   "b": 0.6895,
+   "by": "model_b",
+   "colours": [
+    "#CF0A2C",
+    "#FCB514"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Spencer Knight",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Sergei Murashov",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 180.0,
+    "book": "DraftKings",
+    "hp": -218.0,
+    "prob": 0.6575
+   },
+   "pick": "PIT",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020490": {
+   "a": 0.7677,
+   "b": 0.8208,
+   "by": "model_b",
+   "colours": [
+    "#2F6BDB",
+    "#CE1126"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Dylan Garand",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Pyotr Kochetkov",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 340.0,
+    "book": "DraftKings",
+    "hp": -440.0,
+    "prob": 0.7819
+   },
+   "pick": "CAR",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020491": {
+   "a": 0.3857,
+   "b": 0.5024,
+   "by": "model_b",
+   "colours": [
+    "#B83A66",
+    "#3B6CD0"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Scott Wedgewood",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Joel Hofer",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -115.0,
+    "book": "DraftKings",
+    "hp": -105.0,
+    "prob": 0.4892
+   },
+   "pick": "STL",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020492": {
+   "a": 0.5672,
+   "b": 0.5347,
+   "by": "model_b",
+   "colours": [
+    "#F74902",
+    "#4A79C4"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Joseph Woll",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Nico Daws",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 110.0,
+    "book": "DraftKings",
+    "hp": -130.0,
+    "prob": 0.5427
+   },
+   "pick": "WPG",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020493": {
+   "a": 0.4426,
+   "b": 0.4459,
+   "by": "model_b",
+   "colours": [
+    "#A17412",
+    "#F6D68C"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Juuse Saros",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Devin Cooley",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -148.0,
+    "book": "DraftKings",
+    "hp": 124.0,
+    "prob": 0.4279
+   },
+   "pick": "NSH",
+   "result": "wrong",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020494": {
+   "a": 0.6087,
+   "b": 0.6044,
+   "by": "model_b",
+   "colours": [
+    "#FF4C00",
+    "#2E7D4F"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Devon Levi",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jesper Wallstedt",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 136.0,
+    "book": "DraftKings",
+    "hp": -162.0,
+    "prob": 0.5934
+   },
+   "pick": "MIN",
+   "result": "wrong",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020495": {
+   "a": 0.506,
+   "b": 0.5926,
+   "by": "model_b",
+   "colours": [
+    "#99D9D9",
+    "#00A3AD"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Nikke Kokko",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Yaroslav Askarov",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 114.0,
+    "book": "DraftKings",
+    "hp": -135.0,
+    "prob": 0.5514
+   },
+   "pick": "SJS",
+   "result": "correct",
+   "saved": "2026-12-08T21:01:43Z"
+  },
+  "2026020496": {
+   "a": 0.6848,
+   "b": 0.6329,
+   "by": "model_b",
+   "colours": [
+    "#861825",
+    "#E2717D"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    },
+    "home": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 164.0,
+    "book": "DraftKings",
+    "hp": -198.0,
+    "prob": 0.6369
+   },
+   "pick": "NJD",
+   "result": "correct",
+   "saved": "2026-12-09T21:01:39Z"
+  },
+  "2026020497": {
+   "a": 0.6458,
+   "b": 0.6303,
+   "by": "model_b",
+   "colours": [
+    "#4A7FD0",
+    "#00A06B"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    },
+    "home": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 154.0,
+    "book": "DraftKings",
+    "hp": -185.0,
+    "prob": 0.6225
+   },
+   "pick": "DAL",
+   "result": "correct",
+   "saved": "2026-12-09T21:01:39Z"
+  },
+  "2026020498": {
+   "a": 0.6503,
+   "b": 0.6746,
+   "by": "model_b",
+   "colours": [
+    "#00A3AD",
+    "#A2AAAD"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    },
+    "home": {
+     "basis": "last_start",
+     "name": null,
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 180.0,
+    "book": "DraftKings",
+    "hp": -218.0,
+    "prob": 0.6575
+   },
+   "pick": "LAK",
+   "result": "correct",
+   "saved": "2026-12-09T21:01:39Z"
+  },
+  "2026020499": {
+   "a": 0.5007,
+   "b": 0.4488,
+   "by": "model_b",
+   "colours": [
+    "#FF4C00",
+    "#2E62C9"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Tristan Jarry",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Colten Ellis",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -130.0,
+    "book": "DraftKings",
+    "hp": 110.0,
+    "prob": 0.4573
+   },
+   "pick": "EDM",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020500": {
+   "a": 0.5885,
+   "b": 0.616,
+   "by": "model_b",
+   "colours": [
+    "#F47A38",
+    "#C8273A"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Ville Husso",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jacob Fowler",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 142.0,
+    "book": "DraftKings",
+    "hp": -170.0,
+    "prob": 0.6038
+   },
+   "pick": "MTL",
+   "result": "wrong",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020501": {
+   "a": 0.5513,
+   "b": 0.5511,
+   "by": "model_b",
+   "colours": [
+    "#736039",
+    "#D8B978"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Carter Hart",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Linus Ullmark",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 110.0,
+    "book": "DraftKings",
+    "hp": -130.0,
+    "prob": 0.5427
+   },
+   "pick": "OTT",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020502": {
+   "a": 0.6197,
+   "b": 0.6303,
+   "by": "model_b",
+   "colours": [
+    "#FFB81C",
+    "#3A6CC4"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Michael DiPietro",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Andrei Vasilevskiy",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 140.0,
+    "book": "DraftKings",
+    "hp": -166.0,
+    "prob": 0.5996
+   },
+   "pick": "TBL",
+   "result": "wrong",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020503": {
+   "a": 0.6106,
+   "b": 0.6584,
+   "by": "model_b",
+   "colours": [
+    "#FCB514",
+    "#B9975B"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Arturs Silovs",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jacob Markstrom",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 164.0,
+    "book": "DraftKings",
+    "hp": -198.0,
+    "prob": 0.6369
+   },
+   "pick": "FLA",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020504": {
+   "a": 0.6317,
+   "b": 0.6125,
+   "by": "model_b",
+   "colours": [
+    "#AD8934",
+    "#F7A16A"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Dustin Wolf",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Ilya Sorokin",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 150.0,
+    "book": "DraftKings",
+    "hp": -180.0,
+    "prob": 0.6164
+   },
+   "pick": "NYI",
+   "result": "wrong",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020505": {
+   "a": 0.4667,
+   "b": 0.4489,
+   "by": "model_b",
+   "colours": [
+    "#2E7D4F",
+    "#5B7FB8"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Filip Gustavsson",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jet Greaves",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -142.0,
+    "book": "DraftKings",
+    "hp": 120.0,
+    "prob": 0.4365
+   },
+   "pick": "MIN",
+   "result": "wrong",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020506": {
+   "a": 0.6743,
+   "b": 0.6806,
+   "by": "model_b",
+   "colours": [
+    "#CF0A2C",
+    "#4A79C4"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Drew Commesso",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Nico Daws",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 185.0,
+    "book": "DraftKings",
+    "hp": -225.0,
+    "prob": 0.6636
+   },
+   "pick": "WPG",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020507": {
+   "a": 0.5242,
+   "b": 0.6141,
+   "by": "model_b",
+   "colours": [
+    "#2E53A1",
+    "#8DBFEA"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Joel Hofer",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Karel Vejmelka",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 124.0,
+    "book": "DraftKings",
+    "hp": -148.0,
+    "prob": 0.5721
+   },
+   "pick": "UTA",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020508": {
+   "a": 0.3254,
+   "b": 0.2718,
+   "by": "model_b",
+   "colours": [
+    "#FFB81C",
+    "#00843D"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Juuse Saros",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Leevi Merilainen",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": -285.0,
+    "book": "DraftKings",
+    "hp": 230.0,
+    "prob": 0.2905
+   },
+   "pick": "NSH",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020509": {
+   "a": 0.3808,
+   "b": 0.3295,
+   "by": "model_b",
+   "colours": [
+    "#C8102E",
+    "#99D9D9"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Logan Thompson",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Joey Daccord",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": -192.0,
+    "book": "DraftKings",
+    "hp": 160.0,
+    "prob": 0.3691
+   },
+   "pick": "WSH",
+   "result": "correct",
+   "saved": "2026-12-10T21:01:42Z"
+  },
+  "2026020510": {
+   "a": 0.5751,
+   "b": 0.5788,
+   "by": "model_b",
+   "colours": [
+    "#2F6BDB",
+    "#E0283E"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Joonas Korpisalo",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Daniil Tarasov",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 110.0,
+    "book": "DraftKings",
+    "hp": -130.0,
+    "prob": 0.5427
+   },
+   "pick": "DET",
+   "result": "wrong",
+   "saved": "2026-12-11T21:01:45Z"
+  },
+  "2026020511": {
+   "a": 0.5863,
+   "b": 0.6637,
+   "by": "model_b",
+   "colours": [
+    "#F1BE48",
+    "#F74902"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Devin Cooley",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Joseph Woll",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 170.0,
+    "book": "DraftKings",
+    "hp": -205.0,
+    "prob": 0.6447
+   },
+   "pick": "PHI",
+   "result": "correct",
+   "saved": "2026-12-11T21:01:45Z"
+  },
+  "2026020512": {
+   "a": 0.7685,
+   "b": 0.8005,
+   "by": "model_b",
+   "colours": [
+    "#F47D30",
+    "#CE1126"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Semyon Varlamov",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Brandon Bussi",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 310.0,
+    "book": "DraftKings",
+    "hp": -395.0,
+    "prob": 0.7659
+   },
+   "pick": "CAR",
+   "result": "correct",
+   "saved": "2026-12-11T21:01:45Z"
+  },
+  "2026020513": {
+   "a": 0.4259,
+   "b": 0.4552,
+   "by": "model_b",
+   "colours": [
+    "#A2AAAD",
+    "#00A3AD"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Darcy Kuemper",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Alex Nedeljkovic",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": -135.0,
+    "book": "DraftKings",
+    "hp": 114.0,
+    "prob": 0.4486
+   },
+   "pick": "LAK",
+   "result": "wrong",
+   "saved": "2026-12-11T21:01:45Z"
+  },
+  "2026020514": {
+   "a": 0.4122,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#CE1126",
+    "#FFB81C"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Connor Hellebuyck",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jeremy Swayman",
+     "status": null
+    }
+   },
+   "pick": "NJD",
+   "result": "correct",
+   "saved": "2026-12-12T14:01:39Z"
+  },
+  "2026020515": {
+   "a": 0.5356,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#C8273A",
+    "#5B7FB8"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Jakub Dobes",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Cam Talbot",
+     "status": null
+    }
+   },
+   "pick": "CBJ",
+   "result": "wrong",
+   "saved": "2026-12-12T14:01:39Z"
+  },
+  "2026020516": {
+   "a": 0.6352,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#FCB514",
+    "#3A6CC4"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Arturs Silovs",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Andrei Vasilevskiy",
+     "status": null
+    }
+   },
+   "pick": "TBL",
+   "result": "wrong",
+   "saved": "2026-12-12T14:01:39Z"
+  },
+  "2026020517": {
+   "a": 0.6349,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#4A79C4",
+    "#2E7D4F"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Nico Daws",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jesper Wallstedt",
+     "status": "Confirmed"
+    }
+   },
+   "pick": "MIN",
+   "result": "correct",
+   "saved": "2026-12-12T14:01:39Z"
+  },
+  "2026020518": {
+   "a": 0.5586,
+   "b": 0.5243,
+   "by": "model_b",
+   "colours": [
+    "#F47A38",
+    "#2E62C9"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Ville Husso",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Ukko-Pekka Luukkonen",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 110.0,
+    "book": "DraftKings",
+    "hp": -130.0,
+    "prob": 0.5427
+   },
+   "pick": "BUF",
+   "result": "correct",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020519": {
+   "a": 0.406,
+   "b": 0.4319,
+   "by": "model_b",
+   "colours": [
+    "#B4975A",
+    "#4A7FD0"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Adin Hill",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Anthony Stolarz",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": -142.0,
+    "book": "DraftKings",
+    "hp": 120.0,
+    "prob": 0.4365
+   },
+   "pick": "VGK",
+   "result": "wrong",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020520": {
+   "a": 0.586,
+   "b": 0.5832,
+   "by": "model_b",
+   "colours": [
+    "#FF4C00",
+    "#C2912C"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Devon Levi",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Linus Ullmark",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 120.0,
+    "book": "DraftKings",
+    "hp": -142.0,
+    "prob": 0.5635
+   },
+   "pick": "OTT",
+   "result": "wrong",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020521": {
+   "a": 0.4475,
+   "b": 0.3317,
+   "by": "model_b",
+   "colours": [
+    "#B9975B",
+    "#E0283E"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Jacob Markstrom",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "John Gibson",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": -205.0,
+    "book": "DraftKings",
+    "hp": 170.0,
+    "prob": 0.3553
+   },
+   "pick": "FLA",
+   "result": "correct",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020522": {
+   "a": 0.3672,
+   "b": 0.302,
+   "by": "model_b",
+   "colours": [
+    "#6CACE4",
+    "#CF0A2C"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Karel Vejmelka",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Spencer Knight",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": -218.0,
+    "book": "DraftKings",
+    "hp": 180.0,
+    "prob": 0.3425
+   },
+   "pick": "UTA",
+   "result": "correct",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020523": {
+   "a": 0.5826,
+   "b": 0.6631,
+   "by": "model_b",
+   "colours": [
+    "#3B6CD0",
+    "#00A06B"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Joel Hofer",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jake Oettinger",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 160.0,
+    "book": "DraftKings",
+    "hp": -192.0,
+    "prob": 0.6309
+   },
+   "pick": "DAL",
+   "result": "correct",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020524": {
+   "a": 0.6333,
+   "b": 0.5498,
+   "by": "model_b",
+   "colours": [
+    "#920C22",
+    "#CB6F8F"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Logan Thompson",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Ilya Nabokov",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": 120.0,
+    "book": "DraftKings",
+    "hp": -142.0,
+    "prob": 0.5635
+   },
+   "pick": "COL",
+   "result": "wrong",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020525": {
+   "a": 0.7379,
+   "b": 0.7049,
+   "by": "model_b",
+   "colours": [
+    "#00843D",
+    "#A2AAAD"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Kevin Lankinen",
+     "status": "Likely"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Anton Forsberg",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 210.0,
+    "book": "DraftKings",
+    "hp": -258.0,
+    "prob": 0.6908
+   },
+   "pick": "LAK",
+   "result": "wrong",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020526": {
+   "a": 0.4192,
+   "b": 0.3553,
+   "by": "model_b",
+   "colours": [
+    "#FFB81C",
+    "#99D9D9"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Juuse Saros",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Philipp Grubauer",
+     "status": "Likely"
+    }
+   },
+   "market": {
+    "ap": -180.0,
+    "book": "DraftKings",
+    "hp": 150.0,
+    "prob": 0.3836
+   },
+   "pick": "NSH",
+   "result": "correct",
+   "saved": "2026-12-12T21:01:40Z"
+  },
+  "2026020527": {
+   "a": 0.7414,
+   "b": null,
+   "by": "model_a",
+   "colours": [
+    "#FFB81C",
+    "#CE1126"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Michael DiPietro",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Pyotr Kochetkov",
+     "status": null
+    }
+   },
+   "pick": "CAR",
+   "result": "correct",
+   "saved": "2026-12-13T14:01:41Z"
+  },
+  "2026020528": {
+   "a": 0.4979,
+   "b": 0.544,
+   "by": "model_b",
+   "colours": [
+    "#3E577E",
+    "#719AE6"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Jet Greaves",
+     "status": "Confirmed"
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Dylan Garand",
+     "status": "Confirmed"
+    }
+   },
+   "market": {
+    "ap": 110.0,
+    "book": "DraftKings",
+    "hp": -130.0,
+    "prob": 0.5427
+   },
+   "pick": "NYR",
+   "result": "pending",
+   "saved": "2026-12-13T21:01:29Z"
+  },
+  "2026020529": {
+   "a": 0.5035,
+   "b": 0.5545,
+   "by": "model_b",
+   "colours": [
+    "#F47A38",
+    "#4A7FD0"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Lukas Dostal",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Sergei Bobrovsky",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": 114.0,
+    "book": "DraftKings",
+    "hp": -135.0,
+    "prob": 0.5514
+   },
+   "pick": "TOR",
+   "result": "pending",
+   "saved": "2026-12-13T21:01:29Z"
+  },
+  "2026020530": {
+   "a": 0.4365,
+   "b": 0.4306,
+   "by": "model_b",
+   "colours": [
+    "#1D3661",
+    "#9EB6E8"
+   ],
+   "goalies": {
+    "away": {
+     "basis": "projected",
+     "name": "Dennis Hildeby",
+     "status": null
+    },
+    "home": {
+     "basis": "projected",
+     "name": "Jordan Binnington",
+     "status": null
+    }
+   },
+   "market": {
+    "ap": -125.0,
+    "book": "DraftKings",
+    "hp": 105.0,
+    "prob": 0.4675
+   },
+   "pick": "TBL",
+   "result": "pending",
+   "saved": "2026-12-13T21:01:29Z"
+  }
+ },
+ "proof": {},
+ "ratings": {
+  "K_shots": 2000.0,
+  "as_of": "2026-12-13",
+  "goalies": [
+   {
+    "name": "Linus Ullmark",
+    "player_id": "8476999",
+    "rating": 0.00662,
+    "weighted_shots": 658.3
+   },
+   {
+    "name": "Joel Hofer",
+    "player_id": "8480981",
+    "rating": 0.00605,
+    "weighted_shots": 787.1
+   },
+   {
+    "name": "Jesper Wallstedt",
+    "player_id": "8482661",
+    "rating": 0.00518,
+    "weighted_shots": 823.0
+   },
+   {
+    "name": "Ilya Sorokin",
+    "player_id": "8478009",
+    "rating": 0.00503,
+    "weighted_shots": 777.1
+   },
+   {
+    "name": "Juuse Saros",
+    "player_id": "8477424",
+    "rating": 0.00374,
+    "weighted_shots": 844.6
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "player_id": "8478406",
+    "rating": 0.0033,
+    "weighted_shots": 587.0
+   },
+   {
+    "name": "Jake Oettinger",
+    "player_id": "8479979",
+    "rating": 0.00325,
+    "weighted_shots": 760.6
+   },
+   {
+    "name": "Andrei Vasilevskiy",
+    "player_id": "8476883",
+    "rating": 0.00305,
+    "weighted_shots": 779.1
+   },
+   {
+    "name": "Igor Shesterkin",
+    "player_id": "8478048",
+    "rating": 0.00284,
+    "weighted_shots": 314.4
+   },
+   {
+    "name": "Jacob Fowler",
+    "player_id": "8484170",
+    "rating": 0.0028,
+    "weighted_shots": 555.6
+   },
+   {
+    "name": "Connor Hellebuyck",
+    "player_id": "8476945",
+    "rating": 0.00274,
+    "weighted_shots": 649.8
+   },
+   {
+    "name": "Michael DiPietro",
+    "player_id": "8480022",
+    "rating": 0.00259,
+    "weighted_shots": 180.1
+   },
+   {
+    "name": "Scott Wedgewood",
+    "player_id": "8475809",
+    "rating": 0.00253,
+    "weighted_shots": 448.9
+   },
+   {
+    "name": "Anthony Stolarz",
+    "player_id": "8476932",
+    "rating": 0.0025,
+    "weighted_shots": 505.3
+   },
+   {
+    "name": "Pyotr Kochetkov",
+    "player_id": "8481611",
+    "rating": 0.00248,
+    "weighted_shots": 339.3
+   },
+   {
+    "name": "Anton Forsberg",
+    "player_id": "8476341",
+    "rating": 0.00235,
+    "weighted_shots": 437.4
+   },
+   {
+    "name": "Devon Levi",
+    "player_id": "8482221",
+    "rating": 0.00235,
+    "weighted_shots": 435.5
+   },
+   {
+    "name": "Brandon Bussi",
+    "player_id": "8483548",
+    "rating": 0.00204,
+    "weighted_shots": 438.7
+   },
+   {
+    "name": "Nico Daws",
+    "player_id": "8482076",
+    "rating": 0.00171,
+    "weighted_shots": 330.7
+   },
+   {
+    "name": "Jet Greaves",
+    "player_id": "8482982",
+    "rating": 0.00153,
+    "weighted_shots": 560.0
+   },
+   {
+    "name": "Dylan Garand",
+    "player_id": "8482193",
+    "rating": 0.0014,
+    "weighted_shots": 376.5
+   },
+   {
+    "name": "Jacob Markstrom",
+    "player_id": "8474593",
+    "rating": 0.00125,
+    "weighted_shots": 610.3
+   },
+   {
+    "name": "Tristan Jarry",
+    "player_id": "8477465",
+    "rating": 0.00121,
+    "weighted_shots": 426.9
+   },
+   {
+    "name": "Devin Cooley",
+    "player_id": "8482445",
+    "rating": 0.00111,
+    "weighted_shots": 498.0
+   },
+   {
+    "name": "Logan Thompson",
+    "player_id": "8480313",
+    "rating": 0.00095,
+    "weighted_shots": 732.3
+   },
+   {
+    "name": "Cam Talbot",
+    "player_id": "8475660",
+    "rating": 0.00091,
+    "weighted_shots": 477.2
+   },
+   {
+    "name": "Drew Commesso",
+    "player_id": "8482123",
+    "rating": 0.00077,
+    "weighted_shots": 122.9
+   },
+   {
+    "name": "Alex Lyon",
+    "player_id": "8479312",
+    "rating": 0.00063,
+    "weighted_shots": 299.4
+   },
+   {
+    "name": "Ilya Nabokov",
+    "player_id": "8484996",
+    "rating": 0.00044,
+    "weighted_shots": 72.4
+   },
+   {
+    "name": "Dustin Wolf",
+    "player_id": "8481692",
+    "rating": 0.0004,
+    "weighted_shots": 643.2
+   },
+   {
+    "name": "Semyon Varlamov",
+    "player_id": "8473575",
+    "rating": 0.00036,
+    "weighted_shots": 238.8
+   },
+   {
+    "name": "Adin Hill",
+    "player_id": "8478499",
+    "rating": 0.00034,
+    "weighted_shots": 485.7
+   },
+   {
+    "name": "Philipp Grubauer",
+    "player_id": "8475831",
+    "rating": 0.00032,
+    "weighted_shots": 420.1
+   },
+   {
+    "name": null,
+    "player_id": "8478971",
+    "rating": 0.00026,
+    "weighted_shots": 191.0
+   },
+   {
+    "name": null,
+    "player_id": "8484910",
+    "rating": 0.00022,
+    "weighted_shots": 8.7
+   },
+   {
+    "name": null,
+    "player_id": "8476899",
+    "rating": 0.00017,
+    "weighted_shots": 10.7
+   },
+   {
+    "name": "Jeremy Swayman",
+    "player_id": "8480280",
+    "rating": 0.0001,
+    "weighted_shots": 813.2
+   },
+   {
+    "name": null,
+    "player_id": "8481529",
+    "rating": 0.0001,
+    "weighted_shots": 11.2
+   },
+   {
+    "name": null,
+    "player_id": "8477480",
+    "rating": 7e-05,
+    "weighted_shots": 101.8
+   },
+   {
+    "name": null,
+    "player_id": "8481544",
+    "rating": 7e-05,
+    "weighted_shots": 4.0
+   },
+   {
+    "name": null,
+    "player_id": "8483575",
+    "rating": 5e-05,
+    "weighted_shots": 13.9
+   },
+   {
+    "name": null,
+    "player_id": "8477831",
+    "rating": -0.0,
+    "weighted_shots": 4.1
+   },
+   {
+    "name": "Michal Postava",
+    "player_id": "8485545",
+    "rating": -0.0,
+    "weighted_shots": 21.2
+   },
+   {
+    "name": null,
+    "player_id": "8477967",
+    "rating": -2e-05,
+    "weighted_shots": 71.1
+   },
+   {
+    "name": null,
+    "player_id": "8483114",
+    "rating": -2e-05,
+    "weighted_shots": 3.8
+   },
+   {
+    "name": null,
+    "player_id": "8479496",
+    "rating": -5e-05,
+    "weighted_shots": 112.0
+   },
+   {
+    "name": "Sergei Murashov",
+    "player_id": "8483703",
+    "rating": -5e-05,
+    "weighted_shots": 340.4
+   },
+   {
+    "name": "Dan Vladar",
+    "player_id": "8478435",
+    "rating": -7e-05,
+    "weighted_shots": 590.3
+   },
+   {
+    "name": "Joseph Woll",
+    "player_id": "8479361",
+    "rating": -8e-05,
+    "weighted_shots": 648.5
+   },
+   {
+    "name": null,
+    "player_id": "8480238",
+    "rating": -0.00014,
+    "weighted_shots": 4.6
+   },
+   {
+    "name": "Nikke Kokko",
+    "player_id": "8483668",
+    "rating": -0.00017,
+    "weighted_shots": 116.1
+   },
+   {
+    "name": null,
+    "player_id": "8471734",
+    "rating": -0.00019,
+    "weighted_shots": 109.2
+   },
+   {
+    "name": null,
+    "player_id": "8482761",
+    "rating": -0.00019,
+    "weighted_shots": 19.9
+   },
+   {
+    "name": null,
+    "player_id": "8477484",
+    "rating": -0.00021,
+    "weighted_shots": 21.9
+   },
+   {
+    "name": null,
+    "player_id": "8477990",
+    "rating": -0.00025,
+    "weighted_shots": 5.8
+   },
+   {
+    "name": null,
+    "player_id": "8480051",
+    "rating": -0.00025,
+    "weighted_shots": 11.3
+   },
+   {
+    "name": "Casey DeSmith",
+    "player_id": "8479193",
+    "rating": -0.00026,
+    "weighted_shots": 251.0
+   },
+   {
+    "name": "Joonas Korpisalo",
+    "player_id": "8476914",
+    "rating": -0.00027,
+    "weighted_shots": 388.6
+   },
+   {
+    "name": null,
+    "player_id": "8482783",
+    "rating": -0.00028,
+    "weighted_shots": 8.2
+   },
+   {
+    "name": "Filip Gustavsson",
+    "player_id": "8479406",
+    "rating": -0.00029,
+    "weighted_shots": 310.1
+   },
+   {
+    "name": "Clay Stevenson",
+    "player_id": "8483532",
+    "rating": -0.0003,
+    "weighted_shots": 111.1
+   },
+   {
+    "name": "Matt Tomkins",
+    "player_id": "8477035",
+    "rating": -0.00032,
+    "weighted_shots": 39.3
+   },
+   {
+    "name": "Arsenii Sergeev",
+    "player_id": "8482949",
+    "rating": -0.00032,
+    "weighted_shots": 32.7
+   },
+   {
+    "name": "Cooper Black",
+    "player_id": "8484900",
+    "rating": -0.00032,
+    "weighted_shots": 14.8
+   },
+   {
+    "name": null,
+    "player_id": "8475852",
+    "rating": -0.00033,
+    "weighted_shots": 44.2
+   },
+   {
+    "name": "Colten Ellis",
+    "player_id": "8481551",
+    "rating": -0.00035,
+    "weighted_shots": 260.8
+   },
+   {
+    "name": null,
+    "player_id": "8482515",
+    "rating": -0.00035,
+    "weighted_shots": 18.3
+   },
+   {
+    "name": null,
+    "player_id": "8478470",
+    "rating": -0.00036,
+    "weighted_shots": 113.8
+   },
+   {
+    "name": null,
+    "player_id": "8475883",
+    "rating": -0.00039,
+    "weighted_shots": 252.5
+   },
+   {
+    "name": "Carter Hart",
+    "player_id": "8479394",
+    "rating": -0.00045,
+    "weighted_shots": 614.4
+   },
+   {
+    "name": "Ukko-Pekka Luukkonen",
+    "player_id": "8480045",
+    "rating": -0.00046,
+    "weighted_shots": 590.0
+   },
+   {
+    "name": "Jakub Dobes",
+    "player_id": "8482487",
+    "rating": -0.00046,
+    "weighted_shots": 615.8
+   },
+   {
+    "name": null,
+    "player_id": "8477970",
+    "rating": -0.00051,
+    "weighted_shots": 82.4
+   },
+   {
+    "name": "Darcy Kuemper",
+    "player_id": "8475311",
+    "rating": -0.0006,
+    "weighted_shots": 641.6
+   },
+   {
+    "name": "Jake Allen",
+    "player_id": "8474596",
+    "rating": -0.00066,
+    "weighted_shots": 415.5
+   },
+   {
+    "name": null,
+    "player_id": "8478007",
+    "rating": -0.00069,
+    "weighted_shots": 142.5
+   },
+   {
+    "name": "Daniil Tarasov",
+    "player_id": "8480193",
+    "rating": -0.00069,
+    "weighted_shots": 451.3
+   },
+   {
+    "name": "Akira Schmid",
+    "player_id": "8481033",
+    "rating": -0.00079,
+    "weighted_shots": 336.4
+   },
+   {
+    "name": "Justus Annunen",
+    "player_id": "8481020",
+    "rating": -0.00093,
+    "weighted_shots": 310.0
+   },
+   {
+    "name": "James Reimer",
+    "player_id": "8473503",
+    "rating": -0.00095,
+    "weighted_shots": 73.1
+   },
+   {
+    "name": "Calvin Pickard",
+    "player_id": "8475717",
+    "rating": -0.00121,
+    "weighted_shots": 122.1
+   },
+   {
+    "name": "Nikita Tolopilo",
+    "player_id": "8484268",
+    "rating": -0.00134,
+    "weighted_shots": 138.3
+   },
+   {
+    "name": "Samuel Ersson",
+    "player_id": "8481035",
+    "rating": -0.00157,
+    "weighted_shots": 346.0
+   },
+   {
+    "name": "Karel Vejmelka",
+    "player_id": "8478872",
+    "rating": -0.00165,
+    "weighted_shots": 761.9
+   },
+   {
+    "name": "Dennis Hildeby",
+    "player_id": "8483710",
+    "rating": -0.00174,
+    "weighted_shots": 204.4
+   },
+   {
+    "name": "Spencer Knight",
+    "player_id": "8481519",
+    "rating": -0.00179,
+    "weighted_shots": 850.2
+   },
+   {
+    "name": "Stuart Skinner",
+    "player_id": "8479973",
+    "rating": -0.00189,
+    "weighted_shots": 718.6
+   },
+   {
+    "name": "Laurent Brossoit",
+    "player_id": "8476316",
+    "rating": -0.00214,
+    "weighted_shots": 174.9
+   },
+   {
+    "name": "Alex Nedeljkovic",
+    "player_id": "8477968",
+    "rating": -0.00223,
+    "weighted_shots": 487.8
+   },
+   {
+    "name": "Arvid Soderblom",
+    "player_id": "8482821",
+    "rating": -0.00223,
+    "weighted_shots": 221.8
+   },
+   {
+    "name": "Arturs Silovs",
+    "player_id": "8481668",
+    "rating": -0.00229,
+    "weighted_shots": 573.0
+   },
+   {
+    "name": "Yaroslav Askarov",
+    "player_id": "8482137",
+    "rating": -0.00237,
+    "weighted_shots": 732.5
+   },
+   {
+    "name": "Jonas Johansson",
+    "player_id": "8477992",
+    "rating": -0.00242,
+    "weighted_shots": 180.9
+   },
+   {
+    "name": "Sebastian Cossa",
+    "player_id": "8482657",
+    "rating": -0.00263,
+    "weighted_shots": 255.0
+   },
+   {
+    "name": "John Gibson",
+    "player_id": "8476434",
+    "rating": -0.00283,
+    "weighted_shots": 535.8
+   },
+   {
+    "name": "Sergei Bobrovsky",
+    "player_id": "8475683",
+    "rating": -0.00284,
+    "weighted_shots": 609.9
+   },
+   {
+    "name": "Joey Daccord",
+    "player_id": "8478916",
+    "rating": -0.00307,
+    "weighted_shots": 542.6
+   },
+   {
+    "name": "Charlie Lindgren",
+    "player_id": "8479292",
+    "rating": -0.00332,
+    "weighted_shots": 224.6
+   },
+   {
+    "name": "Ville Husso",
+    "player_id": "8478024",
+    "rating": -0.00345,
+    "weighted_shots": 282.5
+   },
+   {
+    "name": "Jordan Binnington",
+    "player_id": "8476412",
+    "rating": -0.00433,
+    "weighted_shots": 402.9
+   },
+   {
+    "name": "Leevi Merilainen",
+    "player_id": "8482447",
+    "rating": -0.00528,
+    "weighted_shots": 577.1
+   },
+   {
+    "name": "Kevin Lankinen",
+    "player_id": "8480947",
+    "rating": -0.00674,
+    "weighted_shots": 438.1
+   },
+   {
+    "name": "Lukas Dostal",
+    "player_id": "8480843",
+    "rating": -0.00777,
+    "weighted_shots": 660.7
+   }
+  ],
+  "teams": [
+   {
+    "goal": 1.3989,
+    "shot": 9.0128,
+    "team": "CAR"
+   },
+   {
+    "goal": 0.9675,
+    "shot": 5.3468,
+    "team": "COL"
+   },
+   {
+    "goal": 0.8205,
+    "shot": 4.7121,
+    "team": "NJD"
+   },
+   {
+    "goal": 0.6511,
+    "shot": 1.2827,
+    "team": "MIN"
+   },
+   {
+    "goal": 0.5622,
+    "shot": 0.0287,
+    "team": "EDM"
+   },
+   {
+    "goal": 0.5503,
+    "shot": 1.5966,
+    "team": "OTT"
+   },
+   {
+    "goal": 0.5047,
+    "shot": 0.6052,
+    "team": "DAL"
+   },
+   {
+    "goal": 0.4474,
+    "shot": 2.8784,
+    "team": "VGK"
+   },
+   {
+    "goal": 0.4198,
+    "shot": 2.4086,
+    "team": "WSH"
+   },
+   {
+    "goal": 0.2924,
+    "shot": 3.0248,
+    "team": "TBL"
+   },
+   {
+    "goal": 0.2649,
+    "shot": -1.4811,
+    "team": "BOS"
+   },
+   {
+    "goal": 0.2347,
+    "shot": 1.9022,
+    "team": "FLA"
+   },
+   {
+    "goal": 0.1936,
+    "shot": -1.6378,
+    "team": "NSH"
+   },
+   {
+    "goal": 0.1368,
+    "shot": -3.1126,
+    "team": "STL"
+   },
+   {
+    "goal": 0.1153,
+    "shot": -0.3708,
+    "team": "BUF"
+   },
+   {
+    "goal": 0.0906,
+    "shot": 0.2675,
+    "team": "MTL"
+   },
+   {
+    "goal": 0.0173,
+    "shot": 1.7165,
+    "team": "UTA"
+   },
+   {
+    "goal": -0.0656,
+    "shot": -1.5727,
+    "team": "WPG"
+   },
+   {
+    "goal": -0.0956,
+    "shot": -0.867,
+    "team": "NYI"
+   },
+   {
+    "goal": -0.1468,
+    "shot": -0.048,
+    "team": "CBJ"
+   },
+   {
+    "goal": -0.2409,
+    "shot": -2.6393,
+    "team": "NYR"
+   },
+   {
+    "goal": -0.2558,
+    "shot": 0.6927,
+    "team": "PIT"
+   },
+   {
+    "goal": -0.2694,
+    "shot": 1.0221,
+    "team": "ANA"
+   },
+   {
+    "goal": -0.2758,
+    "shot": -0.4684,
+    "team": "PHI"
+   },
+   {
+    "goal": -0.3111,
+    "shot": -0.6815,
+    "team": "LAK"
+   },
+   {
+    "goal": -0.3522,
+    "shot": -3.03,
+    "team": "TOR"
+   },
+   {
+    "goal": -0.5394,
+    "shot": -5.4686,
+    "team": "SEA"
+   },
+   {
+    "goal": -0.5676,
+    "shot": 2.1323,
+    "team": "DET"
+   },
+   {
+    "goal": -0.9014,
+    "shot": -2.1979,
+    "team": "CGY"
+   },
+   {
+    "goal": -0.967,
+    "shot": -2.662,
+    "team": "SJS"
+   },
+   {
+    "goal": -1.1549,
+    "shot": -6.8966,
+    "team": "CHI"
+   },
+   {
+    "goal": -1.5247,
+    "shot": -5.4958,
+    "team": "VAN"
+   }
+  ]
+ },
+ "schedule_as_of": "2026-12-13",
+ "season": 2026,
+ "spread": {
+  "baseline": {
+   "agrees": true,
+   "games": 2792,
+   "pooled_confirmation": 0.6753173753776139,
+   "value": 0.6753173753776152
+  },
+  "by_look": [
+   {
+    "confirmation": 0.6735593554877858,
+    "games": 100,
+    "high": 0.6832978305727968,
+    "low": 0.6610579170059239,
+    "seasons": {
+     "2022-23": 0.6610579170059239,
+     "2023-24": 0.6832978305727968,
+     "2024-25": 0.676651623324121,
+     "2025-26": 0.6704670876514506
+    }
+   },
+   {
+    "confirmation": 0.6767813444223963,
+    "games": 200,
+    "high": 0.69492108423253,
+    "low": 0.6586416046122627,
+    "seasons": {
+     "2022-23": 0.6818699830324855,
+     "2023-24": 0.6766150981232834,
+     "2024-25": 0.6586416046122627,
+     "2025-26": 0.69492108423253
+    }
+   },
+   {
+    "confirmation": 0.68579377843815,
+    "games": 400,
+    "high": 0.6959592152370366,
+    "low": 0.6670432164252708,
+    "seasons": {
+     "2022-23": 0.6670432164252708,
+     "2023-24": 0.6788929573130966,
+     "2024-25": 0.6756283416392634,
+     "2025-26": 0.6959592152370366
+    }
+   },
+   {
+    "confirmation": 0.6840424060355839,
+    "games": 800,
+    "high": 0.6965480780002801,
+    "low": 0.6629170894556499,
+    "seasons": {
+     "2022-23": 0.6629170894556499,
+     "2023-24": 0.6726278320727969,
+     "2024-25": 0.6715367340708878,
+     "2025-26": 0.6965480780002801
+    }
+   },
+   {
+    "confirmation": 0.6765207446824816,
+    "games": 1200,
+    "high": 0.6891570172904516,
+    "low": 0.6638844720745115,
+    "seasons": {
+     "2022-23": 0.6639553972055577,
+     "2023-24": 0.6650451015256743,
+     "2024-25": 0.6638844720745115,
+     "2025-26": 0.6891570172904516
+    }
+   }
+  ],
+  "model": "model_a",
+  "seasons": [
+   {
+    "accuracy": 0.6078571428571429,
+    "brier": 0.23339012390375408,
+    "games": 1400,
+    "label": "2022-23",
+    "log_loss": 0.6591486579144855,
+    "role": "validation",
+    "season": 2022
+   },
+   {
+    "accuracy": 0.5985714285714285,
+    "brier": 0.2355783484441503,
+    "games": 1400,
+    "label": "2023-24",
+    "log_loss": 0.6633634873650478,
+    "role": "validation",
+    "season": 2023
+   },
+   {
+    "accuracy": 0.586552217453505,
+    "brier": 0.2366932885879793,
+    "games": 1398,
+    "label": "2024-25",
+    "log_loss": 0.6657756455379196,
+    "role": "confirmation",
+    "season": 2024
+   },
+   {
+    "accuracy": 0.5473457675753228,
+    "brier": 0.24593419116717855,
+    "games": 1394,
+    "label": "2025-26",
+    "log_loss": 0.6848864846429604,
+    "role": "confirmation",
+    "season": 2025
+   }
+  ],
+  "settings": {
+   "H_days": 120,
+   "K_shots": 2000
+  },
+  "source": "src/sports/nhl/season_spread.py, the Stage 56 walk-forward at the chosen settings",
+  "spread": {
+   "high": 0.6848864846429604,
+   "low": 0.6591486579144855,
+   "range": 0.02573782672847491
+  }
+ },
+ "standings": {
+  "as_of": "2026-12-13",
+  "overtime_share": 0.2396,
+  "shootout_share_of_overtime": 0.3478,
+  "simulations": 10000,
+  "teams": [
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.9006,
+    "playoff_pct": 1.0,
+    "points_now": 53,
+    "projected_points": 129.0,
+    "team": "CAR"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0988,
+    "playoff_pct": 0.9999,
+    "points_now": 50,
+    "projected_points": 117.4,
+    "team": "NJD"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.6151,
+    "playoff_pct": 0.9987,
+    "points_now": 43,
+    "projected_points": 115.0,
+    "team": "COL"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.6499,
+    "playoff_pct": 0.9994,
+    "points_now": 52,
+    "projected_points": 111.4,
+    "team": "EDM"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.2856,
+    "playoff_pct": 0.9912,
+    "points_now": 50,
+    "projected_points": 110.8,
+    "team": "MIN"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.5453,
+    "playoff_pct": 0.9871,
+    "points_now": 48,
+    "projected_points": 108.3,
+    "team": "OTT"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.3474,
+    "playoff_pct": 0.9962,
+    "points_now": 45,
+    "projected_points": 107.8,
+    "team": "VGK"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0826,
+    "playoff_pct": 0.9441,
+    "points_now": 42,
+    "projected_points": 105.5,
+    "team": "DAL"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.2084,
+    "playoff_pct": 0.9377,
+    "points_now": 43,
+    "projected_points": 103.3,
+    "team": "FLA"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.1916,
+    "playoff_pct": 0.9179,
+    "points_now": 38,
+    "projected_points": 102.7,
+    "team": "TBL"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0006,
+    "playoff_pct": 0.8765,
+    "points_now": 34,
+    "projected_points": 100.4,
+    "team": "WSH"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0091,
+    "playoff_pct": 0.7073,
+    "points_now": 41,
+    "projected_points": 98.3,
+    "team": "NSH"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0056,
+    "playoff_pct": 0.6772,
+    "points_now": 39,
+    "projected_points": 97.7,
+    "team": "UTA"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.0239,
+    "playoff_pct": 0.6005,
+    "points_now": 38,
+    "projected_points": 95.2,
+    "team": "MTL"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.025,
+    "playoff_pct": 0.5905,
+    "points_now": 37,
+    "projected_points": 94.9,
+    "team": "BOS"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0019,
+    "playoff_pct": 0.3787,
+    "points_now": 37,
+    "projected_points": 92.9,
+    "team": "STL"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0001,
+    "playoff_pct": 0.2683,
+    "points_now": 37,
+    "projected_points": 91.1,
+    "team": "WPG"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.0057,
+    "playoff_pct": 0.3095,
+    "points_now": 33,
+    "projected_points": 90.4,
+    "team": "BUF"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0,
+    "playoff_pct": 0.2937,
+    "points_now": 35,
+    "projected_points": 90.1,
+    "team": "NYI"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0014,
+    "playoff_pct": 0.5142,
+    "points_now": 33,
+    "projected_points": 88.6,
+    "team": "ANA"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0,
+    "playoff_pct": 0.2154,
+    "points_now": 29,
+    "projected_points": 88.5,
+    "team": "CBJ"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0,
+    "playoff_pct": 0.1518,
+    "points_now": 34,
+    "projected_points": 86.4,
+    "team": "NYR"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0013,
+    "playoff_pct": 0.3151,
+    "points_now": 28,
+    "projected_points": 86.1,
+    "team": "LAK"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0506,
+    "points_now": 28,
+    "projected_points": 82.9,
+    "team": "PIT"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0,
+    "playoff_pct": 0.1194,
+    "points_now": 32,
+    "projected_points": 81.3,
+    "team": "SEA"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Metropolitan",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0328,
+    "points_now": 28,
+    "projected_points": 81.2,
+    "team": "PHI"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.0001,
+    "playoff_pct": 0.023,
+    "points_now": 25,
+    "projected_points": 79.8,
+    "team": "DET"
+   },
+   {
+    "conference": "Eastern",
+    "division": "Atlantic",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0131,
+    "points_now": 29,
+    "projected_points": 79.2,
+    "team": "TOR"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0432,
+    "points_now": 33,
+    "projected_points": 78.4,
+    "team": "SJS"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0,
+    "playoff_pct": 0.047,
+    "points_now": 30,
+    "projected_points": 77.9,
+    "team": "CGY"
+   },
+   {
+    "conference": "Western",
+    "division": "Central",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0,
+    "points_now": 26,
+    "projected_points": 67.1,
+    "team": "CHI"
+   },
+   {
+    "conference": "Western",
+    "division": "Pacific",
+    "division_pct": 0.0,
+    "playoff_pct": 0.0,
+    "points_now": 16,
+    "projected_points": 56.5,
+    "team": "VAN"
+   }
+  ]
+ },
+ "teams": {
+  "ANA": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+   "name": "Anaheim Ducks"
+  },
+  "BOS": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+   "name": "Boston Bruins"
+  },
+  "BUF": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+   "name": "Buffalo Sabres"
+  },
+  "CAR": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+   "name": "Carolina Hurricanes"
+  },
+  "CBJ": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+   "name": "Columbus Blue Jackets"
+  },
+  "CGY": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+   "name": "Calgary Flames"
+  },
+  "CHI": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+   "name": "Chicago Blackhawks"
+  },
+  "COL": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+   "name": "Colorado Avalanche"
+  },
+  "DAL": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/DAL_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+   "name": "Dallas Stars"
+  },
+  "DET": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/DET_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+   "name": "Detroit Red Wings"
+  },
+  "EDM": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+   "name": "Edmonton Oilers"
+  },
+  "FLA": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+   "name": "Florida Panthers"
+  },
+  "LAK": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/LAK_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+   "name": "Los Angeles Kings"
+  },
+  "MIN": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+   "name": "Minnesota Wild"
+  },
+  "MTL": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+   "name": "Montréal Canadiens"
+  },
+  "NJD": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/NJD_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+   "name": "New Jersey Devils"
+  },
+  "NSH": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+   "name": "Nashville Predators"
+  },
+  "NYI": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+   "name": "New York Islanders"
+  },
+  "NYR": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/NYR_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+   "name": "New York Rangers"
+  },
+  "OTT": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+   "name": "Ottawa Senators"
+  },
+  "PHI": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/PHI_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+   "name": "Philadelphia Flyers"
+  },
+  "PIT": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+   "name": "Pittsburgh Penguins"
+  },
+  "SEA": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+   "name": "Seattle Kraken"
+  },
+  "SJS": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/SJS_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+   "name": "San Jose Sharks"
+  },
+  "STL": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/STL_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+   "name": "St. Louis Blues"
+  },
+  "TBL": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+   "name": "Tampa Bay Lightning"
+  },
+  "TOR": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/TOR_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+   "name": "Toronto Maple Leafs"
+  },
+  "UTA": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+   "name": "Utah Mammoth"
+  },
+  "VAN": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+   "name": "Vancouver Canucks"
+  },
+  "VGK": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+   "name": "Vegas Golden Knights"
+  },
+  "WPG": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+   "name": "Winnipeg Jets"
+  },
+  "WSH": {
+   "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_dark.svg",
+   "logo_light": "https://assets.nhle.com/logos/nhl/svg/WSH_light.svg",
+   "name": "Washington Capitals"
+  }
+ },
+ "tuning": {
+  "chosen": {
+   "H_days": 120,
+   "K_shots": 2000
+  },
+  "grid": [
+   {
+    "H_days": 30,
+    "K_shots": 250,
+    "accuracy": 0.5996428571428571,
+    "brier": 0.23592317010090239,
+    "games": 2800,
+    "log_loss": 0.6642211291637906
+   },
+   {
+    "H_days": 30,
+    "K_shots": 500,
+    "accuracy": 0.5992857142857143,
+    "brier": 0.23591963806232602,
+    "games": 2800,
+    "log_loss": 0.6642077466642667
+   },
+   {
+    "H_days": 30,
+    "K_shots": 1000,
+    "accuracy": 0.5971428571428572,
+    "brier": 0.23591607686261787,
+    "games": 2800,
+    "log_loss": 0.6641958946885297
+   },
+   {
+    "H_days": 30,
+    "K_shots": 2000,
+    "accuracy": 0.5964285714285714,
+    "brier": 0.23591332503422263,
+    "games": 2800,
+    "log_loss": 0.6641872104273313
+   },
+   {
+    "H_days": 60,
+    "K_shots": 250,
+    "accuracy": 0.6046428571428571,
+    "brier": 0.2349730618232962,
+    "games": 2800,
+    "log_loss": 0.662274590900364
+   },
+   {
+    "H_days": 60,
+    "K_shots": 500,
+    "accuracy": 0.6032142857142857,
+    "brier": 0.2349617046514336,
+    "games": 2800,
+    "log_loss": 0.6622410205667484
+   },
+   {
+    "H_days": 60,
+    "K_shots": 1000,
+    "accuracy": 0.6039285714285715,
+    "brier": 0.23495665925378983,
+    "games": 2800,
+    "log_loss": 0.662221420421471
+   },
+   {
+    "H_days": 60,
+    "K_shots": 2000,
+    "accuracy": 0.6035714285714285,
+    "brier": 0.23495387294207193,
+    "games": 2800,
+    "log_loss": 0.6622091272510847
+   },
+   {
+    "H_days": 120,
+    "K_shots": 250,
+    "accuracy": 0.6057142857142858,
+    "brier": 0.23450332053982387,
+    "games": 2800,
+    "log_loss": 0.6613274023739324
+   },
+   {
+    "H_days": 120,
+    "K_shots": 500,
+    "accuracy": 0.6042857142857143,
+    "brier": 0.23449526349629432,
+    "games": 2800,
+    "log_loss": 0.6613023404156003
+   },
+   {
+    "H_days": 120,
+    "K_shots": 1000,
+    "accuracy": 0.6021428571428571,
+    "brier": 0.23448899631597758,
+    "games": 2800,
+    "log_loss": 0.6612778116483966
+   },
+   {
+    "H_days": 120,
+    "K_shots": 2000,
+    "accuracy": 0.6032142857142857,
+    "brier": 0.2344842361739522,
+    "games": 2800,
+    "log_loss": 0.6612560726397667
+   },
+   {
+    "H_days": 240,
+    "K_shots": 250,
+    "accuracy": 0.6078571428571429,
+    "brier": 0.23467841672573259,
+    "games": 2800,
+    "log_loss": 0.6617374647706565
+   },
+   {
+    "H_days": 240,
+    "K_shots": 500,
+    "accuracy": 0.6089285714285714,
+    "brier": 0.23467591756223394,
+    "games": 2800,
+    "log_loss": 0.6617328555537414
+   },
+   {
+    "H_days": 240,
+    "K_shots": 1000,
+    "accuracy": 0.6078571428571429,
+    "brier": 0.2346780126368515,
+    "games": 2800,
+    "log_loss": 0.6617314460561932
+   },
+   {
+    "H_days": 240,
+    "K_shots": 2000,
+    "accuracy": 0.6046428571428571,
+    "brier": 0.23467975960587198,
+    "games": 2800,
+    "log_loss": 0.6617237429463647
+   }
+  ],
+  "seasons": [
+   2022,
+   2023
+  ]
+ }
+}

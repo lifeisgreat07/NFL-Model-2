@@ -77,11 +77,11 @@ class PickRow:
         return f"{self.away} @ {self.home}"
 
 
-def _pick_probability(pred: dict) -> float:
+def _pick_probability(pred: dict[str, Any]) -> float:
     """The probability the dashboard uses for a game: Model B when it's
     available, Model A otherwise. Kept as its own function so the fallback
     is stated in exactly one place."""
-    prob = pred.get('model_b_home_win_prob')
+    prob: float | None = pred.get('model_b_home_win_prob')
     if prob is None:
         prob = pred.get('model_a_home_win_prob')
     if prob is None:
@@ -92,7 +92,7 @@ def _pick_probability(pred: dict) -> float:
     return prob
 
 
-def build_picks_rows(preds: Sequence[dict]) -> list[PickRow]:
+def build_picks_rows(preds: Sequence[dict[str, Any]]) -> list[PickRow]:
     """Turn saved predictions into ordered rows for the sheet.
 
     Ordering comes from the saved confidence_rank -- this function does not
@@ -260,12 +260,13 @@ def render_picks_pdf(
     return out_path
 
 
-def load_week(season: int, week: int) -> list[dict]:
+def load_week(season: int, week: int) -> list[dict[str, Any]]:
     path = PRED_DIR / f'{season}_week{week}.json'
     if not path.exists():
         raise FileNotFoundError(f"no saved predictions at {path}")
     with open(path) as f:
-        return json.load(f)
+        rows: list[dict[str, Any]] = json.load(f)
+    return rows
 
 
 def main() -> None:
