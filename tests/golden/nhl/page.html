@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-loJsw3BLJpjrgSf8MkG84VUm5eiyoQX6nsHXCAFi2ns='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-JS8QMEou4r3KNa6MnkeqKOhRIR2YYoNcYlsf2XO0JwQ='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -1216,6 +1216,7 @@ html[data-density="compact"] #game-grid .nfl-row{min-height:40px;}
 [data-sport="nhl"] .card-end-logo{width:30px;}
 .nhl-result-line{font-size:var(--fs-13); color:var(--text-2); margin:2px 0 var(--s2); display:flex; flex-wrap:wrap; column-gap:var(--s3); row-gap:2px;}
 .nhl-result-line b{color:var(--text);}
+.nhl-shots{font-size:var(--fs-13); color:var(--text-2); margin:0 0 var(--s2);}
 .nhl-model-result{white-space:nowrap;}
 .nhl-table td.num, .nhl-table th.num{text-align:right; font-variant-numeric:tabular-nums;}
 .nhl-div-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:var(--s5);}
@@ -2235,6 +2236,7 @@ function pickedCard(g, p){
     ${status ? `<div class="nhl-card-status score-off">${status}</div>` : ''}
     <div class="nhl-card-status score-on" data-score-slot="line"></div>
     ${resultLine(g, p)}
+    ${shotsLine(g, p, (DATA.shots || {})[g.id])}
     ${tag ? `<div class="game-top"><div class="tag-row">${tag}</div></div>` : ''}
     <div class="card-hl">${headline}</div>
     <div class="card-viz">
@@ -2287,6 +2289,15 @@ function lockNote(g, nowMs){
   if(!run) return 'The pick locks at the last run before puck drop (14:00 or 21:00 UTC).';
   if(run.getTime() + LOCK_SLACK_MS < nowMs) return `The pick was due to lock ${whenEt(run)} and has not been saved yet.`;
   return `The pick locks ${whenEt(run)}, at the last run before puck drop.`;
+}
+function shotsLine(g, p, sog){
+  if(!p || !p.result || p.result === 'pending' || !sog || sog.length !== 2) return '';
+  const [a, h] = sog, won = winnerOf(g);
+  const per = `${escapeHtml(g.away)} ${a}, ${escapeHtml(g.home)} ${h}`;
+  if(a === h) return `<div class="nhl-shots">Shots on goal even (${per}).</div>`;
+  const more = h > a ? g.home : g.away, by = Math.abs(h - a);
+  const tail = !won ? '' : won === more ? ', and won' : `, though ${escapeHtml(won)} won`;
+  return `<div class="nhl-shots">${escapeHtml(more)} outshot ${escapeHtml(more === g.home ? g.away : g.home)} by ${by} (${per})${tail}.</div>`;
 }
 function resultLine(g, p){
   const won = winnerOf(g);
