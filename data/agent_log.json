@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-15T03:07:25Z",
+  "generated_utc": "2026-12-15T04:35:47Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 887,
+    "audits_total": 888,
     "audits_superseded": 157,
-    "pull_requests_audited": 730,
+    "pull_requests_audited": 731,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5291,
+    "claims_checked": 5295,
     "discrepancies_found": 41,
-    "unverifiable": 610,
+    "unverifiable": 611,
     "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 47
   },
@@ -15653,9 +15653,75 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 900,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/900#issuecomment-7723584120",
+      "posted_utc": "2026-12-15T04:32:36Z",
+      "head": "07d3a54",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 4,
+      "confirmed": 3,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 900,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/900#issuecomment-7723584120",
+      "when": "2026-12-15T04:32:36Z",
+      "says": "SAFE TO MERGE: 3 of 4 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "pr": 900,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/900#issuecomment-7723297540",
+      "when": "2026-12-15T04:19:47Z",
+      "agent": "Spotter",
+      "says": "#### What changed - **home** (`home-390x844-dark-head`, `home-390x844-light-head`, `home-1440x900-dark-head`, `home-1440x900-light-head`, against the matching base pictures): nothing visible differs."
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49461746761",
+      "when": "2026-12-15T04:16:43Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "pr": 896,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/896#issuecomment-7722046772",
+      "when": "2026-12-15T03:13:53Z",
+      "agent": "Spotter",
+      "says": "Spotter did not post a reading this run: - Spotter produced no reading this run"
+    },
+    {
+      "agent": "Scout",
+      "pr": 896,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49452955789",
+      "when": "2026-12-15T03:11:22Z",
+      "says": "found the description needs fixing before an audit"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49452935839",
+      "when": "2026-12-15T03:11:13Z",
+      "says": "found the description needs fixing before an audit"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49452521581",
+      "when": "2026-12-15T03:08:08Z",
+      "says": "found the description needs fixing before an audit"
+    },
     {
       "agent": "Booth",
       "pr": 894,
@@ -15718,55 +15784,6 @@
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/890#issuecomment-7709756811",
       "when": "2026-12-14T18:34:14Z",
       "says": "NEEDS HUMAN REVIEW: 5 of 6 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "pr": 890,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/890#issuecomment-7709642674",
-      "when": "2026-12-14T18:30:07Z",
-      "agent": "Spotter",
-      "says": "#### What changed I opened all 16 pictures (NBA and NHL, both viewports, both themes, head and base)."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49360286869",
-      "when": "2026-12-14T18:26:57Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 889,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/889#issuecomment-7685835772",
-      "when": "2026-12-14T02:44:08Z",
-      "says": "SAFE TO MERGE: 3 of 5 claims confirmed, 0 wrong, 2 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49199654185",
-      "when": "2026-12-14T02:37:10Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 888,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/888#issuecomment-7684220436",
-      "when": "2026-12-14T01:06:51Z",
-      "says": "NEEDS HUMAN REVIEW: 5 of 5 claims confirmed, 0 wrong, 0 unverifiable"
-    },
-    {
-      "pr": 888,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/888#issuecomment-7684127911",
-      "when": "2026-12-14T01:01:12Z",
-      "agent": "Spotter",
-      "says": "#### What changed Only the NHL Day Board was rendered, for Tuesday Dec 8, in four combinations of viewport and theme."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/49188538393",
-      "when": "2026-12-14T00:58:36Z",
-      "says": "found nothing to fix in the description"
     }
   ]
 }
