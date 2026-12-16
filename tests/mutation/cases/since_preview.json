@@ -1,0 +1,122 @@
+{
+ "target": "src/sports/nfl/preview_changes.py",
+ "tests": "tests/test_preview_changes.py",
+ "cases": [
+  {
+   "id": "since-preview-model-a-always",
+   "why": "the comparison reads Model A even where Model B leads the board.",
+   "find": "    if b is not None:\n        return 'model_b', float(b)\n",
+   "replace": "    if False:\n        return 'model_b', float(b)\n",
+   "expect_caught_by": "test_the_lead_chance_is_model_b_where_it_has_one_else_model_a"
+  },
+  {
+   "id": "since-preview-side-swapped",
+   "why": "the picked team is the other side of the game.",
+   "find": "    return str(p['home']) if prob >= 0.5 else str(p['away'])\n",
+   "replace": "    return str(p['away']) if prob >= 0.5 else str(p['home'])\n",
+   "expect_caught_by": "test_a_pick_that_changed_side_is_named_and_the_others_are_not"
+  },
+  {
+   "id": "since-preview-every-qb-kept",
+   "why": "every game is said to have a different quarterback.",
+   "find": "               if b.get(f'{s}_qb') != a.get(f'{s}_qb')}\n",
+   "replace": "               if True}\n",
+   "expect_caught_by": "test_a_changed_starting_quarterback_is_kept_and_an_unchanged_one_is_not"
+  },
+  {
+   "id": "since-preview-week-rewritten",
+   "why": "a later run rewrites a week's comparison, which should be as permanent as the lock.",
+   "find": "    if label in data:\n        return False\n",
+   "replace": "    if False:\n        return False\n",
+   "expect_caught_by": "test_a_week_is_recorded_once_and_never_rewritten"
+  },
+  {
+   "id": "since-preview-without-a-preview",
+   "why": "a lock with no preview is compared with nothing and fails.",
+   "find": "    if not preview:\n        return False\n",
+   "replace": "",
+   "expect_caught_by": "test_a_week_with_no_preview_has_no_entry"
+  },
+  {
+   "id": "since-preview-lock-forgets-it",
+   "why": "the lock deletes the preview without keeping what changed.",
+   "find": "                kept = preview_changes.record(season, week, json.loads(stale.read_text(encoding='utf-8')),\n",
+   "replace": "                kept = preview_changes.record(season, week, [],\n",
+   "expect_caught_by": "test_the_lock_keeps_what_changed_before_it_deletes_the_preview",
+   "target": "src/sports/nfl/weekly_update.py",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-failure-stops-the-lock",
+   "why": "an unreadable preview raises out of the lock, after the picks are saved but before the preview is deleted.",
+   "find": "            except (OSError, ValueError, KeyError, TypeError) as exc:\n",
+   "replace": "            except (OSError,) as exc:\n",
+   "expect_caught_by": "test_an_unreadable_preview_still_locks_the_week",
+   "target": "src/sports/nfl/weekly_update.py",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-not-sent",
+   "why": "the dashboard never sends the comparison with its week.",
+   "find": "            weeks_js[f\"{season}_week{week}\"]['since_preview'] = since\n",
+   "replace": "            pass\n",
+   "expect_caught_by": "test_the_dashboard_sends_each_weeks_comparison",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-on-a-preview-week",
+   "why": "a preview week shows a since-the-preview line about itself.",
+   "find": "  const text = (weekData && !weekData.preview) ? sincePreviewText(weekData.since_preview) : '';\n",
+   "replace": "  const text = weekData ? sincePreviewText(weekData.since_preview) : '';\n",
+   "expect_caught_by": "test_nothing_shows_without_a_comparison_or_on_a_preview_week",
+   "target": "src/dashboard/app_ratings.js",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-smallest-move",
+   "why": "the line names the smallest move as the biggest.",
+   "find": "    .sort((a, b) => b.d - a.d);\n",
+   "replace": "    .sort((a, b) => a.d - b.d);\n",
+   "expect_caught_by": "test_the_line_gives_the_biggest_move_for_the_picked_team",
+   "target": "src/dashboard/app_ratings.js",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-flips-unnamed",
+   "why": "the line counts the picks that changed side without naming them.",
+   "find": "changed side (${flipped.map(g => `${g.away} at ${g.home}, now ${g.lock.pick}`).join('; ')}).`",
+   "replace": "changed side.`",
+   "expect_caught_by": "test_the_line_names_each_pick_that_changed_side_and_when_the_preview_was",
+   "target": "src/dashboard/app_ratings.js",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-never-drawn",
+   "why": "the board never fills the line.",
+   "find": "  renderSincePreview(weekData);\n",
+   "replace": "",
+   "expect_caught_by": "test_the_board_has_the_line_hidden_until_it_is_filled",
+   "target": "src/dashboard/app_board.js",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-lock-writes-the-real-file",
+   "why": "the lock stops passing its own results folder, so the comparison goes to preview_changes' default: the real results/nfl from inside any sandbox.",
+   "find": "                                              results_dir=RESULTS_DIR)\n",
+   "replace": "                                              )\n",
+   "expect_caught_by": "test_the_lock_keeps_what_changed_before_it_deletes_the_preview",
+   "target": "src/sports/nfl/weekly_update.py",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-sandbox-leaks",
+   "why": "the end-to-end sandbox stops redirecting RESULTS_DIR, and each run of it writes made-up weeks into the real preview-changes file.",
+   "find": "        'RESULTS_DIR': tmp_path / 'results',\n",
+   "replace": "",
+   "expect_caught_by": "test_every_sandboxed_lock_redirects_the_results_folder",
+   "target": "tests/test_weekly_update_end_to_end.py",
+   "tests": "tests/test_preview_changes.py"
+  }
+ ]
+}

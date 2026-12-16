@@ -45,6 +45,7 @@ def week5(monkeypatch, tmp_path, capsys):
         'DATA_DIR': tmp_path / 'data',
         'LINE_HISTORY_DIR': tmp_path / 'data' / 'line_history',
         'QB_OVERRIDE_DIR': tmp_path / 'data' / 'qb_overrides',
+        'RESULTS_DIR': tmp_path / 'lock-results',
     }
     for name, path in dirs.items():
         path.mkdir(parents=True, exist_ok=True)

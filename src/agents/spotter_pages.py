@@ -59,6 +59,8 @@ RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     # MLB's board (Stage 100) is built and tested but not published until Stage 101, so no page is
     # photographed from its files yet; Stage 101 gives it its own page here.
     ('src/sports/mlb/pages/', ()),
+    # The golden pages (Stage 117 item 33) are frozen copies the suite compares builds with; never served.
+    ('tests/golden/', ()),
     # The Operations page (Stage 116) shows the runs and alerts the deploy reads from GitHub before
     # it builds; a Spotter render has neither file, so it would photograph only "not read" notes.
     ('src/site/ops/', ()),

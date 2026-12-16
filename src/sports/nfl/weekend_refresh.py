@@ -63,6 +63,7 @@ import argparse
 import json
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pandas as pd
 
@@ -95,7 +96,7 @@ class CancelledGamesError(ValueError):
     """data/nfl/cancelled_games.json exists but cannot be trusted."""
 
 
-def load_cancelled(path=CANCELLED_FILE):
+def load_cancelled(path: Path = CANCELLED_FILE) -> set[tuple[int, int, str, str]]:
     """{(season, week, away, home)} for every game the league cancelled.
 
     A missing file means none. A malformed one FAILS the run: a cancellation
@@ -107,7 +108,7 @@ def load_cancelled(path=CANCELLED_FILE):
         entries = json.load(f)
     if not isinstance(entries, list):
         raise CancelledGamesError(f'{path.name}: expected a list of games')
-    out = set()
+    out: set[tuple[int, int, str, str]] = set()
     for e in entries:
         missing = [k for k in ('season', 'week', 'away', 'home', 'source') if not e.get(k)]
         if missing:
@@ -122,7 +123,8 @@ def _cancelled_in(season, week, cancelled):
     return sum(1 for s, w, _, _ in cancelled if (s, w) == (season, week))
 
 
-def weeks_to_refresh(season, pred_dir=PRED_DIR, results_dir=RESULTS_DIR, cancelled=None):
+def weeks_to_refresh(season: int, pred_dir: Path = PRED_DIR, results_dir: Path = RESULTS_DIR,
+                     cancelled: set[tuple[int, int, str, str]] | None = None) -> list[int]:
     """Every saved week of this season with fewer graded games than picks,
     oldest first, a cancelled game counting as finished. A week graded
     before it was played has an empty graded file, so it is still

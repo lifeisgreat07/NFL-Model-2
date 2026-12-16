@@ -1,0 +1,84 @@
+{
+ "game_id": "401910098",
+ "season": 2026,
+ "slate": "2026-12-13",
+ "start_utc": "2026-12-13T20:00:00Z",
+ "home": "BKN",
+ "away": "BOS",
+ "model_a": 0.1994,
+ "model_b": 0.268,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9,
+  "away": 0.8784
+ },
+ "features": {
+  "point_matchup": -12.096893,
+  "efficiency_matchup": -12.130983,
+  "availability_matchup": 0.02158
+ },
+ "market": {
+  "game_id": "401910098",
+  "home": "BKN",
+  "away": "BOS",
+  "start_utc": "2026-12-13T20:00:00Z",
+  "read_utc": "2026-12-13T16:01:45Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 261.0,
+  "away_price": -324.0,
+  "home_prob": 0.2661
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-13T16:01:45Z",
+  "home": [
+   {
+    "athlete_id": "4702670",
+    "name": "Grant Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3150844",
+    "name": "Moritz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4397424",
+    "name": "Neemias Queta",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4251",
+    "name": "Paul George",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066354",
+    "name": "Payton Pritchard",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-13T16:01:45Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-12",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14422,
+  "training_games_priced": 14381,
+  "training_ids_sha256": "0bd396d979c69b43359b9ac2070d932ff9e8ffd201baec16cb8025a2b3bf4394"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "3c04b335d249368911d18b8256b9b8aa8417e9ec"
+}

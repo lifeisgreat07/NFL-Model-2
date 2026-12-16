@@ -1,0 +1,74 @@
+{
+ "game_id": "401937107",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "CHA",
+ "away": "NY",
+ "model_a": 0.3397,
+ "model_b": 0.3841,
+ "pick": "NY",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9476,
+  "away": 0.9641
+ },
+ "features": {
+  "point_matchup": -6.558052,
+  "efficiency_matchup": -6.630289,
+  "availability_matchup": -0.016571
+ },
+ "market": {
+  "game_id": "401937107",
+  "home": "CHA",
+  "away": "NY",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 151.0,
+  "away_price": -180.0,
+  "home_prob": 0.3826
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4897943",
+    "name": "Dalton Knecht",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2528426",
+    "name": "Jordan Clarkson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934719",
+    "name": "OG Anunoby",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14400,
+  "training_games_priced": 14359,
+  "training_ids_sha256": "2657912d78f2a34adc3136c496aa58cd45aaf032e24cdadd9a3959a1207da758"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "e0cd657837525b6eaf981942d44162f476f11eeb"
+}

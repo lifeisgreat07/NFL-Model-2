@@ -4,7 +4,7 @@
 One screen, present tense, no history; history lives in `memory/`.
 If this contradicts CLAUDE.md, this file wins.
 
-Last updated: 2026-11-30 (session 1129: Sunday evening 2026-11-29 into Monday with Mark; #860 to #862)
+Last updated: 2026-12-15 (session 1214: Monday into Tuesday with Mark; #890 to #900)
 
 ---
 
@@ -20,16 +20,9 @@ Last updated: 2026-11-30 (session 1129: Sunday evening 2026-11-29 into Monday wi
 **Merge rule (Mark):** Booth SAFE TO MERGE with 0 discrepancies, audited head = PR head, every check green; or (Mark, 2026-11-23) NEEDS HUMAN REVIEW with 0 discrepancies, every check green, and the only unverifiable claims the full-suite count and/or the archive-built mutation-scope list. Anything else, a second Booth timeout, and any PR that changes booth-pr-audit.yml (Scout's auditor-edits rule) go to Mark. (On 2026-11-28 Mark said "you can handle all merges" for that session; #853, #854 were merged under it.) `merge_item.py PR WT_NAME BRANCH "Title"`.
 **At the final head, before opening:** prechecks (ruff, the three mypy steps at run-tests.yml lines 79, 84, 89), every figure and mutation case by exact id, the suite (the session archive's prep and go scripts; CLAUDE.local.md has the paths). A body may be corrected after opening (the session archive's set-body script, which re-triggers Booth).
 **Mutation scope = every case whose own target or tests file the branch changes** (scope_by_target.py; full_prep.ps1 -Scope). Name the cases a scoped file holds but the scope leaves out (the session archive's scope-left script), or Booth counts the whole file and calls it a discrepancy.
-**Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`;
-every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl,
-src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two
-branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by
-hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once**
-(CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a
-workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's
-browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
+**Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`; every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl, src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once** (CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
 
-**Single next action:** Stage 109, a safety net for the Weekly update's Thursday lock run (a failed or unstarted lock run re-run once, in time, before the first kickoff), in place before week 13 locks on Thu 2026-12-03 11:00 UTC if at all possible, after checking the week's run-up: Monday's and Wednesday's QB routine PRs, Tuesday's hold, and `data/nfl/qb_overrides/2026_week13.json` (Tommy DeVito NE; Josh Johnson ARI unless Arizona names Carson Beck, who missed week 12 with back spasms). Nothing MLB can do before spring: after 2027-03-21 run `python -m src.sports.mlb.probables_timing choose`, then the MLB daily workflow and 'mlb' in `build.SPORTS` (the four-card home layout is Mark's choice then). March Madness locks by hand on Selection Sunday 2027 (dry-run the boards, then `python -m src.sports.ncaam.bracket lock 2027 <days> <semifinal pairs>`).
+**Single next action:** finish Stage 119's preview-to-lock changes (branch s119-preview-changes): read its sharded mutation results (the session handoff file outside the repository has where), then its description, Scout, the pull request, Booth and the merge. The other built branches follow one at a time in the order the handoff file lists; Stages 114, 117 and 118 are merged (#890, #900, #894).
 
 ## Open work, and what each is waiting on
 
@@ -39,20 +32,23 @@ browser-check task runs what browser-checks.yml runs, in order** (`tests/test_ta
 | MLB Stage 101 | Registered (#831); spring probables measurement scheduled Feb-Mar (#832); lock #833, drift #834, market #835, daily run #836 with its forward-test file #838 and page files #839, all run by hand only; nightly canary (#837) started at 07:10 UTC by the cron-job.org job "MLB canary" from 2026-11-29 (GitHub's own cron starts it 9 to 11 hours late); the board shows saved picks as the NBA's does (#842, Mark's choice). Left: the daily workflow, MLB in `tests/browser/check_board_picks.py` once it has picks, going live (`build.SPORTS`, the strip's names, the home layout of four cards), and removing mlb-spring-probables.yml after `choose` | The run times (after 2027-03-21), the drift baselines (Stage 99's confirmation), Opening Day 2027 (Thu Mar 25) |
 | v2 and v3 shadows (Stage 95, Stage 105) | Writers live | Decided once after the 2026 regular season |
 | NCAAM Stage 103 | Everything built | The lock between Selection Sunday and the First Four |
-| NFL week 13 | Held on Thu 2026-11-26 and to be held on Tue 12-01; QB overrides #846 (NE DeVito, ARI Josh Johnson) merged themselves on 2026-11-28; Beck possible for week 13 | The QB routine (Mon and Wed 22:00 UTC), the lock on Thu 2026-12-03 11:00 UTC |
-| Queued stages | 109: a safety net for the Thursday lock run (next); 110: why Line Judge says "2 not judged" for the NFL Weekly update every week (#541); 111: cache each day's rating fit, bit-identical (a faster `ridge_ratings` was measured on 2026-11-29 and not made: 1.3 times as fast, results moved by up to 1.2e-12; the time is the 23,048 calls); 112: an Ubuntu 26.04 trial; Spotter's clean-control key (#535) | 109 and 110 next; 111, 112 and #535 Mark |
-| Open alerts | #671 (NHL degraded inputs: empty odds, #854; goalie page 403s, #862), #541 (Line Judge weekly digest, open by design); #769 (NHL missed picks: none new since the 11-21 slate) to be closed by Mark, Claude's close being refused by the session's permission check | Mark (#769) |
+| Dependency update (branch deps-dec-2026) | Python group and claude-code-action 1.0.295; replaces Dependabot #866 and #879 | pyarrow must stay 25.0.1 (26 needs NumPy 2); lock, suite, PR |
+| Stage 119 (local branches s119, s119b to s119f) | Items 61, 66, 65, 62, 64, 68 built, each with its cases caught; s119 needs `golden --update` after s117b | One at a time after s117b. Items 67 and 63: Mark picks from the rendered options (A/B/C) |
+| Stage 120 (s120a, local) | Item 59 flat-stake view built; 56, 58, 57, 60, 51 already existed | Item 53: where the percentile bars go (Mark); 54, 55 Mark |
+| Stage 121 shadows | Not started | Registrations before any result |
+| Stage 122 (s122a, s122b, s122c, local) | Items 79, 77, 80 built | Items 71, 72, 75, 76, 78 (usage cost) and 74 (changes Booth's workflow): Mark |
+| Stage 123 (s123a, local) | Items 81 (docs/overview.md) and 85 (README badges) built; 82, 86, 88, 90 already existed | Items 83, 84, 87, 89: Mark's words, or Claude drafts on his say |
+| Stage 114 part two (s114b, local) | NFL closing line value and item 2 (each forecast's miss as a spread) built | Items 12 (needs a multi-book source) and 19 (Kalshi; its terms bar public display): Mark |
+| Stage 124 (s124a, s124b, local) | Item 97 picks feed (`picks.xml`), item 99 survivor helper built; 70 already existed | 98, 100, 91 need Mark or a date; 52, 69, 92-96 are large, for Mark to order |
+| Open alerts | #671 (NHL degraded inputs), #541 (Line Judge weekly digest, open by design); #879 Dependabot changes booth-pr-audit.yml (Mark) | Mark |
 
 ## Known and deliberately not fixed
 
 - **A merge made by `.github/workflows/nfl-override-automerge.yml` starts no other workflow** (the workflow token's events never do), so the override watch never sees it close; the Weekly update's before-lock step closes the waiting issue instead (#851, item 5).
 
-- **34 saved live picks were fitted on games of their own slate day** (5 NBA, 29 NHL; 26 earlier NHL picks
-  cannot be checked). Saved picks are never rewritten; s85d lists them in both registrations and fits per day.
-- **Booth's post job needs the Write tool**: told to write a file without it, Booth ends with permission denials
-  and no report (#578, #580). Keep Write in `--allowedTools` while the report is a file.
-- **Force-killing the mutation runner leaves its mutation in place**, and editing a worktree while its suite runs
-  tests no commit. Let both finish.
+- **34 saved live picks were fitted on games of their own slate day** (5 NBA, 29 NHL; 26 earlier NHL picks cannot be checked). Saved picks are never rewritten; s85d lists them in both registrations and fits per day.
+- **Booth's post job needs the Write tool**: told to write a file without it, Booth ends with permission denials and no report (#578, #580). Keep Write in `--allowedTools` while the report is a file.
+- **Force-killing the mutation runner leaves its mutation in place**, and editing a worktree while its suite runs tests no commit. Let both finish.
 - **Spotter's reading job takes its protocol and its checker from the pull request's base**, so it skips (and passes) on a base that predates them.
 - **Spotter's clean-control key is looser than first written**: a problem is allowed only where its bullet says the base picture shows it too (the real reading listed base-present problems). Disclosed in the fixture and in #535; Mark has not yet ruled on it. **Spotter's head and base pictures can differ by a few antialiased pixels**; no pixel comparison is made on purpose. Both checkouts take full history because the NFL page reads the git log.
 - **A browser check that assumes the pre-season page ages out on opening night.** `tests/browser/pre_opening.py` rewinds a built NBA page (no picks, every game scheduled); the countdown, rows and accuracy checks read it (#536). A new check about a state the real page has left should do the same.
@@ -69,15 +65,13 @@ browser-check task runs what browser-checks.yml runs, in order** (`tests/test_ta
 - **Mark's PC checks files out as CRLF (autocrlf)**: a test that builds CRLF by replacing `\n` makes `\r\r\n`; write both forms from LF yourself (#538).
 - **A parametrize over a page script needs `ids=`**: unnamed, the script is the test id, and Windows refuses an environment variable over 32,767 characters (items 57, 61).
 - **The plain-language guard reads only `RENDERERS`**: add each new markup function with its page; a top-level literal is charged to the function above it (items 28, 31).
-- **A test that calls a writer's `main()` writes into the real `data/` on a runner** when the code records only under
-  `GITHUB_ACTIONS=true` (#661). Such a test chdirs to its tmp folder and pins the runner variables; reproduce with
-  `GITHUB_ACTIONS=true` set on the PC.
+- **A test that calls a writer's `main()` writes into the real `data/` on a runner** when the code records only under `GITHUB_ACTIONS=true` (#661). Such a test chdirs to its tmp folder and pins the runner variables; reproduce with `GITHUB_ACTIONS=true` set on the PC.
 - **One process per worktree**: mutation cases run while that worktree's suite runs fail the suite.
-- **Scout reads any "N passed" in a body as the whole suite's count, "N test" in a commit message as a suite count,
-  and `--durations=0 tests/test_x.py` as 0 for that file**: say "all N of their tests pass", keep counts out of commits,
-  put flags after the files.
-- **The anonymous GitHub API allows 60 requests an hour**: poll Booth with the session archive's authenticated
-  `scratch-nba/pr_runs.py PR --wait SECONDS`, not every 15 s anonymously.
+- **Scout reads any "N passed" in a body as the whole suite's count, "N test" in a commit message as a suite count, and `--durations=0 tests/test_x.py` as 0 for that file**: say "all N of their tests pass", keep counts out of commits, put flags after the files.
+- **The anonymous GitHub API allows 60 requests an hour**: poll Booth with the session archive's authenticated `scratch-nba/pr_runs.py PR --wait SECONDS`, not every 15 s anonymously.
 - **The NBA daily run's end-to-end test** (`tests/test_daily_end_to_end.py::test_the_nba_daily_run_end_to_end`) takes about 3 minutes alone on Mark's PC and sometimes 15 or more inside the full suite (CPU-bound ridge solves in `src/core/day_ratings.py`). A prep stuck at "5%" is this test, not a hang; CI is unaffected.
 - **A page joining MLB's More sheet changes `OVERFLOW_PAGES`**, which `mlb-lab-page-method-not-in-more` anchors on: re-anchor it with the same mutation.
 - **Scout rejects "on screen" without an attached image** (its visual-evidence rule): say what a check reported instead.
+- **Scout rejects "N mutation cases" in a commit message.** Reword before opening with `git filter-branch --msg-filter ... -- origin/main..HEAD`; a range starting at an older main commit rewrites main's own merge history too (session 1214).
+- **A new line beside an existing mutation anchor breaks it.** Add new code above or below a quoted line, not on it (`against-market-not-shown`, `site-build-never-rehardens`, session 1214).
+- **The NFL page's plain-language guard bans "log loss"**: the NFL pages call it the forecast score.

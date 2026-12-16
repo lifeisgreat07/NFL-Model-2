@@ -1,0 +1,30 @@
+{
+ "measurement": "M2",
+ "registered": "experiments/nhl/stage56/registry.json",
+ "graded": 463,
+ "printed_from": 50,
+ "judged": false,
+ "starters": {
+  "sides": 926,
+  "projected_started": 864,
+  "games_both_started": 411,
+  "games_a_starter_differed": 52
+ },
+ "model_a": {
+  "log_loss_projected": 0.6563703891472172,
+  "log_loss_actual": 0.656601755219197,
+  "actual_minus_projected": {
+   "games": 463,
+   "days": 65,
+   "diff": 0.00023136607197965113,
+   "low": -0.0005783079121224322,
+   "high": 0.0010914819796531358,
+   "level": 0.9833333333333333
+  }
+ },
+ "refit": {
+  "reproduced_saved_model_a": 436,
+  "of": 463,
+  "provenance_recorded": 437
+ }
+}

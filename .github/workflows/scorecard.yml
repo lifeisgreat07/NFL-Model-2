@@ -1,0 +1,97 @@
+name: OpenSSF Scorecard
+# Stage 118 item 42. The OpenSSF Scorecard scores the repository's supply-chain
+# practice (pinned dependencies, token permissions, branch protection, ...) and
+# publishes the result where anyone can read it (api.securityscorecards.dev),
+# and its findings land in the repository's Security tab as code scanning alerts.
+#
+# Not on a schedule: with publish_results the action refuses a job holding steps
+# it does not know, so this job cannot record its start delay as every
+# scheduled workflow here does (tests/test_start_delay.py). It runs when what it
+# scores changes: a push to main touching the workflows or the pins, a change of
+# branch rules, and by hand.
+#
+# The action runs a Docker image named by its own tag (ghcr.io/ossf/scorecard-action:v2.6.0):
+# pinning the action's commit pins that tag, not the image's digest. OpenSSF signs
+# the image; that is the action's own limit, said here rather than hidden.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/**'
+      - 'requirements*'
+  branch_protection_rule:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # (actions: read is only needed for a private repository's score.)
+      # To upload the findings to code scanning.
+      security-events: write
+      # To publish the score, signed with the run's identity.
+      id-token: write
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Score the repository
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - name: Keep the results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard-${{ github.run_id }}
+          path: results.sarif
+          retention-days: 30
+      - name: Send the findings to code scanning
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: results.sarif
+
+  # Its own job: with publish_results the scoring job may hold only the steps
+  # above. A run that fails raises the usual alert; one that succeeds closes it.
+  alert:
+    needs: analysis
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Close the alert if this run recovered
+        if: success() && needs.analysis.result == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'Recovered: the run at %s scored the repository.\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > recovered.md
+          python -m src.core.alerts --resolve --title "OpenSSF Scorecard failing" --body-file recovered.md
+      - name: Raise an alert
+        if: failure() || needs.analysis.result == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          printf 'The OpenSSF Scorecard run failed.\n\nRun: %s\n' \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > scorecard-report.md
+          python -m src.core.alerts --title "OpenSSF Scorecard failing" --body-file scorecard-report.md
