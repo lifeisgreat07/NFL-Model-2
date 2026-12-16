@@ -144,6 +144,19 @@ function renderRecentRuns(){
   </div>`;
 }
 
+/* Stage 119 item 65: a version's record on the live picks saved under it
+   (src/sports/nfl/version_record.py): graded games, the weeks they span, how
+   often the board's pick won, and its log loss beside the market's on the
+   games the market priced. */
+function versionRecordText(m){
+  if(!m || !m.games) return 'No graded pick was saved under this version.';
+  const span = m.first_week === m.last_week ? m.first_week : `${m.first_week} to ${m.last_week}`;
+  let text = `Its live record: ${m.games} graded game${m.games === 1 ? '' : 's'} (${span}); the board's pick won ${m.right} (${Math.round(100 * m.right / m.games)}%).`;
+  if(m.priced_games && m.log_loss_priced !== null && m.market_log_loss !== null){
+    text += ` Log loss ${m.log_loss_priced.toFixed(3)} against the market's ${m.market_log_loss.toFixed(3)} on the ${m.priced_games} game${m.priced_games === 1 ? '' : 's'} it priced (lower is better).`;
+  }
+  return text;
+}
 function renderChangelog(){
   const content = document.getElementById('changelog-content');
   const badge = document.getElementById('changelog-badge');
@@ -159,7 +172,7 @@ function renderChangelog(){
     badge.textContent = versionHistory.length + ' version' + (versionHistory.length===1?'':'s');
   }
 
-  content.innerHTML = `<div class="method-block">` + versionHistory.map(v => {
+  content.innerHTML = `<div class="method-block"><p class="cl-detail">Each version's live record counts only the picks saved under it. The versions ran on different weeks, so each record describes that version's own games; it does not rank one version against another.</p>` + versionHistory.map(v => {
     // The badge is derived, not stored: whichever entry matches the version
     // the model is actually running is the current one. Storing a flag would
     // let the page mark a release "current" that config.py disagrees with.
@@ -173,6 +186,7 @@ function renderChangelog(){
       <div>
         <div class="cl-headline">${escapeHtml(v.headline)}</div>
         <div class="cl-detail">${escapeHtml(v.detail)}</div>
+        <div class="cl-detail">${escapeHtml(versionRecordText(v.measured))}</div>
       </div>
     </div>`;
   }).join('') + `</div>`;
