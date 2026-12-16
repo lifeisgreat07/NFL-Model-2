@@ -269,6 +269,15 @@ jobs:
             fi
           done
 
+      # Stage 119 item 62: each finished game's offence EPA per play, side by side,
+      # for the graded cards (src/sports/nfl/deserved.py). Context only, never a
+      # pick or a grade, so a failure here must not stop the run.
+      - name: Who deserved to win
+        timeout-minutes: 15
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.deserved --season ${{ steps.season.outputs.season }}
+
       # After grading, so it sees this week's results. An issue when the drift
       # check flags; never a failed run, because drift is a question for a
       # person and stopping the run would cost picks. drift-report.txt is not
