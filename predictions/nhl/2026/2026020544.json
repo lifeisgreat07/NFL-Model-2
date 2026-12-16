@@ -1,0 +1,115 @@
+{
+ "game_id": "2026020544",
+ "season": 2026,
+ "slate": "2026-12-15",
+ "start_utc": "2026-12-16T01:00:00Z",
+ "home": "MIN",
+ "away": "TOR",
+ "model_a": 0.6812,
+ "model_b": 0.6292,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.02332,
+  "shot_matchup": 4.45078,
+  "goalie_matchup_2000": 0.002677
+ },
+ "market": {
+  "game_id": "2026020544",
+  "start_utc": "2026-12-16T01:00:00Z",
+  "home": "MIN",
+  "away": "TOR",
+  "book": "DraftKings",
+  "home_price": -192.0,
+  "away_price": 160.0,
+  "home_prob": 0.6309,
+  "read_utc": "2026-12-15T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482661,
+   "name": "Jesper Wallstedt",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/RussoHockey/status/2132534808358125922"
+  },
+  "away": {
+   "player_id": 8476932,
+   "name": "Anthony Stolarz",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/AnnaNoelleDua/status/2132898759096840472"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-15",
+  "read_utc": "2026-12-15T21:01:40Z",
+  "home": [
+   {
+    "name": "Kirill Kaprizov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yakov Trenin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Cade Webber",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Chris Tanev",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elvis Merzlikins",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Marshall Rifai",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Max Domi",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Miles Wood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Ekman-Larsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Villeneuve",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-15T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-14",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14938,
+  "training_games_priced": 7876,
+  "training_ids_sha256": "38e7c7353666fb169aedae8053a8d91f60b4231007bb3369b04669f4c98e561b"
+ },
+ "code_sha256": "7d15eab64c59f1ac9c2e19c4f2f7b7197407f1ebea0c3d668cbd99a3dd1e37bb",
+ "code_commit": "43df33f5fe6d001694c14a92e03678b4abad4901"
+}
