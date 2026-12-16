@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "games": [
   {
    "game_id": "401909088",
@@ -4960,10 +4960,10 @@
    "start_utc": "2026-12-16T01:00:00Z",
    "home": "CLE",
    "away": "SA",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 113,
+   "away_score": 117,
    "neutral_site": false,
    "time_valid": true
   },
@@ -4973,10 +4973,10 @@
    "start_utc": "2026-12-16T04:00:00Z",
    "home": "POR",
    "away": "DEN",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 111,
+   "away_score": 120,
    "neutral_site": false,
    "time_valid": true
   },
