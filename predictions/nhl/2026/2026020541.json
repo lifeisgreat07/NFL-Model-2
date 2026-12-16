@@ -1,0 +1,63 @@
+{
+ "game_id": "2026020541",
+ "season": 2026,
+ "slate": "2026-12-15",
+ "start_utc": "2026-12-16T00:00:00Z",
+ "home": "CBJ",
+ "away": "CAR",
+ "model_a": 0.2997,
+ "model_b": 0.2775,
+ "pick": "CAR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.597831,
+  "shot_matchup": -9.476466,
+  "goalie_matchup_2000": -0.000723
+ },
+ "market": {
+  "game_id": "2026020541",
+  "start_utc": "2026-12-16T00:00:00Z",
+  "home": "CBJ",
+  "away": "CAR",
+  "book": "DraftKings",
+  "home_price": 215.0,
+  "away_price": -265.0,
+  "home_prob": 0.3042,
+  "read_utc": "2026-12-15T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482982,
+   "name": "Jet Greaves",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Aportzline/status/2132869638664900667?a=ZJvEywGVv7Pg67144EM&s=20"
+  },
+  "away": {
+   "player_id": 8481611,
+   "name": "Pyotr Kochetkov",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/WaltRuff/status/2132894628911186331"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-15",
+  "read_utc": "2026-12-15T21:01:40Z",
+  "home": [],
+  "away": []
+ },
+ "saved_utc": "2026-12-15T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-14",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14938,
+  "training_games_priced": 7876,
+  "training_ids_sha256": "38e7c7353666fb169aedae8053a8d91f60b4231007bb3369b04669f4c98e561b"
+ },
+ "code_sha256": "7d15eab64c59f1ac9c2e19c4f2f7b7197407f1ebea0c3d668cbd99a3dd1e37bb",
+ "code_commit": "43df33f5fe6d001694c14a92e03678b4abad4901"
+}
