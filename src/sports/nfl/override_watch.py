@@ -117,7 +117,7 @@ def locked_title(season: int, week: int) -> str:
     return f'NFL: {season} week {week} locked while its QB override was unmerged'
 
 
-def locked_while_open(season: int, open_prs: Iterable[dict], pred_dir: Path = PRED_DIR) -> list[tuple[int, int, str]]:
+def locked_while_open(season: int, open_prs: Iterable[dict[str, Any]], pred_dir: Path = PRED_DIR) -> list[tuple[int, int, str]]:
     """(week, pr number, url) for every open pull request carrying an override
     for a week of `season` whose locked picks file already exists."""
     found = []

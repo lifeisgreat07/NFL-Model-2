@@ -1,0 +1,110 @@
+{
+ "game_id": "2026020525",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-13T03:00:00Z",
+ "home": "LAK",
+ "away": "VAN",
+ "model_a": 0.7379,
+ "model_b": 0.7049,
+ "pick": "LAK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.329768,
+  "shot_matchup": 5.468571,
+  "goalie_matchup_2000": 0.009335
+ },
+ "market": {
+  "game_id": "2026020525",
+  "start_utc": "2026-12-13T03:00:00Z",
+  "home": "LAK",
+  "away": "VAN",
+  "book": "DraftKings",
+  "home_price": -258.0,
+  "away_price": 210.0,
+  "home_prob": 0.6908,
+  "read_utc": "2026-12-12T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476341,
+   "name": "Anton Forsberg",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8480947,
+   "name": "Kevin Lankinen",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/BatchHockey/status/2131831442934038732"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T21:01:40Z",
+  "home": [
+   {
+    "name": "Quinton Byfield",
+    "position": "RW",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brendan Gallagher",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake DeBrusk",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "a2de465c683c184ffd7672faf514d6ab84b7c08c"
+}

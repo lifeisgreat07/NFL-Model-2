@@ -70,6 +70,27 @@
       "find": "        if: failure()",
       "replace": "        if: false",
       "expect_caught_by": "test_every_scheduled_workflow_opens_an_issue_when_it_fails"
+    },
+    {
+      "id": "shard-by-load-order",
+      "why": "the shards split the cases in the order the files loaded, so two jobs on machines that list the directory differently run overlapping shares and some of the night runs nowhere",
+      "find": "    order = {cid: i for i, cid in enumerate(sorted(c['id'] for c in cases))}",
+      "replace": "    order = {c['id']: i for i, c in enumerate(cases)}",
+      "expect_caught_by": "test_the_shards_of_a_night_share_no_case_and_together_are_the_night"
+    },
+    {
+      "id": "shard-every-job-runs-all",
+      "why": "every shard runs the whole night, so the three jobs do the same work three times and the night covers a third of what it should",
+      "find": "    return [c for c in cases if order[c['id']] % shards == shard]",
+      "replace": "    return list(cases)",
+      "expect_caught_by": "test_the_shards_of_a_night_share_no_case_and_together_are_the_night"
+    },
+    {
+      "id": "shard-option-ignored",
+      "why": "--shard is read and then dropped, so each job runs all 90 cases",
+      "find": "        cases = shard_cases(cases, i, n)\n",
+      "replace": "",
+      "expect_caught_by": "test_the_shard_option_runs_only_its_share"
     }
   ]
 }

@@ -100,8 +100,8 @@
       "target": ".github/workflows/spotter.yml",
       "tests": "tests/test_spotter_renders_check.py",
       "why": "the vet job checks out the pull request, so the change being checked supplies its own check",
-      "find": "      - name: Check out the base's check\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          ref: ${{ github.event.pull_request.base.sha }}\n",
-      "replace": "      - name: Check out the base's check\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n",
+      "find": "          ref: ${{ github.event.pull_request.base.sha }}\n          persist-credentials: false\n\n      - name: Download the pictures\n",
+      "replace": "          ref: ${{ github.event.pull_request.head.sha }}\n          persist-credentials: false\n\n      - name: Download the pictures\n",
       "expect_caught_by": "test_the_vet_job_runs_the_bases_check_on_the_pictures_and_cannot_write"
     }
   ]
