@@ -183,6 +183,13 @@ def rotation_cases(cases, seed):
     return [c for c in cases if c['id'] in chosen]
 
 
+def shard_cases(cases, shard, shards):
+    """The cases whose place among them, sorted by id, is `shard` modulo `shards` (Stage 117 item 34): the
+    shards of one selection share no case and together are all of it, whatever order the files loaded in."""
+    order = {cid: i for i, cid in enumerate(sorted(c['id'] for c in cases))}
+    return [c for c in cases if order[c['id']] % shards == shard]
+
+
 def summary_markdown(results, scope):
     """The counts as a Markdown block for a CI run summary."""
     lines = [f'### Mutation slice: {scope}', '',
@@ -213,6 +220,8 @@ def main(argv=None):
                     help="seed for --sample (the nightly workflow passes the UTC date)")
     ap.add_argument('--rotate', action='store_true',
                     help="also run tonight's share of the src/core and src/sports rotation (needs --seed)")
+    ap.add_argument('--shard', default=None,
+                    help="I/N: run only the I-th of N shares of the selection (0-based), for parallel jobs")
     ap.add_argument('--summary', default=None,
                     help="append a Markdown table of the counts to this file")
     args = ap.parse_args(argv)
@@ -231,6 +240,14 @@ def main(argv=None):
         sampled = {c['id'] for c in sample_cases(cases, args.sample, args.seed)}
         cases = [c for c in cases if c['id'] in sampled | rotated]
 
+    shard_note = ''
+    if args.shard is not None:
+        i, n = (int(x) for x in args.shard.split('/'))
+        if not 0 <= i < n:
+            ap.error(f'--shard {args.shard}: I must be from 0 to N-1')
+        cases = shard_cases(cases, i, n)
+        shard_note = f' (shard {i} of {n})'
+
     if args.list:
         for c in cases:
             print(f"  {c['id']:<38} {c['target']}")
@@ -242,6 +259,7 @@ def main(argv=None):
     if args.sample is not None:
         rotate = ' --rotate' if args.rotate else ''
         scope = f"--sample {args.sample}{rotate} --seed {args.seed} over {scope}"
+    scope += shard_note
     print(f"Running {len(cases)} mutation(s) selected by {scope}. Each breaks the "
           f"source on purpose and must be caught by the test it names.\n")
 
