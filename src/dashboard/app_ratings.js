@@ -239,3 +239,37 @@ function renderLockProof(weekKey, weekData){
   const prov = document.getElementById('board-prov-btn');
   if(prov) prov.hidden = !!(weekData && weekData.preview);
 }
+/* Stage 119 item 66: what moved between a locked week's last preview and its
+   lock (src/sports/nfl/preview_changes.py, sent by generate_dashboard as the
+   week's since_preview). Which picks changed side, the biggest move in the
+   board's lead chance, and how many games had a different starting
+   quarterback. Nothing for a preview week, or a week that locked with no
+   preview. */
+function sincePreviewText(sp){
+  if(!sp || !sp.games || !sp.games.length) return '';
+  const pct = p => `${Math.round(100 * p)}%`;
+  const when = sp.previewed_utc ? ` of ${new Date(sp.previewed_utc).toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'America/New_York'})}` : '';
+  const n = sp.games.length;
+  const flipped = sp.games.filter(g => g.changed_side);
+  let text = `Since the preview${when}: ` + (flipped.length
+    ? `${flipped.length} of ${n} pick${n === 1 ? '' : 's'} changed side (${flipped.map(g => `${g.away} at ${g.home}, now ${g.lock.pick}`).join('; ')}).`
+    : `no pick of the ${n} changed side.`);
+  const moves = sp.games.filter(g => g.preview.home_prob !== null && g.lock.home_prob !== null)
+    .map(g => ({g, d: Math.abs(g.lock.home_prob - g.preview.home_prob)}))
+    .sort((a, b) => b.d - a.d);
+  if(moves.length && moves[0].d >= 0.005){
+    const g = moves[0].g, team = g.lock.pick, forTeam = p => team === g.home ? p : 1 - p;
+    text += ` The biggest move: ${team} ${pct(forTeam(g.preview.home_prob))} in the preview, ${pct(forTeam(g.lock.home_prob))} at the lock (${g.away} at ${g.home}).`;
+  }
+  const qbs = sp.games.filter(g => g.qb).length;
+  if(qbs) text += ` ${qbs} game${qbs === 1 ? '' : 's'} had a different starting quarterback by the lock.`;
+  if(sp.rebuilt_from) text += ' (Worked out afterwards from the files in the repository\'s history.)';
+  return text;
+}
+function renderSincePreview(weekData){
+  const el = document.getElementById('board-since-preview');
+  if(!el) return;
+  const text = (weekData && !weekData.preview) ? sincePreviewText(weekData.since_preview) : '';
+  el.textContent = text;
+  el.hidden = !text;
+}
