@@ -218,12 +218,18 @@ function pickedCard(g, p){
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
     <div class="market-ref">${market}</div>
     <div class="card-qbs">Goalies: ${goalieText(g.away, p.goalies.away, g.status !== 'scheduled')} · ${goalieText(g.home, p.goalies.home, g.status !== 'scheduled')}</div>
+    ${partsHtml(p.parts, g, partLabel, 'home ice')}
     ${proofLine(g, p, DATA.proof)}
     ${SHARE_BUTTON}
   </div>`;
 }
 /* Stage 68 item 20: the commit that put this pick in the public history,
    when, and whether that was before the start (src/core/pick_proof.py). */
+/* Stage 119 item 61: the names the "Why" list gives Model A's and B's features. */
+function partLabel(k){
+  if(/^goalie_matchup/.test(k)) return 'Goalies';
+  return {goal_matchup: 'Goal rating', shot_matchup: 'Shot rating', market_logit: 'Betting market'}[k] || k;
+}
 function proofLine(g, p, proof){
   const pr = (proof || {})[g.id];
   if(!pr || !/^[0-9a-f]{40}$/.test(pr.sha)) return '';

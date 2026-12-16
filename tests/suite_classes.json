@@ -368,6 +368,8 @@
   "tests/test_phone_top_bar.py": "isolated behavioural",
   "tests/test_pick_guard.py": "isolated behavioural",
   "tests/test_pick_lock_time.py": "mixed",
+  "tests/test_pick_parts.py": "isolated behavioural",
+  "tests/test_pick_parts_card.py": "template/JS",
   "tests/test_pick_proof.py": "template/JS",
   "tests/test_pick_provenance.py": "isolated behavioural",
   "tests/test_pick_track_record.py": "isolated behavioural",

@@ -51,6 +51,7 @@ from src.core import (
     closing,
     day_picks,
     forward_test,
+    pick_parts,
     priced,
     reads,
     request_budget,
@@ -211,9 +212,12 @@ def pick_record(game: pd.Series, feats: dict[str, float], models: dict[str, Any]
     x = pd.DataFrame([feats])[cols]
     p_a = float(models['a' + suffix].predict_proba(x)[0, 1])
     p_b = None
+    # Stage 119 item 61: each model's pick split into a starting point and one term per feature.
+    parts: dict[str, Any] = {'model_a': pick_parts.parts(models['a' + suffix], x), 'model_b': None}
     if price.get('source') is not None:
         xb = x.assign(market_logit=np.log(price['home_prob'] / (1 - price['home_prob'])))
         p_b = float(models['b' + suffix].predict_proba(xb)[0, 1])
+        parts['model_b'] = pick_parts.parts(models['b' + suffix], xb)
     lead = p_b if p_b is not None else p_a
     return {
         'game_id': str(game['game_id']), 'season': int(game['season']), 'slate': str(game['slate']),
@@ -226,6 +230,7 @@ def pick_record(game: pd.Series, feats: dict[str, float], models: dict[str, Any]
         'availability': avail if avail is not None else {'read': False,
                                                          'note': f'{why}; both models ran without availability'},
         'features': {key: round(float(v), 6) for key, v in feats.items() if key in cols},
+        'parts': parts,
         'market': price, 'injuries': injury_list,
         'saved_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'code': CODE_VERSION,
     }

@@ -995,6 +995,7 @@
      "status": null
     }
    },
+   "parts": null,
    "pick": "COL",
    "result": "correct",
    "saved": "2026-12-07T14:01:47Z"
@@ -1025,6 +1026,7 @@
     "hp": -135.0,
     "prob": 0.5514
    },
+   "parts": null,
    "pick": "TBL",
    "result": "wrong",
    "saved": "2026-12-07T21:01:48Z"
@@ -1055,6 +1057,7 @@
     "hp": 124.0,
     "prob": 0.4279
    },
+   "parts": null,
    "pick": "NJD",
    "result": "correct",
    "saved": "2026-12-07T21:01:48Z"
@@ -1085,6 +1088,7 @@
     "hp": 230.0,
     "prob": 0.2905
    },
+   "parts": null,
    "pick": "WSH",
    "result": "correct",
    "saved": "2026-12-07T21:01:48Z"
@@ -1115,6 +1119,7 @@
     "hp": -108.0,
     "prob": 0.4957
    },
+   "parts": null,
    "pick": "VGK",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1145,6 +1150,7 @@
     "hp": -192.0,
     "prob": 0.6309
    },
+   "parts": null,
    "pick": "OTT",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1175,6 +1181,7 @@
     "hp": -135.0,
     "prob": 0.5514
    },
+   "parts": null,
    "pick": "FLA",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1205,6 +1212,7 @@
     "hp": -218.0,
     "prob": 0.6575
    },
+   "parts": null,
    "pick": "PIT",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1235,6 +1243,7 @@
     "hp": -440.0,
     "prob": 0.7819
    },
+   "parts": null,
    "pick": "CAR",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1265,6 +1274,7 @@
     "hp": -105.0,
     "prob": 0.4892
    },
+   "parts": null,
    "pick": "STL",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1295,6 +1305,7 @@
     "hp": -130.0,
     "prob": 0.5427
    },
+   "parts": null,
    "pick": "WPG",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1325,6 +1336,7 @@
     "hp": 124.0,
     "prob": 0.4279
    },
+   "parts": null,
    "pick": "NSH",
    "result": "wrong",
    "saved": "2026-12-08T21:01:43Z"
@@ -1355,6 +1367,7 @@
     "hp": -162.0,
     "prob": 0.5934
    },
+   "parts": null,
    "pick": "MIN",
    "result": "wrong",
    "saved": "2026-12-08T21:01:43Z"
@@ -1385,6 +1398,7 @@
     "hp": -135.0,
     "prob": 0.5514
    },
+   "parts": null,
    "pick": "SJS",
    "result": "correct",
    "saved": "2026-12-08T21:01:43Z"
@@ -1415,6 +1429,7 @@
     "hp": -198.0,
     "prob": 0.6369
    },
+   "parts": null,
    "pick": "NJD",
    "result": "correct",
    "saved": "2026-12-09T21:01:39Z"
@@ -1445,6 +1460,7 @@
     "hp": -185.0,
     "prob": 0.6225
    },
+   "parts": null,
    "pick": "DAL",
    "result": "correct",
    "saved": "2026-12-09T21:01:39Z"
@@ -1475,6 +1491,7 @@
     "hp": -218.0,
     "prob": 0.6575
    },
+   "parts": null,
    "pick": "LAK",
    "result": "correct",
    "saved": "2026-12-09T21:01:39Z"
@@ -1505,6 +1522,7 @@
     "hp": 110.0,
     "prob": 0.4573
    },
+   "parts": null,
    "pick": "EDM",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1535,6 +1553,7 @@
     "hp": -170.0,
     "prob": 0.6038
    },
+   "parts": null,
    "pick": "MTL",
    "result": "wrong",
    "saved": "2026-12-10T21:01:42Z"
@@ -1565,6 +1584,7 @@
     "hp": -130.0,
     "prob": 0.5427
    },
+   "parts": null,
    "pick": "OTT",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1595,6 +1615,7 @@
     "hp": -166.0,
     "prob": 0.5996
    },
+   "parts": null,
    "pick": "TBL",
    "result": "wrong",
    "saved": "2026-12-10T21:01:42Z"
@@ -1625,6 +1646,7 @@
     "hp": -198.0,
     "prob": 0.6369
    },
+   "parts": null,
    "pick": "FLA",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1655,6 +1677,7 @@
     "hp": -180.0,
     "prob": 0.6164
    },
+   "parts": null,
    "pick": "NYI",
    "result": "wrong",
    "saved": "2026-12-10T21:01:42Z"
@@ -1685,6 +1708,7 @@
     "hp": 120.0,
     "prob": 0.4365
    },
+   "parts": null,
    "pick": "MIN",
    "result": "wrong",
    "saved": "2026-12-10T21:01:42Z"
@@ -1715,6 +1739,7 @@
     "hp": -225.0,
     "prob": 0.6636
    },
+   "parts": null,
    "pick": "WPG",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1745,6 +1770,7 @@
     "hp": -148.0,
     "prob": 0.5721
    },
+   "parts": null,
    "pick": "UTA",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1775,6 +1801,7 @@
     "hp": 230.0,
     "prob": 0.2905
    },
+   "parts": null,
    "pick": "NSH",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1805,6 +1832,7 @@
     "hp": 160.0,
     "prob": 0.3691
    },
+   "parts": null,
    "pick": "WSH",
    "result": "correct",
    "saved": "2026-12-10T21:01:42Z"
@@ -1835,6 +1863,7 @@
     "hp": -130.0,
     "prob": 0.5427
    },
+   "parts": null,
    "pick": "DET",
    "result": "wrong",
    "saved": "2026-12-11T21:01:45Z"
@@ -1865,6 +1894,7 @@
     "hp": -205.0,
     "prob": 0.6447
    },
+   "parts": null,
    "pick": "PHI",
    "result": "correct",
    "saved": "2026-12-11T21:01:45Z"
@@ -1895,6 +1925,7 @@
     "hp": -395.0,
     "prob": 0.7659
    },
+   "parts": null,
    "pick": "CAR",
    "result": "correct",
    "saved": "2026-12-11T21:01:45Z"
@@ -1925,6 +1956,7 @@
     "hp": 114.0,
     "prob": 0.4486
    },
+   "parts": null,
    "pick": "LAK",
    "result": "wrong",
    "saved": "2026-12-11T21:01:45Z"
@@ -1949,6 +1981,7 @@
      "status": null
     }
    },
+   "parts": null,
    "pick": "NJD",
    "result": "correct",
    "saved": "2026-12-12T14:01:39Z"
@@ -1973,6 +2006,7 @@
      "status": null
     }
    },
+   "parts": null,
    "pick": "CBJ",
    "result": "wrong",
    "saved": "2026-12-12T14:01:39Z"
@@ -1997,6 +2031,7 @@
      "status": null
     }
    },
+   "parts": null,
    "pick": "TBL",
    "result": "wrong",
    "saved": "2026-12-12T14:01:39Z"
@@ -2021,6 +2056,7 @@
      "status": "Confirmed"
     }
    },
+   "parts": null,
    "pick": "MIN",
    "result": "correct",
    "saved": "2026-12-12T14:01:39Z"
@@ -2051,6 +2087,7 @@
     "hp": -130.0,
     "prob": 0.5427
    },
+   "parts": null,
    "pick": "BUF",
    "result": "correct",
    "saved": "2026-12-12T21:01:40Z"
@@ -2081,6 +2118,7 @@
     "hp": 120.0,
     "prob": 0.4365
    },
+   "parts": null,
    "pick": "VGK",
    "result": "wrong",
    "saved": "2026-12-12T21:01:40Z"
@@ -2111,6 +2149,7 @@
     "hp": -142.0,
     "prob": 0.5635
    },
+   "parts": null,
    "pick": "OTT",
    "result": "wrong",
    "saved": "2026-12-12T21:01:40Z"
@@ -2141,6 +2180,7 @@
     "hp": 170.0,
     "prob": 0.3553
    },
+   "parts": null,
    "pick": "FLA",
    "result": "correct",
    "saved": "2026-12-12T21:01:40Z"
@@ -2171,6 +2211,7 @@
     "hp": 180.0,
     "prob": 0.3425
    },
+   "parts": null,
    "pick": "UTA",
    "result": "correct",
    "saved": "2026-12-12T21:01:40Z"
@@ -2201,6 +2242,7 @@
     "hp": -192.0,
     "prob": 0.6309
    },
+   "parts": null,
    "pick": "DAL",
    "result": "correct",
    "saved": "2026-12-12T21:01:40Z"
@@ -2231,6 +2273,7 @@
     "hp": -142.0,
     "prob": 0.5635
    },
+   "parts": null,
    "pick": "COL",
    "result": "wrong",
    "saved": "2026-12-12T21:01:40Z"
@@ -2261,6 +2304,7 @@
     "hp": -258.0,
     "prob": 0.6908
    },
+   "parts": null,
    "pick": "LAK",
    "result": "wrong",
    "saved": "2026-12-12T21:01:40Z"
@@ -2291,6 +2335,7 @@
     "hp": 150.0,
     "prob": 0.3836
    },
+   "parts": null,
    "pick": "NSH",
    "result": "correct",
    "saved": "2026-12-12T21:01:40Z"
@@ -2315,6 +2360,7 @@
      "status": null
     }
    },
+   "parts": null,
    "pick": "CAR",
    "result": "correct",
    "saved": "2026-12-13T14:01:41Z"
@@ -2345,6 +2391,7 @@
     "hp": -130.0,
     "prob": 0.5427
    },
+   "parts": null,
    "pick": "NYR",
    "result": "pending",
    "saved": "2026-12-13T21:01:29Z"
@@ -2375,6 +2422,7 @@
     "hp": -135.0,
     "prob": 0.5514
    },
+   "parts": null,
    "pick": "TOR",
    "result": "pending",
    "saved": "2026-12-13T21:01:29Z"
@@ -2405,6 +2453,7 @@
     "hp": 105.0,
     "prob": 0.4675
    },
+   "parts": null,
    "pick": "TBL",
    "result": "pending",
    "saved": "2026-12-13T21:01:29Z"
