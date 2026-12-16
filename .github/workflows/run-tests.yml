@@ -86,7 +86,7 @@ jobs:
         # Stage 117 item 35: a ratchet. These NFL modules pass --strict and must
         # go on passing; a new NFL module joins this list, and the ones not on it
         # yet are named in tests/test_nfl_strict.py, a list that only shrinks.
-        run: python -m mypy --strict --ignore-missing-imports --follow-imports=silent src/sports/nfl/__init__.py src/sports/nfl/config.py src/sports/nfl/drift_alert.py src/sports/nfl/generate_picks_pdf.py src/sports/nfl/grade_predictions.py src/sports/nfl/line_judge.py src/sports/nfl/lock_net.py src/sports/nfl/lock_proof.py src/sports/nfl/ol_continuity.py src/sports/nfl/override_automerge.py src/sports/nfl/override_check.py src/sports/nfl/override_watch.py src/sports/nfl/paths.py src/sports/nfl/picks_csv.py src/sports/nfl/ratings_snapshot.py src/sports/nfl/slot_guard.py
+        run: python -m mypy --strict --ignore-missing-imports --follow-imports=silent src/sports/nfl/__init__.py src/sports/nfl/config.py src/sports/nfl/drift_alert.py src/sports/nfl/generate_picks_pdf.py src/sports/nfl/grade_predictions.py src/sports/nfl/line_judge.py src/sports/nfl/lock_net.py src/sports/nfl/lock_proof.py src/sports/nfl/ol_continuity.py src/sports/nfl/override_automerge.py src/sports/nfl/override_check.py src/sports/nfl/override_watch.py src/sports/nfl/paths.py src/sports/nfl/picks_csv.py src/sports/nfl/preview_changes.py src/sports/nfl/ratings_snapshot.py src/sports/nfl/slot_guard.py
       - name: Type-check the agents strictly
         # Stage 48 item 19: every function in src/agents annotated, checked
         # with --strict. --follow-imports=silent keeps it to src/agents: the
