@@ -25,7 +25,7 @@ from typing import Any
 
 import pandas as pd
 
-from src.sports.nfl.paths import RESULTS_DIR
+from src.sports.nfl.paths import RESULTS_DIR, parse_week
 
 #: Offence EPA per play closer than this is called even (about one good play's worth over a game).
 MARGIN = 0.05
@@ -65,7 +65,7 @@ def write(season: int, plays: pd.DataFrame, results_dir: Path | None = None) -> 
     path = (RESULTS_DIR if results_dir is None else results_dir) / f'deserved_{season}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(dict(sorted(out.items(), key=lambda kv: int(kv[0].split('_week')[1]))), indent=1) + '\n',
+    tmp.write_text(json.dumps(dict(sorted(out.items(), key=lambda kv: parse_week(kv[0]) or (0, 0))), indent=1) + '\n',
                    encoding='utf-8')
     tmp.replace(path)
     return path
