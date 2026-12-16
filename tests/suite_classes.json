@@ -382,6 +382,7 @@
   "tests/test_playoff_weeks.py": "template/JS",
   "tests/test_preflight_count_honesty.py": "mixed",
   "tests/test_preview_after_kickoff.py": "template/JS",
+  "tests/test_preview_changes.py": "mixed",
   "tests/test_preview_provenance.py": "template/JS",
   "tests/test_priced.py": "mixed",
   "tests/test_print_stylesheet.py": "isolated behavioural",
