@@ -1,0 +1,165 @@
+{
+ "target": "src/core/pick_parts.py",
+ "tests": "tests/test_pick_parts.py",
+ "cases": [
+  {
+   "id": "parts-starting-point-dropped",
+   "why": "the starting point is left out, so the parts no longer add up to the pick and the card's first line is always an even game.",
+   "find": "    return {'base': round(float(logistic.intercept_[0]), DIGITS), 'terms': terms}\n",
+   "replace": "    return {'base': 0.0, 'terms': terms}\n",
+   "expect_caught_by": "test_the_parts_add_up_to_the_models_probability"
+  },
+  {
+   "id": "parts-values-not-standardised",
+   "why": "each term uses the raw feature value instead of its distance from the training average in spreads, so the reasons are the wrong size.",
+   "find": "    z = (x.to_numpy(dtype=float)[0] - scaler.mean_) / scaler.scale_\n",
+   "replace": "    z = x.to_numpy(dtype=float)[0]\n",
+   "expect_caught_by": "test_the_parts_add_up_to_the_models_probability"
+  },
+  {
+   "id": "parts-column-order-trusted",
+   "why": "columns in another order are taken as they come, so a weight is paired with the wrong feature.",
+   "find": "    if list(getattr(scaler, 'feature_names_in_', columns)) != columns:\n",
+   "replace": "    if False:\n",
+   "expect_caught_by": "test_columns_in_another_order_are_refused"
+  },
+  {
+   "id": "parts-many-rows-taken",
+   "why": "several games at once are accepted and only the first is explained.",
+   "find": "    if len(x) != 1:\n",
+   "replace": "    if len(x) < 1:\n",
+   "expect_caught_by": "test_more_than_one_row_is_refused"
+  },
+  {
+   "id": "parts-check-never-fails",
+   "why": "the check passes parts that do not add up to the saved chance.",
+   "find": "    if abs(got - prob) > tolerance:\n",
+   "replace": "    if abs(got - prob) > 1:\n",
+   "expect_caught_by": "test_parts_that_do_not_add_up_are_caught"
+  },
+  {
+   "id": "parts-alone-forgets-the-start",
+   "why": "each reason's 'alone' chance is taken from an even game, not from the starting point.",
+   "find": "    out.update({k: round(100 * _sigmoid(p['base'] + t), 1) for k, t in p['terms'].items()})\n",
+   "replace": "    out.update({k: round(100 * _sigmoid(t), 1) for k, t in p['terms'].items()})\n",
+   "expect_caught_by": "test_alone_is_each_terms_chance_from_the_starting_point"
+  },
+  {
+   "id": "parts-card-unsorted",
+   "why": "the reasons come in the saved order, not biggest first, as the note says.",
+   "find": "    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]) || (a[0] < b[0] ? -1 : 1));\n",
+   "replace": "    ;\n",
+   "expect_caught_by": "test_the_biggest_reason_comes_first_and_each_says_its_way",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-card-way-flipped",
+   "why": "a reason that pushed toward the home side is said to push toward the away side.",
+   "find": "(t > 0 ? escapeHtml(g.home) : escapeHtml(g.away))",
+   "replace": "(t > 0 ? escapeHtml(g.away) : escapeHtml(g.home))",
+   "expect_caught_by": "test_the_biggest_reason_comes_first_and_each_says_its_way",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-card-bar-always-home",
+   "why": "every bar is drawn on the home side, whichever way its reason pushed.",
+   "find": "${t >= 0 ? 'home' : 'away'}",
+   "replace": "home",
+   "expect_caught_by": "test_a_reason_toward_the_away_side_draws_its_bar_on_the_away_side",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-card-note-dropped",
+   "why": "the note that the 'alone' figures do not add up is left off, so a reader sums them.",
+   "find": "    <p class=\"parts-note\">Biggest reason first. Together they make ${forTeam(total)}; each \"alone\" figure is that reason by itself from the starting point, so those do not add up.</p>\n",
+   "replace": "",
+   "expect_caught_by": "test_the_note_says_the_alone_figures_do_not_add_up",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-card-drawn-without-terms",
+   "why": "a pick saved with a starting point but no reasons still draws an empty list.",
+   "find": "  if(!parts || !parts.terms || !isFinite(parts.base)) return '';\n",
+   "replace": "  if(!parts) return '';\n",
+   "expect_caught_by": "test_a_pick_saved_without_parts_shows_nothing",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-card-summary-is-the-start",
+   "why": "the summary names the starting point's chance, not the pick's.",
+   "find": "  const total = chance(parts.base + rows.reduce((s, [, t]) => s + t, 0));\n",
+   "replace": "  const total = base;\n",
+   "expect_caught_by": "test_the_summary_says_the_chance_the_parts_add_up_to",
+   "target": "src/core/day_board.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-nhl-card-not-drawn",
+   "why": "the NHL board never draws the Why list.",
+   "find": "    ${partsHtml(p.parts, g, partLabel, 'home ice')}\n",
+   "replace": "",
+   "expect_caught_by": "test_both_boards_draw_it_on_the_picked_card",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-nhl-site-sends-model-a",
+   "why": "the NHL page explains Model A even when Model B made the pick.",
+   "find": "        'parts': (p.get('parts') or {}).get(p.get('pick_model') or 'model_a'),\n",
+   "replace": "        'parts': (p.get('parts') or {}).get('model_a'),\n",
+   "expect_caught_by": "test_the_site_sends_the_lead_models_parts",
+   "target": "src/sports/nhl/site.py",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-nba-card-not-drawn",
+   "why": "the NBA board never draws the Why list.",
+   "find": "    ${partsHtml(p.parts, g, partLabel, 'home court')}\n",
+   "replace": "",
+   "expect_caught_by": "test_both_boards_draw_it_on_the_picked_card",
+   "target": "src/sports/nba/pages/nba.js",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-nba-site-sends-model-a",
+   "why": "the NBA page explains Model A even when Model B made the pick.",
+   "find": "        'parts': (p.get('parts') or {}).get(p.get('pick_model') or 'model_a'),\n",
+   "replace": "        'parts': (p.get('parts') or {}).get('model_a'),\n",
+   "expect_caught_by": "test_the_site_sends_the_lead_models_parts",
+   "target": "src/sports/nba/site.py",
+   "tests": "tests/test_pick_parts_card.py"
+  },
+  {
+   "id": "parts-nba-labels-are-raw-keys",
+   "target": "src/sports/nba/pages/nba.js",
+   "tests": "tests/test_pick_parts_card.py",
+   "why": "the NBA names its features with the raw keys, so a reader sees 'point_matchup'.",
+   "find": "  return {point_matchup: 'Points rating', efficiency_matchup: 'Efficiency rating',\n",
+   "replace": "  return {efficiency_matchup: 'Efficiency rating',\n",
+   "expect_caught_by": "test_the_nba_names_its_own_features_and_home_court"
+  },
+  {
+   "id": "parts-nhl-pick-saved-without-parts",
+   "target": "src/sports/nhl/daily.py",
+   "tests": "tests/test_pick_parts.py",
+   "why": "the NHL daily run works the parts out but never saves them with the pick.",
+   "find": "        'parts': parts,\n",
+   "replace": "",
+   "expect_caught_by": "test_the_nhl_pick_carries_both_models_parts_and_they_add_up"
+  },
+  {
+   "id": "parts-nba-pick-saved-without-parts",
+   "target": "src/sports/nba/daily.py",
+   "tests": "tests/test_pick_parts.py",
+   "why": "the NBA daily run works the parts out but never saves them with the pick.",
+   "find": "        'parts': parts,\n",
+   "replace": "",
+   "expect_caught_by": "test_the_nba_pick_carries_both_models_parts_and_they_add_up"
+  }
+ ]
+}

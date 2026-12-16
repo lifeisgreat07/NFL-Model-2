@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-loJsw3BLJpjrgSf8MkG84VUm5eiyoQX6nsHXCAFi2ns='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-fkx0xB/3OwtMrm8Io5XGPKiOPvh2Ih544f5s5sfi+Lk='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -514,6 +514,17 @@
   .card-qbs, .card-news{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11);
     color:var(--text-2); margin-top:var(--s2); line-height:1.5;}
   .card-qbs b, .card-news b{color:var(--text); font-weight:600;}
+  .pick-parts{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11); color:var(--text-2); margin-top:var(--s2);}
+  .pick-parts summary{cursor:pointer; color:var(--text); font-weight:600; min-height:24px;}
+  .pick-parts p{margin:var(--s1) 0;}
+  .parts-list{list-style:none; margin:0; padding:0; display:grid; gap:var(--s1);}
+  .parts-row{display:grid; grid-template-columns:minmax(7em, auto) 5em 1fr; gap:var(--s2); align-items:center;}
+  .parts-label{color:var(--text);}
+  .parts-bar{position:relative; height:6px; background:var(--border); border-radius:3px; overflow:hidden;}
+  .parts-fill{position:absolute; top:0; bottom:0; background:var(--text-2);}
+  .parts-fill.home{left:50%;}
+  .parts-fill.away{right:50%;}
+  .parts-note{color:var(--text-3);}
   .board-note{font-size:var(--fs-12); color:var(--text-2); margin:0 0 var(--s3);}
   .board-lock-note a{color:var(--accent); font-weight:600;}
   .board-insights{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);
@@ -646,7 +657,7 @@
     font-size:var(--fs-14); color:var(--text);}
   .sheet-keys dd{margin:0; color:var(--text-2);}
   .sheet-keys kbd{font-family:inherit; font-size:var(--fs-12); border:1px solid var(--border-strong); border-radius:var(--r-sm); padding:1px var(--s1);}
-  html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .why-by, .why-words, .why-toggle, .why-panel,
+  html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .pick-parts, .why-by, .why-words, .why-toggle, .why-panel,
     .card-site, .card-disagree, .nhl-proof, .nba-proof){display:none;}
   .tour-ring{position:absolute; z-index:85; border:2px solid var(--accent); border-radius:var(--r-md); pointer-events:none;
     box-shadow:0 0 0 9999px color-mix(in srgb, var(--bg) 72%, transparent);}
@@ -2081,6 +2092,30 @@ function intervalGlyph(d, lo, hi){
     + `<line class="lab-ci-range" x1="${x(hi)}" y1="${mid - 4}" x2="${x(hi)}" y2="${mid + 4}"/>`
     + `<circle class="lab-ci-point" cx="${x(d)}" cy="${mid}" r="3"/></svg>`;
 }
+
+function partsHtml(parts, g, label, homeWord){
+  if(!parts || !parts.terms || !isFinite(parts.base)) return '';
+  const chance = z => 100 / (1 + Math.exp(-z));
+  const rows = Object.entries(parts.terms).filter(([, t]) => isFinite(t))
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]) || (a[0] < b[0] ? -1 : 1));
+  if(!rows.length) return '';
+  const widest = Math.max(...rows.map(([, t]) => Math.abs(t)), 0.05);
+  const base = chance(parts.base);
+  const total = chance(parts.base + rows.reduce((s, [, t]) => s + t, 0));
+  const forTeam = (pHome) => pHome >= 50 ? `${escapeHtml(g.home)} ${Math.round(pHome)}%` : `${escapeHtml(g.away)} ${Math.round(100 - pHome)}%`;
+  const row = ([k, t]) => {
+    const toward = Math.abs(t) < 0.005 ? 'neither side' : (t > 0 ? escapeHtml(g.home) : escapeHtml(g.away));
+    const w = Math.round(50 * Math.abs(t) / widest);
+    return `<li class="parts-row"><span class="parts-label">${escapeHtml(label(k))}</span>`
+      + `<span class="parts-bar" aria-hidden="true"><span class="parts-fill ${t >= 0 ? 'home' : 'away'}" style="width:${w}%"></span></span>`
+      + `<span class="parts-text">toward ${toward}; alone, ${forTeam(chance(parts.base + t))}</span></li>`;
+  };
+  return `<details class="pick-parts"><summary>Why ${forTeam(total)}</summary>
+    <p class="parts-start">Starting point, ${escapeHtml(homeWord)} and two average teams: ${forTeam(base)}.</p>
+    <ul class="parts-list">${rows.map(row).join('')}</ul>
+    <p class="parts-note">Biggest reason first. Together they make ${forTeam(total)}; each "alone" figure is that reason by itself from the starting point, so those do not add up.</p>
+  </details>`;
+}
 document.addEventListener('error', e => {
   const t = e.target;
   if (t instanceof HTMLImageElement && t.hasAttribute('data-hide-on-error')) t.style.display = 'none';
@@ -2251,9 +2286,14 @@ function pickedCard(g, p){
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
     <div class="market-ref">${market}</div>
     <div class="card-qbs">Goalies: ${goalieText(g.away, p.goalies.away, g.status !== 'scheduled')} · ${goalieText(g.home, p.goalies.home, g.status !== 'scheduled')}</div>
+    ${partsHtml(p.parts, g, partLabel, 'home ice')}
     ${proofLine(g, p, DATA.proof)}
     ${SHARE_BUTTON}
   </div>`;
+}
+function partLabel(k){
+  if(/^goalie_matchup/.test(k)) return 'Goalies';
+  return {goal_matchup: 'Goal rating', shot_matchup: 'Shot rating', market_logit: 'Betting market'}[k] || k;
 }
 function proofLine(g, p, proof){
   const pr = (proof || {})[g.id];
