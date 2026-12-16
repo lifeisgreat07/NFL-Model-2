@@ -1,0 +1,20 @@
+{
+  "target": ".github/workflows/runner-trial.yml",
+  "tests": "tests/test_runner_image.py",
+  "cases": [
+    {
+      "id": "runner-trial-can-write",
+      "why": "the trial holds write access, so a job on an image nobody has checked yet could commit to the repository.",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: write\n",
+      "expect_caught_by": "test_the_trial_is_the_one_exception_and_can_write_nothing"
+    },
+    {
+      "id": "runner-trial-runs-on-every-push",
+      "why": "the trial runs on every push to main as well as by hand, doubling the test runs on an image nobody chose yet.",
+      "find": "on:\n  workflow_dispatch:\n",
+      "replace": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n",
+      "expect_caught_by": "test_the_trial_is_the_one_exception_and_can_write_nothing"
+    }
+  ]
+}

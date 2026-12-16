@@ -978,6 +978,7 @@ function renderGames(){
   renderWeekGlance(gamesList);
   renderBoardInsights(gamesList);
   renderLockProof(currentBoardWeek, weekData);
+  renderSincePreview(weekData);
   const tvNote = document.getElementById('board-tv-note');
   if(tvNote) tvNote.hidden = true;
   // Tuesday's picks for a week Thursday has not locked yet. Said above the
