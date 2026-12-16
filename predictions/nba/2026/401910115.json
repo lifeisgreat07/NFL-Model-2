@@ -1,0 +1,89 @@
+{
+ "game_id": "401910115",
+ "season": 2026,
+ "slate": "2026-12-15",
+ "start_utc": "2026-12-16T01:00:00Z",
+ "home": "CLE",
+ "away": "SA",
+ "model_a": 0.394,
+ "model_b": 0.3301,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9835,
+  "away": 0.7473
+ },
+ "features": {
+  "point_matchup": -7.568898,
+  "efficiency_matchup": -7.520549,
+  "availability_matchup": 0.236145
+ },
+ "market": {
+  "game_id": "401910115",
+  "home": "CLE",
+  "away": "SA",
+  "start_utc": "2026-12-16T01:00:00Z",
+  "read_utc": "2026-12-15T21:31:40Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 183.0,
+  "away_price": -220.0,
+  "home_prob": 0.3395
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-15T21:31:40Z",
+  "home": [
+   {
+    "athlete_id": "4432158",
+    "name": "Evan Mobley",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5037871",
+    "name": "Dylan Harper",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3064560",
+    "name": "Luke Kornet",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-15T21:31:40Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-14",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14439,
+  "training_games_priced": 14398,
+  "training_ids_sha256": "968acb60c6227c0c05dbe537ecdd84a8a9efc411f85abd2b23397dfd49f9f08f"
+ },
+ "code_sha256": "1df91c255e414e95d62f98cc8c0bf95389fe54be8a049e85a9d151f010d3aebf",
+ "code_commit": "d87e1ee6f087bceea0f08ad2f3ab3c844f7e53ab"
+}
