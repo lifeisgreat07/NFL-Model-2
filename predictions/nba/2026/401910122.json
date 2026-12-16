@@ -1,0 +1,108 @@
+{
+ "game_id": "401910122",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:30:00Z",
+ "home": "BKN",
+ "away": "DAL",
+ "model_a": 0.4213,
+ "model_b": 0.3668,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9194,
+  "away": 0.8872
+ },
+ "features": {
+  "point_matchup": -4.648562,
+  "efficiency_matchup": -4.651522,
+  "availability_matchup": 0.032263
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": -0.3285,
+    "efficiency_matchup": -0.3291,
+    "availability_matchup": 0.0397
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": 0.0107,
+    "efficiency_matchup": 0.0146,
+    "availability_matchup": -0.0052,
+    "market_logit": -0.8789
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910122",
+  "home": "BKN",
+  "away": "DAL",
+  "start_utc": "2026-12-17T00:30:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 159.0,
+  "away_price": -191.0,
+  "home_prob": 0.3704
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "3150844",
+    "name": "Moritz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}
