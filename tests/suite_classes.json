@@ -347,6 +347,7 @@
   "tests/test_optional_dependencies.py": "workflow/docs/tests-of-tests",
   "tests/test_orientation_banner.py": "template/JS",
   "tests/test_outbound_hygiene.py": "isolated behavioural",
+  "tests/test_outside_stamp.py": "isolated behavioural",
   "tests/test_override_automerge.py": "mixed",
   "tests/test_override_check.py": "mixed",
   "tests/test_override_watch.py": "mixed",
