@@ -1,0 +1,57 @@
+{
+  "target": "src/core/sbom.py",
+  "tests": "tests/test_sbom.py",
+  "cases": [
+    {
+      "id": "sbom-hash-lines-dropped",
+      "why": "only a hash on the package's own line is kept, so every package's hashes, which uv writes on the lines after, are missing.",
+      "find": "        if current is not None:\n            current['hashes'].extend(",
+      "replace": "        if current is not None and False:\n            current['hashes'].extend(",
+      "expect_caught_by": "test_each_locked_package_comes_with_its_version_hashes_and_marker"
+    },
+    {
+      "id": "sbom-marker-dropped",
+      "why": "a package only Windows installs is listed as if every platform did.",
+      "find": "            if marker:\n                current['properties']",
+      "replace": "            if marker and False:\n                current['properties']",
+      "expect_caught_by": "test_each_locked_package_comes_with_its_version_hashes_and_marker"
+    },
+    {
+      "id": "sbom-names-not-normalised",
+      "why": "a package is listed under the spelling the lock used, so Typing_Extensions and typing-extensions are two names for one package.",
+      "find": "m.group(1).lower().replace('_', '-')",
+      "replace": "m.group(1)",
+      "expect_caught_by": "test_each_locked_package_comes_with_its_version_hashes_and_marker"
+    },
+    {
+      "id": "sbom-action-per-use",
+      "why": "an action is listed once per workflow that uses it, so the same pinned commit appears as several components.",
+      "find": "            if key not in seen:\n",
+      "replace": "            if True:\n",
+      "expect_caught_by": "test_each_pinned_action_is_listed_once_with_its_commit_and_release"
+    },
+    {
+      "id": "sbom-dev-lock-skipped",
+      "why": "the test dependencies are left out, so the SBOM lists only what the runs install.",
+      "find": "LOCKS = (('requirements.lock', 'required'), ('requirements-dev.lock', 'optional'))",
+      "replace": "LOCKS = (('requirements.lock', 'required'),)",
+      "expect_caught_by": "test_the_projects_sbom_lists_every_locked_package_and_is_reproducible"
+    },
+    {
+      "id": "sbom-serial-random",
+      "why": "the serial number is new every build, so an unchanged set of pins publishes a different file each time.",
+      "find": "            'serialNumber': f'urn:uuid:{uuid.UUID(digest[:32])}', 'version': 1,",
+      "replace": "            'serialNumber': f'urn:uuid:{uuid.uuid4()}', 'version': 1,",
+      "expect_caught_by": "test_the_projects_sbom_lists_every_locked_package_and_is_reproducible"
+    },
+    {
+      "id": "sbom-ops-link-dropped",
+      "target": "src/site/ops/page.html",
+      "tests": "tests/test_sbom.py",
+      "why": "the Operations page stops pointing at the published bill of materials.",
+      "find": "    <a href=\"../sbom.cdx.json\">Software bill of materials</a>\n",
+      "replace": "",
+      "expect_caught_by": "test_the_operations_page_links_the_published_bill_of_materials"
+    }
+  ]
+}

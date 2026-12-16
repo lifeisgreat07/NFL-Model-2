@@ -1,0 +1,99 @@
+{
+ "game_id": "401910102",
+ "season": 2026,
+ "slate": "2026-12-13",
+ "start_utc": "2026-12-14T00:00:00Z",
+ "home": "SA",
+ "away": "LAC",
+ "model_a": 0.7821,
+ "model_b": 0.6903,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7999,
+  "away": 0.9544
+ },
+ "features": {
+  "point_matchup": 8.60444,
+  "efficiency_matchup": 8.476195,
+  "availability_matchup": -0.154526
+ },
+ "market": {
+  "game_id": "401910102",
+  "home": "SA",
+  "away": "LAC",
+  "start_utc": "2026-12-14T00:00:00Z",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -257.0,
+  "away_price": 211.0,
+  "home_prob": 0.6912
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-13T21:31:36Z",
+  "home": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5037871",
+    "name": "Dylan Harper",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5104157",
+    "name": "Victor Wembanyama",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5108024",
+    "name": "Yanic Konan Niederhauser",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-13T21:31:36Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-12",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14422,
+  "training_games_priced": 14381,
+  "training_ids_sha256": "0bd396d979c69b43359b9ac2070d932ff9e8ffd201baec16cb8025a2b3bf4394"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "51706d1469ec5e35d7c243a25ef835963faae278"
+}

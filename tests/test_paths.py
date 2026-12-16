@@ -72,7 +72,7 @@ def test_each_module_name_is_bound_to_the_one_definition():
     bound = {
         (weekly_update, 'PRED_DIR'): paths.PRED_DIR, (weekly_update, 'PREVIEW_DIR'): paths.PREVIEW_DIR,
         (weekly_update, 'SKIPPED_DIR'): paths.SKIPPED_DIR, (weekly_update, 'DATA_DIR'): paths.DATA_DIR,
-        (weekly_update, 'TEAM_NAMES'): paths.TEAM_NAMES,
+        (weekly_update, 'TEAM_NAMES'): paths.TEAM_NAMES, (weekly_update, 'RESULTS_DIR'): paths.RESULTS_DIR,
         (generate_dashboard, 'PRED_DIR'): paths.PRED_DIR, (generate_dashboard, 'RESULTS_DIR'): paths.RESULTS_DIR,
         (generate_dashboard, 'parse_week_stem'): paths.parse_week,
         (grade_predictions, 'PRED_DIR'): paths.PRED_DIR, (grade_predictions, 'RESULTS_DIR'): paths.RESULTS_DIR,
