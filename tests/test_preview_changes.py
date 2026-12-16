@@ -85,7 +85,10 @@ def folders(tmp_path, monkeypatch):
     (pred / 'preview').mkdir(parents=True)
     monkeypatch.setattr(wu, 'PRED_DIR', pred)
     monkeypatch.setattr(wu, 'PREVIEW_DIR', pred / 'preview')
-    monkeypatch.setattr(preview_changes, 'RESULTS_DIR', tmp_path / 'results')
+    monkeypatch.setattr(wu, 'RESULTS_DIR', tmp_path / 'results')
+    # preview_changes' own default is somewhere else again, so a lock that stops passing its
+    # results folder writes where these tests do not look (and never into the repository).
+    monkeypatch.setattr(preview_changes, 'RESULTS_DIR', tmp_path / 'default-results')
     return pred, tmp_path / 'results'
 
 
@@ -104,6 +107,21 @@ def test_an_unreadable_preview_still_locks_the_week(folders):
     wu.save_week(LOCK, 2026, 14, preview=False)
     assert (pred / '2026_week14.json').exists() and not (pred / 'preview' / '2026_week14.json').exists()
     assert not (results / 'preview_changes_2026.json').exists()
+
+
+def test_every_sandboxed_lock_redirects_the_results_folder():
+    """A test that runs weekly_update in a temporary folder redirects PREVIEW_DIR; the lock
+    then also writes results/nfl/preview_changes_<season>.json, so that test must redirect
+    RESULTS_DIR as well, or every run of it writes made-up weeks into the real file (it did:
+    three of the four mutation shards for this branch left the file changed)."""
+    missing = []
+    for path in sorted((ROOT / 'tests').rglob('test_*.py')):
+        text = path.read_text(encoding='utf-8')
+        if path.name == 'test_paths.py' or "'PREVIEW_DIR'" not in text:
+            continue
+        if "'RESULTS_DIR'" not in text:
+            missing.append(path.name)
+    assert not missing, f'these sandboxes redirect PREVIEW_DIR but not RESULTS_DIR: {missing}'
 
 
 def test_a_holding_run_records_nothing(folders):

@@ -115,6 +115,7 @@ from src.sports.nfl.paths import (
     DATA_DIR,
     PRED_DIR,
     PREVIEW_DIR,
+    RESULTS_DIR,
     SKIPPED_DIR,
     TEAM_NAMES,
     parse_week,
@@ -1276,7 +1277,8 @@ def save_week(predictions: list[Pick], season: int, week: int, preview: bool) ->
             # failure here only loses that comparison and says so; it never stops the lock.
             try:
                 kept = preview_changes.record(season, week, json.loads(stale.read_text(encoding='utf-8')),
-                                              predictions, pd.Timestamp.now(tz='UTC').isoformat())
+                                              predictions, pd.Timestamp.now(tz='UTC').isoformat(),
+                                              results_dir=RESULTS_DIR)
                 if kept:
                     log.info(f"Kept what changed since the preview in results/nfl/preview_changes_{season}.json.")
             except (OSError, ValueError, KeyError, TypeError) as exc:

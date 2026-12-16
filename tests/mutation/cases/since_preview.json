@@ -99,6 +99,24 @@
    "expect_caught_by": "test_the_board_has_the_line_hidden_until_it_is_filled",
    "target": "src/dashboard/app_board.js",
    "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-lock-writes-the-real-file",
+   "why": "the lock stops passing its own results folder, so the comparison goes to preview_changes' default: the real results/nfl from inside any sandbox.",
+   "find": "                                              results_dir=RESULTS_DIR)\n",
+   "replace": "                                              )\n",
+   "expect_caught_by": "test_the_lock_keeps_what_changed_before_it_deletes_the_preview",
+   "target": "src/sports/nfl/weekly_update.py",
+   "tests": "tests/test_preview_changes.py"
+  },
+  {
+   "id": "since-preview-sandbox-leaks",
+   "why": "the end-to-end sandbox stops redirecting RESULTS_DIR, and each run of it writes made-up weeks into the real preview-changes file.",
+   "find": "        'RESULTS_DIR': tmp_path / 'results',\n",
+   "replace": "",
+   "expect_caught_by": "test_every_sandboxed_lock_redirects_the_results_folder",
+   "target": "tests/test_weekly_update_end_to_end.py",
+   "tests": "tests/test_preview_changes.py"
   }
  ]
 }

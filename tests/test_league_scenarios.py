@@ -72,7 +72,8 @@ def week(monkeypatch, tmp_path):
     for name, path in (('PRED_DIR', dirs['pred']), ('SKIPPED_DIR', dirs['pred'] / 'skipped'),
                        ('PREVIEW_DIR', dirs['pred'] / 'preview'), ('DATA_DIR', dirs['data']),
                        ('LINE_HISTORY_DIR', dirs['data'] / 'line_history'),
-                       ('QB_OVERRIDE_DIR', dirs['data'] / 'qb_overrides')):
+                       ('QB_OVERRIDE_DIR', dirs['data'] / 'qb_overrides'),
+                       ('RESULTS_DIR', dirs['data'] / 'results')):
         path.mkdir(parents=True, exist_ok=True)
         monkeypatch.setattr(wu, name, path)
     real_simulate = wu.simulate_season
