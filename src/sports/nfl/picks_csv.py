@@ -47,7 +47,8 @@ def week_files(pred_dir: Path) -> list[tuple[int, int, Path]]:
 def pick(prob: float | None, game: dict[str, Any]) -> str:
     if prob is None:
         return ''
-    return game['home'] if prob >= 0.5 else game['away']
+    side: str = game['home'] if prob >= 0.5 else game['away']
+    return side
 
 
 def _prob(v: Any) -> str:

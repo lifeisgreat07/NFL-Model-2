@@ -22,7 +22,8 @@ def test_it_shuffles_across_every_file_with_the_date_as_the_seed():
     assert 'seed="$(date -u +%Y%m%d)"' in RUN
     assert '--random-order-bucket=global' in RUN
     assert '--random-order-seed="$seed"' in RUN
-    assert 'python -m pytest' in RUN
+    # Under coverage since Stage 117 item 36: still the whole suite, by pytest.
+    assert 'python -m coverage run --source=src -m pytest -q' in RUN
 
 
 def test_the_plugin_is_pinned_and_installed_in_this_job_only():
@@ -61,3 +62,13 @@ def test_an_unfinished_suite_is_not_called_an_order_dependence():
 def test_it_cannot_write_to_the_repository():
     perms = WF.split('\npermissions:\n', 1)[1].split('\n\n', 1)[0]
     assert 'contents: read' in perms and 'contents: write' not in perms
+
+
+def test_the_shuffled_suite_measures_coverage_per_module_without_failing_the_night():
+    """Stage 117 item 36."""
+    assert 'pip install coverage==7.10.7' in WF
+    assert 'python -m coverage run --source=src -m pytest' in WF
+    step = WF[WF.index('- name: Coverage per module'):WF.index('- name: Keep the coverage figures')]
+    assert 'continue-on-error: true' in step and 'coverage report --format=markdown --sort=cover' in step
+    assert 'GITHUB_STEP_SUMMARY' in step and 'coverage json -o coverage.json' in step
+

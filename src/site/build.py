@@ -12,6 +12,8 @@ The site the deploy publishes:
     ops/index.html        the Operations page (Stage 116, src/site/ops.py):
                           freshness, each job's recent runs, the alerts
     og-card.png, assets/  shared by every page; .nojekyll
+    sbom.cdx.json         the software bill of materials (Stage 118 item 43,
+                          src/core/sbom.py): every pinned package and action
 
 **Each sport builds on its own.** A builder runs in a process of its own, so
 an exception, a `sys.exit` or a crash in one sport's code cannot stop another
@@ -685,6 +687,21 @@ def add_csp(out: Path) -> list[str]:
     return done
 
 
+SBOM = 'sbom.cdx.json'
+
+
+def add_sbom(out: Path) -> bool:
+    """The software bill of materials at the site's root (Stage 118 item 43). It is built from the lockfiles and
+    the workflows alone; a failure is printed and costs the site nothing else."""
+    from src.core import sbom
+    try:
+        (out / SBOM).write_text(json.dumps(sbom.bom(ROOT), indent=1, sort_keys=True) + '\n', encoding='utf-8')
+        return True
+    except Exception as exc:  # the SBOM's failure, and only its own
+        print(f'sbom not written: {type(exc).__name__}: {exc}')
+        return False
+
+
 def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS,
                runner: Runner = run, fetcher: Fetcher = fetch) -> list[SportResult]:
     if out.exists():
@@ -692,6 +709,7 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
     out.mkdir(parents=True)
     results = [build_sport(s, out, live_url, runner, fetcher) for s in sports]
     assemble_shared(out)
+    add_sbom(out)
     march, lock = build_march(out, runner)
     unpublished = tuple(r.sport for r in results if not r.published)
     if march.built or march.error:  # no page to build is not a failure, so not reported

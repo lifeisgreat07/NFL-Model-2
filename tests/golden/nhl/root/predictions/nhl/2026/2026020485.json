@@ -1,0 +1,120 @@
+{
+ "game_id": "2026020485",
+ "season": 2026,
+ "slate": "2026-12-07",
+ "start_utc": "2026-12-08T02:00:00Z",
+ "home": "VAN",
+ "away": "WSH",
+ "model_a": 0.2903,
+ "model_b": 0.2696,
+ "pick": "WSH",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.780281,
+  "shot_matchup": -7.768949,
+  "goalie_matchup_2000": -0.004808
+ },
+ "market": {
+  "game_id": "2026020485",
+  "start_utc": "2026-12-08T02:00:00Z",
+  "home": "VAN",
+  "away": "WSH",
+  "book": "DraftKings",
+  "home_price": 230.0,
+  "away_price": -285.0,
+  "home_prob": 0.2905,
+  "read_utc": "2026-12-07T21:01:48Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482447,
+   "name": "Leevi Merilainen",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/BatchHockey/status/2129999627265212450?a=Mk7bL_BiXD6hRkVwrPk&s=20"
+  },
+  "away": {
+   "player_id": 8480313,
+   "name": "Logan Thompson",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-06",
+  "read_utc": "2026-12-07T21:01:48Z",
+  "home": [
+   {
+    "name": "Brendan Gallagher",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake DeBrusk",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jakob Chychrun",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jordan Kyrou",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Rasmus Sandin",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-07T21:01:48Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-06",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14884,
+  "training_games_priced": 7829,
+  "training_ids_sha256": "c7e6f6a69644209e0f90910b11e37ad196f7315b4ea2240dd4adca917bfb7865"
+ },
+ "code_sha256": "ec4f9d5faa5c3da0b4379af9adc39944b61808b4fac09cd914400093088150c0",
+ "code_commit": "76eb96e15a3907f868018317267d5a5e0465f0c0"
+}

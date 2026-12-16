@@ -57,7 +57,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from src.core import alerts, start_delay
+from src.core import alerts, flaky, start_delay
 
 TITLE = 'Line Judge weekly digest'
 JOB = 'line-judge'
@@ -251,6 +251,9 @@ def main(argv: Sequence[str] | None = None, now: datetime | None = None, api: Ap
     body = digest({wf: tally(wf, start, end, api) for wf in JUDGED}, start, end)
     lines, close = late_copies(now, root, api)
     body += '\nLate copies of the lock-writing runs (Stage 93 item 19):\n\n' + '\n'.join(lines) + '\n'
+    # Stage 117 item 37: a commit the suite both failed and passed is a flaky test.
+    body += ('\nRuns that failed and then passed on the same commit (Stage 117 item 37):\n\n'
+             + '\n'.join(flaky.flaky_lines(start, end, api)) + '\n')
     print(body)
     if not args.dry_run:
         post(TITLE, body)
