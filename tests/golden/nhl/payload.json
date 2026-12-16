@@ -3248,6 +3248,7 @@
  },
  "schedule_as_of": "2026-12-13",
  "season": 2026,
+ "shots": {},
  "spread": {
   "baseline": {
    "agrees": true,
