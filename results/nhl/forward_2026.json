@@ -66,25 +66,25 @@
   "model_a_minus_base_rate": {
    "games": 483,
    "days": 68,
-   "diff": -0.03520053208822567,
-   "low": -0.056449803622096235,
-   "high": -0.013114054406448085,
+   "diff": -0.035200532088225676,
+   "low": -0.05644980362209625,
+   "high": -0.013114054406448089,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
    "games": 428,
    "days": 68,
-   "diff": -0.01692609303207334,
-   "low": -0.029593421399997388,
-   "high": -0.0037037169043147144,
+   "diff": -0.01692609303207333,
+   "low": -0.02959342139999738,
+   "high": -0.003703716904314702,
    "level": 0.9833333333333333
   },
   "model_b_minus_market": {
    "games": 428,
    "days": 68,
-   "diff": -0.0062055379912883705,
-   "low": -0.010753457727644768,
-   "high": -0.001262083965974791,
+   "diff": -0.006205537991288357,
+   "low": -0.010753457727644758,
+   "high": -0.0012620839659747763,
    "level": 0.9833333333333333
   }
  },
@@ -95,7 +95,7 @@
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.09744666033237893,
+    "value": -0.09744666033237896,
     "low": -0.3215721941901049,
     "high": 0.13348029913997703,
     "draws_unfit": 0
@@ -113,13 +113,13 @@
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.0627527978777462,
+    "value": -0.06275279787774621,
     "low": -0.2937139909489657,
-    "high": 0.17311675821738898,
+    "high": 0.173116758217389,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.4673651719841447,
+    "value": 1.4673651719841445,
     "low": 0.9816666170453932,
     "high": 2.0557691936142404,
     "draws_unfit": 0
