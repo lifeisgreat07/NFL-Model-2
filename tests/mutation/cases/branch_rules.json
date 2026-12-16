@@ -1,0 +1,28 @@
+{
+  "target": "src/core/branch_rules.py",
+  "tests": "tests/test_branch_rules.py",
+  "cases": [
+    {
+      "id": "branch-rules-deletion-not-required",
+      "why": "only force pushes are checked, so a main anyone can delete and push again passes.",
+      "find": "REQUIRED = {'non_fast_forward': 'Block force pushes', 'deletion': 'Restrict deletions'}",
+      "replace": "REQUIRED = {'non_fast_forward': 'Block force pushes'}",
+      "expect_caught_by": "test_a_missing_rule_fails_and_says_which"
+    },
+    {
+      "id": "branch-rules-any-rule-passes",
+      "why": "any rule at all on main passes, so a ruleset that only requires pull requests counts as protection from rewrites.",
+      "find": "    return [label for rule, label in REQUIRED.items() if rule not in present]",
+      "replace": "    return [] if present else list(REQUIRED.values())",
+      "expect_caught_by": "test_a_missing_rule_fails_and_says_which"
+    },
+    {
+      "id": "branch-rules-gap-passes",
+      "target": "src/core/branch_rules.py",
+      "why": "a missing rule is reported but the exit code says all is well, so the nightly audit never raises the alert.",
+      "find": "        print(f'missing: {gaps}')\n        return 1\n",
+      "replace": "        print(f'missing: {gaps}')\n        return 0\n",
+      "expect_caught_by": "test_a_missing_rule_fails_and_says_which"
+    }
+  ]
+}

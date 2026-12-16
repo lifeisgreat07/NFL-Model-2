@@ -16,7 +16,9 @@ from pathlib import Path
 
 WF = Path(__file__).resolve().parents[1] / '.github' / 'workflows'
 WANT = 'ubuntu-24.04'
-RUNS_ON = re.compile(r'^\s*runs-on:\s*(\S+)\s*$', re.M)
+#: Stage 118 item 30: the trial runs on the image it is given, by hand, and writes nothing.
+TRIAL = 'runner-trial.yml'
+RUNS_ON = re.compile(r'^\s*runs-on:\s*(.+?)\s*$', re.M)
 
 
 def images():
@@ -30,5 +32,16 @@ def test_every_job_names_its_runner():
 
 
 def test_every_job_is_pinned_to_the_one_image():
-    bad = [(f, i) for f, i in images() if i != WANT]
+    bad = [(f, i) for f, i in images() if i != WANT and f != TRIAL]
     assert not bad, f'not on {WANT}: {bad}'
+
+
+def test_the_trial_is_the_one_exception_and_can_write_nothing():
+    text = (WF / TRIAL).read_text(encoding='utf-8')
+    assert {i for f, i in images() if f == TRIAL} == {'${{ inputs.image }}'}
+    assert "default: 'ubuntu-26.04'" in text
+    on = text[text.index('\non:'):text.index('\npermissions:')]
+    assert 'workflow_dispatch' in on and 'schedule' not in on and 'push' not in on and 'pull_request' not in on
+    perms = text[text.index('\npermissions:'):text.index('\njobs:')]
+    assert perms.split() == ['permissions:', 'contents:', 'read'], 'the trial can write'
+    assert 'deploy-pages' not in text and 'alerts' not in text and 'git push' not in text

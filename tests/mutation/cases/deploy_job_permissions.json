@@ -8,6 +8,24 @@
       "find": "      # To read the scheduled jobs' recent runs for the page (Stage 41 item 4).\n      actions: read\n",
       "replace": "      pages: write\n      # To read the scheduled jobs' recent runs for the page (Stage 41 item 4).\n      actions: read\n",
       "expect_caught_by": "test_the_deploy_cannot_write_to_the_repository"
+    },
+    {
+      "id": "attest-signs-a-file-nobody-published",
+      "why": "the attestation names a file the deploy never published, so gh attestation verify on the real artifact finds nothing while the job stays green",
+      "target": ".github/workflows/deploy-pages.yml",
+      "tests": "tests/test_pages_deploy.py",
+      "find": "          subject-path: pages-artifact/artifact.tar",
+      "replace": "          subject-path: pages-artifact/*",
+      "expect_caught_by": "test_the_attest_job_signs_the_artifact_the_deploy_publishes"
+    },
+    {
+      "id": "attest-scope-in-the-build-job",
+      "why": "the build job, which runs installed packages on scraped inputs, is given the scope to sign provenance, so a compromised dependency could attest a page of its own",
+      "target": ".github/workflows/deploy-pages.yml",
+      "tests": "tests/test_pages_deploy.py",
+      "find": "      # To open an issue for a sport whose page did not build (Stage 53).\n      issues: write\n",
+      "replace": "      # To open an issue for a sport whose page did not build (Stage 53).\n      issues: write\n      attestations: write\n",
+      "expect_caught_by": "test_the_attest_job_signs_the_artifact_the_deploy_publishes"
     }
   ]
 }

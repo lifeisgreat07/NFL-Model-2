@@ -59,6 +59,9 @@ jobs:
         run: |
           pip install --require-hashes -r requirements-dev.lock
           pip install pytest-random-order==1.2.0
+          # Stage 117 item 36: line coverage per module, measured on this run, pinned
+          # here as pytest-random-order is and not in the locks.
+          pip install coverage==7.10.7
       # 35 minutes, as run-tests.yml's suite has (#810). At 25 the step ran out on
       # 2026-11-20 and 11-26 (25.2 minutes, at 57%), on nights that took 18 to 24.
       - name: Run the suite in tonight's order
@@ -67,7 +70,28 @@ jobs:
         run: |
           seed="$(date -u +%Y%m%d)"
           echo "seed $seed" >> "$GITHUB_STEP_SUMMARY"
-          python -m pytest -q -p no:cacheprovider --random-order-bucket=global --random-order-seed="$seed" 2>&1 | tee shuffled.log
+          python -m coverage run --source=src -m pytest -q -p no:cacheprovider --random-order-bucket=global --random-order-seed="$seed" 2>&1 | tee shuffled.log
+
+      # Stage 117 item 36: which lines of src/ tonight's suite ran, module by module,
+      # least covered first, in the run's summary; the full figures kept 30 days.
+      # A report that cannot be written does not fail the night.
+      - name: Coverage per module
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        continue-on-error: true
+        shell: bash
+        run: |
+          { echo '### Line coverage of src/ by module, least first'; echo; python -m coverage report --format=markdown --sort=cover; } >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage json -o coverage.json
+      - name: Keep the coverage figures
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-${{ github.run_id }}
+          path: coverage.json
+          if-no-files-found: ignore
+          retention-days: 30
       # Stage 83 item 1: a run that succeeds closes the failure issue below, if
       # one is open. continue-on-error: closing an issue must never fail a run.
       - name: Close the alert if this run recovered
