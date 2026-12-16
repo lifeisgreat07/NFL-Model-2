@@ -294,6 +294,17 @@ def load_all_predictions() -> dict[WeekKey, list[Pick]]:
     return out
 
 
+def load_preview_changes(results_dir: Path | None = None) -> dict[WeekKey, dict[str, Any]]:
+    """{(season, week): what changed between the week's last preview and its lock}, from
+    results/nfl/preview_changes_<season>.json (Stage 119 item 66, src/sports/nfl/preview_changes.py).
+    A week that locked with no preview has none."""
+    out: dict[WeekKey, dict[str, Any]] = {}
+    for f in sorted((RESULTS_DIR if results_dir is None else results_dir).glob('preview_changes_*.json')):
+        for entry in json.loads(f.read_text(encoding='utf-8')).values():
+            out[(int(entry['season']), int(entry['week']))] = entry
+    return out
+
+
 def load_previews(preview_dir: Path | None = None,
                   locked: Collection[WeekKey] = ()) -> dict[WeekKey, list[Pick]]:
     """{(season, week): [picks]} for every preview whose week is NOT locked.
@@ -990,6 +1001,7 @@ def main() -> None:
     all_status = load_game_status()
     all_news = load_team_news()
     all_tv = load_tv()
+    since_preview = load_preview_changes()
 
     weeks_js = {}
     for key, preds in sorted(all_preds.items()):
@@ -1003,6 +1015,9 @@ def main() -> None:
         news = week_news(preds, graded, all_news.get(key))
         if news is not None:
             weeks_js[f"{season}_week{week}"]['news'] = news
+        since = since_preview.get(key)
+        if since is not None:
+            weeks_js[f"{season}_week{week}"]['since_preview'] = since
 
     # A preview is a week of its own on the board, flagged so the page labels
     # it and never grades it. No graded lookup, status, TV or news: those are
