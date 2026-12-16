@@ -53,7 +53,8 @@ def run(monkeypatch, tmp_path, capsys):
                        ('PREVIEW_DIR', tmp_path / 'predictions' / 'preview'),
                        ('DATA_DIR', tmp_path / 'data'),
                        ('LINE_HISTORY_DIR', tmp_path / 'data' / 'line_history'),
-                       ('QB_OVERRIDE_DIR', tmp_path / 'data' / 'qb_overrides')):
+                       ('QB_OVERRIDE_DIR', tmp_path / 'data' / 'qb_overrides'),
+                       ('RESULTS_DIR', tmp_path / 'results')):
         path.mkdir(parents=True, exist_ok=True)
         monkeypatch.setattr(wu, name, path)
     real = wu.simulate_season
