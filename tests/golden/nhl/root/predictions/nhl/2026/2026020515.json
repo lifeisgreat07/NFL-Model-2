@@ -1,0 +1,83 @@
+{
+ "game_id": "2026020515",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-12T18:00:00Z",
+ "home": "CBJ",
+ "away": "MTL",
+ "model_a": 0.5356,
+ "model_b": null,
+ "pick": "CBJ",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.108951,
+  "shot_matchup": -0.520821,
+  "goalie_matchup_2000": 0.002445
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8475660,
+   "name": "Cam Talbot",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8482487,
+   "name": "Jakub Dobes",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/CanadiensMTL/status/2131445156876304505?a=rWygRXAtTzB3N6uEpyU&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T14:01:39Z",
+  "home": [],
+  "away": [
+   {
+    "name": "Alexandre Texier",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Chris Kreider",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "David Reinbacher",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Zack Bolduc",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T14:01:39Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "0b35b02406c3f5b55e1f71569e6c110613132d33"
+}

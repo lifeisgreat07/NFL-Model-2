@@ -1,0 +1,94 @@
+{
+ "game_id": "401937109",
+ "season": 2026,
+ "slate": "2026-12-10",
+ "start_utc": "2026-12-11T00:00:00Z",
+ "home": "WSH",
+ "away": "IND",
+ "model_a": 0.4478,
+ "model_b": 0.3493,
+ "pick": "IND",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9249,
+  "away": 0.8941
+ },
+ "features": {
+  "point_matchup": -3.93454,
+  "efficiency_matchup": -3.799217,
+  "availability_matchup": 0.030789
+ },
+ "market": {
+  "game_id": "401937109",
+  "home": "WSH",
+  "away": "IND",
+  "start_utc": "2026-12-11T00:00:00Z",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 171.0,
+  "away_price": -205.0,
+  "home_prob": 0.3544
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-10T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "5142718",
+    "name": "AJ Dybantsa",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5105841",
+    "name": "Felix Okpara",
+    "status": "Suspension"
+   },
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5157066",
+    "name": "Johnny Furphy",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-10T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-08",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14400,
+  "training_games_priced": 14359,
+  "training_ids_sha256": "2657912d78f2a34adc3136c496aa58cd45aaf032e24cdadd9a3959a1207da758"
+ },
+ "code_sha256": "bfcc4e4443508a768d6f1dc27752e523246d74ff48ea4188211cbc9a648a9191",
+ "code_commit": "e0cd657837525b6eaf981942d44162f476f11eeb"
+}

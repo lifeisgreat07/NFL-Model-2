@@ -1,0 +1,104 @@
+{
+ "game_id": "2026020514",
+ "season": 2026,
+ "slate": "2026-12-12",
+ "start_utc": "2026-12-12T18:00:00Z",
+ "home": "BOS",
+ "away": "NJD",
+ "model_a": 0.4122,
+ "model_b": null,
+ "pick": "NJD",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.481638,
+  "shot_matchup": -6.230518,
+  "goalie_matchup_2000": -0.002127
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8480280,
+   "name": "Jeremy Swayman",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8476945,
+   "name": "Connor Hellebuyck",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-12",
+  "read_utc": "2026-12-12T14:01:39Z",
+  "home": [
+   {
+    "name": "David Pastrnak",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Tanner Jeannot",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brett Pesce",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Cody Glass",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Evan Rodrigues",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Jesper Bratt",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Johnathan Kovacevic",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-12T14:01:39Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-11",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14916,
+  "training_games_priced": 7860,
+  "training_ids_sha256": "76a738f1fff607a6211647ec3e5ceea7087a14c423e65276a0431eb4b5662176"
+ },
+ "code_sha256": "0cb010182fcc7cfbe1a160527de2fb2a6d877a1c9963ce3299b18163b2490508",
+ "code_commit": "0b35b02406c3f5b55e1f71569e6c110613132d33"
+}
