@@ -1,16 +1,16 @@
 {
  "sport": "nhl",
  "season": 2026,
- "picks_with_close": 320,
- "mean_clv_points": 0.16,
- "toward_model": 89,
- "against_model": 67,
- "no_move": 164,
- "graded_with_close": 320,
+ "picks_with_close": 360,
+ "mean_clv_points": 0.12,
+ "toward_model": 99,
+ "against_model": 81,
+ "no_move": 180,
+ "graded_with_close": 360,
  "log_loss": {
-  "model": 0.6562,
-  "lock_price": 0.6617,
-  "closing_price": 0.6615
+  "model": 0.6518,
+  "lock_price": 0.6571,
+  "closing_price": 0.6567
  },
  "note": "Closing line value: the market's move between the pick's lock price and the closing price toward the picked side, in probability points. A forecaster's measure, not a bet."
 }

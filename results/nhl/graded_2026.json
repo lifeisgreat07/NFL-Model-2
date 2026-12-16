@@ -2896,5 +2896,29 @@
   "pick": "DAL",
   "result": "wrong",
   "saved_utc": "2026-12-15T21:01:40Z"
+ },
+ {
+  "game_id": "2026020547",
+  "pick": "PHI",
+  "result": "pending",
+  "saved_utc": "2026-12-16T21:01:42Z"
+ },
+ {
+  "game_id": "2026020548",
+  "pick": "COL",
+  "result": "pending",
+  "saved_utc": "2026-12-16T21:01:42Z"
+ },
+ {
+  "game_id": "2026020549",
+  "pick": "ANA",
+  "result": "pending",
+  "saved_utc": "2026-12-16T21:01:42Z"
+ },
+ {
+  "game_id": "2026020550",
+  "pick": "VGK",
+  "result": "pending",
+  "saved_utc": "2026-12-16T21:01:42Z"
  }
 ]
