@@ -393,3 +393,35 @@ function intervalGlyph(d, lo, hi){
     + `<line class="lab-ci-range" x1="${x(hi)}" y1="${mid - 4}" x2="${x(hi)}" y2="${mid + 4}"/>`
     + `<circle class="lab-ci-point" cx="${x(d)}" cy="${mid}" r="3"/></svg>`;
 }
+
+/* Stage 119 item 61: why the lead model gave the chance it did. The saved
+   pick carries its starting point (the model's log-odds for two average
+   teams, which is home ice or home court) and one term per feature
+   (src/core/pick_parts.py); they add up to the pick. Each row says which
+   way its reason pushed and what that reason alone would make the chance,
+   which is how a reader weighs one reason, and the note under them says
+   those do not add up. `label` names a feature; `homeWord` is "home ice"
+   or "home court". */
+function partsHtml(parts, g, label, homeWord){
+  if(!parts || !parts.terms || !isFinite(parts.base)) return '';
+  const chance = z => 100 / (1 + Math.exp(-z));
+  const rows = Object.entries(parts.terms).filter(([, t]) => isFinite(t))
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]) || (a[0] < b[0] ? -1 : 1));
+  if(!rows.length) return '';
+  const widest = Math.max(...rows.map(([, t]) => Math.abs(t)), 0.05);
+  const base = chance(parts.base);
+  const total = chance(parts.base + rows.reduce((s, [, t]) => s + t, 0));
+  const forTeam = (pHome) => pHome >= 50 ? `${escapeHtml(g.home)} ${Math.round(pHome)}%` : `${escapeHtml(g.away)} ${Math.round(100 - pHome)}%`;
+  const row = ([k, t]) => {
+    const toward = Math.abs(t) < 0.005 ? 'neither side' : (t > 0 ? escapeHtml(g.home) : escapeHtml(g.away));
+    const w = Math.round(50 * Math.abs(t) / widest);
+    return `<li class="parts-row"><span class="parts-label">${escapeHtml(label(k))}</span>`
+      + `<span class="parts-bar" aria-hidden="true"><span class="parts-fill ${t >= 0 ? 'home' : 'away'}" style="width:${w}%"></span></span>`
+      + `<span class="parts-text">toward ${toward}; alone, ${forTeam(chance(parts.base + t))}</span></li>`;
+  };
+  return `<details class="pick-parts"><summary>Why ${forTeam(total)}</summary>
+    <p class="parts-start">Starting point, ${escapeHtml(homeWord)} and two average teams: ${forTeam(base)}.</p>
+    <ul class="parts-list">${rows.map(row).join('')}</ul>
+    <p class="parts-note">Biggest reason first. Together they make ${forTeam(total)}; each "alone" figure is that reason by itself from the starting point, so those do not add up.</p>
+  </details>`;
+}

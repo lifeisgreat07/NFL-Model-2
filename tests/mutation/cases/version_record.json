@@ -1,0 +1,70 @@
+{
+ "target": "src/sports/nfl/version_record.py",
+ "tests": "tests/test_version_record.py",
+ "cases": [
+  {
+   "id": "version-record-reads-model-a",
+   "why": "each version is scored on Model A even where Model B led the board.",
+   "find": "    if b is not None:\n        return float(b)\n",
+   "replace": "    if False:\n        return float(b)\n",
+   "expect_caught_by": "test_the_lead_model_is_model_b_where_it_has_a_number_else_model_a"
+  },
+  {
+   "id": "version-record-right-flipped",
+   "why": "a pick counts as right when it lost.",
+   "find": "            r['right'] += int((p >= 0.5) == bool(won))\n",
+   "replace": "            r['right'] += int((p < 0.5) == bool(won))\n",
+   "expect_caught_by": "test_the_lead_model_is_model_b_where_it_has_a_number_else_model_a"
+  },
+  {
+   "id": "version-record-market-on-other-games",
+   "why": "the model's side of the market comparison counts games the market never priced.",
+   "find": "                r['model_ll_priced'] += _log_loss(p, int(won))\n",
+   "replace": "",
+   "expect_caught_by": "test_the_market_is_compared_only_on_the_games_it_priced"
+  },
+  {
+   "id": "version-record-loses-the-words",
+   "why": "the page gets each version's record without what the release changed.",
+   "find": "    return [{**v, 'measured': records.get(str(v['version']))} for v in history]\n",
+   "replace": "    return [{'version': v['version'], 'measured': records.get(str(v['version']))} for v in history]\n",
+   "expect_caught_by": "test_every_entry_keeps_its_words_and_gains_its_record"
+  },
+  {
+   "id": "version-record-not-sent",
+   "why": "the Changelog is built from the bare history, so no record reaches the page.",
+   "find": "            version_record.with_records(VERSION_HISTORY, version_record.by_version(all_graded)), **COMPACT),\n",
+   "replace": "            VERSION_HISTORY, **COMPACT),\n",
+   "expect_caught_by": "test_the_page_gets_the_entries_with_their_records",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_version_record.py"
+  },
+  {
+   "id": "version-record-week-named-twice",
+   "why": "a version that ran one week reads 'week 1 to week 1'.",
+   "find": "  const span = m.first_week === m.last_week ? m.first_week : `${m.first_week} to ${m.last_week}`;\n",
+   "replace": "  const span = `${m.first_week} to ${m.last_week}`;\n",
+   "expect_caught_by": "test_one_week_is_named_once_and_a_version_without_prices_skips_the_market",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_version_record.py"
+  },
+  {
+   "id": "version-record-market-left-out",
+   "why": "the sentence never sets the version's log loss beside the market's.",
+   "find": "  if(m.priced_games && m.log_loss_priced !== null && m.market_log_loss !== null){\n",
+   "replace": "  if(false){\n",
+   "expect_caught_by": "test_the_sentence_gives_the_games_the_span_the_wins_and_both_log_losses",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_version_record.py"
+  },
+  {
+   "id": "version-record-not-drawn",
+   "why": "the Changelog never shows a version's record.",
+   "find": "        <div class=\"cl-detail\">${escapeHtml(versionRecordText(v.measured))}</div>\n",
+   "replace": "",
+   "expect_caught_by": "test_the_changelog_draws_the_record_under_each_entry_and_says_what_it_is_not",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_version_record.py"
+  }
+ ]
+}
