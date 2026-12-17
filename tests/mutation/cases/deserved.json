@@ -1,0 +1,124 @@
+{
+ "target": "src/sports/nfl/deserved.py",
+ "tests": "tests/test_deserved.py",
+ "cases": [
+  {
+   "id": "deserved-every-play-counts",
+   "why": "punts, kicks and penalties count as plays, so a long punt reads as good offence.",
+   "find": "    p = plays[plays['play_type'].isin(PLAY_TYPES) & plays['epa'].notna() & plays['posteam'].notna()]\n",
+   "replace": "    p = plays[plays['epa'].notna() & plays['posteam'].notna()]\n",
+   "expect_caught_by": "test_only_runs_and_passes_with_an_epa_count"
+  },
+  {
+   "id": "deserved-no-margin",
+   "why": "any difference, however small, names a team that deserved it.",
+   "find": "        deserved = None if abs(h - a) < MARGIN else (home if h > a else away)\n",
+   "replace": "        deserved = home if h > a else away\n",
+   "expect_caught_by": "test_closer_than_the_margin_is_called_even"
+  },
+  {
+   "id": "deserved-sides-swapped",
+   "why": "the team that played worse is named.",
+   "find": "        deserved = None if abs(h - a) < MARGIN else (home if h > a else away)\n",
+   "replace": "        deserved = None if abs(h - a) < MARGIN else (away if h > a else home)\n",
+   "expect_caught_by": "test_each_offence_is_measured_per_play_and_the_better_one_deserved_it"
+  },
+  {
+   "id": "deserved-tie-has-a-winner",
+   "why": "a tied game is given to the away side.",
+   "find": "        if pd.notna(hs) and pd.notna(as_) and hs != as_:\n",
+   "replace": "        if pd.notna(hs) and pd.notna(as_):\n",
+   "expect_caught_by": "test_a_tie_has_no_winner"
+  },
+  {
+   "id": "deserved-on-ungraded-cards",
+   "why": "a game still being played shows who deserved it from partial play-by-play.",
+   "find": "        if g.get('graded') and r:\n",
+   "replace": "        if r:\n",
+   "expect_caught_by": "test_only_a_graded_card_gets_it",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-not-joined",
+   "why": "the dashboard never joins the file to its games.",
+   "find": "            'games': attach_deserved(build_games_js(preds, graded_lookup, all_status.get(key), all_tv.get(key)),\n                                     deserved.get(key, {})),\n",
+   "replace": "            'games': build_games_js(preds, graded_lookup, all_status.get(key), all_tv.get(key)),\n",
+   "expect_caught_by": "test_only_a_graded_card_gets_it",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-line-never-says-who-won",
+   "why": "the line never says when the result went the other way.",
+   "find": "  const tail = won === null ? '' : won === d.deserved ? ', and won' : `, though ${escapeHtml(won)} won`;\n",
+   "replace": "  const tail = '';\n",
+   "expect_caught_by": "test_the_line_names_who_played_better_and_whether_they_won",
+   "target": "src/dashboard/app_board.js",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-line-before-grading",
+   "why": "the line shows on a card not graded yet.",
+   "find": "  if(!g.graded || !d || d.home_epa_play === null || d.home_epa_play === undefined) return '';\n",
+   "replace": "  if(!d || d.home_epa_play === null || d.home_epa_play === undefined) return '';\n",
+   "expect_caught_by": "test_nothing_shows_before_grading_or_without_a_row",
+   "target": "src/dashboard/app_board.js",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-line-not-drawn",
+   "why": "the card never draws the line.",
+   "find": "      ${deservedLine(g) ? `<div class=\"card-news\">${deservedLine(g)}</div>` : ''}\n",
+   "replace": "",
+   "expect_caught_by": "test_the_card_draws_it_and_the_weekly_run_writes_it_without_risking_the_run",
+   "target": "src/dashboard/app_board.js",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-step-can-stop-the-run",
+   "why": "a failure reading play-by-play fails the weekly run after the picks are saved.",
+   "find": "        continue-on-error: true\n        run: python -m src.sports.nfl.deserved --season ${{ steps.season.outputs.season }}\n",
+   "replace": "        run: python -m src.sports.nfl.deserved --season ${{ steps.season.outputs.season }}\n",
+   "expect_caught_by": "test_the_card_draws_it_and_the_weekly_run_writes_it_without_risking_the_run",
+   "target": ".github/workflows/nfl-weekly-update.yml",
+   "tests": "tests/test_deserved.py"
+  },
+  {
+   "id": "deserved-nhl-shots-swapped",
+   "target": "src/sports/nhl/site.py",
+   "tests": "tests/test_deserved.py",
+   "why": "the NHL page swaps the two sides' shots.",
+   "find": "                out[str(r['game_id'])] = [int(r['away_sog']), int(r['home_sog'])]\n",
+   "replace": "                out[str(r['game_id'])] = [int(r['home_sog']), int(r['away_sog'])]\n",
+   "expect_caught_by": "test_the_nhl_site_reads_each_games_shots_from_the_box_scores"
+  },
+  {
+   "id": "deserved-nhl-line-before-grading",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "shots show on a game not graded yet.",
+   "find": "  if(!p || !p.result || p.result === 'pending' || !sog || sog.length !== 2) return '';\n",
+   "replace": "  if(!p || !sog || sog.length !== 2) return '';\n",
+   "expect_caught_by": "test_the_nhl_line_waits_for_a_grade_and_the_shots"
+  },
+  {
+   "id": "deserved-nhl-line-never-says-who-won",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "the line never says the side that outshot the other lost.",
+   "find": "  const tail = !won ? '' : won === more ? ', and won' : `, though ${escapeHtml(won)} won`;\n",
+   "replace": "  const tail = '';\n",
+   "expect_caught_by": "test_the_nhl_line_names_who_outshot_whom_and_whether_they_won"
+  },
+  {
+   "id": "deserved-nhl-not-drawn",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_deserved.py",
+   "why": "the NHL card never draws the shots.",
+   "find": "    ${shotsLine(g, p, (DATA.shots || {})[g.id])}\n",
+   "replace": "",
+   "expect_caught_by": "test_the_nhl_card_draws_it"
+  }
+ ]
+}
