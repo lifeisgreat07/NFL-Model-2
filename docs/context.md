@@ -4,7 +4,7 @@
 One screen, present tense, no history; history lives in `memory/`.
 If this contradicts CLAUDE.md, this file wins.
 
-Last updated: 2026-12-16 (session 1215: Tuesday evening with Mark; #901 to #907)
+Last updated: 2026-12-17 (session 1217: Thursday with Mark; #909 to #914)
 
 ---
 
@@ -22,7 +22,7 @@ Last updated: 2026-12-16 (session 1215: Tuesday evening with Mark; #901 to #907)
 **Mutation scope = every case whose own target or tests file the branch changes** (scope_by_target.py; full_prep.ps1 -Scope). Name the cases a scoped file holds but the scope leaves out (the session archive's scope-left script), or Booth counts the whole file and calls it a discrepancy.
 **Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`; every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl, src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once** (CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
 
-**Single next action:** open Stage 119 item 64 (branch s119-outside-stamp): its suite and its 61 scoped mutation cases already passed at fdb8ff86 (the session handoff file outside the repository has the results); merge main, then its description, Scout, the pull request, Booth and the merge. The other built branches follow one at a time in the order the handoff file lists.
+**Single next action:** open Stage 119 items 63 and 67 (branch s119-record-and-range): merge main into it (it carries an older s119f head), rebuild the golden pages, run its suite and its mutation scope, then its description, Scout, the pull request, Booth and the merge. The other built branches follow one at a time in the order the handoff file outside the repository lists.
 
 ## Open work, and what each is waiting on
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-16 (session 1215: Tuesday evening with Mark; #901 to #907)
 | MLB Stage 101 | Registered (#831); spring probables measurement scheduled Feb-Mar (#832); lock #833, drift #834, market #835, daily run #836 with its forward-test file #838 and page files #839, all run by hand only; nightly canary (#837) started at 07:10 UTC by the cron-job.org job "MLB canary" from 2026-11-29 (GitHub's own cron starts it 9 to 11 hours late); the board shows saved picks as the NBA's does (#842, Mark's choice). Left: the daily workflow, MLB in `tests/browser/check_board_picks.py` once it has picks, going live (`build.SPORTS`, the strip's names, the home layout of four cards), and removing mlb-spring-probables.yml after `choose` | The run times (after 2027-03-21), the drift baselines (Stage 99's confirmation), Opening Day 2027 (Thu Mar 25) |
 | v2 and v3 shadows (Stage 95, Stage 105) | Writers live | Decided once after the 2026 regular season |
 | NCAAM Stage 103 | Everything built | The lock between Selection Sunday and the First Four |
-| Stage 119 (local branches s119e, s119f, s119g) | Items 61, 66, 65, 62 merged (#905, #901, #906, #907); 64 (s119e) checked and ready to open; 68 (s119f) suite passed at a9e5928b, scope after s119e; 63 and 67 (s119g, Mark's A and B) built | One at a time |
+| Stage 119 (local branch s119g) | Items 61, 66, 65, 62, 64, 68 merged (#905, #901, #906, #907, #912, #914); 63 and 67 (s119g, Mark's A and B) suite clean, scope after main | One at a time |
 | Stage 120 (s120a, local) | Item 59 flat-stake view built; 56, 58, 57, 60, 51 already existed | Item 53: where the percentile bars go (Mark); 54, 55 Mark |
 | Stage 121 shadows | Not started | Registrations before any result |
 | Stage 122 (s122a, s122b, s122c, local) | Items 79, 77, 80 built | Items 71, 72, 75, 76, 78 (usage cost) and 74 (changes Booth's workflow): Mark |
