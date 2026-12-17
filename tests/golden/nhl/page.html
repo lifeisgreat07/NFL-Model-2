@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-vJx/Q0kCa8Cgfdf2uh+hATvCnfKisYc1cFUMa1Azptw='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-NDrLn87H5VpUm/Fgpj38fqopgDqeuVS23gId2fs7Q9I='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -169,6 +169,15 @@
   .page-head h2{font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:var(--fs-32); letter-spacing:.005em;}
   .page-head .desc{color:var(--text-2); font-size:var(--fs-14); margin-top:var(--s1); max-width:560px; line-height:1.55;}
   .board-updated{color:var(--text-2); font-size:var(--fs-12); margin-top:var(--s1);}
+  .board-record{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); flex-wrap:wrap; margin:var(--s2) 0 var(--s4); padding:var(--s3) var(--s4); border:1px solid var(--border); border-radius:var(--r-lg); font-size:var(--fs-14); color:var(--text-2);}
+  .board-record b{color:var(--text);}
+  .board-record a{color:var(--text); min-height:44px; display:inline-flex; align-items:center;}
+  .like-this{margin-top:var(--s3); font-size:var(--fs-13); color:var(--text-2);}
+  .like-this b{color:var(--text);}
+  .like-bar{position:relative; height:8px; border-radius:999px; background:var(--surface-2); margin:var(--s2) 0 var(--s1);}
+  .like-band{position:absolute; top:0; bottom:0; border-radius:999px; background:var(--accent); opacity:.7;}
+  .like-mark{position:absolute; top:-4px; width:3px; height:16px; margin-left:-1.5px; border-radius:2px; background:var(--text);}
+  .like-scale{display:flex; justify-content:space-between; font-size:var(--fs-12); color:var(--text-2);}
   .badge{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11); letter-spacing:.05em; padding:var(--s2) var(--s3); border-radius:20px;
     background:var(--surface-2); color:var(--text-2); border:1px solid var(--border); white-space:nowrap;}
 
@@ -868,6 +877,12 @@
     border-radius:999px; padding:var(--s1) var(--s2);}
   .cl-headline{font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; font-size:var(--fs-14); color:var(--text); line-height:1.45;}
   .cl-detail{font-size:var(--fs-13); color:var(--text-2); line-height:1.68; margin-top:var(--s2);}
+  .explain-game{display:flex; gap:var(--s2); align-items:center; margin:var(--s3) 0;}
+  .explain-game select{min-height:44px; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:0 var(--s2);}
+  .explain-parts{display:grid; gap:var(--s1); margin:var(--s2) 0;}
+  .explain-part{display:flex; gap:var(--s2); align-items:center; min-height:44px; color:var(--text);}
+  .explain-val{color:var(--text-2); font-size:var(--fs-13);}
+  .explain-start, .explain-now{color:var(--text-2);}
   @media (max-width:640px){
     .cl-entry{grid-template-columns:1fr; gap:var(--s2) 0;}
     .cl-meta{flex-direction:row; align-items:baseline; gap:var(--s3); flex-wrap:wrap;}
@@ -1365,6 +1380,7 @@ html[data-density="compact"] .nhl-row{min-height:40px;}
         <div class="board-updated" id="board-updated"></div>
       </div>
     </div>
+    <div id="board-record"></div>
     <div class="ts" id="site-strip" role="region" aria-labelledby="ts-title" data-sport="nhl" hidden></div>
     <div class="filter-row">
       <div class="week-step" id="week-step">
@@ -2114,6 +2130,42 @@ function intervalGlyph(d, lo, hi){
     + `<circle class="lab-ci-point" cx="${x(d)}" cy="${mid}" r="3"/></svg>`;
 }
 
+function gradedPool(picks, games, chance){
+  const byId = Object.fromEntries(games.map(g => [g.id, g]));
+  return Object.entries(picks || {}).filter(([id, p]) => byId[id] && (p.result === 'correct' || p.result === 'wrong'))
+    .map(([id, p]) => ({id, c: chance(p, byId[id]), right: p.result === 'correct'}));
+}
+function seasonRecordHtml(pool){
+  if(!pool.length) return '';
+  const w = pool.filter(x => x.right).length;
+  return `<div class="board-record"><span>This season: <b>${w}&ndash;${pool.length - w}</b> on graded picks (${Math.round(100 * w / pool.length)}%)</span><a href="#accuracy">Every pick &rarr;</a></div>`;
+}
+function wilson(k, n){
+  const z = 1.96, p = k / n, d = 1 + z * z / n;
+  const centre = (p + z * z / (2 * n)) / d, half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, centre - half), Math.min(1, centre + half)];
+}
+const LIKE_STEP = 0.05, LIKE_TOP = 0.7, LIKE_MIN = 10;
+function likeBin(c){
+  if(c >= LIKE_TOP) return [LIKE_TOP, 1.01];
+  const lo = Math.floor(c * 20 + 1e-9) / 20;
+  return [lo, lo + LIKE_STEP];
+}
+function likeThisHtml(c, pool, id){
+  const [lo, hi] = likeBin(c);
+  const same = pool.filter(x => x.id !== id && x.c >= lo && x.c < hi);
+  const label = hi > 1 ? `${Math.round(lo * 100)}% or more` : `${Math.round(lo * 100)}&ndash;${Math.round(hi * 100)}%`;
+  const n = same.length;
+  if(n < LIKE_MIN) return `<div class="like-this"><p>${n} other graded pick${n === 1 ? '' : 's'} at ${label} this season: too few yet to say how picks like this do.</p></div>`;
+  const k = same.filter(x => x.right).length, [a, b] = wilson(k, n);
+  const A = Math.round(a * 100), B = Math.round(b * 100);
+  return `<div class="like-this">
+      <div class="like-bar" role="img" aria-label="Picks at ${label.replace('&ndash;', ' to ')} won ${Math.round(100 * k / n)}%, plausibly ${A} to ${B}%; this pick ${Math.round(c * 100)}%"><span class="like-band" style="left:${A}%; width:${B - A}%"></span><span class="like-mark" style="left:${Math.round(c * 100)}%"></span></div>
+      <div class="like-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p>Picks the model gave ${label} this season won <b>${Math.round(100 * k / n)}%</b> of the time (${k} of ${n}); the band, <b>${A}&ndash;${B}%</b>, is where that rate plausibly sits (95%).</p>
+    </div>`;
+}
+
 function partsHtml(parts, g, label, homeWord){
   if(!parts || !parts.terms || !isFinite(parts.base)) return '';
   const chance = z => 100 / (1 + Math.exp(-z));
@@ -2306,6 +2358,7 @@ function pickedCard(g, p){
       <span class="card-end">${badge(p.pick === g.home, p.result)}${endTeam(g.home)}${favStar('nhl', g.home, escapeHtml(teamName(g.home)))}</span>
     </div>
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
+    ${likeThisHtml(pickChance(p, g), gradedPoolNow(), g.id)}
     <div class="market-ref">${market}</div>
     <div class="card-qbs">Goalies: ${goalieText(g.away, p.goalies.away, g.status !== 'scheduled')} · ${goalieText(g.home, p.goalies.home, g.status !== 'scheduled')}</div>
     ${partsHtml(p.parts, g, partLabel, 'home ice')}
@@ -2458,7 +2511,10 @@ function rowHtml(g, p, nowMs){
 let currentDay = null;
 let replaceRoute = () => {};
 const OPEN_ROWS = new Set();
+let POOL_NOW = null;
+function gradedPoolNow(){ return POOL_NOW || (POOL_NOW = gradedPool(DATA.picks, DATA.games, pickChance)); }
 function renderBoard(){
+  document.getElementById('board-record').innerHTML = seasonRecordHtml(gradedPoolNow());
   const games = (WEEKS[currentWeek] || []).slice().sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.id.localeCompare(b.id));
   const label = document.getElementById('week-step-label');
   label.textContent = `Week of ${FMT_MONTHDAY.format(dayDate(currentWeek))} · ${games.length} game${games.length === 1 ? '' : 's'}`;

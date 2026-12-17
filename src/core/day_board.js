@@ -394,6 +394,53 @@ function intervalGlyph(d, lo, hi){
     + `<circle class="lab-ci-point" cx="${x(d)}" cy="${mid}" r="3"/></svg>`;
 }
 
+/* Stage 119 items 63 and 67 (Mark chose the recommended options, A and B, on
+   2026-12-14). Both read the season's graded picks: the pick's own side and
+   the chance its model gave that side (each sport's pickChance), and whether
+   it was right. A cancelled game is never counted. */
+function gradedPool(picks, games, chance){
+  const byId = Object.fromEntries(games.map(g => [g.id, g]));
+  return Object.entries(picks || {}).filter(([id, p]) => byId[id] && (p.result === 'correct' || p.result === 'wrong'))
+    .map(([id, p]) => ({id, c: chance(p, byId[id]), right: p.result === 'correct'}));
+}
+/* Item 63, option A: the season's record in one line under the board's header. */
+function seasonRecordHtml(pool){
+  if(!pool.length) return '';
+  const w = pool.filter(x => x.right).length;
+  return `<div class="board-record"><span>This season: <b>${w}&ndash;${pool.length - w}</b> on graded picks (${Math.round(100 * w / pool.length)}%)</span><a href="#accuracy">Every pick &rarr;</a></div>`;
+}
+/* The Wilson score interval: where a rate of k in n plausibly sits (95%). */
+function wilson(k, n){
+  const z = 1.96, p = k / n, d = 1 + z * z / n;
+  const centre = (p + z * z / (2 * n)) / d, half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, centre - half), Math.min(1, centre + half)];
+}
+const LIKE_STEP = 0.05, LIKE_TOP = 0.7, LIKE_MIN = 10;
+/* The five-point band a chance falls in; 70% and up is one band (the
+   calibration table's bins). */
+function likeBin(c){
+  if(c >= LIKE_TOP) return [LIKE_TOP, 1.01];
+  const lo = Math.floor(c * 20 + 1e-9) / 20;
+  return [lo, lo + LIKE_STEP];
+}
+/* Item 67, option B: how this season's other graded picks at the same chance
+   did, with the range their rate plausibly sits in. From the graded record
+   only, so it needs no model change and narrows as the season goes on. */
+function likeThisHtml(c, pool, id){
+  const [lo, hi] = likeBin(c);
+  const same = pool.filter(x => x.id !== id && x.c >= lo && x.c < hi);
+  const label = hi > 1 ? `${Math.round(lo * 100)}% or more` : `${Math.round(lo * 100)}&ndash;${Math.round(hi * 100)}%`;
+  const n = same.length;
+  if(n < LIKE_MIN) return `<div class="like-this"><p>${n} other graded pick${n === 1 ? '' : 's'} at ${label} this season: too few yet to say how picks like this do.</p></div>`;
+  const k = same.filter(x => x.right).length, [a, b] = wilson(k, n);
+  const A = Math.round(a * 100), B = Math.round(b * 100);
+  return `<div class="like-this">
+      <div class="like-bar" role="img" aria-label="Picks at ${label.replace('&ndash;', ' to ')} won ${Math.round(100 * k / n)}%, plausibly ${A} to ${B}%; this pick ${Math.round(c * 100)}%"><span class="like-band" style="left:${A}%; width:${B - A}%"></span><span class="like-mark" style="left:${Math.round(c * 100)}%"></span></div>
+      <div class="like-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p>Picks the model gave ${label} this season won <b>${Math.round(100 * k / n)}%</b> of the time (${k} of ${n}); the band, <b>${A}&ndash;${B}%</b>, is where that rate plausibly sits (95%).</p>
+    </div>`;
+}
+
 /* Stage 119 item 61: why the lead model gave the chance it did. The saved
    pick carries its starting point (the model's log-odds for two average
    teams, which is home ice or home court) and one term per feature

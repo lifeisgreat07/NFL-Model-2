@@ -246,6 +246,16 @@
   .page-head h2{font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:var(--fs-32); letter-spacing:.005em;}
   .page-head .desc{color:var(--text-2); font-size:var(--fs-14); margin-top:var(--s1); max-width:560px; line-height:1.55;}
   .board-updated{color:var(--text-2); font-size:var(--fs-12); margin-top:var(--s1);}
+  /* Stage 119 items 63 and 67: the day boards' season record and "picks like this". */
+  .board-record{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); flex-wrap:wrap; margin:var(--s2) 0 var(--s4); padding:var(--s3) var(--s4); border:1px solid var(--border); border-radius:var(--r-lg); font-size:var(--fs-14); color:var(--text-2);}
+  .board-record b{color:var(--text);}
+  .board-record a{color:var(--text); min-height:44px; display:inline-flex; align-items:center;}
+  .like-this{margin-top:var(--s3); font-size:var(--fs-13); color:var(--text-2);}
+  .like-this b{color:var(--text);}
+  .like-bar{position:relative; height:8px; border-radius:999px; background:var(--surface-2); margin:var(--s2) 0 var(--s1);}
+  .like-band{position:absolute; top:0; bottom:0; border-radius:999px; background:var(--accent); opacity:.7;}
+  .like-mark{position:absolute; top:-4px; width:3px; height:16px; margin-left:-1.5px; border-radius:2px; background:var(--text);}
+  .like-scale{display:flex; justify-content:space-between; font-size:var(--fs-12); color:var(--text-2);}
   .badge{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11); letter-spacing:.05em; padding:var(--s2) var(--s3); border-radius:20px;
     background:var(--surface-2); color:var(--text-2); border:1px solid var(--border); white-space:nowrap;}
 
@@ -1715,6 +1725,13 @@
     border-radius:999px; padding:var(--s1) var(--s2);}
   .cl-headline{font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; font-size:var(--fs-14); color:var(--text); line-height:1.45;}
   .cl-detail{font-size:var(--fs-13); color:var(--text-2); line-height:1.68; margin-top:var(--s2);}
+  /* Stage 119 item 68: the Methodology page's hands-on pick (app_pages.js explainerHtml). */
+  .explain-game{display:flex; gap:var(--s2); align-items:center; margin:var(--s3) 0;}
+  .explain-game select{min-height:44px; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:0 var(--s2);}
+  .explain-parts{display:grid; gap:var(--s1); margin:var(--s2) 0;}
+  .explain-part{display:flex; gap:var(--s2); align-items:center; min-height:44px; color:var(--text);}
+  .explain-val{color:var(--text-2); font-size:var(--fs-13);}
+  .explain-start, .explain-now{color:var(--text-2);}
   @media (max-width:640px){
     .cl-entry{grid-template-columns:1fr; gap:var(--s2) 0;}
     .cl-meta{flex-direction:row; align-items:baseline; gap:var(--s3); flex-wrap:wrap;}

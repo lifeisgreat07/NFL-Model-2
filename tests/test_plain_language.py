@@ -194,6 +194,8 @@ RENDERERS = {
     'chartWhisker': 'modellab',
     'seriesLegend': 'modellab',
     'renderChangelog': 'changelog',
+    # Stage 119 item 68: the hands-on pick on Methodology.
+    'explainerHtml': 'method',
     # "Checking the AI's work". A page ABOUT the verifier, so the vocabulary
     # of verification belongs on it -- but it is written for the same reader
     # as the rest, so it is scoped, not exempt.
