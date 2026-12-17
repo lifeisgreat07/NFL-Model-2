@@ -2501,91 +2501,91 @@
  {
   "game_id": "401910117",
   "pick": "BOS",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910118",
   "pick": "CHA",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910119",
   "pick": "DET",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910120",
   "pick": "IND",
-  "result": "pending",
+  "result": "correct",
   "market_source": "kalshi",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910121",
   "pick": "ORL",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910122",
   "pick": "DAL",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910123",
   "pick": "TOR",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910124",
   "pick": "UTAH",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910125",
   "pick": "MIA",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910126",
   "pick": "NY",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910127",
   "pick": "OKC",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910128",
   "pick": "HOU",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
   "game_id": "401910129",
   "pick": "MIN",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-16T21:31:39Z"
  },
