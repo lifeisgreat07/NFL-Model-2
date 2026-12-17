@@ -466,5 +466,29 @@
   "slot": "2026-12-14T21:30:00Z",
   "started": "2026-12-15T15:35:56Z",
   "delay_minutes": 1085
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-15T16:00:00Z",
+  "started": "2026-12-16T07:33:04Z",
+  "delay_minutes": 933
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-15T21:30:00Z",
+  "started": "2026-12-16T09:34:50Z",
+  "delay_minutes": 724
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-16T16:00:00Z",
+  "started": "2026-12-16T22:49:23Z",
+  "delay_minutes": 409
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-16T21:30:00Z",
+  "started": "2026-12-17T01:53:17Z",
+  "delay_minutes": 263
  }
 ]

@@ -1043,6 +1043,19 @@
   .card-qbs, .card-news{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11);
     color:var(--text-2); margin-top:var(--s2); line-height:1.5;}
   .card-qbs b, .card-news b{color:var(--text); font-weight:600;}
+  /* Stage 119 item 61: the day boards' "Why" list, the lead model's pick in parts
+     (src/core/day_board.js partsHtml). Context like the line above it, closed by default. */
+  .pick-parts{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11); color:var(--text-2); margin-top:var(--s2);}
+  .pick-parts summary{cursor:pointer; color:var(--text); font-weight:600; min-height:24px;}
+  .pick-parts p{margin:var(--s1) 0;}
+  .parts-list{list-style:none; margin:0; padding:0; display:grid; gap:var(--s1);}
+  .parts-row{display:grid; grid-template-columns:minmax(7em, auto) 5em 1fr; gap:var(--s2); align-items:center;}
+  .parts-label{color:var(--text);}
+  .parts-bar{position:relative; height:6px; background:var(--border); border-radius:3px; overflow:hidden;}
+  .parts-fill{position:absolute; top:0; bottom:0; background:var(--text-2);}
+  .parts-fill.home{left:50%;}
+  .parts-fill.away{right:50%;}
+  .parts-note{color:var(--text-3);}
   .board-note{font-size:var(--fs-12); color:var(--text-2); margin:0 0 var(--s3);}
   /* Stage 46 item 5: the commit links in the lock line, in the theme's own link colour. */
   .board-lock-note a{color:var(--accent); font-weight:600;}
@@ -1224,7 +1237,7 @@
   .sheet-keys dd{margin:0; color:var(--text-2);}
   .sheet-keys kbd{font-family:inherit; font-size:var(--fs-12); border:1px solid var(--border-strong); border-radius:var(--r-sm); padding:1px var(--s1);}
   /* Compact cards: the game, its pick and its bar; the rest is a tap on Full away. */
-  html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .why-by, .why-words, .why-toggle, .why-panel,
+  html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .pick-parts, .why-by, .why-words, .why-toggle, .why-panel,
     .card-site, .card-disagree, .nhl-proof, .nba-proof){display:none;}
   /* ---------- The first-visit tour (Stage 80 item 58, the 2026-10-13 audit's F12) ----------
      A ring round one part of the Week Board, the rest of the page dimmed, and

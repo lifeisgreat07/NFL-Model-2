@@ -106,6 +106,8 @@ RENDERERS = {
     'scoreSlot': 'board',
     'cardQbLine': 'board',
     'cardNewsLine': 'board',
+    # Stage 119 item 62: who played better, under a graded card.
+    'deservedLine': 'board',
     'ratingsNoMatchRow': 'ratings',
     'contextNotesHtml': 'board',
     'lineFor': 'board',
