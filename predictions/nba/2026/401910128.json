@@ -1,0 +1,103 @@
+{
+ "game_id": "401910128",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T01:30:00Z",
+ "home": "HOU",
+ "away": "MIL",
+ "model_a": 0.9012,
+ "model_b": 0.863,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.7891
+ },
+ "features": {
+  "point_matchup": 11.373701,
+  "efficiency_matchup": 11.401697,
+  "availability_matchup": 0.210918
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": 0.8044,
+    "efficiency_matchup": 0.8069,
+    "availability_matchup": 0.2989
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": -0.0263,
+    "efficiency_matchup": -0.0358,
+    "availability_matchup": -0.0388,
+    "market_logit": 1.6291
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910128",
+  "home": "HOU",
+  "away": "MIL",
+  "start_utc": "2026-12-17T01:30:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -960.0,
+  "away_price": 630.0,
+  "home_prob": 0.8686
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4871144",
+    "name": "Alperen Sengun",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214640",
+    "name": "Kasparas Jakucionis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5164559",
+    "name": "Nate Ament",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

@@ -460,5 +460,29 @@
   "slot": "2026-12-14T21:00:00Z",
   "started": "2026-12-15T15:09:10Z",
   "delay_minutes": 1089
+ },
+ {
+  "workflow": "nhl-daily.yml",
+  "slot": "2026-12-15T14:00:00Z",
+  "started": "2026-12-16T06:52:30Z",
+  "delay_minutes": 1012
+ },
+ {
+  "workflow": "nhl-daily.yml",
+  "slot": "2026-12-15T21:00:00Z",
+  "started": "2026-12-16T09:22:10Z",
+  "delay_minutes": 742
+ },
+ {
+  "workflow": "nhl-daily.yml",
+  "slot": "2026-12-16T14:00:00Z",
+  "started": "2026-12-16T21:59:18Z",
+  "delay_minutes": 479
+ },
+ {
+  "workflow": "nhl-daily.yml",
+  "slot": "2026-12-16T21:00:00Z",
+  "started": "2026-12-17T01:39:00Z",
+  "delay_minutes": 279
  }
 ]
