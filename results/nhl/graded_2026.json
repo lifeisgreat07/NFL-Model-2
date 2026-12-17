@@ -2900,25 +2900,25 @@
  {
   "game_id": "2026020547",
   "pick": "PHI",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-16T21:01:42Z"
  },
  {
   "game_id": "2026020548",
   "pick": "COL",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-16T21:01:42Z"
  },
  {
   "game_id": "2026020549",
   "pick": "ANA",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-16T21:01:42Z"
  },
  {
   "game_id": "2026020550",
   "pick": "VGK",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-16T21:01:42Z"
  }
 ]
