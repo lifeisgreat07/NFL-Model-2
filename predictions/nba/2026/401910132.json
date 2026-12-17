@@ -1,0 +1,118 @@
+{
+ "game_id": "401910132",
+ "season": 2026,
+ "slate": "2026-12-17",
+ "start_utc": "2026-12-18T02:00:00Z",
+ "home": "DEN",
+ "away": "ATL",
+ "model_a": 0.6315,
+ "model_b": 0.6074,
+ "pick": "DEN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9535,
+  "away": 0.7843
+ },
+ "features": {
+  "point_matchup": 0.050211,
+  "efficiency_matchup": -0.052832,
+  "availability_matchup": 0.169197
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3002,
+   "terms": {
+    "point_matchup": 0.0036,
+    "efficiency_matchup": -0.0038,
+    "availability_matchup": 0.2387
+   }
+  },
+  "model_b": {
+   "base": 0.3125,
+   "terms": {
+    "point_matchup": -0.0001,
+    "efficiency_matchup": 0.0002,
+    "availability_matchup": -0.0306,
+    "market_logit": 0.1542
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910132",
+  "home": "DEN",
+  "away": "ATL",
+  "start_utc": "2026-12-18T02:00:00Z",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -178.0,
+  "away_price": 149.0,
+  "home_prob": 0.6145
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "home": [
+   {
+    "athlete_id": "3936099",
+    "name": "Derrick Jones Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2991139",
+    "name": "Kris Dunn",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066648",
+    "name": "Rui Hachimura",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592427",
+    "name": "Spencer Jones",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701230",
+    "name": "Jalen Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-17T21:31:29Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-16",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14454,
+  "training_games_priced": 14413,
+  "training_ids_sha256": "05d6be51e5033a45ee019e95eb3916377ad00fa3e67cdf50e5bcfe4477b62fa3"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "84a45ae4fcd00e030c50d47331864b8813f48528"
+}

@@ -2590,6 +2590,27 @@
   "saved_utc": "2026-12-16T21:31:39Z"
  },
  {
+  "game_id": "401910130",
+  "pick": "POR",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-17T21:31:29Z"
+ },
+ {
+  "game_id": "401910131",
+  "pick": "PHI",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-17T21:31:29Z"
+ },
+ {
+  "game_id": "401910132",
+  "pick": "DEN",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-17T21:31:29Z"
+ },
+ {
   "game_id": "401937079",
   "pick": "BOS",
   "result": "correct",
