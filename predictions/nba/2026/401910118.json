@@ -1,0 +1,93 @@
+{
+ "game_id": "401910118",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:00:00Z",
+ "home": "CHA",
+ "away": "LAC",
+ "model_a": 0.5471,
+ "model_b": 0.5919,
+ "pick": "CHA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9519,
+  "away": 0.9558
+ },
+ "features": {
+  "point_matchup": -0.710987,
+  "efficiency_matchup": -0.687116,
+  "availability_matchup": -0.003897
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": -0.0501,
+    "efficiency_matchup": -0.0485,
+    "availability_matchup": -0.0127
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": 0.0016,
+    "efficiency_matchup": 0.0022,
+    "availability_matchup": 0.0016,
+    "market_logit": 0.0536
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910118",
+  "home": "CHA",
+  "away": "LAC",
+  "start_utc": "2026-12-17T00:00:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -160.0,
+  "away_price": 135.0,
+  "home_prob": 0.5912
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5108024",
+    "name": "Yanic Konan Niederhauser",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

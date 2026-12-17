@@ -2417,6 +2417,18 @@
   {
    "season": 2026,
    "week": 14,
+   "home": "JAX",
+   "away": "PIT",
+   "home_epa_play": -0.001,
+   "away_epa_play": -0.296,
+   "home_plays": 62,
+   "away_plays": 53,
+   "winner": "JAX",
+   "deserved": "JAX"
+  },
+  {
+   "season": 2026,
+   "week": 14,
    "home": "LV",
    "away": "LAC",
    "home_epa_play": -0.07,

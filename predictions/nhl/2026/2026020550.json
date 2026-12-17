@@ -1,0 +1,104 @@
+{
+ "game_id": "2026020550",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T03:00:00Z",
+ "home": "VGK",
+ "away": "SJS",
+ "model_a": 0.7159,
+ "model_b": 0.6759,
+ "pick": "VGK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.368547,
+  "shot_matchup": 5.73706,
+  "goalie_matchup_2000": 0.00218
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1599,
+   "terms": {
+    "goal_matchup": 0.4328,
+    "shot_matchup": 0.2948,
+    "goalie_matchup_2000": 0.0368
+   }
+  },
+  "model_b": {
+   "base": 0.1536,
+   "terms": {
+    "goal_matchup": -0.3077,
+    "shot_matchup": 0.0738,
+    "goalie_matchup_2000": 0.0052,
+    "market_logit": 0.8098
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020550",
+  "start_utc": "2026-12-17T03:00:00Z",
+  "home": "VGK",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": -238.0,
+  "away_price": 195.0,
+  "home_prob": 0.675,
+  "read_utc": "2026-12-16T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8478499,
+   "name": "Adin Hill",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8482137,
+   "name": "Yaroslav Askarov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Sheng_Peng/status/2133287188972650732"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-16",
+  "read_utc": "2026-12-16T21:01:42Z",
+  "home": [
+   {
+    "name": "Brett Howden",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Victor Olofsson",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14949,
+  "training_games_priced": 7887,
+  "training_ids_sha256": "1866dbc833e04af77d477ad57679611e122e382176a51c792ca08f1495bc0f38"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "4ab03ed1f6126301dbb21993f0361874c2b86a98"
+}

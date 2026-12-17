@@ -1,0 +1,144 @@
+{
+ "game_id": "2026020547",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:30:00Z",
+ "home": "PHI",
+ "away": "NYR",
+ "model_a": 0.5397,
+ "model_b": 0.6101,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.092979,
+  "shot_matchup": 1.271174,
+  "goalie_matchup_2000": -0.001844
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1599,
+   "terms": {
+    "goal_matchup": -0.0293,
+    "shot_matchup": 0.0653,
+    "goalie_matchup_2000": -0.0368
+   }
+  },
+  "model_b": {
+   "base": 0.1536,
+   "terms": {
+    "goal_matchup": 0.0203,
+    "shot_matchup": 0.0165,
+    "goalie_matchup_2000": -0.0053,
+    "market_logit": 0.2627
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020547",
+  "start_utc": "2026-12-17T00:30:00Z",
+  "home": "PHI",
+  "away": "NYR",
+  "book": "DraftKings",
+  "home_price": -155.0,
+  "away_price": 130.0,
+  "home_prob": 0.583,
+  "read_utc": "2026-12-16T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JHallNBCS/status/2133235783997747564?a=bjoO29N3_T89oOeNbvg&s=20"
+  },
+  "away": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://www.foreverblueshirts.com/new-york-rangers-news/previews-lines-notes-how-to-watch-try-extend-win-streak-flyers"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-16",
+  "read_utc": "2026-12-16T21:01:42Z",
+  "home": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Grebenkin",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Porter Martone",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Adam Sykora",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Eeli Tolvanen",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabe Perreault",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Dorofeyev",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14949,
+  "training_games_priced": 7887,
+  "training_ids_sha256": "1866dbc833e04af77d477ad57679611e122e382176a51c792ca08f1495bc0f38"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "4ab03ed1f6126301dbb21993f0361874c2b86a98"
+}
