@@ -1715,6 +1715,15 @@
     border-radius:999px; padding:var(--s1) var(--s2);}
   .cl-headline{font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; font-size:var(--fs-14); color:var(--text); line-height:1.45;}
   .cl-detail{font-size:var(--fs-13); color:var(--text-2); line-height:1.68; margin-top:var(--s2);}
+  /* Stage 119 item 68: the Methodology page's hands-on pick (app_pages.js explainerHtml). */
+  .explain-game{display:flex; gap:var(--s2); align-items:center; margin:var(--s3) 0;}
+  .explain-game select{min-height:44px; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); padding:0 var(--s2);}
+  .explain-parts{display:grid; gap:var(--s1); margin:var(--s2) 0;}
+  .explain-part{display:flex; gap:var(--s2); align-items:center; min-height:44px; color:var(--text);}
+/* The switch itself, not only its row, is a 24px target (WCAG 2.5.8; the page check measures the box). */
+.explain-part input{width:24px; height:24px; margin:0; flex:none;}
+  .explain-val{color:var(--text-2); font-size:var(--fs-13);}
+  .explain-start, .explain-now{color:var(--text-2);}
   @media (max-width:640px){
     .cl-entry{grid-template-columns:1fr; gap:var(--s2) 0;}
     .cl-meta{flex-direction:row; align-items:baseline; gap:var(--s3); flex-wrap:wrap;}

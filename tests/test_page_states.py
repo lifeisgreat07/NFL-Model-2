@@ -37,6 +37,8 @@ EXPECTED = {
     'renderAgentLog': {'missing'},
     'renderRecentRuns': {'missing', 'note'},
     'renderChangelog': {'missing'},
+    # Stage 119 item 68: no locked week with its parts saved yet.
+    'explainerHtml': {'missing'},
 }
 
 
