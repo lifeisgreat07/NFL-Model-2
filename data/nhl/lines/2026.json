@@ -6226,5 +6226,41 @@
   "home_prob": 0.675,
   "read_utc": "2026-12-16T21:01:42Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020548",
+  "start_utc": "2026-12-17T02:00:00Z",
+  "home": "COL",
+  "away": "NYI",
+  "book": "DraftKings",
+  "home_price": -278.0,
+  "away_price": 225.0,
+  "home_prob": 0.705,
+  "read_utc": "2026-12-17T01:39:24Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020549",
+  "start_utc": "2026-12-17T02:00:00Z",
+  "home": "ANA",
+  "away": "VAN",
+  "book": "DraftKings",
+  "home_price": -265.0,
+  "away_price": 215.0,
+  "home_prob": 0.6958,
+  "read_utc": "2026-12-17T01:39:24Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020550",
+  "start_utc": "2026-12-17T03:00:00Z",
+  "home": "VGK",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": -250.0,
+  "away_price": 205.0,
+  "home_prob": 0.6854,
+  "read_utc": "2026-12-17T01:39:24Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
