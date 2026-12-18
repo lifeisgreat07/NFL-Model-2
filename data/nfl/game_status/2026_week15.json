@@ -2,15 +2,15 @@
   "season": 2026,
   "week": 15,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-17T11:02:16Z",
+  "read_at": "2026-12-18T05:17:36Z",
   "games": [
     {
       "away": "SF",
       "home": "LAC",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
-      "spread_line": -10.5,
+      "status": "final",
+      "away_score": 31,
+      "home_score": 21,
+      "spread_line": -9.5,
       "neutral_site": false,
       "venue": "SoFi Stadium"
     },

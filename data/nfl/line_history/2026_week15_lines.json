@@ -110,5 +110,12 @@
     "home": "KC",
     "away": "NE",
     "spread_line": 10.5
+  },
+  {
+    "captured_date": "2026-12-18",
+    "captured_utc": "2026-12-18T05:17:37Z",
+    "home": "LAC",
+    "away": "SF",
+    "spread_line": -9.5
   }
 ]
