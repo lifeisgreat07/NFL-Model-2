@@ -7261,11 +7261,11 @@
    "start_utc": "2026-12-18T18:00:00Z",
    "home": "OTT",
    "away": "CHI",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": true
   },
   {

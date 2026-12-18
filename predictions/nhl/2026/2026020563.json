@@ -1,0 +1,134 @@
+{
+ "game_id": "2026020563",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T00:00:00Z",
+ "home": "PIT",
+ "away": "SEA",
+ "model_a": 0.6255,
+ "model_b": 0.6733,
+ "pick": "PIT",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.195069,
+  "shot_matchup": 5.37749,
+  "goalie_matchup_2000": 0.000954
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": 0.0613,
+    "shot_matchup": 0.277,
+    "goalie_matchup_2000": 0.0145
+   }
+  },
+  "model_b": {
+   "base": 0.1544,
+   "terms": {
+    "goal_matchup": -0.0452,
+    "shot_matchup": 0.0698,
+    "goalie_matchup_2000": 0.0022,
+    "market_logit": 0.5421
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020563",
+  "start_utc": "2026-12-19T00:00:00Z",
+  "home": "PIT",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -192.0,
+  "away_price": 160.0,
+  "home_prob": 0.6309,
+  "read_utc": "2026-12-18T21:01:38Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481668,
+   "name": "Arturs Silovs",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8478916,
+   "name": "Joey Daccord",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-18",
+  "read_utc": "2026-12-18T21:01:38Z",
+  "home": [
+   {
+    "name": "Blake Lizotte",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elmer Soderblom",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Owen Pickering",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Rickard Rakell",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Ryan Graves",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Trevor van Riemsdyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Berkly Catton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jared McCann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackie Samoskevich",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:01:38Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14961,
+  "training_games_priced": 7899,
+  "training_ids_sha256": "acee4f500b86963f01a084ef7dae6fb55888f9d6e16ba6f128708a85ebae5d8d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "d15dcdf79adf6d7c3bc84a6d8603297defc89866"
+}

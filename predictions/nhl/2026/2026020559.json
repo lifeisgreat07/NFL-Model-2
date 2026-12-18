@@ -1,0 +1,114 @@
+{
+ "game_id": "2026020559",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T00:30:00Z",
+ "home": "BUF",
+ "away": "MTL",
+ "model_a": 0.5267,
+ "model_b": 0.4501,
+ "pick": "MTL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.014959,
+  "shot_matchup": -0.657123,
+  "goalie_matchup_2000": -0.000629
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": -0.0047,
+    "shot_matchup": -0.034,
+    "goalie_matchup_2000": -0.0147
+   }
+  },
+  "model_b": {
+   "base": 0.1544,
+   "terms": {
+    "goal_matchup": 0.003,
+    "shot_matchup": -0.0084,
+    "goalie_matchup_2000": -0.0022,
+    "market_logit": -0.3469
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020559",
+  "start_utc": "2026-12-19T00:30:00Z",
+  "home": "BUF",
+  "away": "MTL",
+  "book": "DraftKings",
+  "home_price": 102.0,
+  "away_price": -122.0,
+  "home_prob": 0.4739,
+  "read_utc": "2026-12-18T21:01:38Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481551,
+   "name": "Colten Ellis",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/rachelmlenzi/status/2133947823850991746?a=biUdW_zSlsCHJ8ilqm0&s=20"
+  },
+  "away": {
+   "player_id": 8482487,
+   "name": "Jakub Dobes",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MarcDenis_RDS/status/2133969280308052056?a=5Y92sqkap_NvBNuFycQ&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-18",
+  "read_utc": "2026-12-18T21:01:38Z",
+  "home": [
+   {
+    "name": "Matt Grzelcyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Chris Kreider",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:01:38Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14961,
+  "training_games_priced": 7899,
+  "training_ids_sha256": "acee4f500b86963f01a084ef7dae6fb55888f9d6e16ba6f128708a85ebae5d8d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "d15dcdf79adf6d7c3bc84a6d8603297defc89866"
+}
