@@ -1,0 +1,113 @@
+{
+ "game_id": "401910137",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T00:30:00Z",
+ "home": "BKN",
+ "away": "ORL",
+ "model_a": 0.4297,
+ "model_b": 0.3918,
+ "pick": "ORL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9478,
+  "away": 0.8144
+ },
+ "features": {
+  "point_matchup": -5.440401,
+  "efficiency_matchup": -5.435377,
+  "availability_matchup": 0.133388
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3,
+   "terms": {
+    "point_matchup": -0.3848,
+    "efficiency_matchup": -0.3848,
+    "availability_matchup": 0.1866
+   }
+  },
+  "model_b": {
+   "base": 0.3123,
+   "terms": {
+    "point_matchup": 0.0119,
+    "efficiency_matchup": 0.0164,
+    "availability_matchup": -0.0241,
+    "market_logit": -0.7564
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910137",
+  "home": "BKN",
+  "away": "ORL",
+  "start_utc": "2026-12-19T00:30:00Z",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 141.0,
+  "away_price": -168.0,
+  "home_prob": 0.3983
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "home": [
+   {
+    "athlete_id": "5175643",
+    "name": "Egor Demin",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4566434",
+    "name": "Franz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4277847",
+    "name": "Wendell Carter Jr.",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:31:41Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14457,
+  "training_games_priced": 14416,
+  "training_ids_sha256": "70c6dfc8fb65c6ad77e83012132b26e8687997f375b4d093ca7a057948b8a9af"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "978c0492df07410ea65f9d7fc3c7750b6f4a8292"
+}

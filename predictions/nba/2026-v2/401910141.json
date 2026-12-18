@@ -1,0 +1,39 @@
+{
+ "game_id": "401910141",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T01:00:00Z",
+ "home": "MIL",
+ "away": "PHX",
+ "model_a": 0.3431,
+ "model_b": 0.3242,
+ "neutral_site": false,
+ "market_source": "espn",
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "point_matchup": -5.946688,
+  "efficiency_matchup": -5.815933,
+  "availability_matchup": -0.085831
+ },
+ "market": {
+  "source": "espn",
+  "home_price": 196.0,
+  "away_price": -238.0,
+  "home_prob": 0.3242,
+  "read_utc": "2026-12-18T21:31:41Z"
+ },
+ "saved_utc": "2026-12-18T21:31:41Z",
+ "code": "nba-day-sport-v2",
+ "registry": "experiments/nba/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "lambda": 10.0,
+ "never_a_pick": true,
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14452,
+  "training_games_priced": 14404,
+  "training_ids_sha256": "cf5423e9468694ac36dc51367029672bcec6a281a325d77cf124e644188f596f"
+ }
+}

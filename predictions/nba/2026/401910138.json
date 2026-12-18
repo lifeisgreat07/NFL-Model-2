@@ -1,0 +1,103 @@
+{
+ "game_id": "401910138",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T00:30:00Z",
+ "home": "DET",
+ "away": "CLE",
+ "model_a": 0.6214,
+ "model_b": 0.5045,
+ "pick": "DET",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.78,
+  "away": 0.9843
+ },
+ "features": {
+  "point_matchup": 3.487133,
+  "efficiency_matchup": 3.564664,
+  "availability_matchup": -0.204287
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3,
+   "terms": {
+    "point_matchup": 0.2468,
+    "efficiency_matchup": 0.2524,
+    "availability_matchup": -0.3035
+   }
+  },
+  "model_b": {
+   "base": 0.3123,
+   "terms": {
+    "point_matchup": -0.0077,
+    "efficiency_matchup": -0.0108,
+    "availability_matchup": 0.0392,
+    "market_logit": -0.3152
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910138",
+  "home": "DET",
+  "away": "CLE",
+  "start_utc": "2026-12-19T00:30:00Z",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -110.0,
+  "away_price": -107.0,
+  "home_prob": 0.5033
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "home": [
+   {
+    "athlete_id": "4432166",
+    "name": "Cade Cunningham",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395702",
+    "name": "Isaiah Joe",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2596112",
+    "name": "Javonte Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278562",
+    "name": "Paul Reed",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2990962",
+    "name": "Taurean Prince",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:31:41Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14457,
+  "training_games_priced": 14416,
+  "training_ids_sha256": "70c6dfc8fb65c6ad77e83012132b26e8687997f375b4d093ca7a057948b8a9af"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "978c0492df07410ea65f9d7fc3c7750b6f4a8292"
+}
