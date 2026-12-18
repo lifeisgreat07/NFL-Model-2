@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 15,
-  "read_at": "2026-12-17T11:02:31Z",
+  "read_at": "2026-12-18T11:19:02Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-17T07:01:06Z"
+    "depth_chart_snapshot": "2026-12-18T07:01:28Z"
   },
   "teams": {
     "LAC": {
@@ -23,7 +23,7 @@
         }
       ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "SF": {
       "qb": {
@@ -49,9 +49,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Dallas Goedert",
+          "position": "TE",
+          "injury": "Shoulder"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 2
     },
     "SEA": {
       "qb": {
@@ -60,9 +66,20 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "DeMarcus Lawrence",
+          "position": "LB",
+          "injury": "Shoulder"
+        },
+        {
+          "name": "Ty Okada",
+          "position": "S",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 2
     },
     "BUF": {
       "qb": {
@@ -73,7 +90,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "CHI": {
       "qb": {
@@ -82,7 +99,18 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Cam Lewis",
+          "position": "S",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Colston Loveland",
+          "position": "TE",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
