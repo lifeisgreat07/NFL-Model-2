@@ -7620,6 +7620,19 @@
    "time_valid": true
   },
   {
+   "game_id": "401910316",
+   "slate": "2027-01-11",
+   "start_utc": "2027-01-12T00:00:00Z",
+   "home": "NY",
+   "away": "DEN",
+   "status": "scheduled",
+   "game_type": "regular",
+   "home_score": null,
+   "away_score": null,
+   "neutral_site": false,
+   "time_valid": true
+  },
+  {
    "game_id": "401910315",
    "slate": "2027-01-11",
    "start_utc": "2027-01-12T00:30:00Z",
@@ -7633,22 +7646,9 @@
    "time_valid": true
   },
   {
-   "game_id": "401910316",
-   "slate": "2027-01-11",
-   "start_utc": "2027-01-12T00:30:00Z",
-   "home": "NY",
-   "away": "DEN",
-   "status": "scheduled",
-   "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "neutral_site": false,
-   "time_valid": true
-  },
-  {
    "game_id": "401910317",
    "slate": "2027-01-11",
-   "start_utc": "2027-01-12T01:00:00Z",
+   "start_utc": "2027-01-12T02:30:00Z",
    "home": "MIN",
    "away": "CLE",
    "status": "scheduled",
@@ -7661,7 +7661,7 @@
   {
    "game_id": "401910318",
    "slate": "2027-01-11",
-   "start_utc": "2027-01-12T03:00:00Z",
+   "start_utc": "2027-01-12T03:30:00Z",
    "home": "LAC",
    "away": "LAL",
    "status": "scheduled",
