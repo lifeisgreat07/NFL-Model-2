@@ -16813,5 +16813,35 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020572",
   "start_utc": "2026-12-20T00:00:00Z"
+ },
+ {
+  "date": "2026-12-18",
+  "home": "PIT",
+  "home_goalie": "Arturs Silovs",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/SethRorabaugh/status/2134048283270271282?a=awvkFnRmSNOwKEXCVBQ&s=20",
+  "away": "SEA",
+  "away_goalie": "Joey Daccord",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/DFOFantasy/status/2134069728977293552",
+  "read_utc": "2026-12-18T23:58:22Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020563",
+  "start_utc": "2026-12-19T00:00:00Z"
+ },
+ {
+  "date": "2026-12-18",
+  "home": "PHI",
+  "home_goalie": "Joseph Woll",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/wmjsports/status/2133947620452372784?a=ewe6PSeZWbiSywERbZg&s=20",
+  "away": "DET",
+  "away_goalie": "John Gibson",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/nhladamk/status/2134057227967172661",
+  "read_utc": "2026-12-18T23:58:22Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020562",
+  "start_utc": "2026-12-19T00:00:00Z"
  }
 ]
