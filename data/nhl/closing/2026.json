@@ -4750,5 +4750,93 @@
   "open_home": -245.0,
   "open_away": 200.0,
   "open_prob": 0.6806
+ },
+ {
+  "game_id": "2026020551",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -142.0,
+  "close_away": 120.0,
+  "close_prob": 0.5635,
+  "open_home": -135.0,
+  "open_away": 114.0,
+  "open_prob": 0.5514
+ },
+ {
+  "game_id": "2026020552",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -250.0,
+  "close_away": 205.0,
+  "close_prob": 0.6854,
+  "open_home": -225.0,
+  "open_away": 185.0,
+  "open_prob": 0.6636
+ },
+ {
+  "game_id": "2026020554",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -122.0,
+  "close_away": 102.0,
+  "close_prob": 0.5261,
+  "open_home": -115.0,
+  "open_away": -105.0,
+  "open_prob": 0.5108
+ },
+ {
+  "game_id": "2026020555",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -175.0,
+  "close_away": 145.0,
+  "close_prob": 0.6092,
+  "open_home": -218.0,
+  "open_away": 180.0,
+  "open_prob": 0.6575
+ },
+ {
+  "game_id": "2026020556",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -192.0,
+  "close_away": 160.0,
+  "close_prob": 0.6309,
+  "open_home": -170.0,
+  "open_away": 142.0,
+  "open_prob": 0.6038
+ },
+ {
+  "game_id": "2026020553",
+  "start_utc": "2026-12-18T00:30:00Z",
+  "provider": "DraftKings",
+  "close_home": -198.0,
+  "close_away": 164.0,
+  "close_prob": 0.6369,
+  "open_home": -230.0,
+  "open_away": 190.0,
+  "open_prob": 0.669
+ },
+ {
+  "game_id": "2026020557",
+  "start_utc": "2026-12-18T01:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -105.0,
+  "close_away": -115.0,
+  "close_prob": 0.4892,
+  "open_home": -122.0,
+  "open_away": 102.0,
+  "open_prob": 0.5261
+ },
+ {
+  "game_id": "2026020558",
+  "start_utc": "2026-12-18T02:00:00Z",
+  "provider": "DraftKings",
+  "close_home": 154.0,
+  "close_away": -185.0,
+  "close_prob": 0.3775,
+  "open_home": 164.0,
+  "open_away": -198.0,
+  "open_prob": 0.3631
  }
 ]
