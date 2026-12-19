@@ -1,0 +1,144 @@
+{
+ "game_id": "2026020570",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-20T00:00:00Z",
+ "home": "TOR",
+ "away": "TBL",
+ "model_a": 0.4216,
+ "model_b": 0.4366,
+ "pick": "TBL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.667347,
+  "shot_matchup": -6.840776,
+  "goalie_matchup_2000": 0.004786
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": -0.2097,
+    "shot_matchup": -0.3523,
+    "goalie_matchup_2000": 0.0856
+   }
+  },
+  "model_b": {
+   "base": 0.1546,
+   "terms": {
+    "goal_matchup": 0.1527,
+    "shot_matchup": -0.0886,
+    "goalie_matchup_2000": 0.0146,
+    "market_logit": -0.4883
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020570",
+  "start_utc": "2026-12-20T00:00:00Z",
+  "home": "TOR",
+  "away": "TBL",
+  "book": "DraftKings",
+  "home_price": 114.0,
+  "away_price": -135.0,
+  "home_prob": 0.4486,
+  "read_utc": "2026-12-19T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476932,
+   "name": "Anthony Stolarz",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/davidalter/status/2134309342879023605"
+  },
+  "away": {
+   "player_id": 8483710,
+   "name": "Dennis Hildeby",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/koshtorontosun/status/2134327544933400752"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T21:01:40Z",
+  "home": [
+   {
+    "name": "Cade Webber",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Chris Tanev",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elvis Merzlikins",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Marshall Rifai",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Max Domi",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Miles Wood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Villeneuve",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Andrei Vasilevskiy",
+    "position": "G",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Brandon Hagel",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Conor Geekie",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Emil Lilleberg",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pontus Holmberg",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14969,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "c7f7f262736bfaba50e61c437f0dd5bb1b934a2a3f5f60e996cce8d751d60e02"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "e87e65aaca9c62a3c5288850486e240f26f686d3"
+}

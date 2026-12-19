@@ -1,0 +1,90 @@
+{
+ "game_id": "2026020577",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-20T13:00:00Z",
+ "home": "CHI",
+ "away": "OTT",
+ "model_a": 0.3035,
+ "model_b": null,
+ "pick": "OTT",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -1.423198,
+  "shot_matchup": -7.700496,
+  "goalie_matchup_2000": -0.007797
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": -0.4473,
+    "shot_matchup": -0.3967,
+    "goalie_matchup_2000": -0.1472
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8481519,
+   "name": "Spencer Knight",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8476999,
+   "name": "Linus Ullmark",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T21:01:40Z",
+  "home": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Warren Foegele",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Eklund",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14970,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "3e5b3cf240d74224d220e0121f710e398bf9ba1936facf760774cb85a32b9968"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "e87e65aaca9c62a3c5288850486e240f26f686d3"
+}

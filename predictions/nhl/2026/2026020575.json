@@ -1,0 +1,134 @@
+{
+ "game_id": "2026020575",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-20T03:00:00Z",
+ "home": "VAN",
+ "away": "SJS",
+ "model_a": 0.4409,
+ "model_b": 0.388,
+ "pick": "SJS",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.684791,
+  "shot_matchup": -2.251613,
+  "goalie_matchup_2000": -0.003423
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": -0.2152,
+    "shot_matchup": -0.1161,
+    "goalie_matchup_2000": -0.0666
+   }
+  },
+  "model_b": {
+   "base": 0.1546,
+   "terms": {
+    "goal_matchup": 0.1567,
+    "shot_matchup": -0.0291,
+    "goalie_matchup_2000": -0.0114,
+    "market_logit": -0.7266
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020575",
+  "start_utc": "2026-12-20T03:00:00Z",
+  "home": "VAN",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": 136.0,
+  "away_price": -162.0,
+  "home_prob": 0.4066,
+  "read_utc": "2026-12-19T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482447,
+   "name": "Leevi Merilainen",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/patersonjeff/status/2134343098398630155"
+  },
+  "away": {
+   "player_id": 8482137,
+   "name": "Yaroslav Askarov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Sheng_Peng/status/2134363085834174922"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T21:01:40Z",
+  "home": [
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake DeBrusk",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tom Willander",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14969,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "c7f7f262736bfaba50e61c437f0dd5bb1b934a2a3f5f60e996cce8d751d60e02"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "e87e65aaca9c62a3c5288850486e240f26f686d3"
+}
