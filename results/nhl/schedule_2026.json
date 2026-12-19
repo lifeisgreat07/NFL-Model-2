@@ -7365,7 +7365,7 @@
    "start_utc": "2026-12-19T17:00:00Z",
    "home": "NJD",
    "away": "BOS",
-   "status": "scheduled",
+   "status": "in_progress",
    "game_type": "regular",
    "home_score": null,
    "away_score": null,
