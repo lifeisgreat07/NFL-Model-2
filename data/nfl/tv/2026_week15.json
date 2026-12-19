@@ -2,7 +2,8 @@
   "reads": [
     "2026-12-17T11:02:30Z",
     "2026-12-18T05:17:38Z",
-    "2026-12-18T11:19:00Z"
+    "2026-12-18T11:19:00Z",
+    "2026-12-19T05:17:48Z"
   ],
   "changes": [
     {
@@ -141,7 +142,7 @@
         "Prime Video"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026121901",
@@ -185,7 +186,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122003",
@@ -201,7 +202,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122004",
@@ -217,7 +218,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122005",
@@ -233,7 +234,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122006",
@@ -249,7 +250,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122007",
@@ -265,7 +266,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122008",
@@ -281,7 +282,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122009",
@@ -297,7 +298,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122010",
@@ -313,7 +314,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122011",
@@ -329,7 +330,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122012",
@@ -345,7 +346,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122013",
@@ -361,7 +362,7 @@
         "NBC"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     },
     {
       "elias": "2026122100",
@@ -375,11 +376,10 @@
       "territory": "NATIONAL",
       "listed": [
         "ESPN",
-        "ABC",
         "NFL Network"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-15",
-      "read_at": "2026-12-18T11:19:00Z"
+      "read_at": "2026-12-19T05:17:48Z"
     }
   ]
 }

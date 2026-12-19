@@ -117,5 +117,19 @@
     "home": "LAC",
     "away": "SF",
     "spread_line": -9.5
+  },
+  {
+    "captured_date": "2026-12-19",
+    "captured_utc": "2026-12-19T05:17:48Z",
+    "home": "GB",
+    "away": "MIA",
+    "spread_line": 14.0
+  },
+  {
+    "captured_date": "2026-12-19",
+    "captured_utc": "2026-12-19T05:17:48Z",
+    "home": "HOU",
+    "away": "JAX",
+    "spread_line": 3.5
   }
 ]
