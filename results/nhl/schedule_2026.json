@@ -7391,11 +7391,11 @@
    "start_utc": "2026-12-19T20:30:00Z",
    "home": "EDM",
    "away": "UTA",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 2,
+   "last_period": "OT",
    "neutral_site": false
   },
   {

@@ -17173,5 +17173,35 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020584",
   "start_utc": "2026-12-21T01:00:00Z"
+ },
+ {
+  "date": "2026-12-19",
+  "home": "WSH",
+  "home_goalie": "Logan Thompson",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/sammisilber/status/2134318646860345842",
+  "away": "STL",
+  "away_goalie": "Joel Hofer",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/jprutherford/status/2134422463622648017",
+  "read_utc": "2026-12-19T23:37:18Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020571",
+  "start_utc": "2026-12-20T00:00:00Z"
+ },
+ {
+  "date": "2026-12-20",
+  "home": "CHI",
+  "home_goalie": "Drew Commesso",
+  "home_status": null,
+  "home_report": null,
+  "away": "OTT",
+  "away_goalie": "Linus Ullmark",
+  "away_status": null,
+  "away_report": null,
+  "read_utc": "2026-12-19T23:37:18Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020577",
+  "start_utc": "2026-12-20T13:00:00Z"
  }
 ]

@@ -2,14 +2,14 @@
  "sport": "nhl",
  "season": 2026,
  "registered": "experiments/nhl/stage58/registry.json",
- "graded_picks": 505,
+ "graded_picks": 506,
  "through": "2026-12-19",
  "scores": {
   "model_a": {
-   "games": 505,
-   "log_loss": 0.6596773015744047,
-   "brier": 0.23383973811881187,
-   "accuracy": 0.601980198019802
+   "games": 506,
+   "log_loss": 0.659503660455468,
+   "brier": 0.23375242687747036,
+   "accuracy": 0.6027667984189723
   },
   "model_b": {
    "games": 447,
@@ -24,10 +24,10 @@
    "accuracy": 0.6196868008948546
   },
   "base_rate": {
-   "games": 505,
-   "log_loss": 0.693224248790751,
-   "brier": 0.2500369757778713,
-   "accuracy": 0.5188118811881188
+   "games": 506,
+   "log_loss": 0.6930802618904038,
+   "brier": 0.2499651195617031,
+   "accuracy": 0.5197628458498024
   }
  },
  "by_market_source": {
@@ -64,46 +64,46 @@
  },
  "comparisons": {
   "model_a_minus_base_rate": {
-   "games": 505,
+   "games": 506,
    "days": 72,
-   "diff": -0.03354694721634607,
-   "low": -0.055409038708104374,
-   "high": -0.01283740212344422,
+   "diff": -0.03357660143493577,
+   "low": -0.055399308585681095,
+   "high": -0.01294697913775764,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
    "games": 447,
    "days": 71,
-   "diff": -0.017227143261031128,
-   "low": -0.029445409380921418,
-   "high": -0.005278894407252452,
+   "diff": -0.017227143261031138,
+   "low": -0.029445409380921425,
+   "high": -0.005278894407252459,
    "level": 0.9833333333333333
   },
   "model_b_minus_market": {
    "games": 447,
    "days": 71,
-   "diff": -0.006402089017293514,
-   "low": -0.010612851891800421,
-   "high": -0.0018720697663847118,
+   "diff": -0.006402089017293527,
+   "low": -0.010612851891800432,
+   "high": -0.001872069766384726,
    "level": 0.9833333333333333
   }
  },
  "calibration": {
   "model_a": {
-   "games": 505,
+   "games": 506,
    "days": 72,
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.08684079176072639,
-    "low": -0.31587904576575343,
-    "high": 0.12962986185063013,
+    "value": -0.08303740232789736,
+    "low": -0.31393198703979225,
+    "high": 0.13271180225699855,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.1904122961973334,
-    "low": 0.7485062556723011,
-    "high": 1.7196540545859442,
+    "value": 1.1924796889103917,
+    "low": 0.7495257143406728,
+    "high": 1.7238189695064827,
     "draws_unfit": 0
    }
   },
@@ -113,9 +113,9 @@
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.052938691413685096,
-    "low": -0.27594325023354355,
-    "high": 0.16927354024585245,
+    "value": -0.05293869141368511,
+    "low": -0.2759432502335436,
+    "high": 0.16927354024585248,
     "draws_unfit": 0
    },
    "slope": {
