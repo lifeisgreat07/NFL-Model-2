@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 15,
-  "read_at": "2026-12-18T11:19:02Z",
+  "read_at": "2026-12-19T10:44:44Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-18T07:01:28Z"
+    "depth_chart_snapshot": "2026-12-19T07:01:06Z"
   },
   "teams": {
     "LAC": {
@@ -121,9 +121,20 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Devin Lloyd",
+          "position": "LB",
+          "injury": "Groin"
+        },
+        {
+          "name": "Patrick Jones II",
+          "position": "LB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "CIN": {
       "qb": {
@@ -143,7 +154,18 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Brandon Cisse",
+          "position": "CB",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Karl Brooks",
+          "position": "DT",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -155,8 +177,14 @@
       },
       "injury_report": "published",
       "out": [],
-      "doubtful": [],
-      "questionable_starters": 0
+      "doubtful": [
+        {
+          "name": "Dante Trader Jr.",
+          "position": "S",
+          "injury": "Groin"
+        }
+      ],
+      "questionable_starters": 1
     },
     "HOU": {
       "qb": {
@@ -165,9 +193,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Ed Ingram",
+          "position": "G",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 5
     },
     "JAX": {
       "qb": {
@@ -176,7 +210,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Trevor Lawrence",
+          "position": "QB",
+          "injury": "Concussion"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -187,7 +227,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Francis Mauigoa",
+          "position": "T",
+          "injury": "Shoulder"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -198,7 +244,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Quinshon Judkins",
+          "position": "RB",
+          "injury": "Concussion"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -211,7 +263,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "BAL": {
       "qb": {
@@ -220,9 +272,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Nate Wiggins",
+          "position": "CB",
+          "injury": "Concussion"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 2
     },
     "TB": {
       "qb": {
@@ -231,9 +289,20 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Antoine Winfield Jr.",
+          "position": "S",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Bucky Irving",
+          "position": "RB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "NO": {
       "qb": {
@@ -242,9 +311,25 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Martin Emerson",
+          "position": "CB",
+          "injury": "Shin"
+        },
+        {
+          "name": "Pete Werner",
+          "position": "LB",
+          "injury": "Hamstring"
+        },
+        {
+          "name": "Tyler Shough",
+          "position": "QB",
+          "injury": "Shoulder"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "TEN": {
       "qb": {
@@ -255,7 +340,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "IND": {
       "qb": {
@@ -264,9 +349,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Arden Key",
+          "position": "DE",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "WAS": {
       "qb": {
@@ -275,9 +366,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Charles Omenihu",
+          "position": "DE",
+          "injury": "Calf"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "ATL": {
       "qb": {
@@ -288,7 +385,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "ARI": {
       "qb": {
@@ -299,7 +396,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "NYJ": {
       "qb": {
@@ -319,9 +416,20 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Josh Wallace",
+          "position": "CB",
+          "injury": "Hamstring"
+        },
+        {
+          "name": "Omar Speights",
+          "position": "LB",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "DAL": {
       "qb": {
@@ -332,7 +440,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "LV": {
       "qb": {
@@ -343,7 +451,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "DEN": {
       "qb": {
@@ -352,7 +460,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Jonathon Cooper",
+          "position": "LB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -365,7 +479,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "DET": {
       "qb": {
