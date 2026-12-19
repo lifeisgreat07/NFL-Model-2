@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020567",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-19T17:00:00Z",
+ "home": "NJD",
+ "away": "BOS",
+ "model_a": 0.6513,
+ "model_b": null,
+ "pick": "NJD",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.554091,
+  "shot_matchup": 5.439021,
+  "goalie_matchup_2000": 0.000758
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.174,
+    "shot_matchup": 0.2798,
+    "goalie_matchup_2000": 0.0109
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8476945,
+   "name": "Connor Hellebuyck",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8480022,
+   "name": "Michael DiPietro",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/jackstudley13/status/2133975810423877806?a=RnlWfC4XFvPvmrMkjdk&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T14:01:44Z",
+  "home": [
+   {
+    "name": "Brett Pesce",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Cody Glass",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Johnathan Kovacevic",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Charlie McAvoy",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T14:01:44Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14969,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "c7f7f262736bfaba50e61c437f0dd5bb1b934a2a3f5f60e996cce8d751d60e02"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5baf595d1820ab8df02b8323535e126f590473ea"
+}
