@@ -6358,5 +6358,29 @@
   "home_price": -264.0,
   "away_price": 217.0,
   "home_prob": 0.6969
+ },
+ {
+  "game_id": "401910146",
+  "home": "ATL",
+  "away": "ORL",
+  "start_utc": "2026-12-20T00:00:00Z",
+  "read_utc": "2026-12-19T23:57:50Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -155.0,
+  "away_price": 130.0,
+  "home_prob": 0.583
+ },
+ {
+  "game_id": "401910147",
+  "home": "DAL",
+  "away": "CHI",
+  "start_utc": "2026-12-20T01:00:00Z",
+  "read_utc": "2026-12-19T23:57:50Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -205.0,
+  "away_price": 171.0,
+  "home_prob": 0.6456
  }
 ]
