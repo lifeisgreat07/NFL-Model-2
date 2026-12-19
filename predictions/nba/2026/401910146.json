@@ -1,0 +1,133 @@
+{
+ "game_id": "401910146",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-20T00:00:00Z",
+ "home": "ATL",
+ "away": "ORL",
+ "model_a": 0.5899,
+ "model_b": 0.6098,
+ "pick": "ATL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7277,
+  "away": 0.8192
+ },
+ "features": {
+  "point_matchup": 1.468091,
+  "efficiency_matchup": 1.418872,
+  "availability_matchup": -0.091482
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2997,
+   "terms": {
+    "point_matchup": 0.1037,
+    "efficiency_matchup": 0.1002,
+    "availability_matchup": -0.1401
+   }
+  },
+  "model_b": {
+   "base": 0.312,
+   "terms": {
+    "point_matchup": -0.0034,
+    "efficiency_matchup": -0.0044,
+    "availability_matchup": 0.0176,
+    "market_logit": 0.1247
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910146",
+  "home": "ATL",
+  "away": "ORL",
+  "start_utc": "2026-12-20T00:00:00Z",
+  "read_utc": "2026-12-19T21:31:35Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -172.0,
+  "away_price": 145.0,
+  "home_prob": 0.6077
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-19T21:31:35Z",
+  "home": [
+   {
+    "athlete_id": "4397183",
+    "name": "Aaron Wiggins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701230",
+    "name": "Jalen Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4566434",
+    "name": "Franz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4277847",
+    "name": "Wendell Carter Jr.",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T21:31:35Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14469,
+  "training_games_priced": 14428,
+  "training_ids_sha256": "a9494a0cdbcf72bbf80c2eaf51c0e9ae3956151eb0c3a977b5cf30aac374a4e6"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "0c18e0f01858c477dba7d935fc4540c1325be5c0"
+}
