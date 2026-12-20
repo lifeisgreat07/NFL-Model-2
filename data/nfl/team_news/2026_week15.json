@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 15,
-  "read_at": "2026-12-19T10:44:44Z",
+  "read_at": "2026-12-20T21:47:31Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-19T07:01:06Z"
+    "depth_chart_snapshot": "2026-12-20T17:01:17Z"
   },
   "teams": {
     "LAC": {
@@ -159,11 +159,6 @@
           "name": "Brandon Cisse",
           "position": "CB",
           "injury": "Ankle"
-        },
-        {
-          "name": "Karl Brooks",
-          "position": "DT",
-          "injury": "Knee"
         }
       ],
       "doubtful": [],
@@ -184,7 +179,7 @@
           "injury": "Groin"
         }
       ],
-      "questionable_starters": 1
+      "questionable_starters": 2
     },
     "HOU": {
       "qb": {
@@ -340,7 +335,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 1
+      "questionable_starters": 2
     },
     "IND": {
       "qb": {
@@ -357,7 +352,7 @@
         }
       ],
       "doubtful": [],
-      "questionable_starters": 1
+      "questionable_starters": 0
     },
     "WAS": {
       "qb": {
@@ -501,7 +496,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 2
     },
     "NE": {
       "qb": {
@@ -512,7 +507,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     }
   }
 }

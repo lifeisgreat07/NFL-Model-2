@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 15,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-19T05:17:46Z",
+  "read_at": "2026-12-20T21:47:28Z",
   "games": [
     {
       "away": "SF",
@@ -17,9 +17,9 @@
     {
       "away": "SEA",
       "home": "PHI",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 25,
+      "home_score": 17,
       "spread_line": -11.5,
       "neutral_site": false,
       "venue": "Lincoln Financial Field"
@@ -27,9 +27,9 @@
     {
       "away": "CHI",
       "home": "BUF",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 28,
+      "home_score": 34,
       "spread_line": 3.0,
       "neutral_site": false,
       "venue": "Highmark Stadium"
@@ -37,9 +37,9 @@
     {
       "away": "CIN",
       "home": "CAR",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 20,
+      "home_score": 45,
       "spread_line": -3.5,
       "neutral_site": false,
       "venue": "Bank of America Stadium"
@@ -47,19 +47,19 @@
     {
       "away": "MIA",
       "home": "GB",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
-      "spread_line": 14.0,
+      "status": "final",
+      "away_score": 7,
+      "home_score": 28,
+      "spread_line": 13.5,
       "neutral_site": false,
       "venue": "Lambeau Field"
     },
     {
       "away": "JAX",
       "home": "HOU",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 16,
+      "home_score": 10,
       "spread_line": 3.5,
       "neutral_site": false,
       "venue": "Reliant Stadium"
@@ -67,19 +67,19 @@
     {
       "away": "CLE",
       "home": "NYG",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
-      "spread_line": 3.0,
+      "status": "final",
+      "away_score": 13,
+      "home_score": 21,
+      "spread_line": 2.5,
       "neutral_site": false,
       "venue": "MetLife Stadium"
     },
     {
       "away": "BAL",
       "home": "PIT",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 13,
+      "home_score": 13,
       "spread_line": 2.5,
       "neutral_site": false,
       "venue": "Acrisure Stadium"
@@ -87,9 +87,9 @@
     {
       "away": "NO",
       "home": "TB",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 32,
+      "home_score": 20,
       "spread_line": 6.5,
       "neutral_site": false,
       "venue": "Raymond James Stadium"
@@ -97,19 +97,19 @@
     {
       "away": "IND",
       "home": "TEN",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
-      "spread_line": -1.5,
+      "status": "final",
+      "away_score": 14,
+      "home_score": 20,
+      "spread_line": 1.5,
       "neutral_site": false,
       "venue": "Nissan Stadium"
     },
     {
       "away": "ATL",
       "home": "WAS",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 22,
+      "home_score": 21,
       "spread_line": 5.5,
       "neutral_site": false,
       "venue": "Northwest Stadium"
@@ -117,30 +117,30 @@
     {
       "away": "NYJ",
       "home": "ARI",
-      "status": "upcoming",
+      "status": "started",
       "away_score": null,
       "home_score": null,
-      "spread_line": -5.5,
+      "spread_line": -4.5,
       "neutral_site": false,
       "venue": "State Farm Stadium"
     },
     {
       "away": "DAL",
       "home": "LA",
-      "status": "upcoming",
+      "status": "started",
       "away_score": null,
       "home_score": null,
-      "spread_line": 3.5,
+      "spread_line": 4.5,
       "neutral_site": false,
       "venue": "SoFi Stadium"
     },
     {
       "away": "DEN",
       "home": "LV",
-      "status": "upcoming",
+      "status": "started",
       "away_score": null,
       "home_score": null,
-      "spread_line": -7.0,
+      "spread_line": -6.5,
       "neutral_site": false,
       "venue": "Allegiant Stadium"
     },
@@ -150,7 +150,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 4.5,
+      "spread_line": 3.5,
       "neutral_site": false,
       "venue": "U.S. Bank Stadium"
     },
