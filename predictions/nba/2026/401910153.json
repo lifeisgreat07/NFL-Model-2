@@ -1,0 +1,82 @@
+{
+ "game_id": "401910153",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-20T23:00:00Z",
+ "home": "MIA",
+ "away": "SAC",
+ "model_a": 0.839,
+ "model_b": 0.8506,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.9301
+ },
+ "features": {
+  "point_matchup": 8.998754,
+  "efficiency_matchup": 8.784137,
+  "availability_matchup": 0.069887
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.6356,
+    "efficiency_matchup": 0.621,
+    "availability_matchup": 0.0947
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0201,
+    "efficiency_matchup": -0.0263,
+    "availability_matchup": -0.0119,
+    "market_logit": 1.4857
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910153",
+  "home": "MIA",
+  "away": "SAC",
+  "start_utc": "2026-12-20T23:00:00Z",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -790.0,
+  "away_price": 550.0,
+  "home_prob": 0.8523
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "home": [],
+  "away": [
+   {
+    "athlete_id": "3907387",
+    "name": "Ben Simmons",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4594327",
+    "name": "Keegan Murray",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14473,
+  "training_games_priced": 14432,
+  "training_ids_sha256": "0c51932274edad720e180cfffb268c831229195e8d2d4070e3a253ada663e3fd"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "9072c2efe100aa62926b9a38203218d2236a9dd0"
+}

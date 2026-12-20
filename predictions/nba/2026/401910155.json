@@ -1,0 +1,118 @@
+{
+ "game_id": "401910155",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T00:00:00Z",
+ "home": "NO",
+ "away": "SA",
+ "model_a": 0.2479,
+ "model_b": 0.2142,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9401,
+  "away": 0.812
+ },
+ "features": {
+  "point_matchup": -11.318392,
+  "efficiency_matchup": -11.170267,
+  "availability_matchup": 0.128127
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.7992,
+    "efficiency_matchup": -0.7897,
+    "availability_matchup": 0.1794
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0253,
+    "efficiency_matchup": 0.0334,
+    "availability_matchup": -0.0226,
+    "market_logit": -1.648
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910155",
+  "home": "NO",
+  "away": "SA",
+  "start_utc": "2026-12-21T00:00:00Z",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 340.0,
+  "away_price": -436.0,
+  "home_prob": 0.2184
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "5170947",
+    "name": "AJ Johnson",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4683634",
+    "name": "Bennedict Mathurin",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4576086",
+    "name": "Bryce McGowens",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4997538",
+    "name": "Karlo Matkovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431675",
+    "name": "Trendon Watford",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14473,
+  "training_games_priced": 14432,
+  "training_ids_sha256": "0c51932274edad720e180cfffb268c831229195e8d2d4070e3a253ada663e3fd"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "9072c2efe100aa62926b9a38203218d2236a9dd0"
+}
