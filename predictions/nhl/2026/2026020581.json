@@ -1,0 +1,98 @@
+{
+ "game_id": "2026020581",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T00:00:00Z",
+ "home": "NJD",
+ "away": "NSH",
+ "model_a": 0.6768,
+ "model_b": 0.6005,
+ "pick": "NJD",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.681467,
+  "shot_matchup": 5.700739,
+  "goalie_matchup_2000": 0.004044
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.2146,
+    "shot_matchup": 0.2927,
+    "goalie_matchup_2000": 0.0714
+   }
+  },
+  "model_b": {
+   "base": 0.1541,
+   "terms": {
+    "goal_matchup": -0.1541,
+    "shot_matchup": 0.0741,
+    "goalie_matchup_2000": 0.0121,
+    "market_logit": 0.3212
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020581",
+  "start_utc": "2026-12-21T00:00:00Z",
+  "home": "NJD",
+  "away": "NSH",
+  "book": "DraftKings",
+  "home_price": -162.0,
+  "away_price": 136.0,
+  "home_prob": 0.5934,
+  "read_utc": "2026-12-20T21:01:31Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476945,
+   "name": "Connor Hellebuyck",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MatthewBlittner/status/2134657993341825276"
+  },
+  "away": {
+   "player_id": 8481020,
+   "name": "Justus Annunen",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/brooksbratten/status/2134688229475471393?a=bQIwgdoTSkP_Kwg92J0&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-20",
+  "read_utc": "2026-12-20T21:01:31Z",
+  "home": [
+   {
+    "name": "Brett Pesce",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Cody Glass",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Johnathan Kovacevic",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-20T21:01:31Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14978,
+  "training_games_priced": 7913,
+  "training_ids_sha256": "a21c8dae0b5a944fb2fd197452653c33570391891b484c2b2c70d090258974e8"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "0596a3b5943f6fe111c361a0a5ba9be308ea5e31"
+}

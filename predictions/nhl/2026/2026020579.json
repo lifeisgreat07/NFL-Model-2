@@ -1,0 +1,104 @@
+{
+ "game_id": "2026020579",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-20T23:00:00Z",
+ "home": "BUF",
+ "away": "LAK",
+ "model_a": 0.5684,
+ "model_b": 0.5949,
+ "pick": "BUF",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.512222,
+  "shot_matchup": -0.70177,
+  "goalie_matchup_2000": -0.000375
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.1613,
+    "shot_matchup": -0.0362,
+    "goalie_matchup_2000": -0.01
+   }
+  },
+  "model_b": {
+   "base": 0.1541,
+   "terms": {
+    "goal_matchup": -0.116,
+    "shot_matchup": -0.009,
+    "goalie_matchup_2000": -0.0017,
+    "market_logit": 0.3567
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020579",
+  "start_utc": "2026-12-20T23:00:00Z",
+  "home": "BUF",
+  "away": "LAK",
+  "book": "DraftKings",
+  "home_price": -166.0,
+  "away_price": 140.0,
+  "home_prob": 0.5996,
+  "read_utc": "2026-12-20T21:01:31Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480045,
+   "name": "Ukko-Pekka Luukkonen",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/rachelmlenzi/status/2134657756908896408"
+  },
+  "away": {
+   "player_id": 8484857,
+   "name": "Carter George",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-20",
+  "read_utc": "2026-12-20T21:01:31Z",
+  "home": [
+   {
+    "name": "Jason Zucker",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Darcy Kuemper",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:01:31Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14978,
+  "training_games_priced": 7913,
+  "training_ids_sha256": "a21c8dae0b5a944fb2fd197452653c33570391891b484c2b2c70d090258974e8"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "0596a3b5943f6fe111c361a0a5ba9be308ea5e31"
+}

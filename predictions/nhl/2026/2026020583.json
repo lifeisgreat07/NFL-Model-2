@@ -1,0 +1,129 @@
+{
+ "game_id": "2026020583",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T00:00:00Z",
+ "home": "EDM",
+ "away": "ANA",
+ "model_a": 0.6163,
+ "model_b": 0.5311,
+ "pick": "EDM",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.826355,
+  "shot_matchup": -0.912627,
+  "goalie_matchup_2000": 0.005614
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.2602,
+    "shot_matchup": -0.0471,
+    "goalie_matchup_2000": 0.1003
+   }
+  },
+  "model_b": {
+   "base": 0.1541,
+   "terms": {
+    "goal_matchup": -0.1868,
+    "shot_matchup": -0.0117,
+    "goalie_matchup_2000": 0.0171,
+    "market_logit": 0.1518
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020583",
+  "start_utc": "2026-12-21T00:00:00Z",
+  "home": "EDM",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -142.0,
+  "away_price": 120.0,
+  "home_prob": 0.5635,
+  "read_utc": "2026-12-20T21:01:31Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482221,
+   "name": "Devon Levi",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/reporterJD/status/2134686678946304136?a=iDt6WVYXD5_HgKS6sPs&s=20"
+  },
+  "away": {
+   "player_id": 8478024,
+   "name": "Ville Husso",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-20",
+  "read_utc": "2026-12-20T21:01:31Z",
+  "home": [
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Janmark",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Shakir Mukhamadullin",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Trent Frederic",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jeff Malott",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:01:31Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14978,
+  "training_games_priced": 7913,
+  "training_ids_sha256": "a21c8dae0b5a944fb2fd197452653c33570391891b484c2b2c70d090258974e8"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "0596a3b5943f6fe111c361a0a5ba9be308ea5e31"
+}
