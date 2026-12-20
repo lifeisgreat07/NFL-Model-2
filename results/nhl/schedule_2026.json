@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "games": [
   {
    "game_id": "2026020001",
@@ -7404,11 +7404,11 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "home": "TOR",
    "away": "TBL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -7417,11 +7417,11 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "home": "WSH",
    "away": "STL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -7430,11 +7430,11 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "home": "CBJ",
    "away": "LAK",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 6,
+   "away_score": 5,
+   "last_period": "SO",
    "neutral_site": false
   },
   {
@@ -7443,11 +7443,11 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "home": "MIN",
    "away": "MTL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 3,
+   "away_score": 4,
+   "last_period": "OT",
    "neutral_site": false
   },
   {
@@ -7456,11 +7456,11 @@
    "start_utc": "2026-12-20T00:00:00Z",
    "home": "WPG",
    "away": "DAL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -7469,11 +7469,11 @@
    "start_utc": "2026-12-20T03:00:00Z",
    "home": "VAN",
    "away": "SJS",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 1,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -7482,7 +7482,7 @@
    "start_utc": "2026-12-20T13:00:00Z",
    "home": "CHI",
    "away": "OTT",
-   "status": "scheduled",
+   "status": "in_progress",
    "game_type": "regular",
    "home_score": null,
    "away_score": null,
