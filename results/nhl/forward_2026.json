@@ -2,14 +2,14 @@
  "sport": "nhl",
  "season": 2026,
  "registered": "experiments/nhl/stage58/registry.json",
- "graded_picks": 512,
- "through": "2026-12-19",
+ "graded_picks": 513,
+ "through": "2026-12-20",
  "scores": {
   "model_a": {
-   "games": 512,
-   "log_loss": 0.660380130948472,
-   "brier": 0.234177561953125,
-   "accuracy": 0.6015625
+   "games": 513,
+   "log_loss": 0.6597978840767641,
+   "brier": 0.23390063152046783,
+   "accuracy": 0.6023391812865497
   },
   "model_b": {
    "games": 453,
@@ -24,10 +24,10 @@
    "accuracy": 0.6158940397350994
   },
   "base_rate": {
-   "games": 512,
-   "log_loss": 0.6934099979188652,
-   "brier": 0.2501296753798705,
-   "accuracy": 0.517578125
+   "games": 513,
+   "log_loss": 0.693562544032334,
+   "brier": 0.25020580347361426,
+   "accuracy": 0.5165692007797271
   }
  },
  "by_market_source": {
@@ -64,11 +64,11 @@
  },
  "comparisons": {
   "model_a_minus_base_rate": {
-   "games": 512,
-   "days": 72,
-   "diff": -0.03302986697039308,
-   "low": -0.05472132446420447,
-   "high": -0.012586321401078775,
+   "games": 513,
+   "days": 73,
+   "diff": -0.03376465995556983,
+   "low": -0.0548054659382069,
+   "high": -0.013338796137737677,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
@@ -90,20 +90,20 @@
  },
  "calibration": {
   "model_a": {
-   "games": 512,
-   "days": 72,
+   "games": 513,
+   "days": 73,
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.09086660279302732,
-    "low": -0.31666925566555326,
-    "high": 0.12367511740023208,
+    "value": -0.09320277091074305,
+    "low": -0.3125554590294611,
+    "high": 0.11891301752124277,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.183829664202109,
-    "low": 0.7460655736818954,
-    "high": 1.6997781220658854,
+    "value": 1.1947642331595716,
+    "low": 0.7739819873129036,
+    "high": 1.7027419831582902,
     "draws_unfit": 0
    }
   },
