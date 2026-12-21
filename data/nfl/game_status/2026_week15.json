@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 15,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-20T21:47:28Z",
+  "read_at": "2026-12-21T00:45:26Z",
   "games": [
     {
       "away": "SF",
@@ -117,9 +117,9 @@
     {
       "away": "NYJ",
       "home": "ARI",
-      "status": "started",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 35,
+      "home_score": 14,
       "spread_line": -4.5,
       "neutral_site": false,
       "venue": "State Farm Stadium"
@@ -127,9 +127,9 @@
     {
       "away": "DAL",
       "home": "LA",
-      "status": "started",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 23,
+      "home_score": 30,
       "spread_line": 4.5,
       "neutral_site": false,
       "venue": "SoFi Stadium"
@@ -137,9 +137,9 @@
     {
       "away": "DEN",
       "home": "LV",
-      "status": "started",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 31,
+      "home_score": 30,
       "spread_line": -6.5,
       "neutral_site": false,
       "venue": "Allegiant Stadium"
