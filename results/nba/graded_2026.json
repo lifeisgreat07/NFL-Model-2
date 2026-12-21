@@ -2725,21 +2725,21 @@
  {
   "game_id": "401910149",
   "pick": "BKN",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-20T16:01:39Z"
  },
  {
   "game_id": "401910150",
   "pick": "HOU",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-20T16:01:39Z"
  },
  {
   "game_id": "401910151",
   "pick": "MEM",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-20T16:01:39Z"
  },
