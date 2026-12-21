@@ -1,0 +1,98 @@
+{
+ "game_id": "401910159",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T00:00:00Z",
+ "home": "CHA",
+ "away": "PHI",
+ "model_a": 0.5854,
+ "model_b": 0.4628,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9559,
+  "away": 0.914
+ },
+ "features": {
+  "point_matchup": -0.143727,
+  "efficiency_matchup": 0.022144,
+  "availability_matchup": 0.041882
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2994,
+   "terms": {
+    "point_matchup": -0.01,
+    "efficiency_matchup": 0.0016,
+    "availability_matchup": 0.0539
+   }
+  },
+  "model_b": {
+   "base": 0.3117,
+   "terms": {
+    "point_matchup": 0.0003,
+    "efficiency_matchup": -0.0001,
+    "availability_matchup": -0.0069,
+    "market_logit": -0.4543
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910159",
+  "home": "CHA",
+  "away": "PHI",
+  "start_utc": "2026-12-22T00:00:00Z",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 104.0,
+  "away_price": -124.0,
+  "home_prob": 0.4696
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "home": [
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4871141",
+    "name": "Ariel Hukporti",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4870562",
+    "name": "Dominick Barlow",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3059318",
+    "name": "Joel Embiid",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5099752",
+    "name": "Rayan Rupert",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-21T21:31:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14483,
+  "training_games_priced": 14442,
+  "training_ids_sha256": "bc20a0e1d13450d186ba78d90eb212c5c3849573a4851f8ef01bb6abae138b5e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "33cf1aa7708cbdf276763835024054803b7e099b"
+}

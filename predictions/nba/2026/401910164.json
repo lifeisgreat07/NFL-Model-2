@@ -1,0 +1,118 @@
+{
+ "game_id": "401910164",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T01:00:00Z",
+ "home": "MIN",
+ "away": "PHX",
+ "model_a": 0.683,
+ "model_b": 0.7434,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7359,
+  "away": 0.7758
+ },
+ "features": {
+  "point_matchup": 3.771948,
+  "efficiency_matchup": 3.764292,
+  "availability_matchup": -0.039841
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2994,
+   "terms": {
+    "point_matchup": 0.2667,
+    "efficiency_matchup": 0.2663,
+    "availability_matchup": -0.0648
+   }
+  },
+  "model_b": {
+   "base": 0.3117,
+   "terms": {
+    "point_matchup": -0.0081,
+    "efficiency_matchup": -0.0113,
+    "availability_matchup": 0.0083,
+    "market_logit": 0.7632
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910164",
+  "home": "MIN",
+  "away": "PHX",
+  "start_utc": "2026-12-22T01:00:00Z",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -338.0,
+  "away_price": 272.0,
+  "home_prob": 0.7416
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "home": [
+   {
+    "athlete_id": "4594268",
+    "name": "Anthony Edwards",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592492",
+    "name": "Bones Hyland",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934673",
+    "name": "Donte DiVincenzo",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279133",
+    "name": "Joan Beringer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432847",
+    "name": "Terrence Shannon Jr.",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4278585",
+    "name": "Collin Gillespie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3155526",
+    "name": "Dillon Brooks",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5041953",
+    "name": "Koa Peat",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-21T21:31:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14483,
+  "training_games_priced": 14442,
+  "training_ids_sha256": "bc20a0e1d13450d186ba78d90eb212c5c3849573a4851f8ef01bb6abae138b5e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "33cf1aa7708cbdf276763835024054803b7e099b"
+}
