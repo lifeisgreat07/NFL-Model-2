@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 15,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-21T00:45:26Z",
+  "read_at": "2026-12-21T01:47:39Z",
   "games": [
     {
       "away": "SF",
@@ -147,7 +147,7 @@
     {
       "away": "DET",
       "home": "MIN",
-      "status": "upcoming",
+      "status": "started",
       "away_score": null,
       "home_score": null,
       "spread_line": 3.5,
