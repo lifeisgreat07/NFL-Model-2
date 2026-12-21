@@ -3130,5 +3130,29 @@
   "pick": "WSH",
   "result": "pending",
   "saved_utc": "2026-12-21T14:01:46Z"
+ },
+ {
+  "game_id": "2026020586",
+  "pick": "FLA",
+  "result": "pending",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020587",
+  "pick": "CBJ",
+  "result": "pending",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020588",
+  "pick": "UTA",
+  "result": "pending",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020589",
+  "pick": "CAR",
+  "result": "pending",
+  "saved_utc": "2026-12-21T21:01:50Z"
  }
 ]

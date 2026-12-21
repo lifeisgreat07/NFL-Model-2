@@ -1,0 +1,98 @@
+{
+ "game_id": "2026020587",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T00:00:00Z",
+ "home": "PHI",
+ "away": "CBJ",
+ "model_a": 0.5474,
+ "model_b": 0.4727,
+ "pick": "CBJ",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.152665,
+  "shot_matchup": -0.297871,
+  "goalie_matchup_2000": 2.6e-05
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": 0.0479,
+    "shot_matchup": -0.0155,
+    "goalie_matchup_2000": -0.0027
+   }
+  },
+  "model_b": {
+   "base": 0.1548,
+   "terms": {
+    "goal_matchup": -0.0348,
+    "shot_matchup": -0.0038,
+    "goalie_matchup_2000": -0.0005,
+    "market_logit": -0.2248
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020587",
+  "start_utc": "2026-12-22T00:00:00Z",
+  "home": "PHI",
+  "away": "CBJ",
+  "book": "DraftKings",
+  "home_price": -108.0,
+  "away_price": -112.0,
+  "home_prob": 0.4957,
+  "read_utc": "2026-12-21T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8475660,
+   "name": "Cam Talbot",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/DMaetzMedia/status/2135050715005407729?a=-PgiE31dRy9dIwxkBpU&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-21",
+  "read_utc": "2026-12-21T21:01:50Z",
+  "home": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Grebenkin",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Owen Tippett",
+    "position": "RW",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-21T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14987,
+  "training_games_priced": 7920,
+  "training_ids_sha256": "84823e56f470c51d7aa2889af811993c1ef986669dc836b69873456ee5e3c6bb"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5f5f1e9d9972a11bd3079e5bc4fb25b59d958392"
+}

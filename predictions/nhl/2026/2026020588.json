@@ -1,0 +1,134 @@
+{
+ "game_id": "2026020588",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T02:00:00Z",
+ "home": "VAN",
+ "away": "UTA",
+ "model_a": 0.3112,
+ "model_b": 0.2622,
+ "pick": "UTA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.661288,
+  "shot_matchup": -6.715176,
+  "goalie_matchup_2000": -0.00446
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": -0.5231,
+    "shot_matchup": -0.3456,
+    "goalie_matchup_2000": -0.086
+   }
+  },
+  "model_b": {
+   "base": 0.1548,
+   "terms": {
+    "goal_matchup": 0.375,
+    "shot_matchup": -0.0867,
+    "goalie_matchup_2000": -0.0156,
+    "market_logit": -1.4623
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020588",
+  "start_utc": "2026-12-22T02:00:00Z",
+  "home": "VAN",
+  "away": "UTA",
+  "book": "DraftKings",
+  "home_price": 235.0,
+  "away_price": -290.0,
+  "home_prob": 0.2864,
+  "read_utc": "2026-12-21T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482447,
+   "name": "Leevi Merilainen",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/tyson_cole/status/2135102197520347593?a=8HSaiXiADlq2LHEJE14&s=20"
+  },
+  "away": {
+   "player_id": 8478872,
+   "name": "Karel Vejmelka",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-21",
+  "read_utc": "2026-12-21T21:01:50Z",
+  "home": [
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake DeBrusk",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Logan Cooley",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Maveric Lamoureux",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Carcone",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-21T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14987,
+  "training_games_priced": 7920,
+  "training_ids_sha256": "84823e56f470c51d7aa2889af811993c1ef986669dc836b69873456ee5e3c6bb"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5f5f1e9d9972a11bd3079e5bc4fb25b59d958392"
+}
