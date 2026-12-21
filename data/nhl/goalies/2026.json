@@ -17428,5 +17428,35 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020581",
   "start_utc": "2026-12-21T00:00:00Z"
+ },
+ {
+  "date": "2026-12-20",
+  "home": "EDM",
+  "home_goalie": "Devon Levi",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/reporterJD/status/2134686678946304136?a=iDt6WVYXD5_HgKS6sPs&s=20",
+  "away": "ANA",
+  "away_goalie": "Lukas Dostal",
+  "away_status": "Confirmed",
+  "away_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020https://x.com/Derek_Lee27/status/2134799393538879630?a=uBIWSO7UyxRp4M_4acE&s=20",
+  "read_utc": "2026-12-20T23:59:35Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020583",
+  "start_utc": "2026-12-21T00:00:00Z"
+ },
+ {
+  "date": "2026-12-20",
+  "home": "NYI",
+  "home_goalie": "Ilya Sorokin",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/stefen_rosner/status/2134781578651861389?a=hQyIeJi4Q6m77GhhQy4&s=20",
+  "away": "NYR",
+  "away_goalie": "Dylan Garand",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/CraneAndrew/status/2134693246232334356?a=P68DQv73SwYM1icrt68&s=20",
+  "read_utc": "2026-12-20T23:59:35Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020582",
+  "start_utc": "2026-12-21T00:00:00Z"
  }
 ]
