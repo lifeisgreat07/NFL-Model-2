@@ -7599,11 +7599,11 @@
    "start_utc": "2026-12-21T19:00:00Z",
    "home": "TOR",
    "away": "WSH",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 0,
+   "away_score": 3,
+   "last_period": "REG",
    "neutral_site": false
   },
   {

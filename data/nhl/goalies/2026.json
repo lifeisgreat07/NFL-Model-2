@@ -17788,5 +17788,20 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020597",
   "start_utc": "2026-12-23T01:00:00Z"
+ },
+ {
+  "date": "2026-12-21",
+  "home": "PHI",
+  "home_goalie": "Joseph Woll",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/JHallNBCS/status/2135131138683502837?a=J5vsG8-7wFzh53KcHuM&s=20",
+  "away": "CBJ",
+  "away_goalie": "Cam Talbot",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/DMaetzMedia/status/2135050715005407729?a=-PgiE31dRy9dIwxkBpU&s=20",
+  "read_utc": "2026-12-21T21:55:21Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020587",
+  "start_utc": "2026-12-22T00:00:00Z"
  }
 ]
