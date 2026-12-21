@@ -1,16 +1,16 @@
 {
  "sport": "nba",
  "season": 2026,
- "picks_with_close": 418,
- "mean_clv_points": -0.29,
- "toward_model": 134,
- "against_model": 179,
- "no_move": 105,
- "graded_with_close": 418,
+ "picks_with_close": 425,
+ "mean_clv_points": -0.25,
+ "toward_model": 137,
+ "against_model": 181,
+ "no_move": 107,
+ "graded_with_close": 425,
  "log_loss": {
-  "model": 0.6098,
-  "lock_price": 0.6097,
-  "closing_price": 0.6083
+  "model": 0.606,
+  "lock_price": 0.606,
+  "closing_price": 0.6042
  },
  "note": "Closing line value: the market's move between the pick's lock price and the closing price toward the picked side, in probability points. A forecaster's measure, not a bet."
 }
