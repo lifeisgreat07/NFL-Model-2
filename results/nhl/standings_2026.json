@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-21",
  "simulations": 10000,
- "overtime_share": 0.2432,
+ "overtime_share": 0.2431,
  "shootout_share_of_overtime": 0.341,
  "teams": [
   {
@@ -20,7 +20,7 @@
    "points_now": 49,
    "projected_points": 115.0,
    "playoff_pct": 0.9979,
-   "division_pct": 0.5826
+   "division_pct": 0.5825
   },
   {
    "team": "NJD",
@@ -38,7 +38,7 @@
    "points_now": 58,
    "projected_points": 113.1,
    "playoff_pct": 0.9997,
-   "division_pct": 0.7592
+   "division_pct": 0.7594
   },
   {
    "team": "MIN",
@@ -47,7 +47,7 @@
    "points_now": 55,
    "projected_points": 112.5,
    "playoff_pct": 0.9956,
-   "division_pct": 0.3676
+   "division_pct": 0.3677
   },
   {
    "team": "VGK",
@@ -56,7 +56,7 @@
    "points_now": 47,
    "projected_points": 106.8,
    "playoff_pct": 0.9963,
-   "division_pct": 0.2396
+   "division_pct": 0.2394
   },
   {
    "team": "OTT",
@@ -65,7 +65,7 @@
    "points_now": 51,
    "projected_points": 106.1,
    "playoff_pct": 0.9725,
-   "division_pct": 0.4357
+   "division_pct": 0.4356
   },
   {
    "team": "FLA",
@@ -73,8 +73,8 @@
    "conference": "Eastern",
    "points_now": 47,
    "projected_points": 103.5,
-   "playoff_pct": 0.935,
-   "division_pct": 0.2623
+   "playoff_pct": 0.9351,
+   "division_pct": 0.2624
   },
   {
    "team": "TBL",
@@ -91,7 +91,7 @@
    "conference": "Western",
    "points_now": 44,
    "projected_points": 102.1,
-   "playoff_pct": 0.8588,
+   "playoff_pct": 0.8587,
    "division_pct": 0.0292
   },
   {
@@ -100,7 +100,7 @@
    "conference": "Western",
    "points_now": 45,
    "projected_points": 100.0,
-   "playoff_pct": 0.7739,
+   "playoff_pct": 0.7741,
    "division_pct": 0.0096
   },
   {
@@ -109,7 +109,7 @@
    "conference": "Western",
    "points_now": 45,
    "projected_points": 99.2,
-   "playoff_pct": 0.7224,
+   "playoff_pct": 0.7223,
    "division_pct": 0.0098
   },
   {
@@ -127,7 +127,7 @@
    "conference": "Eastern",
    "points_now": 43,
    "projected_points": 97.1,
-   "playoff_pct": 0.677,
+   "playoff_pct": 0.6773,
    "division_pct": 0.0478
   },
   {
@@ -136,7 +136,7 @@
    "conference": "Eastern",
    "points_now": 41,
    "projected_points": 94.7,
-   "playoff_pct": 0.5267,
+   "playoff_pct": 0.5264,
    "division_pct": 0.0248
   },
   {
@@ -145,7 +145,7 @@
    "conference": "Western",
    "points_now": 42,
    "projected_points": 93.5,
-   "playoff_pct": 0.3635,
+   "playoff_pct": 0.3636,
    "division_pct": 0.0009
   },
   {
@@ -154,7 +154,7 @@
    "conference": "Eastern",
    "points_now": 41,
    "projected_points": 92.7,
-   "playoff_pct": 0.4119,
+   "playoff_pct": 0.412,
    "division_pct": 0.0
   },
   {
@@ -181,7 +181,7 @@
    "conference": "Western",
    "points_now": 37,
    "projected_points": 88.9,
-   "playoff_pct": 0.494,
+   "playoff_pct": 0.4935,
    "division_pct": 0.001
   },
   {
@@ -189,7 +189,7 @@
    "division": "Metropolitan",
    "conference": "Eastern",
    "points_now": 33,
-   "projected_points": 87.0,
+   "projected_points": 86.9,
    "playoff_pct": 0.1323,
    "division_pct": 0.0
   },
@@ -199,7 +199,7 @@
    "conference": "Eastern",
    "points_now": 39,
    "projected_points": 86.7,
-   "playoff_pct": 0.1341,
+   "playoff_pct": 0.134,
    "division_pct": 0.0
   },
   {
@@ -208,7 +208,7 @@
    "conference": "Eastern",
    "points_now": 36,
    "projected_points": 85.7,
-   "playoff_pct": 0.0902,
+   "playoff_pct": 0.0901,
    "division_pct": 0.0
   },
   {
@@ -217,7 +217,7 @@
    "conference": "Western",
    "points_now": 31,
    "projected_points": 85.3,
-   "playoff_pct": 0.2338,
+   "playoff_pct": 0.234,
    "division_pct": 0.0001
   },
   {
@@ -226,7 +226,7 @@
    "conference": "Western",
    "points_now": 37,
    "projected_points": 84.6,
-   "playoff_pct": 0.203,
+   "playoff_pct": 0.2031,
    "division_pct": 0.0
   },
   {
@@ -253,7 +253,7 @@
    "conference": "Western",
    "points_now": 39,
    "projected_points": 81.0,
-   "playoff_pct": 0.0761,
+   "playoff_pct": 0.0762,
    "division_pct": 0.0
   },
   {
