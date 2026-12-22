@@ -4706,5 +4706,82 @@
   "open_home": -540.0,
   "open_away": 408.0,
   "open_prob": 0.8108
+ },
+ {
+  "game_id": "401910162",
+  "start_utc": "2026-12-22T00:30:00Z",
+  "provider": "Draft Kings",
+  "close_home": 284.0,
+  "close_away": -355.0,
+  "close_prob": 0.2502,
+  "open_home": 173.0,
+  "open_away": -207.0,
+  "open_prob": 0.352
+ },
+ {
+  "game_id": "401910163",
+  "start_utc": "2026-12-22T00:30:00Z",
+  "provider": "Draft Kings",
+  "close_home": -281.0,
+  "close_away": 230.0,
+  "close_prob": 0.7088,
+  "open_home": -339.0,
+  "open_away": 272.0,
+  "open_prob": 0.7418
+ },
+ {
+  "game_id": "401910164",
+  "start_utc": "2026-12-22T01:00:00Z",
+  "provider": "Draft Kings",
+  "close_home": -310.0,
+  "close_away": 251.0,
+  "close_prob": 0.7263,
+  "open_home": -315.0,
+  "open_away": 254.0,
+  "open_prob": 0.7288
+ },
+ {
+  "game_id": "401910165",
+  "start_utc": "2026-12-22T01:00:00Z",
+  "provider": "Draft Kings",
+  "close_home": 142.0,
+  "close_away": -169.0,
+  "close_prob": 0.3968,
+  "open_home": 126.0,
+  "open_away": -150.0,
+  "open_prob": 0.4244
+ },
+ {
+  "game_id": "401910166",
+  "start_utc": "2026-12-22T01:00:00Z",
+  "provider": "Draft Kings",
+  "close_home": -597.0,
+  "close_away": 443.0,
+  "close_prob": 0.823,
+  "open_home": -800.0,
+  "open_away": 557.0,
+  "open_prob": 0.8538
+ },
+ {
+  "game_id": "401910167",
+  "start_utc": "2026-12-22T03:00:00Z",
+  "provider": "Draft Kings",
+  "close_home": -406.0,
+  "close_away": 319.0,
+  "close_prob": 0.7707,
+  "open_home": -402.0,
+  "open_away": 317.0,
+  "open_prob": 0.7695
+ },
+ {
+  "game_id": "401910168",
+  "start_utc": "2026-12-22T03:30:00Z",
+  "provider": "Draft Kings",
+  "close_home": 331.0,
+  "close_away": -424.0,
+  "close_prob": 0.2228,
+  "open_home": 282.0,
+  "open_away": -353.0,
+  "open_prob": 0.2515
  }
 ]
