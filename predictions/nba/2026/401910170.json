@@ -1,0 +1,128 @@
+{
+ "game_id": "401910170",
+ "season": 2026,
+ "slate": "2026-12-22",
+ "start_utc": "2026-12-23T01:00:00Z",
+ "home": "OKC",
+ "away": "DET",
+ "model_a": 0.5543,
+ "model_b": 0.5222,
+ "pick": "OKC",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7176,
+  "away": 0.8576
+ },
+ "features": {
+  "point_matchup": 0.972757,
+  "efficiency_matchup": 0.835109,
+  "availability_matchup": -0.139956
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2999,
+   "terms": {
+    "point_matchup": 0.0688,
+    "efficiency_matchup": 0.059,
+    "availability_matchup": -0.2098
+   }
+  },
+  "model_b": {
+   "base": 0.3121,
+   "terms": {
+    "point_matchup": -0.0021,
+    "efficiency_matchup": -0.0025,
+    "availability_matchup": 0.0273,
+    "market_logit": -0.2462
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910170",
+  "home": "OKC",
+  "away": "DET",
+  "start_utc": "2026-12-23T01:00:00Z",
+  "read_utc": "2026-12-22T21:31:20Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -118.0,
+  "away_price": 100.0,
+  "home_prob": 0.5198
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-22T21:31:20Z",
+  "home": [
+   {
+    "athlete_id": "4900671",
+    "name": "Ajay Mitchell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2991350",
+    "name": "Alex Caruso",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4432166",
+    "name": "Cade Cunningham",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433621",
+    "name": "Jalen Duren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3908845",
+    "name": "John Collins",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2990962",
+    "name": "Taurean Prince",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-22T21:31:20Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-21",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14493,
+  "training_games_priced": 14452,
+  "training_ids_sha256": "f32bcc9ca8253bee3d9b8e249595f1b602f171461215eba5b4709fa8b1dd0f5f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "b1396e2258215e6f11ee0b8d80c05848c44e468c"
+}
