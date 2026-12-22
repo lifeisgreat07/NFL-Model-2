@@ -1,0 +1,114 @@
+[
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "PHI",
+    "away": "HOU",
+    "spread_line": -7.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "CHI",
+    "away": "GB",
+    "spread_line": 3.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "DEN",
+    "away": "BUF",
+    "spread_line": -3.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "SEA",
+    "away": "LA",
+    "spread_line": 3.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "ATL",
+    "away": "TB",
+    "spread_line": -3.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "BAL",
+    "away": "CLE",
+    "spread_line": 3.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "IND",
+    "away": "CIN",
+    "spread_line": -7.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "MIA",
+    "away": "LAC",
+    "spread_line": -4.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "MIN",
+    "away": "WAS",
+    "spread_line": 7.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "NO",
+    "away": "ARI",
+    "spread_line": 6.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "NYJ",
+    "away": "NE",
+    "spread_line": 1.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "PIT",
+    "away": "CAR",
+    "spread_line": -3.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "LV",
+    "away": "TEN",
+    "spread_line": 2.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "KC",
+    "away": "SF",
+    "spread_line": -3.0
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "DAL",
+    "away": "JAX",
+    "spread_line": -3.5
+  },
+  {
+    "captured_date": "2026-12-22",
+    "captured_utc": "2026-12-22T11:02:24Z",
+    "home": "DET",
+    "away": "NYG",
+    "spread_line": 6.0
+  }
+]
