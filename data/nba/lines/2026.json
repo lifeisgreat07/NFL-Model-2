@@ -6718,5 +6718,17 @@
   "home_price": 365.0,
   "away_price": -474.0,
   "home_prob": 0.2066
+ },
+ {
+  "game_id": "401910168",
+  "home": "LAC",
+  "away": "DEN",
+  "start_utc": "2026-12-22T03:30:00Z",
+  "read_utc": "2026-12-22T02:49:46Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 349.0,
+  "away_price": -449.0,
+  "home_prob": 0.214
  }
 ]
