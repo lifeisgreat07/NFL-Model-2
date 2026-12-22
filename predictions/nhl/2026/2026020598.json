@@ -1,0 +1,94 @@
+{
+ "game_id": "2026020598",
+ "season": 2026,
+ "slate": "2026-12-22",
+ "start_utc": "2026-12-23T01:00:00Z",
+ "home": "MIN",
+ "away": "LAK",
+ "model_a": 0.6504,
+ "model_b": 0.6414,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.005913,
+  "shot_matchup": 1.970327,
+  "goalie_matchup_2000": 0.002529
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": 0.3165,
+    "shot_matchup": 0.1009,
+    "goalie_matchup_2000": 0.0433
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": -0.2263,
+    "shot_matchup": 0.025,
+    "goalie_matchup_2000": 0.0067,
+    "market_logit": 0.6212
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020598",
+  "start_utc": "2026-12-23T01:00:00Z",
+  "home": "MIN",
+  "away": "LAK",
+  "book": "DraftKings",
+  "home_price": -205.0,
+  "away_price": 170.0,
+  "home_prob": 0.6447,
+  "read_utc": "2026-12-22T21:01:37Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482661,
+   "name": "Jesper Wallstedt",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/RussoHockey/status/2135069425305039191?a=3E1a0FSyfv7c_PKuG_g&s=20"
+  },
+  "away": {
+   "player_id": 8476341,
+   "name": "Anton Forsberg",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/hlrule/status/2135437146437869841?a=FGMR91Sv_RIelHLvUiQ&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-22",
+  "read_utc": "2026-12-22T21:01:37Z",
+  "home": [
+   {
+    "name": "Yakov Trenin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Darcy Kuemper",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-22T21:01:37Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-21",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14992,
+  "training_games_priced": 7924,
+  "training_ids_sha256": "c28900a1e9c11cd03f2779ae7f5dd526f2fa18f2b0d51691fa888b61972b79fd"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "300983b72a226116c7081ac95c9030a732c58e89"
+}
