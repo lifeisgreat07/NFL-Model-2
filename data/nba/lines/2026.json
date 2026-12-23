@@ -6766,5 +6766,17 @@
   "home_price": 123.0,
   "away_price": -145.0,
   "home_prob": 0.4311
+ },
+ {
+  "game_id": "401910171",
+  "home": "GS",
+  "away": "DAL",
+  "start_utc": "2026-12-23T03:30:00Z",
+  "read_utc": "2026-12-23T01:37:08Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 129.0,
+  "away_price": -153.0,
+  "home_prob": 0.4193
  }
 ]
