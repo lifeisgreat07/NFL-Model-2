@@ -3,12 +3,18 @@
     "team": "PHI",
     "player_id": "00-0038400",
     "player_name": "Tanner McKee",
-    "source": "https://www.nfl.com/news/eagles-qb-joe-milton-high-ankle-sprain-out-2026-season-tanner-mckee"
+    "source": "https://www.cbssports.com/nfl/news/eagles-qb-tanner-mckee-texans-joe-milton-injury/"
   },
   {
     "team": "ARI",
     "player_id": "00-0041561",
     "player_name": "Carson Beck",
     "source": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-21/mike-lafleur-carson-beck-will-start-vs-saints"
+  },
+  {
+    "team": "MIA",
+    "player_id": "00-0038128",
+    "player_name": "Malik Willis",
+    "source": "https://sports.yahoo.com/nfl/articles/dolphins-expected-malik-willis-announcement-175805899.html"
   }
 ]
