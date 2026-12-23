@@ -1,0 +1,108 @@
+{
+ "game_id": "401910175",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T00:30:00Z",
+ "home": "BOS",
+ "away": "POR",
+ "model_a": 0.7765,
+ "model_b": 0.7869,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9974,
+  "away": 0.8782
+ },
+ "features": {
+  "point_matchup": 5.491038,
+  "efficiency_matchup": 5.536363,
+  "availability_matchup": 0.119235
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.3879,
+    "efficiency_matchup": 0.3913,
+    "availability_matchup": 0.1664
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0125,
+    "efficiency_matchup": -0.0171,
+    "availability_matchup": -0.0215,
+    "market_logit": 1.0457
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910175",
+  "home": "BOS",
+  "away": "POR",
+  "start_utc": "2026-12-24T00:30:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -463.0,
+  "away_price": 358.0,
+  "home_prob": 0.7902
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "4702745",
+    "name": "Amari Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4397424",
+    "name": "Neemias Queta",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4279888",
+    "name": "Ja Morant",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066211",
+    "name": "Robert Williams III",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}

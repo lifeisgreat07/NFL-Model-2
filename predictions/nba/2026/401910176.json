@@ -1,0 +1,98 @@
+{
+ "game_id": "401910176",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T00:30:00Z",
+ "home": "BKN",
+ "away": "SA",
+ "model_a": 0.2383,
+ "model_b": 0.1908,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9518,
+  "away": 0.8249
+ },
+ "features": {
+  "point_matchup": -11.680629,
+  "efficiency_matchup": -11.519856,
+  "availability_matchup": 0.126908
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.8249,
+    "efficiency_matchup": -0.8143,
+    "availability_matchup": 0.1776
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0265,
+    "efficiency_matchup": 0.0357,
+    "availability_matchup": -0.0229,
+    "market_logit": -1.7958
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910176",
+  "home": "BKN",
+  "away": "SA",
+  "start_utc": "2026-12-24T00:30:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 392.0,
+  "away_price": -515.0,
+  "home_prob": 0.1953
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105337",
+    "name": "Maliq Brown",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}

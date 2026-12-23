@@ -1,0 +1,118 @@
+{
+ "game_id": "401910173",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T00:00:00Z",
+ "home": "ORL",
+ "away": "CHA",
+ "model_a": 0.5826,
+ "model_b": 0.6028,
+ "pick": "ORL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7336,
+  "away": 0.8539
+ },
+ "features": {
+  "point_matchup": 1.573591,
+  "efficiency_matchup": 1.47952,
+  "availability_matchup": -0.120327
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.1112,
+    "efficiency_matchup": 0.1046,
+    "availability_matchup": -0.1818
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0036,
+    "efficiency_matchup": -0.0046,
+    "availability_matchup": 0.0235,
+    "market_logit": 0.0899
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910173",
+  "home": "ORL",
+  "away": "CHA",
+  "start_utc": "2026-12-24T00:00:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -166.0,
+  "away_price": 140.0,
+  "home_prob": 0.5996
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "4566434",
+    "name": "Franz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4348700",
+    "name": "Goga Bitadze",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5239561",
+    "name": "Jase Richardson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433249",
+    "name": "Moussa Diabate",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}

@@ -1,0 +1,123 @@
+{
+ "game_id": "401910182",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T01:00:00Z",
+ "home": "NO",
+ "away": "OKC",
+ "model_a": 0.3167,
+ "model_b": 0.4499,
+ "pick": "OKC",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8292,
+  "away": 0.6808
+ },
+ "features": {
+  "point_matchup": -9.131174,
+  "efficiency_matchup": -8.947393,
+  "availability_matchup": 0.14843
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.6448,
+    "efficiency_matchup": -0.6325,
+    "availability_matchup": 0.2089
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0207,
+    "efficiency_matchup": 0.0277,
+    "availability_matchup": -0.027,
+    "market_logit": -0.5344
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910182",
+  "home": "NO",
+  "away": "OKC",
+  "start_utc": "2026-12-24T01:00:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 113.0,
+  "away_price": -134.0,
+  "home_prob": 0.4505
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "4683634",
+    "name": "Bennedict Mathurin",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997538",
+    "name": "Karlo Matkovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395628",
+    "name": "Zion Williamson",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4900671",
+    "name": "Ajay Mitchell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2991350",
+    "name": "Alex Caruso",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}

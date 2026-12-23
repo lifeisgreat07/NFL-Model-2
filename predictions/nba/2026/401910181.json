@@ -1,0 +1,123 @@
+{
+ "game_id": "401910181",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T01:00:00Z",
+ "home": "MIL",
+ "away": "MIN",
+ "model_a": 0.2482,
+ "model_b": 0.2,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7952,
+  "away": 0.8028
+ },
+ "features": {
+  "point_matchup": -9.902704,
+  "efficiency_matchup": -9.773925,
+  "availability_matchup": -0.007605
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.6993,
+    "efficiency_matchup": -0.6909,
+    "availability_matchup": -0.0179
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0225,
+    "efficiency_matchup": 0.0303,
+    "availability_matchup": 0.0023,
+    "market_logit": -1.7535
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910181",
+  "home": "MIL",
+  "away": "MIN",
+  "start_utc": "2026-12-24T01:00:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 376.0,
+  "away_price": -491.0,
+  "home_prob": 0.2018
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "2991043",
+    "name": "Caris LeVert",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5164559",
+    "name": "Nate Ament",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4395725",
+    "name": "Tyler Herro",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4594268",
+    "name": "Anthony Edwards",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592492",
+    "name": "Bones Hyland",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3934673",
+    "name": "Donte DiVincenzo",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279133",
+    "name": "Joan Beringer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432847",
+    "name": "Terrence Shannon Jr.",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}

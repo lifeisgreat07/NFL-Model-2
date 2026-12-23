@@ -1,0 +1,128 @@
+{
+ "game_id": "401910186",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T03:30:00Z",
+ "home": "LAC",
+ "away": "GS",
+ "model_a": 0.522,
+ "model_b": 0.382,
+ "pick": "GS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8741,
+  "away": 0.7928
+ },
+ "features": {
+  "point_matchup": -2.304694,
+  "efficiency_matchup": -2.26521,
+  "availability_matchup": 0.081301
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.1627,
+    "efficiency_matchup": -0.1601,
+    "availability_matchup": 0.1113
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0052,
+    "efficiency_matchup": 0.007,
+    "availability_matchup": -0.0144,
+    "market_logit": -0.7908
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910186",
+  "home": "LAC",
+  "away": "GS",
+  "start_utc": "2026-12-24T03:30:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 146.0,
+  "away_price": -174.0,
+  "home_prob": 0.3903
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432170",
+    "name": "Isaiah Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5254165",
+    "name": "Keaton Wagler",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4397886",
+    "name": "Charles Bassey",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6589",
+    "name": "Draymond Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}
