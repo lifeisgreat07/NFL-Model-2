@@ -4783,5 +4783,38 @@
   "open_home": 282.0,
   "open_away": -353.0,
   "open_prob": 0.2515
+ },
+ {
+  "game_id": "401910169",
+  "start_utc": "2026-12-23T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": 102.0,
+  "close_away": -121.0,
+  "close_prob": 0.4748,
+  "open_home": -104.0,
+  "open_away": -114.0,
+  "open_prob": 0.489
+ },
+ {
+  "game_id": "401910170",
+  "start_utc": "2026-12-23T01:00:00Z",
+  "provider": "DraftKings",
+  "close_home": 102.0,
+  "close_away": -121.0,
+  "close_prob": 0.4748,
+  "open_home": 118.0,
+  "open_away": -140.0,
+  "open_prob": 0.4402
+ },
+ {
+  "game_id": "401910171",
+  "start_utc": "2026-12-23T03:30:00Z",
+  "provider": "DraftKings",
+  "close_home": 129.0,
+  "close_away": -153.0,
+  "close_prob": 0.4193,
+  "open_home": -146.0,
+  "open_away": 123.0,
+  "open_prob": 0.5696
  }
 ]

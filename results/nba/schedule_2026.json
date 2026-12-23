@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "games": [
   {
    "game_id": "401909088",
@@ -5662,10 +5662,10 @@
    "start_utc": "2026-12-23T00:00:00Z",
    "home": "WSH",
    "away": "TOR",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 109,
+   "away_score": 102,
    "neutral_site": false,
    "time_valid": true
   },
@@ -5675,10 +5675,10 @@
    "start_utc": "2026-12-23T01:00:00Z",
    "home": "OKC",
    "away": "DET",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 117,
+   "away_score": 127,
    "neutral_site": false,
    "time_valid": true
   },
@@ -5688,10 +5688,10 @@
    "start_utc": "2026-12-23T03:30:00Z",
    "home": "GS",
    "away": "DAL",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 118,
+   "away_score": 128,
    "neutral_site": false,
    "time_valid": true
   },
