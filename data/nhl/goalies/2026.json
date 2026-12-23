@@ -17953,5 +17953,20 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020599",
   "start_utc": "2026-12-23T02:40:00Z"
+ },
+ {
+  "date": "2026-12-22",
+  "home": "NSH",
+  "home_goalie": "Juuse Saros",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/AlexDaugherty1/status/2135416319080071288",
+  "away": "WPG",
+  "away_goalie": "Stuart Skinner",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/WiebesWorld/status/2135534870164025526",
+  "read_utc": "2026-12-23T00:50:51Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020596",
+  "start_utc": "2026-12-23T01:00:00Z"
  }
 ]
