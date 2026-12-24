@@ -1,29 +1,29 @@
 {
  "measurement": "M2",
  "registered": "experiments/nba/stage61/registry.json",
- "graded": 423,
+ "graded": 438,
  "graded_without_availability": 15,
  "printed_from": 100,
  "judged": false,
  "availability": {
-  "mean_report_minus_box": 0.004427152152423615,
-  "mean_absolute_gap": 0.1233467007677772,
-  "median_absolute_gap": 0.11191175586786228
+  "mean_report_minus_box": 0.005569836681087578,
+  "mean_absolute_gap": 0.12313119556011634,
+  "median_absolute_gap": 0.11115904209459276
  },
  "model_a": {
-  "log_loss_report": 0.6364720174736579,
-  "log_loss_box": 0.6497114057736166,
+  "log_loss_report": 0.6380674727592847,
+  "log_loss_box": 0.6521110790878246,
   "box_minus_report": {
-   "games": 423,
-   "days": 60,
-   "diff": 0.013239388299958823,
-   "low": 0.002904994478236646,
-   "high": 0.024403884276447494,
+   "games": 438,
+   "days": 61,
+   "diff": 0.014043606328540069,
+   "low": 0.003505686277485128,
+   "high": 0.02503590697135429,
    "level": 0.9833333333333333
   }
  },
  "refit": {
-  "reproduced_saved_model_a": 419,
-  "of": 423
+  "reproduced_saved_model_a": 434,
+  "of": 438
  }
 }

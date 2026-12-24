@@ -1,155 +1,155 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "teams": [
   {
    "team": "SA",
-   "point": 6.8235,
-   "efficiency": 6.6933
+   "point": 6.7245,
+   "efficiency": 6.6005
   },
   {
    "team": "BOS",
-   "point": 6.5261,
-   "efficiency": 6.6103
+   "point": 6.415,
+   "efficiency": 6.4919
   },
   {
    "team": "HOU",
-   "point": 5.311,
-   "efficiency": 5.3354
+   "point": 5.7154,
+   "efficiency": 5.7365
   },
   {
    "team": "OKC",
-   "point": 4.4235,
-   "efficiency": 4.2633
+   "point": 4.4446,
+   "efficiency": 4.2991
   },
   {
    "team": "NY",
-   "point": 3.939,
-   "efficiency": 4.0148
-  },
-  {
-   "team": "DET",
-   "point": 3.9306,
-   "efficiency": 3.9244
+   "point": 3.5132,
+   "efficiency": 3.5926
   },
   {
    "team": "MIN",
-   "point": 3.4226,
-   "efficiency": 3.3091
+   "point": 3.4357,
+   "efficiency": 3.324
+  },
+  {
+   "team": "DET",
+   "point": 3.347,
+   "efficiency": 3.3331
   },
   {
    "team": "LAL",
-   "point": 2.8728,
-   "efficiency": 2.8076
-  },
-  {
-   "team": "MIA",
-   "point": 1.7469,
-   "efficiency": 1.6784
+   "point": 2.4597,
+   "efficiency": 2.4113
   },
   {
    "team": "DEN",
-   "point": 1.7171,
-   "efficiency": 1.5875
+   "point": 2.2079,
+   "efficiency": 2.0607
   },
   {
    "team": "ATL",
-   "point": 1.5334,
-   "efficiency": 1.5211
-  },
-  {
-   "team": "POR",
-   "point": 1.0351,
-   "efficiency": 1.0739
-  },
-  {
-   "team": "TOR",
-   "point": 0.6484,
-   "efficiency": 0.446
+   "point": 2.0344,
+   "efficiency": 2.0316
   },
   {
    "team": "MEM",
-   "point": 0.5445,
-   "efficiency": 0.52
+   "point": 1.2282,
+   "efficiency": 1.2171
   },
   {
-   "team": "ORL",
-   "point": 0.5179,
-   "efficiency": 0.5056
+   "team": "POR",
+   "point": 1.1492,
+   "efficiency": 1.1945
+  },
+  {
+   "team": "MIA",
+   "point": 1.0309,
+   "efficiency": 1.0003
   },
   {
    "team": "CLE",
-   "point": 0.127,
-   "efficiency": 0.0413
+   "point": 0.2149,
+   "efficiency": 0.1352
   },
   {
-   "team": "PHX",
-   "point": 0.0954,
-   "efficiency": -0.0144
+   "team": "ORL",
+   "point": 0.0837,
+   "efficiency": 0.0548
+  },
+  {
+   "team": "TOR",
+   "point": -0.042,
+   "efficiency": -0.2581
   },
   {
    "team": "DAL",
-   "point": -0.14,
-   "efficiency": -0.0974
+   "point": -0.0988,
+   "efficiency": -0.0549
+  },
+  {
+   "team": "PHX",
+   "point": -0.4604,
+   "efficiency": -0.5857
   },
   {
    "team": "GS",
-   "point": -0.5202,
-   "efficiency": -0.5374
+   "point": -0.6181,
+   "efficiency": -0.6341
   },
   {
    "team": "CHA",
-   "point": -1.0557,
-   "efficiency": -0.9739
-  },
-  {
-   "team": "PHI",
-   "point": -1.2312,
-   "efficiency": -1.3433
+   "point": -0.7411,
+   "efficiency": -0.6446
   },
   {
    "team": "IND",
-   "point": -1.5745,
-   "efficiency": -1.5249
+   "point": -0.974,
+   "efficiency": -0.9067
   },
   {
-   "team": "LAC",
-   "point": -2.8249,
-   "efficiency": -2.8026
+   "team": "PHI",
+   "point": -1.635,
+   "efficiency": -1.7445
   },
   {
    "team": "CHI",
-   "point": -3.0609,
-   "efficiency": -2.864
+   "point": -2.317,
+   "efficiency": -2.1565
   },
   {
-   "team": "NO",
-   "point": -4.7076,
-   "efficiency": -4.6841
-  },
-  {
-   "team": "BKN",
-   "point": -4.8571,
-   "efficiency": -4.8265
+   "team": "LAC",
+   "point": -2.7031,
+   "efficiency": -2.6801
   },
   {
    "team": "UTAH",
-   "point": -5.0804,
-   "efficiency": -4.8546
+   "point": -4.6138,
+   "efficiency": -4.392
+  },
+  {
+   "team": "NO",
+   "point": -4.6886,
+   "efficiency": -4.6791
+  },
+  {
+   "team": "BKN",
+   "point": -4.7195,
+   "efficiency": -4.698
   },
   {
    "team": "WSH",
-   "point": -5.8934,
-   "efficiency": -5.7351
+   "point": -6.0743,
+   "efficiency": -5.9222
   },
   {
    "team": "MIL",
-   "point": -6.4801,
-   "efficiency": -6.4648
+   "point": -6.5098,
+   "efficiency": -6.4965
   },
   {
    "team": "SAC",
-   "point": -7.789,
-   "efficiency": -7.609
+   "point": -7.8087,
+   "efficiency": -7.6303
   }
  ]
 }
