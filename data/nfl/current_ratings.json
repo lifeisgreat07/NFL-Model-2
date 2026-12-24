@@ -12,7 +12,7 @@
     "team": "BUF",
     "name": "Buffalo Bills",
     "off": 0.1102,
-    "def": -0.0006,
+    "def": -0.0005,
     "net": 0.1107,
     "sos": 0.0143,
     "games_played": 14
@@ -38,9 +38,9 @@
   {
     "team": "KC",
     "name": "Kansas City Chiefs",
-    "off": 0.0356,
+    "off": 0.0353,
     "def": -0.0465,
-    "net": 0.0821,
+    "net": 0.0819,
     "sos": -0.0086,
     "games_played": 14
   },
@@ -85,7 +85,7 @@
     "name": "Minnesota Vikings",
     "off": -0.0556,
     "def": -0.1001,
-    "net": 0.0444,
+    "net": 0.0445,
     "sos": 0.026,
     "games_played": 14
   },
@@ -93,8 +93,8 @@
     "team": "NE",
     "name": "New England Patriots",
     "off": 0.018,
-    "def": -0.0212,
-    "net": 0.0393,
+    "def": -0.0215,
+    "net": 0.0395,
     "sos": 0.0246,
     "games_played": 14
   },
@@ -104,7 +104,7 @@
     "off": 0.0046,
     "def": -0.0332,
     "net": 0.0378,
-    "sos": -0.0019,
+    "sos": -0.002,
     "games_played": 14
   },
   {
@@ -140,7 +140,7 @@
     "off": 0.059,
     "def": 0.0562,
     "net": 0.0028,
-    "sos": -0.018,
+    "sos": -0.0181,
     "games_played": 14
   },
   {
@@ -183,7 +183,7 @@
     "team": "NYG",
     "name": "NY Giants",
     "off": -0.0088,
-    "def": 0.0341,
+    "def": 0.0342,
     "net": -0.0429,
     "sos": -0.0088,
     "games_played": 14
@@ -256,7 +256,7 @@
     "name": "Miami Dolphins",
     "off": -0.0596,
     "def": 0.0336,
-    "net": -0.0932,
+    "net": -0.0931,
     "sos": 0.0194,
     "games_played": 14
   },
@@ -282,8 +282,8 @@
     "team": "TEN",
     "name": "Tennessee Titans",
     "off": -0.047,
-    "def": 0.0759,
-    "net": -0.1229,
+    "def": 0.076,
+    "net": -0.123,
     "sos": -0.012,
     "games_played": 14
   }

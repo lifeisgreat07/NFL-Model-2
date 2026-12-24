@@ -110,5 +110,26 @@
     "home": "DET",
     "away": "NYG",
     "spread_line": 6.0
+  },
+  {
+    "captured_date": "2026-12-24",
+    "captured_utc": "2026-12-24T11:02:10Z",
+    "home": "IND",
+    "away": "CIN",
+    "spread_line": -7.5
+  },
+  {
+    "captured_date": "2026-12-24",
+    "captured_utc": "2026-12-24T11:02:10Z",
+    "home": "NYJ",
+    "away": "NE",
+    "spread_line": 3.0
+  },
+  {
+    "captured_date": "2026-12-24",
+    "captured_utc": "2026-12-24T11:02:10Z",
+    "home": "LV",
+    "away": "TEN",
+    "spread_line": 3.0
   }
 ]
