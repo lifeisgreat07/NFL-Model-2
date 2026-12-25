@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 16,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-25T05:17:35Z",
+  "read_at": "2026-12-25T12:13:55Z",
   "games": [
     {
       "away": "HOU",
@@ -20,7 +20,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 3.0,
+      "spread_line": 3.5,
       "neutral_site": false,
       "venue": "Soldier Field"
     },

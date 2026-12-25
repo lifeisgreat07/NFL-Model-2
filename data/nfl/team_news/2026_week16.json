@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 16,
-  "read_at": "2026-12-24T11:02:38Z",
+  "read_at": "2026-12-25T12:13:58Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-24T07:01:37Z"
+    "depth_chart_snapshot": "2026-12-25T07:01:16Z"
   },
   "teams": {
     "PHI": {
@@ -53,9 +53,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Kyler Gordon",
+          "position": "CB",
+          "injury": "Hamstring"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "GB": {
       "qb": {
@@ -64,9 +70,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Brandon Cisse",
+          "position": "CB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "DEN": {
       "qb": {
@@ -75,9 +87,20 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Alex Singleton",
+          "position": "LB",
+          "injury": "Ankle"
+        },
+        {
+          "name": "Jonathon Cooper",
+          "position": "LB",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "BUF": {
       "qb": {
@@ -88,7 +111,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "SEA": {
       "qb": {
@@ -97,7 +120,18 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Josh Jobe",
+          "position": "CB",
+          "injury": "Knee"
+        },
+        {
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "injury": "Concussion"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -108,9 +142,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Omar Speights",
+          "position": "LB",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "ATL": {
       "qb": {
@@ -163,7 +203,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Justin Walley",
+          "position": "CB",
+          "injury": "Concussion"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -174,9 +220,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Swayze Bozeman",
+          "position": "LB",
+          "injury": "Neck"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 2
     },
     "MIA": {
       "qb": {
@@ -207,9 +259,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Kyle Van Noy",
+          "position": "LB",
+          "injury": "Hamstring"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "WAS": {
       "qb": {
@@ -218,9 +276,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Charles Omenihu",
+          "position": "DE",
+          "injury": "Calf"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "NO": {
       "qb": {
