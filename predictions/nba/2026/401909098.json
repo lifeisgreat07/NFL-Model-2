@@ -1,0 +1,77 @@
+{
+ "game_id": "401909098",
+ "season": 2026,
+ "slate": "2026-12-25",
+ "start_utc": "2026-12-25T19:30:00Z",
+ "home": "BOS",
+ "away": "MIA",
+ "model_a": 0.7418,
+ "model_b": 0.6653,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9975,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 5.378153,
+  "efficiency_matchup": 5.48566,
+  "availability_matchup": -0.002528
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2982,
+   "terms": {
+    "point_matchup": 0.38,
+    "efficiency_matchup": 0.3879,
+    "availability_matchup": -0.0105
+   }
+  },
+  "model_b": {
+   "base": 0.3105,
+   "terms": {
+    "point_matchup": -0.0131,
+    "efficiency_matchup": -0.0176,
+    "availability_matchup": 0.0014,
+    "market_logit": 0.4058
+   }
+  }
+ },
+ "market": {
+  "game_id": "401909098",
+  "home": "BOS",
+  "away": "MIA",
+  "start_utc": "2026-12-25T19:30:00Z",
+  "read_utc": "2026-12-25T16:01:42Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -230.0,
+  "away_price": 191.0,
+  "home_prob": 0.6698
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-25T16:01:42Z",
+  "home": [
+   {
+    "athlete_id": "4702745",
+    "name": "Amari Williams",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-25T16:01:42Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-23",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14511,
+  "training_games_priced": 14470,
+  "training_ids_sha256": "f6c0db780c572204f8f1c3af59fcb8159bb5a9010f184f8704b56c3961662b73"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "b8c81b0be0e5617d33e9003e3f72c29ac5cfbe21"
+}
