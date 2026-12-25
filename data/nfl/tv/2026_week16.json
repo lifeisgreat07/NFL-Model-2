@@ -1,8 +1,100 @@
 {
   "reads": [
-    "2026-12-24T11:02:37Z"
+    "2026-12-24T11:02:37Z",
+    "2026-12-25T05:17:37Z"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "elias": "2026122712",
+      "away": "TB",
+      "home": "ATL",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122711",
+      "away": "CAR",
+      "home": "PIT",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122704",
+      "away": "CLE",
+      "home": "BAL",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122705",
+      "away": "LAC",
+      "home": "MIA",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122706",
+      "away": "ARI",
+      "home": "NO",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122707",
+      "away": "NE",
+      "home": "NYJ",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122708",
+      "away": "TEN",
+      "home": "LV",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122709",
+      "away": "SF",
+      "home": "KC",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122710",
+      "away": "JAX",
+      "home": "DAL",
+      "from": [],
+      "to": [
+        "NBC"
+      ],
+      "read_at": "2026-12-25T05:17:37Z"
+    }
+  ],
   "games": [
     {
       "elias": "2026122400",
@@ -18,7 +110,7 @@
         "Prime Video"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
-      "read_at": "2026-12-24T11:02:37Z"
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
       "elias": "2026122500",
@@ -66,110 +158,173 @@
       "elias": "2026122601",
       "networks": [],
       "held_back": [
-        "no nflverse game has this id"
+        "Saturday 16:30 Eastern slot rule broken by NFL Network with no exception"
       ],
-      "reported": []
+      "reported": [],
+      "away": "CIN",
+      "home": "IND",
+      "territory": "NATIONAL",
+      "listed": [
+        "NFL Network"
+      ]
     },
     {
       "elias": "2026122602",
       "networks": [],
       "held_back": [
-        "no nflverse game has this id"
+        "Saturday night Eastern slot rule broken by NFL Network with no exception"
       ],
-      "reported": []
+      "reported": [],
+      "away": "WAS",
+      "home": "MIN",
+      "territory": "NATIONAL",
+      "listed": [
+        "NFL Network"
+      ]
     },
     {
       "elias": "2026122712",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+      "networks": [
+        "CBS"
       ],
-      "reported": []
+      "held_back": [],
+      "reported": [],
+      "away": "TB",
+      "home": "ATL",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
       "elias": "2026122711",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+      "networks": [
+        "FOX"
       ],
-      "reported": []
+      "held_back": [],
+      "reported": [],
+      "away": "CAR",
+      "home": "PIT",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
       "elias": "2026122704",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com CLE at BAL",
-        "kickoff disagrees: nfl.com 2026-12-27T18:00:00Z"
+      "networks": [
+        "CBS"
       ],
+      "held_back": [],
+      "reported": [],
+      "away": "CLE",
+      "home": "BAL",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122705",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "LAC",
+      "home": "MIA",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122706",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "ARI",
+      "home": "NO",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122707",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "NE",
+      "home": "NYJ",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
+    },
+    {
+      "elias": "2026122708",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
       "reported": [],
       "away": "TEN",
       "home": "LV",
       "territory": "REGIONAL",
       "listed": [
-        "CBS"
-      ]
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
-      "elias": "2026122705",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com LAC at MIA",
-        "kickoff disagrees: nfl.com 2026-12-27T18:00:00Z"
+      "elias": "2026122709",
+      "networks": [
+        "CBS"
       ],
+      "held_back": [],
       "reported": [],
       "away": "SF",
       "home": "KC",
       "territory": "REGIONAL",
       "listed": [
-        "FOX"
-      ]
-    },
-    {
-      "elias": "2026122706",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com ARI at NO",
-        "kickoff disagrees: nfl.com 2026-12-27T18:00:00Z"
+        "CBS"
       ],
-      "reported": [],
-      "away": "JAX",
-      "home": "DAL",
-      "territory": "REGIONAL",
-      "listed": [
-        "FOX"
-      ]
-    },
-    {
-      "elias": "2026122707",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2026122708",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2026122709",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
       "elias": "2026122710",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+      "networks": [
+        "NBC"
       ],
-      "reported": []
+      "held_back": [],
+      "reported": [],
+      "away": "JAX",
+      "home": "DAL",
+      "territory": "NATIONAL",
+      "listed": [
+        "NBC"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
+      "read_at": "2026-12-25T05:17:37Z"
     },
     {
       "elias": "2026122800",
@@ -186,47 +341,7 @@
         "NFL Network"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-16",
-      "read_at": "2026-12-24T11:02:37Z"
-    },
-    {
-      "elias": "2026122700",
-      "away": "CLE",
-      "home": "BAL",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2026122701",
-      "away": "LAC",
-      "home": "MIA",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2026122702",
-      "away": "ARI",
-      "home": "NO",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2026122703",
-      "away": "CAR",
-      "home": "PIT",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
+      "read_at": "2026-12-25T05:17:37Z"
     }
   ]
 }
