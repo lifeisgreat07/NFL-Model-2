@@ -455,3 +455,5 @@ game_id,season,slate,game_type,neutral_site,home,away,home_score,away_score,home
 401909097,2026,2026-12-25,regular,False,NY,SA,91,93,85,17,11,15,83,33,12,14,98.0,espn
 401909098,2026,2026-12-25,regular,False,BOS,MIA,131,85,94,17,14,16,82,22,9,19,102.58,espn
 401909099,2026,2026-12-25,regular,False,LAL,PHI,104,126,87,30,21,19,91,28,14,12,99.76,espn
+401909100,2026,2026-12-25,regular,False,MIN,OKC,107,114,88,18,14,18,89,21,12,15,100.58,espn
+401909101,2026,2026-12-25,regular,False,GS,DEN,108,116,87,24,16,20,90,24,19,15,99.06,espn

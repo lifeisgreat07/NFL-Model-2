@@ -86,14 +86,14 @@
  {
   "game_id": "401909100",
   "pick": "MIN",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-25T21:31:25Z"
  },
  {
   "game_id": "401909101",
   "pick": "DEN",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-25T21:31:25Z"
  },
@@ -3022,6 +3022,27 @@
   "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-23T21:31:25Z"
+ },
+ {
+  "game_id": "401910187",
+  "pick": "POR",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-26T16:01:44Z"
+ },
+ {
+  "game_id": "401910188",
+  "pick": "ATL",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-26T16:01:44Z"
+ },
+ {
+  "game_id": "401910189",
+  "pick": "IND",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2026-12-26T16:01:44Z"
  },
  {
   "game_id": "401937079",
