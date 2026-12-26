@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 16,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-25T12:13:55Z",
+  "read_at": "2026-12-26T05:17:39Z",
   "games": [
     {
       "away": "HOU",
@@ -17,9 +17,9 @@
     {
       "away": "GB",
       "home": "CHI",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 19,
+      "home_score": 21,
       "spread_line": 3.5,
       "neutral_site": false,
       "venue": "Soldier Field"
@@ -27,9 +27,9 @@
     {
       "away": "BUF",
       "home": "DEN",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 24,
+      "home_score": 20,
       "spread_line": -3.0,
       "neutral_site": false,
       "venue": "Empower Field at Mile High"
@@ -37,9 +37,9 @@
     {
       "away": "LA",
       "home": "SEA",
-      "status": "upcoming",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 13,
+      "home_score": 20,
       "spread_line": 3.5,
       "neutral_site": false,
       "venue": "Lumen Field"
@@ -70,7 +70,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": -7.5,
+      "spread_line": -8.5,
       "neutral_site": false,
       "venue": "Lucas Oil Stadium"
     },
@@ -120,7 +120,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": -3.0,
+      "spread_line": -2.5,
       "neutral_site": false,
       "venue": "Acrisure Stadium"
     },
@@ -140,7 +140,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": -3.0,
+      "spread_line": -2.5,
       "neutral_site": false,
       "venue": "GEHA Field at Arrowhead Stadium"
     },

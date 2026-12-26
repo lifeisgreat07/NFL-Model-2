@@ -152,5 +152,26 @@
     "home": "CHI",
     "away": "GB",
     "spread_line": 3.5
+  },
+  {
+    "captured_date": "2026-12-26",
+    "captured_utc": "2026-12-26T05:17:40Z",
+    "home": "IND",
+    "away": "CIN",
+    "spread_line": -8.5
+  },
+  {
+    "captured_date": "2026-12-26",
+    "captured_utc": "2026-12-26T05:17:40Z",
+    "home": "PIT",
+    "away": "CAR",
+    "spread_line": -2.5
+  },
+  {
+    "captured_date": "2026-12-26",
+    "captured_utc": "2026-12-26T05:17:40Z",
+    "home": "KC",
+    "away": "SF",
+    "spread_line": -2.5
   }
 ]
