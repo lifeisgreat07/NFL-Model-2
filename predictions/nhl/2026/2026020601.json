@@ -1,0 +1,114 @@
+{
+ "game_id": "2026020601",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-26T23:00:00Z",
+ "home": "FLA",
+ "away": "TBL",
+ "model_a": 0.5091,
+ "model_b": 0.4888,
+ "pick": "TBL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.089572,
+  "shot_matchup": -0.925561,
+  "goalie_matchup_2000": -0.002453
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": -0.0282,
+    "shot_matchup": -0.0477,
+    "goalie_matchup_2000": -0.048
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": 0.0196,
+    "shot_matchup": -0.0118,
+    "goalie_matchup_2000": -0.0076,
+    "market_logit": -0.1996
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020601",
+  "start_utc": "2026-12-26T23:00:00Z",
+  "home": "FLA",
+  "away": "TBL",
+  "book": "DraftKings",
+  "home_price": -110.0,
+  "away_price": -110.0,
+  "home_prob": 0.5,
+  "read_utc": "2026-12-26T21:01:41Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8474593,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Jacob Markstrom"
+  },
+  "away": {
+   "player_id": 8476883,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Andrei Vasilevskiy"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-26",
+  "read_utc": "2026-12-26T21:01:41Z",
+  "home": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brandon Hagel",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Conor Geekie",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Emil Lilleberg",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pontus Holmberg",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yanni Gourde",
+    "position": "C",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T21:01:41Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15003,
+  "training_games_priced": 7935,
+  "training_ids_sha256": "8836f53c9fb799a9c5dcc98b0c8cbdd3c96d0877451db2195dcb15a3c6a5759d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "79737286e4834d1c3180aa283969021f1f7b8731"
+}
