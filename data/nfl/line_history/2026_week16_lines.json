@@ -173,5 +173,12 @@
     "home": "KC",
     "away": "SF",
     "spread_line": -2.5
+  },
+  {
+    "captured_date": "2026-12-26",
+    "captured_utc": "2026-12-26T11:39:41Z",
+    "home": "PIT",
+    "away": "CAR",
+    "spread_line": -3.0
   }
 ]
