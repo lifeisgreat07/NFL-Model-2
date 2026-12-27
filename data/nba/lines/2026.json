@@ -7246,5 +7246,17 @@
   "home_price": -1300.0,
   "away_price": 790.0,
   "home_prob": 0.8921
+ },
+ {
+  "game_id": "401910195",
+  "home": "HOU",
+  "away": "OKC",
+  "start_utc": "2026-12-27T20:30:00Z",
+  "read_utc": "2026-12-27T20:15:43Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -1440.0,
+  "away_price": 840.0,
+  "home_prob": 0.8979
  }
 ]
