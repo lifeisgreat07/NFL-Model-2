@@ -458,3 +458,5 @@ game_id,season,slate,game_type,neutral_site,home,away,home_score,away_score,home
 401909100,2026,2026-12-25,regular,False,MIN,OKC,107,114,88,18,14,18,89,21,12,15,100.58,espn
 401909101,2026,2026-12-25,regular,False,GS,DEN,108,116,87,24,16,20,90,24,19,15,99.06,espn
 401910187,2026,2026-12-26,regular,False,WSH,POR,123,113,84,31,9,19,107,24,23,17,109.6,espn
+401910188,2026,2026-12-26,regular,False,ATL,CHA,107,111,94,10,11,8,80,17,9,16,94.94,espn
+401910189,2026,2026-12-26,regular,False,UTAH,IND,114,118,93,20,10,11,82,34,11,15,101.88,espn
