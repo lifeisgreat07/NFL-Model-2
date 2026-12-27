@@ -7102,5 +7102,17 @@
   "home_prob": 0.4004,
   "read_utc": "2026-12-26T21:01:41Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020605",
+  "start_utc": "2026-12-27T01:00:00Z",
+  "home": "WSH",
+  "away": "CBJ",
+  "book": "DraftKings",
+  "home_price": -185.0,
+  "away_price": 154.0,
+  "home_prob": 0.6225,
+  "read_utc": "2026-12-27T00:12:04Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
