@@ -1,0 +1,134 @@
+{
+ "game_id": "2026020620",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T00:00:00Z",
+ "home": "BUF",
+ "away": "DET",
+ "model_a": 0.5503,
+ "model_b": 0.5023,
+ "pick": "BUF",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.676483,
+  "shot_matchup": -2.186003,
+  "goalie_matchup_2000": -0.003233
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.2129,
+    "shot_matchup": -0.1114,
+    "goalie_matchup_2000": -0.0608
+   }
+  },
+  "model_b": {
+   "base": 0.157,
+   "terms": {
+    "goal_matchup": -0.1488,
+    "shot_matchup": -0.027,
+    "goalie_matchup_2000": -0.0073,
+    "market_logit": 0.0355
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020620",
+  "start_utc": "2026-12-29T00:00:00Z",
+  "home": "BUF",
+  "away": "DET",
+  "book": "DraftKings",
+  "home_price": -130.0,
+  "away_price": 110.0,
+  "home_prob": 0.5427,
+  "read_utc": "2026-12-28T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481551,
+   "name": "Colten Ellis",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://www.audacy.com/wgr550/sports/sabres/lindy-ruff-said-kulich-and-zucker-are-options-to-play-monday"
+  },
+  "away": {
+   "player_id": 8485545,
+   "name": "Michal Postava",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JonathanDMillsy/status/2137604594033373646?Ki=rDFmoTIaNJwEOCLB_NY&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-28",
+  "read_utc": "2026-12-28T21:01:49Z",
+  "home": [
+   {
+    "name": "Jason Zucker",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jiri Kulich",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Josh Norris",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Matt Grzelcyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ukko-Pekka Luukkonen",
+    "position": "G",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Mason Appleton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Viktor Arvidsson",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-28T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15021,
+  "training_games_priced": 7953,
+  "training_ids_sha256": "e250aac500d7fabd32b17d0cafa140d9de0a613089d10bfc25d963642209a1a3"
+ },
+ "code_sha256": "5c9da8def57749c484aa958ab5fa6f8070c7f0fcb52aab88ab32f1ea82fb3368",
+ "code_commit": "b442776ad40c37d6622a9092c95b66a69f836aa3"
+}

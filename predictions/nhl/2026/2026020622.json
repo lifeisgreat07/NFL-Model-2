@@ -1,0 +1,124 @@
+{
+ "game_id": "2026020622",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T00:00:00Z",
+ "home": "WSH",
+ "away": "EDM",
+ "model_a": 0.5508,
+ "model_b": 0.6485,
+ "pick": "WSH",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.230404,
+  "shot_matchup": 2.223917,
+  "goalie_matchup_2000": 0.00028
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.0726,
+    "shot_matchup": 0.1131,
+    "goalie_matchup_2000": 0.002
+   }
+  },
+  "model_b": {
+   "base": 0.157,
+   "terms": {
+    "goal_matchup": 0.0501,
+    "shot_matchup": 0.0277,
+    "goalie_matchup_2000": 0.0002,
+    "market_logit": 0.3774
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020622",
+  "start_utc": "2026-12-29T00:00:00Z",
+  "home": "WSH",
+  "away": "EDM",
+  "book": "DraftKings",
+  "home_price": -170.0,
+  "away_price": 142.0,
+  "home_prob": 0.6038,
+  "read_utc": "2026-12-28T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480313,
+   "name": "Logan Thompson",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/TomGulittiNHL/status/2137571269235159214?Ob=7qTjfDKc6RsXQD3HKmY&s=20"
+  },
+  "away": {
+   "player_id": 8477465,
+   "name": "Tristan Jarry",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/EdmontonJack/status/2137571861928227246?wN=aSJKKZN3xKvlDbjnayg&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-28",
+  "read_utc": "2026-12-28T21:01:49Z",
+  "home": [
+   {
+    "name": "Boone Jenner",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jakob Chychrun",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jordan Kyrou",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Shakir Mukhamadullin",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Trent Frederic",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-28T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15021,
+  "training_games_priced": 7953,
+  "training_ids_sha256": "e250aac500d7fabd32b17d0cafa140d9de0a613089d10bfc25d963642209a1a3"
+ },
+ "code_sha256": "5c9da8def57749c484aa958ab5fa6f8070c7f0fcb52aab88ab32f1ea82fb3368",
+ "code_commit": "b442776ad40c37d6622a9092c95b66a69f836aa3"
+}

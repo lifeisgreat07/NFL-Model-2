@@ -1,0 +1,139 @@
+{
+ "game_id": "2026020625",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T02:30:00Z",
+ "home": "VAN",
+ "away": "LAK",
+ "model_a": 0.3313,
+ "model_b": 0.3016,
+ "pick": "LAK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.316651,
+  "shot_matchup": -5.349259,
+  "goalie_matchup_2000": -0.009698
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.4145,
+    "shot_matchup": -0.2725,
+    "goalie_matchup_2000": -0.1765
+   }
+  },
+  "model_b": {
+   "base": 0.157,
+   "terms": {
+    "goal_matchup": 0.2885,
+    "shot_matchup": -0.0662,
+    "goalie_matchup_2000": -0.021,
+    "market_logit": -1.1978
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020625",
+  "start_utc": "2026-12-29T02:30:00Z",
+  "home": "VAN",
+  "away": "LAK",
+  "book": "DraftKings",
+  "home_price": 195.0,
+  "away_price": -238.0,
+  "home_prob": 0.325,
+  "read_utc": "2026-12-28T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480947,
+   "name": "Kevin Lankinen",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/dfovancouver/status/2137625207351476712?Ob=FQMloDSfi8iX_CvRShw&s=20"
+  },
+  "away": {
+   "player_id": 8476341,
+   "name": "Anton Forsberg",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://lakingsinsider.com/2026/12/28/12-28-preview-anderson-to-ir-haula-ceci-to-play-revange-game-forsbergs-play-kempe-nhl-star/"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-28",
+  "read_utc": "2026-12-28T21:01:49Z",
+  "home": [
+   {
+    "name": "Arshdeep Bains",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Cole Reinhardt",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Elias Pettersson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Filip Chytil",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Guillaume Brisebois",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jake DeBrusk",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie MacEachern",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Thatcher Demko",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zeev Buium",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Darcy Kuemper",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mikey Anderson",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-28T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15021,
+  "training_games_priced": 7953,
+  "training_ids_sha256": "e250aac500d7fabd32b17d0cafa140d9de0a613089d10bfc25d963642209a1a3"
+ },
+ "code_sha256": "5c9da8def57749c484aa958ab5fa6f8070c7f0fcb52aab88ab32f1ea82fb3368",
+ "code_commit": "b442776ad40c37d6622a9092c95b66a69f836aa3"
+}

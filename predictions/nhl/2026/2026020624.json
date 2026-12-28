@@ -1,0 +1,124 @@
+{
+ "game_id": "2026020624",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T00:00:00Z",
+ "home": "WPG",
+ "away": "SJS",
+ "model_a": 0.6269,
+ "model_b": 0.5411,
+ "pick": "WPG",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.760752,
+  "shot_matchup": 1.601233,
+  "goalie_matchup_2000": 0.002243
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.2394,
+    "shot_matchup": 0.0814,
+    "goalie_matchup_2000": 0.0371
+   }
+  },
+  "model_b": {
+   "base": 0.157,
+   "terms": {
+    "goal_matchup": -0.1673,
+    "shot_matchup": 0.02,
+    "goalie_matchup_2000": 0.0044,
+    "market_logit": 0.1505
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020624",
+  "start_utc": "2026-12-29T00:00:00Z",
+  "home": "WPG",
+  "away": "SJS",
+  "book": "DraftKings",
+  "home_price": -142.0,
+  "away_price": 120.0,
+  "home_prob": 0.5635,
+  "read_utc": "2026-12-28T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479973,
+   "name": "Stuart Skinner",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ConnorHrabchak1/status/2137570739255693633?AN=mx1oiPB80qn7zedHSuw&s=20"
+  },
+  "away": {
+   "player_id": 8477968,
+   "name": "Alex Nedeljkovic",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Sheng_Peng/status/2137595847210893378?EC=6Kkm67EPD60IHSHEFHA&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-28",
+  "read_utc": "2026-12-28T21:01:49Z",
+  "home": [
+   {
+    "name": "Dylan DeMelo",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Gabriel Vilardi",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nick Bjugstad",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nico Daws",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Misa",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yaroslav Askarov",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-28T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15021,
+  "training_games_priced": 7953,
+  "training_ids_sha256": "e250aac500d7fabd32b17d0cafa140d9de0a613089d10bfc25d963642209a1a3"
+ },
+ "code_sha256": "5c9da8def57749c484aa958ab5fa6f8070c7f0fcb52aab88ab32f1ea82fb3368",
+ "code_commit": "b442776ad40c37d6622a9092c95b66a69f836aa3"
+}

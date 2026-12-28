@@ -1,0 +1,94 @@
+{
+ "game_id": "2026020621",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T00:00:00Z",
+ "home": "FLA",
+ "away": "NSH",
+ "model_a": 0.569,
+ "model_b": 0.6401,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.094978,
+  "shot_matchup": 3.338723,
+  "goalie_matchup_2000": -0.004487
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.0298,
+    "shot_matchup": 0.1698,
+    "goalie_matchup_2000": -0.0833
+   }
+  },
+  "model_b": {
+   "base": 0.157,
+   "terms": {
+    "goal_matchup": -0.0212,
+    "shot_matchup": 0.0415,
+    "goalie_matchup_2000": -0.0099,
+    "market_logit": 0.4083
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020621",
+  "start_utc": "2026-12-29T00:00:00Z",
+  "home": "FLA",
+  "away": "NSH",
+  "book": "DraftKings",
+  "home_price": -175.0,
+  "away_price": 145.0,
+  "home_prob": 0.6092,
+  "read_utc": "2026-12-28T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481033,
+   "name": "Akira Schmid",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JamesonCoop/status/2137575091093323983?AN=df3KoYNWhE5qkX_BIZE&s=20"
+  },
+  "away": {
+   "player_id": 8477424,
+   "name": "Juuse Saros",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-28",
+  "read_utc": "2026-12-28T21:01:49Z",
+  "home": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Mavrik Bourque",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-28T21:01:49Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15021,
+  "training_games_priced": 7953,
+  "training_ids_sha256": "e250aac500d7fabd32b17d0cafa140d9de0a613089d10bfc25d963642209a1a3"
+ },
+ "code_sha256": "5c9da8def57749c484aa958ab5fa6f8070c7f0fcb52aab88ab32f1ea82fb3368",
+ "code_commit": "b442776ad40c37d6622a9092c95b66a69f836aa3"
+}
