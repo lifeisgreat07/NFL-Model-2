@@ -2,7 +2,7 @@
   "season": 2026,
   "week": 16,
   "source": "nflverse schedule, via nflreadpy.load_schedules",
-  "read_at": "2026-12-28T01:43:35Z",
+  "read_at": "2026-12-28T05:37:34Z",
   "games": [
     {
       "away": "HOU",
@@ -147,9 +147,9 @@
     {
       "away": "JAX",
       "home": "DAL",
-      "status": "started",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 30,
+      "home_score": 24,
       "spread_line": -3.0,
       "neutral_site": false,
       "venue": "AT&T Stadium"
@@ -160,7 +160,7 @@
       "status": "upcoming",
       "away_score": null,
       "home_score": null,
-      "spread_line": 6.0,
+      "spread_line": 6.5,
       "neutral_site": false,
       "venue": "Ford Field"
     }

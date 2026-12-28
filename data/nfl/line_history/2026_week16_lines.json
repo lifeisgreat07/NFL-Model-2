@@ -222,5 +222,12 @@
     "home": "DAL",
     "away": "JAX",
     "spread_line": -3.0
+  },
+  {
+    "captured_date": "2026-12-28",
+    "captured_utc": "2026-12-28T05:37:35Z",
+    "home": "DET",
+    "away": "NYG",
+    "spread_line": 6.5
   }
 ]
