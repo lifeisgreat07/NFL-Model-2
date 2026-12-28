@@ -5,7 +5,7 @@
   "viewport": "390x844",
   "theme": "light",
   "file": "nfl-390x844-light-head.png",
-  "bytes": 176488,
+  "bytes": 176414,
   "parked": 3
  },
  {
@@ -14,7 +14,7 @@
   "viewport": "390x844",
   "theme": "dark",
   "file": "nfl-390x844-dark-head.png",
-  "bytes": 177800,
+  "bytes": 177732,
   "parked": 3
  },
  {
@@ -23,7 +23,7 @@
   "viewport": "1440x900",
   "theme": "light",
   "file": "nfl-1440x900-light-head.png",
-  "bytes": 683322,
+  "bytes": 683232,
   "parked": 4
  },
  {
@@ -32,7 +32,7 @@
   "viewport": "1440x900",
   "theme": "dark",
   "file": "nfl-1440x900-dark-head.png",
-  "bytes": 692352,
+  "bytes": 692268,
   "parked": 4
  }
 ]
