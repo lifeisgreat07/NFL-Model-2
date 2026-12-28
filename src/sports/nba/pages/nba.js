@@ -671,6 +671,7 @@ function renderAccuracy(){
     <h2 class="section-title">The forward test so far</h2>
     ${forwardHtml(BD.forward, 'nba')}
     ${clvHtml(BD.clv, 'nba')}
+    ${flatStakeHtml(graded, 'nba')}
     ${accuracyHtml(accGames(graded))}
     ${calibrationHtml(graded)}
     ${gradedListHtml(list, 'nba')}`;

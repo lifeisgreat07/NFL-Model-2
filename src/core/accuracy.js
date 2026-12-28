@@ -202,3 +202,28 @@ function clvHtml(c, sport){
     <p class="${sport}-lede">Between the moment a pick was saved and the start, the market moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'} with a closing price. On average it moved <b>${signed}</b> points of chance toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games already graded, the three forecasts scored as below; the closing price is the strongest forecast there is.` : ''}</p>
     ${table}`;
 }
+/* Stage 120 item 59: "if you had followed the picks", for education only. One
+   unit on each graded pick that had a price, at the price saved with the pick
+   (American odds: +150 pays 1.5 units, -150 pays 100/150), a winning pick adds
+   its payout and a losing one takes the unit. Arithmetic on the record, never
+   advice: the prices carry the bookmaker's margin, and the page says so. */
+function flatStake(graded){
+  let n = 0, won = 0, net = 0;
+  for(const {g, p} of graded || []){
+    const m = p && p.market;
+    if(!m || !p.pick || (p.result !== 'correct' && p.result !== 'wrong')) continue;
+    const price = Number(p.pick === g.home ? m.hp : m.ap);
+    if(!isFinite(price) || Math.abs(price) < 100) continue;
+    n += 1;
+    if(p.result === 'correct'){ won += 1; net += price > 0 ? price / 100 : 100 / -price; }
+    else net -= 1;
+  }
+  return {n, won, net};
+}
+function flatStakeHtml(graded, sport){
+  const {n, won, net} = flatStake(graded);
+  if(!n) return '';
+  const signed = `${net > 0 ? '+' : net < 0 ? '&minus;' : ''}${Math.abs(net).toFixed(2)}`;
+  return `<h2 class="section-title">If you had followed the picks</h2>
+    <p class="${sport}-lede">One unit on each of the <b>${n}</b> graded pick${n === 1 ? '' : 's'} that had a price, at the price saved with the pick: <b>${won}</b> won, and the net is <b>${signed} units</b> (${net < 0 ? '&minus;' : net > 0 ? '+' : ''}${Math.abs(100 * net / n).toFixed(1)}% of the ${n} staked). For education only: it is arithmetic on the record above, the prices include the bookmaker's margin, a sample this size swings either way, and nothing on this page is advice to bet.</p>`;
+}
