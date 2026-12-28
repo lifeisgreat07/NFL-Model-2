@@ -89,6 +89,7 @@ function renderTeamDive(){
     : '';
 
   content.innerHTML = diveTeamHtml(team, teamHistory.names[team], favStar('nfl', team, teamHistory.names[team] || team)) + renderTeamNews(team)
+    + percentileHtml(team, teams)
     + `<div class="table-wrap" style="padding:var(--s5) var(--s5);">${splitNote}${diveScaleHtml(maxAbs)}${rowsHtml}</div>`
     + renderTeamGames(team);
   wireTeamGameToggles();
@@ -114,6 +115,37 @@ function diveScaleHtml(maxAbs){
 function diveTeamHtml(team, name, star = ''){
   return `<div class="dive-team"><img class="dive-logo" src="${teamLogo(team)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error>`
     + `<span class="dive-team-name">${name || team}</span>${star}</div>`;
+}
+
+/* Stage 120 item 53: where the team stands now among the league, one bar a
+   measure, filled to its percentile: the share of the other teams it is
+   better than. Defense counts points allowed, so there lower is better; the
+   schedule bar is how hard the schedule has been, not how good the team is. */
+const PCT_ROWS = [
+  {key: 'off', label: 'Offense', better: 1},
+  {key: 'def', label: 'Defense', better: -1},
+  {key: 'net', label: 'Net', better: 1},
+  {key: 'sos', label: 'Schedule faced', better: 1, harder: true},
+];
+function percentileOf(value, others, better){
+  if(!others.length) return null;
+  return others.filter(v => better * (value - v) > 0).length / others.length;
+}
+function percentileHtml(team, ratings){
+  const me = (ratings || []).find(t => t.team === team);
+  if(!me) return '';
+  const rows = PCT_ROWS.map(r => {
+    if(typeof me[r.key] !== 'number') return '';
+    const others = ratings.filter(t => t.team !== team && typeof t[r.key] === 'number').map(t => t[r.key]);
+    const p = percentileOf(me[r.key], others, r.better);
+    if(p === null) return '';
+    const beaten = Math.round(p * others.length);
+    const say = r.harder ? `Harder than ${beaten} of ${others.length}` : `Better than ${beaten} of ${others.length}`;
+    return `<div class="pct-row"><span class="pct-label">${r.label}</span>`
+      + `<div class="pct-track" role="img" aria-label="${r.label}: ${say.toLowerCase()} other teams"><div class="pct-fill" style="width:${Math.round(p * 100)}%"></div></div>`
+      + `<span class="pct-say">${say}</span></div>`;
+  }).join('');
+  return rows ? `<div class="pct-block"><p class="dive-note">Where they stand now, among the league&#39;s teams.</p>${rows}</div>` : '';
 }
 
 /* Offense and defense beside a Team Deep-Dive row's net (Stage 19), in the
