@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-28T22:14:22Z",
+  "generated_utc": "2026-12-28T22:49:26Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 908,
-    "audits_superseded": 157,
-    "pull_requests_audited": 751,
+    "audits_total": 910,
+    "audits_superseded": 158,
+    "pull_requests_audited": 752,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5390,
+    "claims_checked": 5395,
     "discrepancies_found": 41,
-    "unverifiable": 629,
+    "unverifiable": 630,
     "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 48
   },
@@ -16013,9 +16013,66 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 938,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/938#issuecomment-8166258408",
+      "posted_utc": "2026-12-28T22:24:11Z",
+      "head": "7b62b67",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 5,
+      "discrepancies": 0,
+      "unverifiable": 0,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [
+        "prose says Unverifiable: 1, block has 0"
+      ],
+      "superseded": true
+    },
+    {
+      "pr": 938,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/938#issuecomment-8166694874",
+      "posted_utc": "2026-12-28T22:42:38Z",
+      "head": "7b62b67",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 4,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "NEEDS HUMAN REVIEW",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 938,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/938#issuecomment-8166694874",
+      "when": "2026-12-28T22:42:38Z",
+      "says": "NEEDS HUMAN REVIEW: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "pr": 938,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/938#issuecomment-8166091581",
+      "when": "2026-12-28T22:17:19Z",
+      "agent": "Spotter",
+      "says": "#### What changed Only the NFL page was rendered, at both viewports and in both themes."
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52396927827",
+      "when": "2026-12-28T22:14:24Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 936,
@@ -16105,27 +16162,6 @@
       "pr": null,
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52380291760",
       "when": "2026-12-28T20:34:57Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 931,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/931#issuecomment-8163248021",
-      "when": "2026-12-28T20:25:02Z",
-      "says": "SAFE TO MERGE: 3 of 4 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "pr": 931,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/931#issuecomment-8163057702",
-      "when": "2026-12-28T20:17:37Z",
-      "agent": "Spotter",
-      "says": "#### What changed I opened all 16 pictures: the head and base of each page, viewport and theme."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52376898752",
-      "when": "2026-12-28T20:15:11Z",
       "says": "found nothing to fix in the description"
     }
   ]
