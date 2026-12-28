@@ -7270,5 +7270,17 @@
   "home_prob": 0.325,
   "read_utc": "2026-12-28T21:01:49Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020620",
+  "start_utc": "2026-12-29T00:00:00Z",
+  "home": "BUF",
+  "away": "DET",
+  "book": "DraftKings",
+  "home_price": -125.0,
+  "away_price": 105.0,
+  "home_prob": 0.5325,
+  "read_utc": "2026-12-28T23:36:44Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]

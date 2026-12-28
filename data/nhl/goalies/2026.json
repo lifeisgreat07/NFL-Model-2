@@ -18673,5 +18673,50 @@
   "source": "https://www.dailyfaceoff.com/starting-goalies",
   "game_id": "2026020636",
   "start_utc": "2026-12-30T03:00:00Z"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "CAR",
+  "home_goalie": "Pyotr Kochetkov",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/corylav/status/2137667814748221793?Ki=KssRPx0AKASRSfEjtJ8&s=20",
+  "away": "TBL",
+  "away_goalie": "Andrei Vasilevskiy",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/Gabby_Shirley_/status/2137692701390971230",
+  "read_utc": "2026-12-28T23:36:44Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020623",
+  "start_utc": "2026-12-29T00:00:00Z"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "FLA",
+  "home_goalie": "Akira Schmid",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/JamesonCoop/status/2137575091093323983?AN=df3KoYNWhE5qkX_BIZE&s=20",
+  "away": "NSH",
+  "away_goalie": "Justus Annunen",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/PredsNHL/status/2137692527067045902",
+  "read_utc": "2026-12-28T23:36:44Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020621",
+  "start_utc": "2026-12-29T00:00:00Z"
+ },
+ {
+  "date": "2026-12-28",
+  "home": "WSH",
+  "home_goalie": "Logan Thompson",
+  "home_status": "Confirmed",
+  "home_report": "https://x.com/TomGulittiNHL/status/2137680537724825919?M5=3_RCnD3hi_O8ZazEqlg&s=20",
+  "away": "EDM",
+  "away_goalie": "Tristan Jarry",
+  "away_status": "Confirmed",
+  "away_report": "https://x.com/EdmontonJack/status/2137571861928227246?wN=aSJKKZN3xKvlDbjnayg&s=20",
+  "read_utc": "2026-12-28T23:36:44Z",
+  "source": "https://www.dailyfaceoff.com/starting-goalies",
+  "game_id": "2026020622",
+  "start_utc": "2026-12-29T00:00:00Z"
  }
 ]
