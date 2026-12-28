@@ -214,13 +214,15 @@ def test_the_build_strips_the_template_before_filling_it():
 
 def test_the_page_carries_only_the_agent_log_it_reads():
     log = {'generated_utc': 't', 'note': 'n', 'summary': {'audits': 3}, 'audits': [{'pr': 1}]}
-    assert gd.agent_log_for_page(log) == {'generated_utc': 't', 'summary': {'audits': 3}}
+    # Stage 122 item 77: the reviews month by month are counted here, so the per-audit rows need not travel.
+    assert gd.agent_log_for_page(log) == {'generated_utc': 't', 'summary': {'audits': 3}, 'months': []}
     assert gd.agent_log_for_page(None) is None
     reads = set(re.findall(r'agentLog\.(\w+)', TEMPLATE))
-    assert reads <= {'generated_utc', 'summary', 'recent'}, f'the page reads {reads} from the agent log'
+    assert reads <= {'generated_utc', 'summary', 'recent', 'months'}, f'the page reads {reads} from the agent log'
     # Stage 90 item 3: the agents' latest outputs reach the page, and the per-audit rows still do not.
     log['recent'] = [{'agent': 'Booth'}]
-    assert gd.agent_log_for_page(log) == {'generated_utc': 't', 'summary': {'audits': 3}, 'recent': [{'agent': 'Booth'}]}
+    assert gd.agent_log_for_page(log) == {'generated_utc': 't', 'summary': {'audits': 3}, 'months': [],
+                                          'recent': [{'agent': 'Booth'}]}
 
 
 def test_every_data_fill_is_compact():

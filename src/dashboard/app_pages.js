@@ -48,7 +48,30 @@ function renderAgentLog(){
     <p class="rel-prov">${s.audits_total} review${s.audits_total===1?'':'s'} in total,
     ${s.audits_superseded} of them replaced by a later run of the same review and not counted.
     Collected ${agentLog.generated_utc ? runStartedText(agentLog.generated_utc) + ' ET' : 'at an unknown time'}.</p>
-  </div>${agentsAtWork(agentLog.recent)}`;
+  </div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}`;
+}
+
+/* Stage 122 item 77: the reviews month by month, so a reader can see whether
+   the checking still finds things or has gone quiet. Counted as the totals
+   above are (generate_dashboard.audit_months). */
+const AUDIT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function auditMonthsHtml(months){
+  if(!Array.isArray(months) || !months.length) return '';
+  const name = m => `${AUDIT_MONTHS[Number(m.slice(5, 7)) - 1] || '?'} ${m.slice(0, 4)}`;
+  const rows = months.map(m => `<tr><td>${escapeHtml(name(String(m.month)))}</td>`
+    + `<td class="num">${m.reviews}</td><td class="num">${m.claims}</td><td class="num">${m.discrepancies}</td>`
+    + `<td class="num">${m.unverifiable}</td><td class="num">${m.safe}</td><td class="num">${m.review}</td>`
+    + `<td class="num">${m.do_not}</td></tr>`).join('');
+  return `<div class="method-block">
+    <h3>Month by month</h3>
+    <p>The same reviews, by the month they were posted: whether the checking still finds wrong claims, and how
+    often it sends a change to a person instead of passing it.</p>
+    <div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">The checking agent's reviews by month</caption>
+      <thead><tr><th scope="col">Month</th><th scope="col" class="num">Reviews</th><th scope="col" class="num">Claims checked</th>
+      <th scope="col" class="num">Wrong claims</th><th scope="col" class="num">Could not be checked</th>
+      <th scope="col" class="num">Passed</th><th scope="col" class="num">Sent to a person</th><th scope="col" class="num">Blocked</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+  </div>`;
 }
 
 /* Stage 90 item 3: the four agents at work. Booth audits each change, Scout
