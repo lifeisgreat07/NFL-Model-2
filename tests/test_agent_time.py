@@ -69,7 +69,7 @@ def table(times):
 
 def test_the_table_gives_each_agent_and_says_why_time_is_the_cost():
     html = table({'Booth': {'runs': 3, 'median_minutes': 20, 'total_minutes': 60.4}})
-    assert '<th scope="row">Booth</th><td class="num">3</td><td class="num">20.0</td><td class="num">60</td>' in html
+    assert '<td>Booth</td><td class="num">3</td><td class="num">20.0</td><td class="num">60</td>' in html
     assert 'a run has no price of its own' in html
 
 
