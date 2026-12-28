@@ -49,6 +49,30 @@
       "find": "        run: python tests/browser/check_card_reveal.py index.html \"$RUNNER_TEMP/states/nhl.html\"\n",
       "replace": "        run: echo skipped\n",
       "expect_caught_by": "test_the_browser_check_runs"
+    },
+    {
+      "id": "card-reveal-not-again-after-the-fonts",
+      "target": "src/core/day_board.js",
+      "why": "a game opened by its own address is pushed 24 px off a 900 px window when the web fonts arrive (Stage 119).",
+      "find": "  document.fonts.ready.then(() => { if(!moved && panel.isConnected) panel.scrollIntoView({block: 'nearest'}); });\n",
+      "replace": "",
+      "expect_caught_by": "test_a_card_opened_while_the_fonts_load_is_revealed_again"
+    },
+    {
+      "id": "card-reveal-drags-the-reader-back",
+      "target": "src/core/day_board.js",
+      "why": "a reader who scrolls while the fonts load is pulled back to the card.",
+      "find": "if(!moved && panel.isConnected)",
+      "replace": "if(panel.isConnected)",
+      "expect_caught_by": "test_a_card_opened_while_the_fonts_load_is_revealed_again"
+    },
+    {
+      "id": "card-reveal-flush-with-the-window",
+      "target": "src/sports/nhl/pages/nhl.css",
+      "why": "on a desktop the NHL's revealed card ends exactly on the window's edge.",
+      "find": ".nhl-row-detail{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}\n",
+      "replace": ".nhl-row-detail{padding:0 0 var(--s3);}\n",
+      "expect_caught_by": "test_a_day_boards_card_keeps_a_margin_on_a_desktop"
     }
   ]
 }
