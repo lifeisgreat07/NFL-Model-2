@@ -76,7 +76,7 @@ on:
   # enumerates the writers rather than listing them, so a third one is covered
   # without anyone remembering to come back here.
   workflow_run:
-    workflows: ["Collect Booth's audit log", "NFL weekly update", "NFL weekend refresh", "NHL daily run", "NBA daily run"]
+    workflows: ["Collect Booth's audit log", "NFL weekly update", "NFL weekend refresh", "NHL daily run", "NBA daily run", "NFL weekly recap"]
     types: [completed]
 
   workflow_dispatch:

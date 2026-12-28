@@ -10,11 +10,14 @@ margin and hides the phone card's repeated header.
 
 Run with: pytest tests/test_card_reveal.py -v
 """
+import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from src.core.template_parts import APP_SCRIPT
+from tests.optional import require_tool
 from tests.page_script import day_script
 
 REPO = Path(__file__).resolve().parents[1]
@@ -45,6 +48,14 @@ def test_the_cards_clear_the_top_bar_and_the_bottom_nav(sheet, selector):
     assert f'{selector}{{scroll-margin:76px 0 calc(88px + var(--safe-bottom));}}' in css
 
 
+@pytest.mark.parametrize('sport', ['nhl', 'nba', 'mlb'])
+def test_a_day_boards_card_keeps_a_margin_on_a_desktop(sport):
+    """Without one the revealed card ends exactly on the window's edge. The phone's larger margin comes later and wins."""
+    css = (REPO / 'src' / 'sports' / sport / 'pages' / f'{sport}.css').read_text(encoding='utf-8')
+    desktop = f'.{sport}-row-detail{{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}}'
+    assert css.index(desktop) < css.index(f'.{sport}-row-detail{{scroll-margin:76px 0 ')
+
+
 def test_the_nfl_phone_card_drops_the_rows_header():
     assert '#game-grid .game-card.nfl-collapsible > .matchup-header{display:none;}' in STYLES
 
@@ -53,3 +64,32 @@ def test_the_browser_check_runs():
     wf = (REPO / '.github' / 'workflows' / 'browser-checks.yml').read_text(encoding='utf-8')
     assert 'python tests/browser/check_card_reveal.py --self-test' in wf
     assert 'python tests/browser/check_card_reveal.py index.html "$RUNNER_TEMP/states/nhl.html"' in wf
+
+
+@pytest.mark.parametrize('fonts, reader_scrolls, want', [
+    ('loaded', False, [['nearest', 'smooth']]),                       # a tap: one glide
+    ('loading', False, [['nearest', 'auto'], ['nearest', None]]),     # arriving by a link: a jump, then once more
+    ('loading', True, [['nearest', 'auto']]),                         # the reader has moved on: left alone
+], ids=['a tap', 'arriving', 'arriving, then scrolled'])
+def test_a_card_opened_while_the_fonts_load_is_revealed_again(fonts, reader_scrolls, want):
+    """A game's own address opens its card before the web fonts are in; their arrival moved the card off the screen."""
+    src = (REPO / 'src' / 'core' / 'day_board.js').read_text(encoding='utf-8').replace('\r\n', '\n')
+    fn = src[src.index('function revealOpened(panel){'):]
+    fn = fn[:fn.index('\n}\n') + 3]
+    js = f"""
+const calls = [];
+const heard = {{}};
+const window = {{scrollY: 40, matchMedia: () => ({{matches: false}}), addEventListener: (t, f) => {{ heard[t] = f; }}}}, matchMedia = window.matchMedia;
+let arrive;
+const document = {{fonts: {{status: '{fonts}', ready: new Promise(r => {{ arrive = r; }})}}}};
+const panel = {{isConnected: true, scrollIntoView: o => calls.push([o.block, o.behavior || null])}};
+{fn}
+revealOpened(panel);
+window.scrollY = 41;  // the page moves itself by a pixel as the text settles: not the reader
+if({json.dumps(reader_scrolls)}) heard.wheel();
+arrive();
+setTimeout(() => console.log(JSON.stringify(calls)), 5);
+"""
+    r = subprocess.run([require_tool('node'), '-e', js], capture_output=True, encoding='utf-8')
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == want

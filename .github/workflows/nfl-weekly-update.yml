@@ -171,6 +171,18 @@ jobs:
         continue-on-error: true
         run: python -m src.sports.nfl.outside_stamp --new
 
+      # Stage 114 item 12: the middle of several sportsbooks' spreads for the
+      # games not yet started, right after the lock, so the first one kept is
+      # the lock's (src/sports/nfl/consensus.py). Without the ODDS_API_KEY
+      # secret it does nothing; it cannot cost a pick.
+      - name: Read the consensus line
+        timeout-minutes: 5
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m src.sports.nfl.consensus --season ${{ steps.season.outputs.season }}
+
       # Stage 86 item 5 (the 2026-11-02 review). The run checks, after writing
       # them, that data/nfl/current_ratings.json is the latest week of the
       # season's team history (src/sports/nfl/ratings_snapshot.py); a mismatch
@@ -287,6 +299,15 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: python -m src.sports.nfl.deserved --season ${{ steps.season.outputs.season }}
+
+      # Stage 114: how far each graded pick's spread moved before kickoff
+      # (src/sports/nfl/closing_line.py), for Season Accuracy. A measure of the
+      # forecasts, never a pick or a grade, so it cannot fail the run.
+      - name: Closing line value
+        timeout-minutes: 15
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.closing_line --season ${{ steps.season.outputs.season }}
 
       # After grading, so it sees this week's results. An issue when the drift
       # check flags; never a failed run, because drift is a question for a
