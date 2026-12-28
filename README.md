@@ -1,5 +1,9 @@
 # Sportalytics
 
+[![mutation cases](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fmutation.json)](tests/mutation/)
+[![CI workflows](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fworkflows.json)](.github/workflows/)
+[![NFL log loss, model vs market](https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2Fnfl-log-loss.json)](https://lifeisgreat07.github.io/NFL-Model-2/nfl/#accuracy)
+
 Backtested win-probability picks for the NFL (weekly), the NHL and the NBA
 (daily), each saved before the game and graded in public. Not heuristics:
 every model was registered, tuned and confirmed on held-out seasons before
@@ -74,7 +78,7 @@ in [docs/operations.md](docs/operations.md).
 - **Tests that are themselves tested.** A committed mutation corpus
   (`tests/mutation/`, over 625 case files, one per subject under test) breaks
   the code in known ways and fails if the suite does not notice.
-- **Forty-one CI workflows** in `.github/workflows/` run the tests, the
+- **Forty-two CI workflows** in `.github/workflows/` run the tests, the
   scheduled picks and grading, the audits of every pull request, the nightly
   canaries and checks, and the site's build; [docs/operations.md](docs/operations.md)
   says what to do when one of them opens an alert.
@@ -141,8 +145,10 @@ the NFL page's "Checking the AI's work" counts them live from
 
 - [docs/README.md](docs/README.md): where to start, by what you want to know.
 - [docs/architecture.md](docs/architecture.md): the whole system on one diagram.
+- [docs/overview.md](docs/overview.md): the whole project in one page: the problem, the approach, what it shows.
 - [docs/decisions/](docs/decisions/README.md): the seven decisions the rest rests on, one page each.
 - [docs/case-studies/](docs/case-studies/): real problems, how they were found and what they cost.
+- [docs/blog/](docs/blog/): short posts on the hard problems, for a general reader.
 - [docs/operations.md](docs/operations.md): running it, the scheduled jobs, and what to do when an alert opens.
 - [CHANGELOG.md](CHANGELOG.md): what changed, month by month.
 - [VERIFICATION.md](VERIFICATION.md): the rule that no claim here is made without evidence that was run.

@@ -168,6 +168,7 @@ RENDERERS = {
     'forecastScoreHtml': 'accuracy',
     # Stage 46 item 9: the games each model picked against the market.
     'againstMarketHtml': 'accuracy',
+    'recapHtml': 'accuracy',
     # Stage 114: the NFL's closing line value.
     'nflClvHtml': 'accuracy',
     'spreadErrorHtml': 'accuracy',
@@ -181,6 +182,7 @@ RENDERERS = {
     # The trend chart's end-labels, placed once every line is drawn (Stage 19).
     'endLabels': 'accuracy',
     'renderTeamDive': 'teamdive',
+    'percentileHtml': 'teamdive',
     # Stage 19's offense/defense line beside each history row.
     'diveSplitHtml': 'teamdive',
     'diveTeamHtml': 'teamdive',
@@ -206,6 +208,10 @@ RENDERERS = {
     'renderAgentLog': 'reliability',
     # Stage 90 item 3: the agents-at-work list, inside renderAgentLog's section.
     'agentsAtWork': 'reliability',
+    # Stage 122 item 77: the reviews by month.
+    'auditMonthsHtml': 'reliability',
+    # Stage 122 item 80: what the agents' runs take.
+    'agentTimeHtml': 'reliability',
     'renderRecentRuns': 'reliability',
     # Stage 46 item 6: the Late by cell of the runs table.
     'lateText': 'reliability',

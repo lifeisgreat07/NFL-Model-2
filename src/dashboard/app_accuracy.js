@@ -775,6 +775,16 @@ function forecastScoreHtml(s){
    favourite. Few games a season, so it leads with the interval and says
    plainly when there is none; the rate alone would read as a finding it
    is not. Numbers are Python's (build_against_market). */
+/* Stage 122 item 71: the latest weekly recap, written by an agent from the
+   week's numbers and published only after code checked every number in it
+   against them (src/sports/nfl/recap.py). Its text arrives escaped here. */
+function recapHtml(r){
+  if(!r || !r.paragraphs || !r.paragraphs.length) return '';
+  return `<div class="method-block recap"><h3>Week ${r.week} in brief</h3>
+    ${r.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+    <p style="font-size:var(--fs-12); color:var(--text-2); margin-top:var(--s2);">Written by an AI agent from the week&#39;s graded numbers; code checked that every number in it is one of them before it was published.</p>
+  </div>`;
+}
 /* Stage 114: closing line value (src/sports/nfl/closing_line.py): how far
    the spread moved toward each pick between the lock and kickoff, and the
    three forecasts' log loss on the same games. Nothing until a pick has a
@@ -910,6 +920,7 @@ function renderAccuracy(){
 
   el.innerHTML = cardsHtml + forecastScoreHtml(accuracy.forecast_score) + cumulativeChartHtml + weeklyHtml + calibHtml
     + againstMarketHtml(accuracy.against_market);
+  el.insertAdjacentHTML('afterbegin', recapHtml(accuracy.recap));
   el.innerHTML += nflClvHtml(accuracy.clv);
 }
 renderAccuracy();

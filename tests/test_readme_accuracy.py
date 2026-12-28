@@ -266,9 +266,20 @@ def test_the_case_study_count_it_states_is_the_real_one():
     assert claimed == real, f"README.md claims {m.group(1)} case studies; docs/case-studies/ holds {real}"
 
 
+BADGE_URL = 'https://img.shields.io/endpoint?url=https%3A%2F%2Flifeisgreat07.github.io%2FNFL-Model-2%2Fbadges%2F'
+
+
+def test_each_badge_is_one_the_site_build_publishes():
+    from src.site.badges import BADGES
+    shown = re.findall(re.escape(BADGE_URL) + r'([\w-]+)\.json\)', TEXT)
+    assert shown and sorted(shown) == sorted(BADGES), shown
+
+
 def test_every_image_it_shows_exists():
     images = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', TEXT)
     assert images, "README.md shows no images; the matcher may be broken"
+    # Stage 123 item 85: a badge is the one image from outside, and only one the site build publishes.
+    images = [i for i in images if not i.startswith(BADGE_URL)]
     missing = [i for i in images if not (REPO / i).exists()]
     assert not missing, f"README.md shows images that are not in the repository: {missing}"
 

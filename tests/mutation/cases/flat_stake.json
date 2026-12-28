@@ -1,0 +1,66 @@
+{
+ "target": "src/core/accuracy.js",
+ "tests": "tests/test_flat_stake.py",
+ "cases": [
+  {
+   "id": "flat-stake-favourite-pays-like-an-underdog",
+   "why": "a winning favourite is paid as if its price were an underdog's.",
+   "find": "    if(p.result === 'correct'){ won += 1; net += price > 0 ? price / 100 : 100 / -price; }\n",
+   "replace": "    if(p.result === 'correct'){ won += 1; net += Math.abs(price) / 100; }\n",
+   "expect_caught_by": "test_each_priced_graded_pick_stakes_one_unit_at_its_own_price"
+  },
+  {
+   "id": "flat-stake-other-sides-price",
+   "why": "every pick is priced at the home side's odds, whichever side was picked.",
+   "find": "    const price = Number(p.pick === g.home ? m.hp : m.ap);\n",
+   "replace": "    const price = Number(m.hp);\n",
+   "expect_caught_by": "test_each_priced_graded_pick_stakes_one_unit_at_its_own_price"
+  },
+  {
+   "id": "flat-stake-counts-pending",
+   "why": "an ungraded pick is counted as a loss.",
+   "find": "    if(!m || !p.pick || (p.result !== 'correct' && p.result !== 'wrong')) continue;\n",
+   "replace": "    if(!m || !p.pick) continue;\n",
+   "expect_caught_by": "test_each_priced_graded_pick_stakes_one_unit_at_its_own_price"
+  },
+  {
+   "id": "flat-stake-any-number-is-a-price",
+   "why": "a number that is not American odds is used as one.",
+   "find": "    if(!isFinite(price) || Math.abs(price) < 100) continue;\n",
+   "replace": "    if(!isFinite(price)) continue;\n",
+   "expect_caught_by": "test_a_price_that_is_not_american_odds_is_skipped"
+  },
+  {
+   "id": "flat-stake-no-warning",
+   "why": "the section drops the line that it is education, not advice.",
+   "find": " For education only: it is arithmetic on the record above, the prices include the bookmaker's margin, a sample this size swings either way, and nothing on this page is advice to bet.",
+   "replace": "",
+   "expect_caught_by": "test_the_section_says_the_net_and_that_it_is_for_education_only"
+  },
+  {
+   "id": "flat-stake-shown-empty",
+   "why": "the section shows with nothing staked.",
+   "find": "  if(!n) return '';\n",
+   "replace": "",
+   "expect_caught_by": "test_nothing_shows_until_a_priced_pick_is_graded"
+  },
+  {
+   "id": "flat-stake-nhl-not-drawn",
+   "why": "the NHL Season Accuracy page never draws it.",
+   "find": "    ${flatStakeHtml(graded, 'nhl')}\n",
+   "replace": "",
+   "expect_caught_by": "test_both_day_sports_draw_it_after_the_closing_line_section",
+   "target": "src/sports/nhl/pages/nhl.js",
+   "tests": "tests/test_flat_stake.py"
+  },
+  {
+   "id": "flat-stake-nba-not-drawn",
+   "why": "the NBA Season Accuracy page never draws it.",
+   "find": "    ${flatStakeHtml(graded, 'nba')}\n",
+   "replace": "",
+   "expect_caught_by": "test_both_day_sports_draw_it_after_the_closing_line_section",
+   "target": "src/sports/nba/pages/nba.js",
+   "tests": "tests/test_flat_stake.py"
+  }
+ ]
+}

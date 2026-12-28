@@ -22,7 +22,7 @@
 .nba-row-result.locked{color:var(--text-2);}
 .nba-row-result.live{color:var(--accent);}
 .nba-row-result.open, .nba-row-result.off{color:var(--text-3); font-weight:500;}
-.nba-row-detail{padding:0 0 var(--s3);}
+.nba-row-detail{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}
 .nba-row-team{white-space:nowrap;}
 /* A phone: NBA scores are three digits, so a final game ("ATL 104 @ ORL 112")
    does not fit one line beside the pick. The game wraps at the @, and "no
