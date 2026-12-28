@@ -5,7 +5,7 @@
   "viewport": "390x844",
   "theme": "light",
   "file": "nhl-390x844-light-base.png",
-  "bytes": 78657,
+  "bytes": 78625,
   "parked": 3
  },
  {
@@ -14,7 +14,7 @@
   "viewport": "390x844",
   "theme": "dark",
   "file": "nhl-390x844-dark-base.png",
-  "bytes": 79867,
+  "bytes": 79830,
   "parked": 3
  },
  {
@@ -23,7 +23,7 @@
   "viewport": "1440x900",
   "theme": "light",
   "file": "nhl-1440x900-light-base.png",
-  "bytes": 165175,
+  "bytes": 165136,
   "parked": 4
  },
  {
@@ -32,7 +32,7 @@
   "viewport": "1440x900",
   "theme": "dark",
   "file": "nhl-1440x900-dark-base.png",
-  "bytes": 166764,
+  "bytes": 166722,
   "parked": 4
  },
  {
@@ -41,7 +41,7 @@
   "viewport": "390x844",
   "theme": "light",
   "file": "nba-390x844-light-base.png",
-  "bytes": 70415,
+  "bytes": 70385,
   "parked": 3
  },
  {
@@ -50,7 +50,7 @@
   "viewport": "390x844",
   "theme": "dark",
   "file": "nba-390x844-dark-base.png",
-  "bytes": 71308,
+  "bytes": 71276,
   "parked": 3
  },
  {
@@ -59,7 +59,7 @@
   "viewport": "1440x900",
   "theme": "light",
   "file": "nba-1440x900-light-base.png",
-  "bytes": 136425,
+  "bytes": 136367,
   "parked": 4
  },
  {
@@ -68,7 +68,7 @@
   "viewport": "1440x900",
   "theme": "dark",
   "file": "nba-1440x900-dark-base.png",
-  "bytes": 137193,
+  "bytes": 137159,
   "parked": 4
  }
 ]
