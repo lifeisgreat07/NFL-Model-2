@@ -1,0 +1,109 @@
+{
+ "game_id": "2026020586",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T00:00:00Z",
+ "home": "FLA",
+ "away": "STL",
+ "model_a": 0.643,
+ "model_b": 0.7151,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.105236,
+  "shot_matchup": 5.023341,
+  "goalie_matchup_2000": 0.007538
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": 0.033,
+    "shot_matchup": 0.2582,
+    "goalie_matchup_2000": 0.1368
+   }
+  },
+  "model_b": {
+   "base": 0.1548,
+   "terms": {
+    "goal_matchup": -0.0241,
+    "shot_matchup": 0.065,
+    "goalie_matchup_2000": 0.0247,
+    "market_logit": 0.6999
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020586",
+  "start_utc": "2026-12-22T00:00:00Z",
+  "home": "FLA",
+  "away": "STL",
+  "book": "DraftKings",
+  "home_price": -218.0,
+  "away_price": 180.0,
+  "home_prob": 0.6575,
+  "read_utc": "2026-12-21T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8474593,
+   "name": "Jacob Markstrom",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/darraghfla/status/2135040473588957403?a=tLoJ-qth5k-zAiFwAuw&s=20"
+  },
+  "away": {
+   "player_id": 8476412,
+   "name": "Jordan Binnington",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/lkorac10/status/2135062954433532328"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-21",
+  "read_utc": "2026-12-21T21:01:50Z",
+  "home": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Dillon Dube",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pavel Buchnevich",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Torey Krug",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyler Tucker",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-21T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14987,
+  "training_games_priced": 7920,
+  "training_ids_sha256": "84823e56f470c51d7aa2889af811993c1ef986669dc836b69873456ee5e3c6bb"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5f5f1e9d9972a11bd3079e5bc4fb25b59d958392"
+}

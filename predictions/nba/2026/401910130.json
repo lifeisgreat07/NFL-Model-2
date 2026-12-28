@@ -1,0 +1,123 @@
+{
+ "game_id": "401910130",
+ "season": 2026,
+ "slate": "2026-12-17",
+ "start_utc": "2026-12-18T00:00:00Z",
+ "home": "IND",
+ "away": "POR",
+ "model_a": 0.4929,
+ "model_b": 0.4547,
+ "pick": "POR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8739,
+  "away": 0.8053
+ },
+ "features": {
+  "point_matchup": -2.994581,
+  "efficiency_matchup": -2.959598,
+  "availability_matchup": 0.068558
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3002,
+   "terms": {
+    "point_matchup": -0.2117,
+    "efficiency_matchup": -0.2095,
+    "availability_matchup": 0.0925
+   }
+  },
+  "model_b": {
+   "base": 0.3125,
+   "terms": {
+    "point_matchup": 0.0065,
+    "efficiency_matchup": 0.0089,
+    "availability_matchup": -0.0119,
+    "market_logit": -0.4978
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910130",
+  "home": "IND",
+  "away": "POR",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 109.0,
+  "away_price": -129.0,
+  "home_prob": 0.4593
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "home": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5157066",
+    "name": "Johnny Furphy",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2530530",
+    "name": "T.J. McConnell",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3995",
+    "name": "Jrue Holiday",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5217746",
+    "name": "Yang Hansen",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-17T21:31:29Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-16",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14454,
+  "training_games_priced": 14413,
+  "training_ids_sha256": "05d6be51e5033a45ee019e95eb3916377ad00fa3e67cdf50e5bcfe4477b62fa3"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "84a45ae4fcd00e030c50d47331864b8813f48528"
+}

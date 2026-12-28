@@ -1,0 +1,92 @@
+{
+ "game_id": "401910197",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-27T23:00:00Z",
+ "home": "MIA",
+ "away": "CHA",
+ "model_a": 0.6927,
+ "model_b": 0.7663,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.713
+ },
+ "features": {
+  "point_matchup": 0.804236,
+  "efficiency_matchup": 0.700404,
+  "availability_matchup": 0.287049
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2974,
+   "terms": {
+    "point_matchup": 0.0571,
+    "efficiency_matchup": 0.0497,
+    "availability_matchup": 0.4086
+   }
+  },
+  "model_b": {
+   "base": 0.3097,
+   "terms": {
+    "point_matchup": -0.002,
+    "efficiency_matchup": -0.0023,
+    "availability_matchup": -0.0565,
+    "market_logit": 0.9385
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910197",
+  "home": "MIA",
+  "away": "CHA",
+  "start_utc": "2026-12-27T23:00:00Z",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -408.0,
+  "away_price": 321.0,
+  "home_prob": 0.7718
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "home": [],
+  "away": [
+   {
+    "athlete_id": "4395651",
+    "name": "Coby White",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433249",
+    "name": "Moussa Diabate",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396971",
+    "name": "Naz Reid",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:31:22Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14524,
+  "training_games_priced": 14483,
+  "training_ids_sha256": "2217356d3c33a8f58f9f80b22acf08802bb1f25bb54983f47a65c432f347188f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "10fa1452f90ac9cf5d142e4f069e269d6ec473cb"
+}

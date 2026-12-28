@@ -1,0 +1,88 @@
+{
+ "game_id": "2026020589",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T03:00:00Z",
+ "home": "VGK",
+ "away": "CAR",
+ "model_a": 0.3672,
+ "model_b": 0.3999,
+ "pick": "CAR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.101776,
+  "shot_matchup": -5.866002,
+  "goalie_matchup_2000": -0.002833
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": -0.347,
+    "shot_matchup": -0.302,
+    "goalie_matchup_2000": -0.0557
+   }
+  },
+  "model_b": {
+   "base": 0.1548,
+   "terms": {
+    "goal_matchup": 0.2486,
+    "shot_matchup": -0.0757,
+    "goalie_matchup_2000": -0.0101,
+    "market_logit": -0.7233
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020589",
+  "start_utc": "2026-12-22T03:00:00Z",
+  "home": "VGK",
+  "away": "CAR",
+  "book": "DraftKings",
+  "home_price": 136.0,
+  "away_price": -162.0,
+  "home_prob": 0.4066,
+  "read_utc": "2026-12-21T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8478499,
+   "name": "Adin Hill",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/JesseGranger_/status/2135092842825740650?a=Q2xHcskO3HAdCVx2Zjw&s=20"
+  },
+  "away": {
+   "player_id": 8483548,
+   "name": "Brandon Bussi",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/WaltRuff/status/2135099603011907901"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-21",
+  "read_utc": "2026-12-21T21:01:50Z",
+  "home": [
+   {
+    "name": "Brett Howden",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-21T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14987,
+  "training_games_priced": 7920,
+  "training_ids_sha256": "84823e56f470c51d7aa2889af811993c1ef986669dc836b69873456ee5e3c6bb"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5f5f1e9d9972a11bd3079e5bc4fb25b59d958392"
+}

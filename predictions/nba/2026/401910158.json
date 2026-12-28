@@ -1,0 +1,128 @@
+{
+ "game_id": "401910158",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T03:00:00Z",
+ "home": "LAC",
+ "away": "IND",
+ "model_a": 0.6003,
+ "model_b": 0.3655,
+ "pick": "IND",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.956,
+  "away": 0.8772
+ },
+ "features": {
+  "point_matchup": 0.036831,
+  "efficiency_matchup": -0.043782,
+  "availability_matchup": 0.078768
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.0027,
+    "efficiency_matchup": -0.0031,
+    "availability_matchup": 0.1076
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0001,
+    "efficiency_matchup": 0.0001,
+    "availability_matchup": -0.0135,
+    "market_logit": -0.85
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910158",
+  "home": "LAC",
+  "away": "IND",
+  "start_utc": "2026-12-21T03:00:00Z",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 155.0,
+  "away_price": -185.0,
+  "home_prob": 0.3766
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "3064290",
+    "name": "Aaron Gordon",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3913176",
+    "name": "Brandon Ingram",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4432170",
+    "name": "Isaiah Jackson",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5108024",
+    "name": "Yanic Konan Niederhauser",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105854",
+    "name": "Braden Smith",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5157066",
+    "name": "Johnny Furphy",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14473,
+  "training_games_priced": 14432,
+  "training_ids_sha256": "0c51932274edad720e180cfffb268c831229195e8d2d4070e3a253ada663e3fd"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "9072c2efe100aa62926b9a38203218d2236a9dd0"
+}
