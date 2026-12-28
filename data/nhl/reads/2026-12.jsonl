@@ -2855,3 +2855,47 @@
 {"at": "2026-12-27T21:01:53Z", "bytes": 9957, "sha256": "ff99187f313c44aa6bb348f1ea835afe2565a45c83fd854921633b0ca479d663", "url": "https://api-web.nhle.com/v1/roster/OTT/current"}
 {"at": "2026-12-27T21:01:54Z", "bytes": 10217, "sha256": "8af3ccb4434ea21df6e7d893a87855bb25d83f1b6c199105bd8966c1b974f0d4", "url": "https://api-web.nhle.com/v1/roster/STL/current"}
 {"at": "2026-12-27T21:01:54Z", "bytes": 249675, "sha256": "e64872bd910f42e4dca65990d395fa9902819331e76b94cd56e038313316aaac", "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_2027.parquet"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 183318, "sha256": "24b92fb2bfedb0d7cb09f5ec7c0eb8f280722d23f1e162b6891f9dc4e25165cc", "url": "https://api-web.nhle.com/v1/club-schedule-season/ANA/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 173119, "sha256": "ee62e4b0829813b149a1a70757a09781b410050a2b62afc7fcce13da909b375e", "url": "https://api-web.nhle.com/v1/club-schedule-season/BOS/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 173866, "sha256": "6925b51199cfe30a4c5754342e24b7256b5203c35c1f26e3bd04a7a29065a216", "url": "https://api-web.nhle.com/v1/club-schedule-season/BUF/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 188114, "sha256": "08cfae863d9d5d85b3c887243a254e1fd0e8e0619e008f4ae8f70defcfec6de6", "url": "https://api-web.nhle.com/v1/club-schedule-season/CAR/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 184437, "sha256": "dabe7512431bfd503f524509aeca45d4d2abb2d869e859786d18e6d029a3edfb", "url": "https://api-web.nhle.com/v1/club-schedule-season/CBJ/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 169571, "sha256": "18b91eac2a84200a2108552e84fec397fbd226fc37fabeae243a197fe1b8f367", "url": "https://api-web.nhle.com/v1/club-schedule-season/CGY/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 168946, "sha256": "338d1543121c96e7fe1f4503b0888b3565773cefa150dbb53d98f96401ad6eb6", "url": "https://api-web.nhle.com/v1/club-schedule-season/CHI/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 174911, "sha256": "f52079ae88bba094e263f482ba944af53acf93ea2a8e802f61886bfa9d691008", "url": "https://api-web.nhle.com/v1/club-schedule-season/COL/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 192849, "sha256": "bb008c8642760ea8bc2d64cb76979429e3d59119140dd80a5dd9b2dea5a1969b", "url": "https://api-web.nhle.com/v1/club-schedule-season/DAL/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 171023, "sha256": "6a1ce775d1d2c24388ea16ca5d5a9b1126de86e94dde1873712af1c03d28431a", "url": "https://api-web.nhle.com/v1/club-schedule-season/DET/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 172959, "sha256": "506f8adfb21beacf7106e73c1500a22629c2a128a01b40914ac4352929257ca0", "url": "https://api-web.nhle.com/v1/club-schedule-season/EDM/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 173803, "sha256": "fdf9ed76d5a52a12a6a491f9a90c088846a37386ae031386c68bc71ff1aa94f3", "url": "https://api-web.nhle.com/v1/club-schedule-season/FLA/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 179678, "sha256": "9188dc3ca644df58c6a3c85db6a63078e37e6cc6319e6105d042a13e5aec99b6", "url": "https://api-web.nhle.com/v1/club-schedule-season/LAK/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 169110, "sha256": "4ce4405c7b45c478dad09795b9d2b8412af11a8133b645306274c7e791e2baa6", "url": "https://api-web.nhle.com/v1/club-schedule-season/MIN/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 179197, "sha256": "79f70a7144a476fa566d502aa88b541e5d24cec8f1d76813ed6f23f7edc4ce76", "url": "https://api-web.nhle.com/v1/club-schedule-season/MTL/20262027"}
+{"at": "2026-12-28T00:21:59Z", "bytes": 169903, "sha256": "393a0a79b86b267241e33bfb0ffca792465aa4148192224e04eb2b968fdd1835", "url": "https://api-web.nhle.com/v1/club-schedule-season/NJD/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 178602, "sha256": "23584ef1b01c069d4e0c659fbd6881828eee50b67f287ef485b2e1d5d00cb473", "url": "https://api-web.nhle.com/v1/club-schedule-season/NSH/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 177830, "sha256": "de2ce2606edd65e345ae2a373cab63191ebe88cb67b0c1d532d6c1ddd6041c2d", "url": "https://api-web.nhle.com/v1/club-schedule-season/NYI/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 173950, "sha256": "cbc17c79818a87f1a4c9424a4e258ac7ba4f6310a2ab344d0bfb10a47ff87112", "url": "https://api-web.nhle.com/v1/club-schedule-season/NYR/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 195868, "sha256": "63066067472669f56f34974716b8f8ec505976f152d836886c6848f2a6a0c9ce", "url": "https://api-web.nhle.com/v1/club-schedule-season/OTT/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 175411, "sha256": "cf49e4b8172428e6c0f7f685b25751415022bf5e8827733c225e9c9e3290383a", "url": "https://api-web.nhle.com/v1/club-schedule-season/PHI/20262027"}
+{"at": "2026-12-28T00:22:00Z", "bytes": 180360, "sha256": "5bb58a144651aaf9b9ab773772297fc77e427e0d082e74514e82576f553057aa", "url": "https://api-web.nhle.com/v1/club-schedule-season/PIT/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 214121, "sha256": "e03a06250156670244181b585b73505cde27cfb22cca4046799981945877b772", "url": "https://api-web.nhle.com/v1/club-schedule-season/SEA/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 178687, "sha256": "9cc53183f439b91320a1fb27e5b07e24ce015a72e608b2608f1e108d6c8c3ace", "url": "https://api-web.nhle.com/v1/club-schedule-season/SJS/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 185726, "sha256": "6cb67cb4adfeac66ab502ca3d416ca93c5d3dcce47616b8a1e04ce5e65a83624", "url": "https://api-web.nhle.com/v1/club-schedule-season/STL/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 174529, "sha256": "352774ea50423c7fcede9ce7a605ebc21ac4ad8579caf2560f7555ca92e45d5f", "url": "https://api-web.nhle.com/v1/club-schedule-season/TBL/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 185320, "sha256": "8d6d81d961620b0613382cfcaaebaf01b281ff989db77a6b647aaa420f79d3f8", "url": "https://api-web.nhle.com/v1/club-schedule-season/TOR/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 172599, "sha256": "10ed4829efe7a54173d5db22bd5364567986848dd3576b61e98cb7a3f96f9aa2", "url": "https://api-web.nhle.com/v1/club-schedule-season/UTA/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 174175, "sha256": "a3575e31ac6cc470ade3fbc28cb2777e3106025a8360e6a142f2ada1265819d8", "url": "https://api-web.nhle.com/v1/club-schedule-season/VAN/20262027"}
+{"at": "2026-12-28T00:22:01Z", "bytes": 168370, "sha256": "70b9137bb2ae211b04b2c95481fa9eaa0c2dd36405824b28af546d3930482bda", "url": "https://api-web.nhle.com/v1/club-schedule-season/VGK/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 173162, "sha256": "45b06d2f79bc4bf58a715efc003eb4bdaef23267f1469a685b9a2a2e5b4e66ce", "url": "https://api-web.nhle.com/v1/club-schedule-season/WPG/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 189043, "sha256": "a32075f0df041a398f8192eb6e544da375a9275559bdb0b3e260e81d241da661", "url": "https://api-web.nhle.com/v1/club-schedule-season/WSH/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 121, "sha256": "5680925a16688c89c80ed800a5bea2b5b4a65271b4aa72a67db50d104228c7ad", "url": "https://api-web.nhle.com/v1/club-schedule-season/ARI/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 121, "sha256": "5680925a16688c89c80ed800a5bea2b5b4a65271b4aa72a67db50d104228c7ad", "url": "https://api-web.nhle.com/v1/club-schedule-season/PHX/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 116, "sha256": "a473815508ccd25343f26e0ca6043d439d2b66ba71f2cb2e0321a4663faeb1fd", "url": "https://api-web.nhle.com/v1/club-schedule-season/ATL/20262027"}
+{"at": "2026-12-28T00:22:02Z", "bytes": 13446, "sha256": "74fd79da23e5a66fa4c8ac09a6212e9e5cb7e06bcd5ad34081f049bdcf956654", "url": "https://api-web.nhle.com/v1/gamecenter/2026020612/boxscore"}
+{"at": "2026-12-28T00:22:05Z", "bytes": 8112, "sha256": "b50bccebff029c5a3b6cd3ca741afa0cf846ce276d7d2797d2cd63d307b96281", "url": "https://api-web.nhle.com/v1/partner-game/US/now"}
+{"at": "2026-12-28T00:22:05Z", "error": "HTTPError", "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-27"}
+{"at": "2026-12-28T00:23:11Z", "error": "HTTPError", "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-27"}
+{"at": "2026-12-28T00:24:17Z", "error": "HTTPError", "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-27"}
+{"at": "2026-12-28T00:24:24Z", "error": "HTTPError", "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-28"}
+{"at": "2026-12-28T00:24:30Z", "bytes": 10588, "sha256": "c086f01c69ad8edce03f58edc86d360d4d3175a5f8a8debef1ea935c9df25e86", "url": "https://api-web.nhle.com/v1/roster/ANA/current"}
+{"at": "2026-12-28T00:24:30Z", "bytes": 10026, "sha256": "84792f8c0feac47c018f7a7b76c39f0aac23e93eb9f1b30da0fe626b553899fb", "url": "https://api-web.nhle.com/v1/roster/COL/current"}
+{"at": "2026-12-28T00:24:30Z", "bytes": 249675, "sha256": "e64872bd910f42e4dca65990d395fa9902819331e76b94cd56e038313316aaac", "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_2027.parquet"}
