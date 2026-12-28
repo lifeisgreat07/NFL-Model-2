@@ -9,7 +9,11 @@ page as it is today, which would fail the day the season began.
 """
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # the repository, when a check is run as a script
+from src.core.columns import unpack_board
 
 DATA = re.compile(r'(<script id="nba-data" type="application/json">)(.*?)(</script>)', re.S)
 
@@ -20,7 +24,7 @@ def pre_opening(path):
     html = path.read_text(encoding='utf-8')
     m = DATA.search(html)
     data = json.loads(m.group(2))
-    board = data['board']
+    board = data['board'] = unpack_board(data['board'])
     board['picks'] = {}
     for g in board['games']:
         g['status'] = 'scheduled'
