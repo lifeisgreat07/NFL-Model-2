@@ -26,6 +26,7 @@ Run by hand: python -m src.sports.nhl.site --out site/nhl/index.html
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -71,6 +72,22 @@ def bar_colours(away: str, home: str) -> list[str]:
     return [_hex(pa), _hex(ph)]
 
 
+def shots(season: int) -> dict[str, list[int]]:
+    """Stage 119 item 62: each finished game's shots on goal, [away, home], from the box scores the daily run
+    keeps (data/nhl/history/boxscores_<season>.csv). The board sets them beside a graded game's result."""
+    path = PATHS.data / 'history' / f'boxscores_{season}.csv'
+    if not path.exists():
+        return {}
+    out: dict[str, list[int]] = {}
+    with path.open(encoding='utf-8', newline='') as fh:
+        for r in csv.DictReader(fh):
+            try:
+                out[str(r['game_id'])] = [int(r['away_sog']), int(r['home_sog'])]
+            except (KeyError, TypeError, ValueError):
+                continue
+    return out
+
+
 def slim_game(g: Json) -> dict[str, Any]:
     return {'id': g['game_id'], 'day': g['slate'], 'start': g['start_utc'], 'home': g['home'], 'away': g['away'],
             'status': g['status'], 'type': g.get('game_type'), 'hs': g.get('home_score'), 'as': g.get('away_score'),
@@ -91,6 +108,8 @@ def slim_pick(p: Json, graded: dict[str, str]) -> dict[str, Any]:
     out: dict[str, Any] = {
         'a': p.get('model_a'), 'b': p.get('model_b'), 'pick': p.get('pick'), 'by': p.get('pick_model'),
         'saved': p.get('saved_utc'), 'result': graded.get(p['game_id'], 'pending'),
+        # Stage 119 item 61: the lead model's pick in parts, when the pick was saved with them.
+        'parts': (p.get('parts') or {}).get(p.get('pick_model') or 'model_a'),
         'colours': bar_colours(p['away'], p['home']),
         'goalies': {side: slim_goalie((p.get('goalies') or {}).get(side, {})) for side in ('home', 'away')},
     }
@@ -121,6 +140,7 @@ def payload(season: int, now: datetime) -> dict[str, Any]:
         'schedule_as_of': sched.get('as_of'),
         'games': [slim_game(g) for g in sched['games'] if g.get('game_type') in ('regular', 'playoff')],
         'picks': picks,
+        'shots': {gid: v for gid, v in shots(season).items() if gid in picks},
         # Stage 68 item 20: when each pick file reached the public history.
         'proof': pick_proof.proof(folder) if folder.exists() else {},
         'teams': {abbr: {'name': name, 'logo': colours.LOGO.format(abbr=abbr, theme='dark'),

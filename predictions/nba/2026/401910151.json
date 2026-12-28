@@ -1,0 +1,133 @@
+{
+ "game_id": "401910151",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-20T21:00:00Z",
+ "home": "MEM",
+ "away": "PHX",
+ "model_a": 0.6102,
+ "model_b": 0.6296,
+ "pick": "MEM",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8506,
+  "away": 0.8406
+ },
+ "features": {
+  "point_matchup": 0.942676,
+  "efficiency_matchup": 1.052724,
+  "availability_matchup": 0.009995
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.0667,
+    "efficiency_matchup": 0.0744,
+    "availability_matchup": 0.0075
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0021,
+    "efficiency_matchup": -0.0031,
+    "availability_matchup": -0.001,
+    "market_logit": 0.2247
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910151",
+  "home": "MEM",
+  "away": "PHX",
+  "start_utc": "2026-12-20T21:00:00Z",
+  "read_utc": "2026-12-20T16:01:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -191.0,
+  "away_price": 160.0,
+  "home_prob": 0.6305
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-20T16:01:39Z",
+  "home": [
+   {
+    "athlete_id": "5041935",
+    "name": "Cameron Boozer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105550",
+    "name": "GG Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5231919",
+    "name": "Karim Lopez",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4596528",
+    "name": "Lawson Lovering",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4593016",
+    "name": "Quinten Post",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105462",
+    "name": "Richie Saunders",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065733",
+    "name": "Ty Jerome",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4278585",
+    "name": "Collin Gillespie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3155526",
+    "name": "Dillon Brooks",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5041953",
+    "name": "Koa Peat",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3913174",
+    "name": "Luke Kennard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T16:01:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14473,
+  "training_games_priced": 14432,
+  "training_ids_sha256": "0c51932274edad720e180cfffb268c831229195e8d2d4070e3a253ada663e3fd"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "c3dce739591adff5267ccc22f586ab195ef1c7d4"
+}

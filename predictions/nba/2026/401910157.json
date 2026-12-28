@@ -1,0 +1,128 @@
+{
+ "game_id": "401910157",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T01:00:00Z",
+ "home": "MIL",
+ "away": "GS",
+ "model_a": 0.3565,
+ "model_b": 0.4104,
+ "pick": "GS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8148,
+  "away": 0.8552
+ },
+ "features": {
+  "point_matchup": -5.851531,
+  "efficiency_matchup": -5.821277,
+  "availability_matchup": -0.040385
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": -0.4131,
+    "efficiency_matchup": -0.4116,
+    "availability_matchup": -0.0657
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": 0.0131,
+    "efficiency_matchup": 0.0174,
+    "availability_matchup": 0.0083,
+    "market_logit": -0.7128
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910157",
+  "home": "MIL",
+  "away": "GS",
+  "start_utc": "2026-12-21T01:00:00Z",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 135.0,
+  "away_price": -161.0,
+  "home_prob": 0.4082
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-20T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "2991043",
+    "name": "Caris LeVert",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5164559",
+    "name": "Nate Ament",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6589",
+    "name": "Draymond Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997536",
+    "name": "Gui Santos",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14473,
+  "training_games_priced": 14432,
+  "training_ids_sha256": "0c51932274edad720e180cfffb268c831229195e8d2d4070e3a253ada663e3fd"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "9072c2efe100aa62926b9a38203218d2236a9dd0"
+}

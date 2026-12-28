@@ -1,0 +1,104 @@
+{
+ "game_id": "2026020605",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-27T01:00:00Z",
+ "home": "WSH",
+ "away": "CBJ",
+ "model_a": 0.6199,
+ "model_b": 0.6462,
+ "pick": "WSH",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.557399,
+  "shot_matchup": 2.491218,
+  "goalie_matchup_2000": 0.001625
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": 0.1748,
+    "shot_matchup": 0.1276,
+    "goalie_matchup_2000": 0.0267
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": -0.1252,
+    "shot_matchup": 0.0321,
+    "goalie_matchup_2000": 0.0042,
+    "market_logit": 0.5364
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020605",
+  "start_utc": "2026-12-27T01:00:00Z",
+  "home": "WSH",
+  "away": "CBJ",
+  "book": "DraftKings",
+  "home_price": -192.0,
+  "away_price": 160.0,
+  "home_prob": 0.6309,
+  "read_utc": "2026-12-26T21:01:41Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480313,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Logan Thompson"
+  },
+  "away": {
+   "player_id": 8482982,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Jet Greaves"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-26",
+  "read_utc": "2026-12-26T21:01:41Z",
+  "home": [
+   {
+    "name": "Boone Jenner",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jakob Chychrun",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Adam Fantilli",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Dmitri Voronkov",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T21:01:41Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15003,
+  "training_games_priced": 7935,
+  "training_ids_sha256": "8836f53c9fb799a9c5dcc98b0c8cbdd3c96d0877451db2195dcb15a3c6a5759d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "79737286e4834d1c3180aa283969021f1f7b8731"
+}

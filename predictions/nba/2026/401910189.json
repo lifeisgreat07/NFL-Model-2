@@ -1,0 +1,108 @@
+{
+ "game_id": "401910189",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-26T22:00:00Z",
+ "home": "UTAH",
+ "away": "IND",
+ "model_a": 0.446,
+ "model_b": 0.4246,
+ "pick": "IND",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8966,
+  "away": 0.8963
+ },
+ "features": {
+  "point_matchup": -3.67451,
+  "efficiency_matchup": -3.520872,
+  "availability_matchup": 0.000329
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2976,
+   "terms": {
+    "point_matchup": -0.2593,
+    "efficiency_matchup": -0.2488,
+    "availability_matchup": -0.0063
+   }
+  },
+  "model_b": {
+   "base": 0.3099,
+   "terms": {
+    "point_matchup": 0.009,
+    "efficiency_matchup": 0.0115,
+    "availability_matchup": 0.0009,
+    "market_logit": -0.6351
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910189",
+  "home": "UTAH",
+  "away": "IND",
+  "start_utc": "2026-12-26T22:00:00Z",
+  "read_utc": "2026-12-26T16:01:44Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 125.0,
+  "away_price": -148.0,
+  "home_prob": 0.4269
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-26T16:01:44Z",
+  "home": [
+   {
+    "athlete_id": "5041955",
+    "name": "Darryn Peterson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102530",
+    "name": "Jusuf Nurkic",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066336",
+    "name": "Lauri Markkanen",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T16:01:44Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-25",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14516,
+  "training_games_priced": 14475,
+  "training_ids_sha256": "b0f25d91c8ec2e457b8f6609323d54bb8cdaef94fb9bd145d02781ff81a09c2e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "189c2663e5c6d01d892593a8b11ba4191be79514"
+}

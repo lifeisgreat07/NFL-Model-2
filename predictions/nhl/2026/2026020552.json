@@ -1,0 +1,129 @@
+{
+ "game_id": "2026020552",
+ "season": 2026,
+ "slate": "2026-12-17",
+ "start_utc": "2026-12-18T00:00:00Z",
+ "home": "TBL",
+ "away": "CGY",
+ "model_a": 0.6839,
+ "model_b": 0.6808,
+ "pick": "TBL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.194004,
+  "shot_matchup": 5.260608,
+  "goalie_matchup_2000": -0.001813
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": 0.3772,
+    "shot_matchup": 0.2704,
+    "goalie_matchup_2000": -0.0362
+   }
+  },
+  "model_b": {
+   "base": 0.1541,
+   "terms": {
+    "goal_matchup": -0.2703,
+    "shot_matchup": 0.0675,
+    "goalie_matchup_2000": -0.005,
+    "market_logit": 0.8112
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020552",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "home": "TBL",
+  "away": "CGY",
+  "book": "DraftKings",
+  "home_price": -238.0,
+  "away_price": 195.0,
+  "home_prob": 0.675,
+  "read_utc": "2026-12-17T21:01:52Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8483710,
+   "name": "Dennis Hildeby",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Erik_Erlendsson/status/2133590041129599363?a=CtkHbMH8oi0YpjKrAew&s=20"
+  },
+  "away": {
+   "player_id": 8481692,
+   "name": "Dustin Wolf",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/dwillsnhl/status/2133602938971152822"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-17",
+  "read_utc": "2026-12-17T21:01:52Z",
+  "home": [
+   {
+    "name": "Andrei Vasilevskiy",
+    "position": "G",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Brandon Hagel",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Conor Geekie",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Emil Lilleberg",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Kucherov",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Pontus Holmberg",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brennan Othmann",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Jonathan Huberdeau",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Kevin Bahl",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-17T21:01:52Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-16",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14953,
+  "training_games_priced": 7891,
+  "training_ids_sha256": "fbeaa71721099cb3b8c09598643cd219dcfbae7da2e85e0d1ba60a64dbd72d3f"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "08bf81420d5b403528216ca8a0d2344e9d7aa18e"
+}

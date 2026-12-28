@@ -44,7 +44,7 @@ push allow rules of tag mode; every use here is agent mode with a `prompt`,
 none allows `git commit` or `git push`, and none sets `allowed_bots` (#2005).
 
 On 2026-11-28 it moved to 1.0.286 (Dependabot's #829, closed and redone here). v1.0.286 is an
-annotated tag (cb5e7061) on acfe7992, the same commit as v1.0.285, read with `git ls-remote`.
+annotated tag (cb5e7061) on acfe7992, the same commit as v1.0.285, read with `git ls-remote`. On 2026-12-15 it moved to 1.0.295 (Dependabot's #879, redone in the December dependency update): an annotated tag (f8f6bd8a) on 55f40d5a, read the same way; setup-node moved from 7.1.0 to 7.2.0 (8fccf151) with it.
 The range's one breaking change (#2059) reads AGENTS.md from the base branch, and this repository
 has none; #2099 reads the base branch's copy of files the workflow's inputs name, and every use
 here passes only `prompt`, `claude_args` and tokens.
