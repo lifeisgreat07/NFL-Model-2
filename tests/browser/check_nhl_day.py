@@ -42,9 +42,8 @@ THEMES = ('dark', 'light')
 TARGET_MIN = 44
 
 DAY_JS = """() => {
-  const data = JSON.parse(document.getElementById('nhl-data').textContent);
   const chips = [...document.querySelectorAll('.nhl-day-chip')];
-  return {chips: chips.map(c => c.dataset.day), games: data.games.map(g => g.day)};
+  return {chips: chips.map(c => c.dataset.day), games: DATA.games.map(g => g.day)};
 }"""
 STATE_JS = """(day) => {
   const chip = document.querySelector(`.nhl-day-chip[data-day="${day}"]`);
