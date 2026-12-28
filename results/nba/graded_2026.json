@@ -3082,14 +3082,14 @@
  {
   "game_id": "401910195",
   "pick": "HOU",
-  "result": "pending",
+  "result": "wrong",
   "market_source": "espn",
   "saved_utc": "2026-12-27T16:01:37Z"
  },
  {
   "game_id": "401910196",
   "pick": "CLE",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-27T21:31:22Z"
  },
@@ -3110,7 +3110,7 @@
  {
   "game_id": "401910199",
   "pick": "ORL",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-27T21:31:22Z"
  },
