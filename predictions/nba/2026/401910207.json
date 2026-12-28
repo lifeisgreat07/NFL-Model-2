@@ -1,0 +1,97 @@
+{
+ "game_id": "401910207",
+ "season": 2026,
+ "slate": "2026-12-28",
+ "start_utc": "2026-12-29T00:30:00Z",
+ "home": "TOR",
+ "away": "NO",
+ "model_a": 0.6781,
+ "model_b": 0.6165,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8771,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 4.570725,
+  "efficiency_matchup": 4.351193,
+  "availability_matchup": -0.122883
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2978,
+   "terms": {
+    "point_matchup": 0.3233,
+    "efficiency_matchup": 0.308,
+    "availability_matchup": -0.184
+   }
+  },
+  "model_b": {
+   "base": 0.31,
+   "terms": {
+    "point_matchup": -0.01,
+    "efficiency_matchup": -0.013,
+    "availability_matchup": 0.0257,
+    "market_logit": 0.1618
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910207",
+  "home": "TOR",
+  "away": "NO",
+  "start_utc": "2026-12-29T00:30:00Z",
+  "read_utc": "2026-12-28T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -179.0,
+  "away_price": 150.0,
+  "home_prob": 0.616
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-28T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4431893",
+    "name": "Jamison Battle",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6450",
+    "name": "Kawhi Leonard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432586",
+    "name": "Nate Bittle",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4433134",
+    "name": "Scottie Barnes",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431684",
+    "name": "Trayce Jackson-Davis",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-28T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-27",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14536,
+  "training_games_priced": 14495,
+  "training_ids_sha256": "cac0f063e570257688170c662affb180c99788bb67d69ecffacf98d0be0bd302"
+ },
+ "code_sha256": "19c1ca330255f5448b1dd81205551f71d0ce030081c2cf274fc5de9eba9ade9f",
+ "code_commit": "a6ba6f6714d1a2af4e1c066ab50e6a840af01fd9"
+}
