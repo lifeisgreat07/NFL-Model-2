@@ -1,0 +1,56 @@
+{
+ "target": "src/dashboard/app_pages.js",
+ "tests": "tests/test_method_explainer.py",
+ "cases": [
+  {
+   "id": "explain-start-not-taken-apart",
+   "why": "every part counts twice: the starting point is the whole pick, not the pick less its parts.",
+   "find": "  const start = all - parts.reduce((s, [k]) => s + g.why[k], 0);\n",
+   "replace": "  const start = all;\n",
+   "expect_caught_by": "test_with_every_part_on_it_is_model_as_saved_pick"
+  },
+  {
+   "id": "explain-switch-ignored",
+   "why": "switching a part off changes nothing.",
+   "find": "  const z = start + parts.filter(([k]) => on[k]).reduce((s, [k]) => s + g.why[k], 0);\n",
+   "replace": "  const z = start + parts.reduce((s, [k]) => s + g.why[k], 0);\n",
+   "expect_caught_by": "test_switching_one_part_off_takes_just_that_part_away"
+  },
+  {
+   "id": "explain-uses-a-preview",
+   "why": "the explainer works on Tuesday's preview, whose picks are not saved.",
+   "find": "  const keys = Object.keys(weeks).filter(k => !weeks[k].preview)\n",
+   "replace": "  const keys = Object.keys(weeks)\n",
+   "expect_caught_by": "test_it_uses_the_latest_locked_week_never_a_preview_and_only_games_with_parts"
+  },
+  {
+   "id": "explain-part-way-flipped",
+   "why": "a part toward the home side is labelled toward the away side.",
+   "find": "${g.why[k] > 0 ? `toward ${escapeHtml(g.home)}` : g.why[k] < 0 ? `toward ${escapeHtml(g.away)}` : 'no effect here'}",
+   "replace": "${g.why[k] < 0 ? `toward ${escapeHtml(g.home)}` : g.why[k] > 0 ? `toward ${escapeHtml(g.away)}` : 'no effect here'}",
+   "expect_caught_by": "test_the_panel_names_the_game_the_parts_and_both_chances"
+  },
+  {
+   "id": "explain-saved-pick-claimed-always",
+   "why": "the panel calls any mix of parts Model A's saved pick.",
+   "find": "${parts.every(([k]) => on[k]) ? `, Model A's saved pick` : ''}",
+   "replace": "${`, Model A's saved pick`}",
+   "expect_caught_by": "test_the_panel_names_the_game_the_parts_and_both_chances"
+  },
+  {
+   "id": "explain-never-drawn",
+   "why": "the Methodology page never draws it.",
+   "find": "renderMethodExplainer();\n",
+   "replace": "",
+   "expect_caught_by": "test_the_methodology_page_holds_it_and_draws_it_on_load"
+  },
+  {
+   "id": "explain-switch-under-target-size",
+   "target": "src/dashboard/styles.css",
+   "why": "the switch keeps the browser default 13px box: its row is tall, but the control a finger has to hit is not.",
+   "find": ".explain-part input{width:24px; height:24px; margin:0; flex:none;}\n",
+   "replace": ".explain-part input{margin:0; flex:none;}\n",
+   "expect_caught_by": "test_each_switch_is_a_24px_target"
+  }
+ ]
+}

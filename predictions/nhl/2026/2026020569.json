@@ -1,0 +1,105 @@
+{
+ "game_id": "2026020569",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-19T20:30:00Z",
+ "home": "EDM",
+ "away": "UTA",
+ "model_a": 0.5645,
+ "model_b": null,
+ "pick": "EDM",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.502289,
+  "shot_matchup": -1.623893,
+  "goalie_matchup_2000": 0.001543
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.1577,
+    "shot_matchup": -0.0838,
+    "goalie_matchup_2000": 0.0255
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8477465,
+   "name": "Tristan Jarry",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/EdmontonJack/status/2133991453777080741?a=IlEutdzcfPiOgVlwNP0&s=20"
+  },
+  "away": {
+   "player_id": 8478872,
+   "name": "Karel Vejmelka",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T14:01:44Z",
+  "home": [
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Janmark",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Shakir Mukhamadullin",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Trent Frederic",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Maveric Lamoureux",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Carcone",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T14:01:44Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14969,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "c7f7f262736bfaba50e61c437f0dd5bb1b934a2a3f5f60e996cce8d751d60e02"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "5baf595d1820ab8df02b8323535e126f590473ea"
+}
