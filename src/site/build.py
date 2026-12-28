@@ -725,6 +725,9 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
     add_expand(out)
     add_csp(out)
     add_offline(out)
+    # Stage 123 item 85: the README's badges, read by img.shields.io (src/site/badges.py).
+    from src.site.badges import add_badges
+    add_badges(out)
     return results
 
 

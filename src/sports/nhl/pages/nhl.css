@@ -37,7 +37,7 @@
 .nhl-row-result.locked{color:var(--text-2);}
 .nhl-row-result.live{color:var(--accent);}
 .nhl-row-result.open, .nhl-row-result.off{color:var(--text-3); font-weight:500;}
-.nhl-row-detail{padding:0 0 var(--s3);}
+.nhl-row-detail{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}
 /* Stage 78 item 38 (the 2026-10-13 audit's X10): a goalie's status is a shared
    .tag, filled when confirmed and outlined otherwise, with the word; the
    Likely pill's own amber, a fifth colour job, is retired, and Confirmed no

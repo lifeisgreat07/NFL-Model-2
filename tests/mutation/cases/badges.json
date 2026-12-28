@@ -1,0 +1,36 @@
+{
+ "target": "src/site/badges.py",
+ "tests": "tests/test_badges.py",
+ "cases": [
+  {
+   "id": "badge-every-season-mixed",
+   "why": "the NFL badge mixes every season's games, not this season's.",
+   "find": "        if not f.stem.startswith(f'{seasons[-1]}_week'):\n            continue\n",
+   "replace": "",
+   "expect_caught_by": "test_the_nfl_badge_is_the_latest_seasons_lead_model_against_the_market_on_priced_games"
+  },
+  {
+   "id": "badge-model-a-always",
+   "why": "the NFL badge scores Model A where Model B led the board.",
+   "find": "            p = g.get('model_b_home_win_prob')\n            p = g.get('model_a_home_win_prob') if p is None else p\n",
+   "replace": "            p = g.get('model_a_home_win_prob')\n",
+   "expect_caught_by": "test_the_nfl_badge_is_the_latest_seasons_lead_model_against_the_market_on_priced_games"
+  },
+  {
+   "id": "badge-guesses-a-figure",
+   "why": "a figure the build cannot work out is published as zero.",
+   "find": "    if nfl:\n        n, model, market = nfl\n",
+   "replace": "    n, model, market = nfl or (0, 0.0, 0.0)\n    if True:\n",
+   "expect_caught_by": "test_a_figure_that_cannot_be_worked_out_is_left_out"
+  },
+  {
+   "id": "badge-not-built",
+   "why": "the site build never publishes the badges.",
+   "find": "    add_badges(out)\n",
+   "replace": "",
+   "expect_caught_by": "test_the_site_build_publishes_them",
+   "target": "src/site/build.py",
+   "tests": "tests/test_badges.py"
+  }
+ ]
+}

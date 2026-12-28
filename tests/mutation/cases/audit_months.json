@@ -1,0 +1,45 @@
+{
+ "target": "src/sports/nfl/generate_dashboard.py",
+ "tests": "tests/test_audit_months.py",
+ "cases": [
+  {
+   "id": "audit-months-counts-superseded",
+   "why": "a review replaced by a later run of it is counted twice.",
+   "find": "        if a.get('superseded') or not a.get('has_verdict_block') or not a.get('posted_utc'):\n",
+   "replace": "        if not a.get('has_verdict_block') or not a.get('posted_utc'):\n",
+   "expect_caught_by": "test_each_month_counts_the_newest_review_of_each_change_with_a_verdict"
+  },
+  {
+   "id": "audit-months-needs-review-passed",
+   "why": "a review sent to a person is counted as passed.",
+   "find": "        key = 'safe' if overall.startswith('SAFE') else 'review' if overall.startswith('NEEDS') else \\\n",
+   "replace": "        key = 'safe' if overall.startswith(('SAFE', 'NEEDS')) else 'review' if overall.startswith('NEEDS') else \\\n",
+   "expect_caught_by": "test_each_month_counts_the_newest_review_of_each_change_with_a_verdict"
+  },
+  {
+   "id": "audit-months-not-sent",
+   "why": "the page never gets the months.",
+   "find": "    page['months'] = audit_months(log.get('audits') or [])\n",
+   "replace": "",
+   "expect_caught_by": "test_the_page_gets_the_months_beside_the_summary"
+  },
+  {
+   "id": "audit-months-table-not-drawn",
+   "why": "the Checking page never draws the table.",
+   "find": "  </div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}",
+   "replace": "  </div>${agentsAtWork(agentLog.recent)}",
+   "expect_caught_by": "test_the_checking_page_draws_it",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_audit_months.py"
+  },
+  {
+   "id": "audit-months-empty-table",
+   "why": "an empty table is drawn with no months.",
+   "find": "  if(!Array.isArray(months) || !months.length) return '';\n",
+   "replace": "  if(!Array.isArray(months)) return '';\n",
+   "expect_caught_by": "test_no_months_no_table",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_audit_months.py"
+  }
+ ]
+}

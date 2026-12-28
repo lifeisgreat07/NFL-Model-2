@@ -1,0 +1,41 @@
+{
+ "target": "src/dashboard/app_team.js",
+ "tests": "tests/test_percentile_bars.py",
+ "cases": [
+  {
+   "id": "pct-defense-higher-is-better",
+   "why": "defense is ranked as if more points allowed were better, so the best defenses show the shortest bars (Stage 120 item 53).",
+   "find": "  {key: 'def', label: 'Defense', better: -1},\n",
+   "replace": "  {key: 'def', label: 'Defense', better: 1},\n",
+   "expect_caught_by": "test_defense_runs_the_other_way_and_the_schedule_says_harder"
+  },
+  {
+   "id": "pct-ties-count-as-beaten",
+   "why": "a team level with another counts as better than it, so a tie fills the bar (Stage 120 item 53).",
+   "find": "  return others.filter(v => better * (value - v) > 0).length / others.length;\n",
+   "replace": "  return others.filter(v => better * (value - v) >= 0).length / others.length;\n",
+   "expect_caught_by": "test_the_share_of_the_others_it_beats"
+  },
+  {
+   "id": "pct-team-counts-itself",
+   "why": "the team is counted among the others it is ranked against (Stage 120 item 53).",
+   "find": "    const others = ratings.filter(t => t.team !== team && typeof t[r.key] === 'number').map(t => t[r.key]);\n",
+   "replace": "    const others = ratings.filter(t => typeof t[r.key] === 'number').map(t => t[r.key]);\n",
+   "expect_caught_by": "test_defense_runs_the_other_way_and_the_schedule_says_harder"
+  },
+  {
+   "id": "pct-schedule-reads-as-better",
+   "why": "a hard schedule reads as the team being better (Stage 120 item 53).",
+   "find": "    const say = r.harder ? `Harder than ${beaten} of ${others.length}` : `Better than ${beaten} of ${others.length}`;\n",
+   "replace": "    const say = `Better than ${beaten} of ${others.length}`;\n",
+   "expect_caught_by": "test_defense_runs_the_other_way_and_the_schedule_says_harder"
+  },
+  {
+   "id": "pct-not-drawn",
+   "why": "the bars are built but never drawn on the team page (Stage 120 item 53).",
+   "find": "    + percentileHtml(team, teams)\n",
+   "replace": "",
+   "expect_caught_by": "test_the_team_page_draws_them_under_the_team_name"
+  }
+ ]
+}
