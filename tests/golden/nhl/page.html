@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-vjQquJzGrVdq6uh5uhZq6YRZrTGjURjZzbZGDqnnxro='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-rDzUiw6aEW4aYdpgaTB26Rut9+gLnsbMrHudGBAaqRU='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -1919,6 +1919,29 @@ function daySummary(games, picks){
   return s;
 }
 
+function columnValues(c){
+  if(Array.isArray(c)) return c;
+  if(c.i) return c.i.map(i => {
+    const v = i < 0 ? undefined : c.v[i];
+    return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
+  });
+  const rows = Array.from({length: c.n}, () => ({}));
+  for(const name of Object.keys(c.c)) columnValues(c.c[name]).forEach((v, i) => { if(v !== undefined) rows[i][name] = v; });
+  if(!c.at) return rows;
+  const out = new Array(c.len).fill(undefined);
+  c.at.forEach((at, i) => { out[at] = rows[i]; });
+  return out;
+}
+function unpackBoard(board){
+  for(const part of ['games', 'picks', 'proof', 'shots']){
+    const p = board[part];
+    if(!p || !p.$x) continue;
+    const values = columnValues(p.$x);
+    board[part] = p.$k ? Object.fromEntries(p.$k.map((id, i) => [id, values[i]])) : values;
+  }
+  return board;
+}
+
 function revealOpened(panel){
   const arriving = !!document.fonts && document.fonts.status === 'loading';
   const still = arriving || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2205,7 +2228,7 @@ document.addEventListener('error', e => {
   const t = e.target;
   if (t instanceof HTMLImageElement && t.hasAttribute('data-hide-on-error')) t.style.display = 'none';
 }, true);
-const DATA = JSON.parse(document.getElementById('nhl-data').textContent);
+const DATA = unpackBoard(JSON.parse(document.getElementById('nhl-data').textContent));
 const ET = 'America/New_York';
 
 function pct(x, digits){ return (x * 100).toFixed(digits ?? 0) + '%'; }

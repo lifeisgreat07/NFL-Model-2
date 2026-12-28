@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from src.core import columns
 from src.core.sport import SportPaths
 from src.sports.nba import site
 
@@ -33,7 +34,9 @@ def built() -> tuple[dict, str]:
 def embedded(html: str) -> dict:
     block = re.search(r'<script id="nba-data" type="application/json">(.*?)</script>', html, re.S)
     assert block is not None
-    return json.loads(block.group(1))
+    data = json.loads(block.group(1))
+    data['board'] = columns.unpack_board(data['board'])  # written in columns
+    return data
 
 
 def test_the_page_carries_the_committed_backtest_and_grid_unchanged(built: tuple[dict, str]) -> None:
