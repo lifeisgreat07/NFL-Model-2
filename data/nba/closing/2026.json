@@ -5148,6 +5148,28 @@
   "open_prob": 0.8035
  },
  {
+  "game_id": "401910197",
+  "start_utc": "2026-12-27T23:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -439.0,
+  "close_away": 342.0,
+  "close_prob": 0.7826,
+  "open_home": -427.0,
+  "open_away": 334.0,
+  "open_prob": 0.7786
+ },
+ {
+  "game_id": "401910198",
+  "start_utc": "2026-12-27T23:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -453.0,
+  "close_away": 351.0,
+  "close_prob": 0.787,
+  "open_home": -473.0,
+  "open_away": 365.0,
+  "open_prob": 0.7933
+ },
+ {
   "game_id": "401910199",
   "start_utc": "2026-12-27T23:00:00Z",
   "provider": "DraftKings",
@@ -5157,5 +5179,82 @@
   "open_home": -330.0,
   "open_away": 266.0,
   "open_prob": 0.7375
+ },
+ {
+  "game_id": "401910200",
+  "start_utc": "2026-12-27T23:00:00Z",
+  "provider": "DraftKings",
+  "close_home": 129.0,
+  "close_away": -153.0,
+  "close_prob": 0.4193,
+  "open_home": 116.0,
+  "open_away": -137.0,
+  "open_prob": 0.4447
+ },
+ {
+  "game_id": "401910201",
+  "start_utc": "2026-12-28T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -124.0,
+  "close_away": 105.0,
+  "close_prob": 0.5316,
+  "open_home": -151.0,
+  "open_away": 127.0,
+  "open_prob": 0.5773
+ },
+ {
+  "game_id": "401910202",
+  "start_utc": "2026-12-28T00:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -191.0,
+  "close_away": 160.0,
+  "close_prob": 0.6305,
+  "open_home": -246.0,
+  "open_away": 203.0,
+  "open_prob": 0.683
+ },
+ {
+  "game_id": "401910203",
+  "start_utc": "2026-12-28T01:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -541.0,
+  "close_away": 408.0,
+  "close_prob": 0.8109,
+  "open_home": -387.0,
+  "open_away": 306.0,
+  "open_prob": 0.7634
+ },
+ {
+  "game_id": "401910204",
+  "start_utc": "2026-12-28T01:30:00Z",
+  "provider": "DraftKings",
+  "close_home": -113.0,
+  "close_away": -104.0,
+  "close_prob": 0.51,
+  "open_home": 116.0,
+  "open_away": -138.0,
+  "open_prob": 0.444
+ },
+ {
+  "game_id": "401910205",
+  "start_utc": "2026-12-28T02:00:00Z",
+  "provider": "DraftKings",
+  "close_home": 381.0,
+  "close_away": -499.0,
+  "close_prob": 0.1997,
+  "open_home": 291.0,
+  "open_away": -366.0,
+  "open_prob": 0.2456
+ },
+ {
+  "game_id": "401910206",
+  "start_utc": "2026-12-28T02:00:00Z",
+  "provider": "DraftKings",
+  "close_home": -124.0,
+  "close_away": 105.0,
+  "close_prob": 0.5316,
+  "open_home": -137.0,
+  "open_away": 116.0,
+  "open_prob": 0.5553
  }
 ]
