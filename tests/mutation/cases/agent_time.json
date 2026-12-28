@@ -1,0 +1,52 @@
+{
+ "target": "src/sports/nfl/recent_runs.py",
+ "tests": "tests/test_agent_time.py",
+ "cases": [
+  {
+   "id": "agent-time-counts-failed-runs",
+   "why": "a run that stopped at once is counted as the agent's work.",
+   "find": "        mins = sorted(r['minutes'] for r in done if r['conclusion'] == 'success' and r['minutes'] is not None)\n",
+   "replace": "        mins = sorted(r['minutes'] for r in done if r['minutes'] is not None)\n",
+   "expect_caught_by": "test_each_agent_gets_its_finished_runs_median_and_total"
+  },
+  {
+   "id": "agent-time-one-failure-loses-all",
+   "why": "one agent's unreadable runs lose every agent's time.",
+   "find": "            print(f'{name}: runs not read ({type(exc).__name__}: {exc})')\n            continue\n",
+   "replace": "            raise\n",
+   "expect_caught_by": "test_an_agent_that_cannot_be_read_is_left_out_and_the_rest_still_are"
+  },
+  {
+   "id": "agent-time-median-is-the-middle-run",
+   "why": "an even count's median is the upper middle run, not the mean of the two.",
+   "find": "        median = mins[mid] if len(mins) % 2 else (mins[mid - 1] + mins[mid]) / 2\n",
+   "replace": "        median = mins[mid]\n",
+   "expect_caught_by": "test_each_agent_gets_its_finished_runs_median_and_total"
+  },
+  {
+   "id": "agent-time-not-written",
+   "why": "the runs file never carries the agents.",
+   "find": "                               'agents': agent_time(args.repo, token, get)},\n",
+   "replace": "                               },\n",
+   "expect_caught_by": "test_the_runs_file_carries_the_agents"
+  },
+  {
+   "id": "agent-time-not-drawn",
+   "why": "the Checking page never draws the table.",
+   "find": "${agentsAtWork(agentLog.recent)}${agentTimeHtml(recentRuns && recentRuns.agents)}`;\n",
+   "replace": "${agentsAtWork(agentLog.recent)}`;\n",
+   "expect_caught_by": "test_the_checking_page_draws_it",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_agent_time.py"
+  },
+  {
+   "id": "agent-time-no-cost-note",
+   "why": "the table drops why time is the cost shown.",
+   "find": " They run on a subscription,\n    not a metered key, so a run has no price of its own: the time below is the whole cost that can be shown.",
+   "replace": "",
+   "expect_caught_by": "test_the_table_gives_each_agent_and_says_why_time_is_the_cost",
+   "target": "src/dashboard/app_pages.js",
+   "tests": "tests/test_agent_time.py"
+  }
+ ]
+}

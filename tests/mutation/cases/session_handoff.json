@@ -1,0 +1,41 @@
+{
+ "target": "src/agents/session_start.py",
+ "tests": "tests/test_session_handoff.py",
+ "cases": [
+  {
+   "id": "handoff-pushed-unchecked",
+   "why": "every worktree's branch is called pushed, whether origin has its head or not.",
+   "find": "        pushed = bool(branch) and git('rev-parse', '--verify', '-q', f'origin/{branch}') == head\n",
+   "replace": "        pushed = bool(branch)\n",
+   "expect_caught_by": "test_each_worktree_says_its_branch_how_far_ahead_and_whether_origin_has_it"
+  },
+  {
+   "id": "handoff-last-worktree-lost",
+   "why": "the last worktree in git's list is dropped.",
+   "find": "    if cur:\n        out.append(cur)\n    return out\n",
+   "replace": "    return out\n",
+   "expect_caught_by": "test_the_porcelain_list_reads_as_one_record_per_worktree"
+  },
+  {
+   "id": "handoff-overwrites",
+   "why": "the handoff file is overwritten, losing the session's own notes.",
+   "find": "    with path.open('a', encoding='utf-8') as fh:\n",
+   "replace": "    with path.open('w', encoding='utf-8') as fh:\n",
+   "expect_caught_by": "test_the_handoff_is_appended_dated_and_holds_the_derived_state"
+  },
+  {
+   "id": "handoff-github-even-offline",
+   "why": "--offline still reads GitHub.",
+   "find": "        if not offline:\n            (github or github_state)()\n",
+   "replace": "        (github or github_state)()\n",
+   "expect_caught_by": "test_offline_leaves_github_out"
+  },
+  {
+   "id": "handoff-worktrees-not-listed",
+   "why": "session start never lists the worktrees.",
+   "find": "    branches()\n    worktrees()\n    context_file()\n",
+   "replace": "    branches()\n    context_file()\n",
+   "expect_caught_by": "test_session_start_lists_the_worktrees_and_takes_handoff"
+  }
+ ]
+}

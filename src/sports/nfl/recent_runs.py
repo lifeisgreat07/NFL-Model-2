@@ -121,6 +121,32 @@ def fetch_all(repo, token=None, get=_get, shown=SHOWN):
     return out
 
 
+#: Stage 122 item 80: each agent's own workflow, read for the time its runs take.
+AGENTS = {'booth-pr-audit.yml': 'Booth', 'scout-preflight.yml': 'Scout', 'spotter.yml': 'Spotter',
+          'line-judge-diagnose.yml': 'Line Judge'}
+
+
+def agent_time(repo, token=None, get=_get, shown=SHOWN):
+    """{agent: runs, median and total minutes} over each agent workflow's last `shown` runs that finished with
+    success, so a run that stopped at once (a Dependabot pull request has no secrets to run an agent with) is
+    not counted as the agent's work. An agent whose runs cannot be read is left out; the others still are."""
+    out = {}
+    for file, name in AGENTS.items():
+        try:
+            data = get(f'{API}/repos/{repo}/actions/workflows/{file}/runs?per_page={shown}', token)
+        except Exception as exc:  # one agent unread is not a failure of the rest
+            print(f'{name}: runs not read ({type(exc).__name__}: {exc})')
+            continue
+        done = [row(r, name) for r in data.get('workflow_runs', [])]
+        mins = sorted(r['minutes'] for r in done if r['conclusion'] == 'success' and r['minutes'] is not None)
+        if not mins:
+            continue
+        mid = len(mins) // 2
+        median = mins[mid] if len(mins) % 2 else (mins[mid - 1] + mins[mid]) / 2
+        out[name] = {'runs': len(mins), 'median_minutes': round(median, 1), 'total_minutes': round(sum(mins), 1)}
+    return out
+
+
 def newest(by_workflow, shown=SHOWN):
     """The `shown` most recent runs across every job, newest first."""
     rows = [r for runs in by_workflow.values() for r in runs]
@@ -149,7 +175,8 @@ def main(argv=None, get=_get, now=None):
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'read_utc': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'runs': runs,
-                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()}},
+                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()},
+                               'agents': agent_time(args.repo, token, get)},
                               indent=2) + '\n', encoding='utf-8')
     print(f'{len(runs)} recent runs written to {out}')
     return 0
