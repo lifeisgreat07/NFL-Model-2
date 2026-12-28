@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-NDrLn87H5VpUm/Fgpj38fqopgDqeuVS23gId2fs7Q9I='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-vjQquJzGrVdq6uh5uhZq6YRZrTGjURjZzbZGDqnnxro='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -1236,7 +1236,7 @@ html[data-density="compact"] #game-grid .nfl-row{min-height:40px;}
 .nhl-row-result.locked{color:var(--text-2);}
 .nhl-row-result.live{color:var(--accent);}
 .nhl-row-result.open, .nhl-row-result.off{color:var(--text-3); font-weight:500;}
-.nhl-row-detail{padding:0 0 var(--s3);}
+.nhl-row-detail{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}
 .nhl-goalie{margin-left:var(--s1); vertical-align:1px;}
 .game-card.nhl-not-saved{opacity:.92;}
 .game-card.nhl-not-saved .nhl-wait-note{font-size:var(--fs-13); color:var(--text-2);}
@@ -1914,8 +1914,13 @@ function daySummary(games, picks){
 }
 
 function revealOpened(panel){
-  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arriving = !!document.fonts && document.fonts.status === 'loading';
+  const still = arriving || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   panel.scrollIntoView({block: 'nearest', behavior: still ? 'auto' : 'smooth'});
+  if(!arriving) return;
+  let moved = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, {once: true, passive: true}));
+  document.fonts.ready.then(() => { if(!moved && panel.isConnected) panel.scrollIntoView({block: 'nearest'}); });
 }
 
 function stepWeek(by){
