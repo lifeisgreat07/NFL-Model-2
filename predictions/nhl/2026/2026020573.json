@@ -1,0 +1,109 @@
+{
+ "game_id": "2026020573",
+ "season": 2026,
+ "slate": "2026-12-19",
+ "start_utc": "2026-12-20T00:00:00Z",
+ "home": "MIN",
+ "away": "MTL",
+ "model_a": 0.6089,
+ "model_b": 0.6051,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.499456,
+  "shot_matchup": 1.745114,
+  "goalie_matchup_2000": 0.00212
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.1568,
+    "shot_matchup": 0.0897,
+    "goalie_matchup_2000": 0.0362
+   }
+  },
+  "model_b": {
+   "base": 0.1546,
+   "terms": {
+    "goal_matchup": -0.115,
+    "shot_matchup": 0.0227,
+    "goalie_matchup_2000": 0.0061,
+    "market_logit": 0.3585
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020573",
+  "start_utc": "2026-12-20T00:00:00Z",
+  "home": "MIN",
+  "away": "MTL",
+  "book": "DraftKings",
+  "home_price": -166.0,
+  "away_price": 140.0,
+  "home_prob": 0.5996,
+  "read_utc": "2026-12-19T21:01:40Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482661,
+   "name": "Jesper Wallstedt",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/RussoHockey/status/2133618913506136406?a=c6cgGVqGPUSskH9b1lM&s=20"
+  },
+  "away": {
+   "player_id": 8484170,
+   "name": "Jacob Fowler",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/renlavoietva/status/2134343270054707318"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-19",
+  "read_utc": "2026-12-19T21:01:40Z",
+  "home": [
+   {
+    "name": "Kirill Kaprizov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yakov Trenin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Chris Kreider",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-19T21:01:40Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-18",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14969,
+  "training_games_priced": 7906,
+  "training_ids_sha256": "c7f7f262736bfaba50e61c437f0dd5bb1b934a2a3f5f60e996cce8d751d60e02"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "e87e65aaca9c62a3c5288850486e240f26f686d3"
+}

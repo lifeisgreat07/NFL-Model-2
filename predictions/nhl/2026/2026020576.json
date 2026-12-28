@@ -1,0 +1,90 @@
+{
+ "game_id": "2026020576",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-20T18:00:00Z",
+ "home": "BOS",
+ "away": "PHI",
+ "model_a": 0.5487,
+ "model_b": null,
+ "pick": "BOS",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.326872,
+  "shot_matchup": -0.584864,
+  "goalie_matchup_2000": -0.00186
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.1029,
+    "shot_matchup": -0.0302,
+    "goalie_matchup_2000": -0.0373
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8480280,
+   "name": "Jeremy Swayman",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8479361,
+   "name": "Joseph Woll",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-20",
+  "read_utc": "2026-12-20T14:01:35Z",
+  "home": [
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T14:01:35Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14978,
+  "training_games_priced": 7913,
+  "training_ids_sha256": "a21c8dae0b5a944fb2fd197452653c33570391891b484c2b2c70d090258974e8"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "a8ec0751d37c22cf44d05c69358e676c066234f7"
+}

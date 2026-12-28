@@ -1,0 +1,109 @@
+{
+ "game_id": "2026020564",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T01:00:00Z",
+ "home": "MIN",
+ "away": "ANA",
+ "model_a": 0.6263,
+ "model_b": 0.6254,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.868442,
+  "shot_matchup": 0.518788,
+  "goalie_matchup_2000": 0.003231
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": 0.2732,
+    "shot_matchup": 0.0266,
+    "goalie_matchup_2000": 0.0563
+   }
+  },
+  "model_b": {
+   "base": 0.1544,
+   "terms": {
+    "goal_matchup": -0.1995,
+    "shot_matchup": 0.0068,
+    "goalie_matchup_2000": 0.0085,
+    "market_logit": 0.5421
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020564",
+  "start_utc": "2026-12-19T01:00:00Z",
+  "home": "MIN",
+  "away": "ANA",
+  "book": "DraftKings",
+  "home_price": -192.0,
+  "away_price": 160.0,
+  "home_prob": 0.6309,
+  "read_utc": "2026-12-18T21:01:38Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8479406,
+   "name": "Filip Gustavsson",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/RussoHockey/status/2133618913506136406?a=c6cgGVqGPUSskH9b1lM&s=20"
+  },
+  "away": {
+   "player_id": 8478024,
+   "name": "Ville Husso",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/hlrule/status/2133983808005275894?s=19"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-18",
+  "read_utc": "2026-12-18T21:01:38Z",
+  "home": [
+   {
+    "name": "Kirill Kaprizov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yakov Trenin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jeff Malott",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:01:38Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14961,
+  "training_games_priced": 7899,
+  "training_ids_sha256": "acee4f500b86963f01a084ef7dae6fb55888f9d6e16ba6f128708a85ebae5d8d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "d15dcdf79adf6d7c3bc84a6d8603297defc89866"
+}
