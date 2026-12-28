@@ -1119,6 +1119,9 @@ def main() -> None:
 
     print("Building season accuracy summary...")
     accuracy_js = build_accuracy_summary(all_graded)
+    # Stage 122 item 71: the latest checked weekly recap (src/sports/nfl/recap.py).
+    from src.sports.nfl import recap
+    accuracy_js['recap'] = recap.latest()
 
     calibration_js = load_calibration()
     if calibration_js is None:

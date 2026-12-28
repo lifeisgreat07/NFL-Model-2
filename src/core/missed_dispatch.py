@@ -77,6 +77,7 @@ DISPATCHED: dict[str, tuple[str, ...]] = {
 #: Workflow file -> why its cron is left to GitHub alone.
 NOT_DISPATCHED: dict[str, str] = {
     'nightly-random-order.yml': 'reads main and writes nothing, so a late start costs nothing',
+    'nfl-weekly-recap.yml': 'a recap published a few hours late costs nothing; the week it recaps is already graded',
     'line-judge-digest.yml': 'a weekly count posted a few hours late costs nothing',
     'browser-checks.yml': 'reads main and writes nothing, so a late start costs nothing',
     'ncaam-collect.yml': 'reads the last three days, so a late or missed run is caught up by the next',

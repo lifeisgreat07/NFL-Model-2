@@ -42,6 +42,7 @@ WATCHED = {
     'nfl-weekly-update.yml': 'NFL weekly update',
     'nfl-lock-net.yml': 'NFL lock safety net',
     'nfl-weekend-refresh.yml': 'NFL weekend refresh',
+    'nfl-weekly-recap.yml': 'NFL weekly recap',
     'nfl-nightly-canary.yml': 'Nightly data check',
     'nightly-mutation.yml': 'Nightly test of the tests',
     'nightly-random-order.yml': 'Nightly shuffled tests',
