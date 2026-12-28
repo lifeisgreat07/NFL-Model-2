@@ -80,7 +80,7 @@ function auditMonthsHtml(months){
    subscription, not a metered key, so a run has no price of its own. */
 function agentTimeHtml(times){
   if(!times || !Object.keys(times).length) return '';
-  const rows = Object.entries(times).map(([name, t]) => `<tr><th scope="row">${escapeHtml(name)}</th>`
+  const rows = Object.entries(times).map(([name, t]) => `<tr><td>${escapeHtml(name)}</td>`
     + `<td class="num">${Number(t.runs)}</td><td class="num">${Number(t.median_minutes).toFixed(1)}</td>`
     + `<td class="num">${Math.round(Number(t.total_minutes))}</td></tr>`).join('');
   return `<div class="method-block">
