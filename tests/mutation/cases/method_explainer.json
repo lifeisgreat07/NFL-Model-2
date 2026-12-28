@@ -43,6 +43,14 @@
    "find": "renderMethodExplainer();\n",
    "replace": "",
    "expect_caught_by": "test_the_methodology_page_holds_it_and_draws_it_on_load"
+  },
+  {
+   "id": "explain-switch-under-target-size",
+   "target": "src/dashboard/styles.css",
+   "why": "the switch keeps the browser default 13px box: its row is tall, but the control a finger has to hit is not.",
+   "find": ".explain-part input{width:24px; height:24px; margin:0; flex:none;}\n",
+   "replace": ".explain-part input{margin:0; flex:none;}\n",
+   "expect_caught_by": "test_each_switch_is_a_24px_target"
   }
  ]
 }

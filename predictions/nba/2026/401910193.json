@@ -1,0 +1,128 @@
+{
+ "game_id": "401910193",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-27T01:00:00Z",
+ "home": "DAL",
+ "away": "PHX",
+ "model_a": 0.6097,
+ "model_b": 0.5552,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8471,
+  "away": 0.7867
+ },
+ "features": {
+  "point_matchup": 0.395267,
+  "efficiency_matchup": 0.563573,
+  "availability_matchup": 0.060326
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2976,
+   "terms": {
+    "point_matchup": 0.0281,
+    "efficiency_matchup": 0.04,
+    "availability_matchup": 0.0805
+   }
+  },
+  "model_b": {
+   "base": 0.3099,
+   "terms": {
+    "point_matchup": -0.001,
+    "efficiency_matchup": -0.0018,
+    "availability_matchup": -0.011,
+    "market_logit": -0.0745
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910193",
+  "home": "DAL",
+  "away": "PHX",
+  "start_utc": "2026-12-27T01:00:00Z",
+  "read_utc": "2026-12-26T21:31:21Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -140.0,
+  "away_price": 119.0,
+  "home_prob": 0.5609
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-26T21:31:21Z",
+  "home": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278594",
+    "name": "Naji Marshall",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106040",
+    "name": "Tobi Lawal",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4278585",
+    "name": "Collin Gillespie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3155526",
+    "name": "Dillon Brooks",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5041953",
+    "name": "Koa Peat",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T21:31:21Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-25",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14516,
+  "training_games_priced": 14475,
+  "training_ids_sha256": "b0f25d91c8ec2e457b8f6609323d54bb8cdaef94fb9bd145d02781ff81a09c2e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "4d956126369ee760e23fefee5e2807494ba0cb6d"
+}

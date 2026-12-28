@@ -1,0 +1,118 @@
+{
+ "game_id": "401910162",
+ "season": 2026,
+ "slate": "2026-12-21",
+ "start_utc": "2026-12-22T00:30:00Z",
+ "home": "BKN",
+ "away": "POR",
+ "model_a": 0.3243,
+ "model_b": 0.2519,
+ "pick": "POR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8754,
+  "away": 0.9148
+ },
+ "features": {
+  "point_matchup": -6.864653,
+  "efficiency_matchup": -6.846585,
+  "availability_matchup": -0.039382
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2994,
+   "terms": {
+    "point_matchup": -0.4851,
+    "efficiency_matchup": -0.4843,
+    "availability_matchup": -0.0641
+   }
+  },
+  "model_b": {
+   "base": 0.3117,
+   "terms": {
+    "point_matchup": 0.0147,
+    "efficiency_matchup": 0.0205,
+    "availability_matchup": 0.0082,
+    "market_logit": -1.4436
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910162",
+  "home": "BKN",
+  "away": "POR",
+  "start_utc": "2026-12-22T00:30:00Z",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 278.0,
+  "away_price": -348.0,
+  "home_prob": 0.254
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-21T21:31:33Z",
+  "home": [
+   {
+    "athlete_id": "4432194",
+    "name": "Day'Ron Sharpe",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5175643",
+    "name": "Egor Demin",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5101761",
+    "name": "Mikel Brown Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4397688",
+    "name": "Trey Murphy III",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "6606",
+    "name": "Damian Lillard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3995",
+    "name": "Jrue Holiday",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4914336",
+    "name": "Shaedon Sharpe",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4578893",
+    "name": "Vit Krejci",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-21T21:31:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-20",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14483,
+  "training_games_priced": 14442,
+  "training_ids_sha256": "bc20a0e1d13450d186ba78d90eb212c5c3849573a4851f8ef01bb6abae138b5e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "33cf1aa7708cbdf276763835024054803b7e099b"
+}

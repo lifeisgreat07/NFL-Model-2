@@ -1,0 +1,138 @@
+{
+ "game_id": "401910183",
+ "season": 2026,
+ "slate": "2026-12-23",
+ "start_utc": "2026-12-24T02:00:00Z",
+ "home": "PHX",
+ "away": "IND",
+ "model_a": 0.5877,
+ "model_b": 0.532,
+ "pick": "PHX",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7814,
+  "away": 0.8936
+ },
+ "features": {
+  "point_matchup": 1.669956,
+  "efficiency_matchup": 1.510518,
+  "availability_matchup": -0.112241
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2996,
+   "terms": {
+    "point_matchup": 0.118,
+    "efficiency_matchup": 0.1067,
+    "availability_matchup": -0.17
+   }
+  },
+  "model_b": {
+   "base": 0.3119,
+   "terms": {
+    "point_matchup": -0.0038,
+    "efficiency_matchup": -0.0047,
+    "availability_matchup": 0.0219,
+    "market_logit": -0.1974
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910183",
+  "home": "PHX",
+  "away": "IND",
+  "start_utc": "2026-12-24T02:00:00Z",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -124.0,
+  "away_price": 105.0,
+  "home_prob": 0.5316
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-23T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "4278585",
+    "name": "Collin Gillespie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3155526",
+    "name": "Dillon Brooks",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5041953",
+    "name": "Koa Peat",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066383",
+    "name": "Miles Bridges",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105854",
+    "name": "Braden Smith",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4017837",
+    "name": "Ivica Zubac",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5157066",
+    "name": "Johnny Furphy",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3133603",
+    "name": "Kelly Oubre Jr.",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2530530",
+    "name": "T.J. McConnell",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-23T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14496,
+  "training_games_priced": 14455,
+  "training_ids_sha256": "eaf93dc82454449d78afc07cad2c4a2f2cad8cf38a1bf7ba3cdc8a1107c4089b"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "195e6e4c88891c4a2b31b303eaa3abee3b1fd21e"
+}
