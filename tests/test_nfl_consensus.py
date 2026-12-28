@@ -124,6 +124,6 @@ def test_the_page_says_the_check():
 
 def test_the_weekly_run_reads_it_right_after_the_lock_and_never_risks_a_pick():
     wf = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
-    step = wf[wf.index('- name: Read the consensus line'):wf.index('- name: Is the ratings snapshot')]
+    step = wf[wf.index('- name: Read the consensus line'):].split('\n      - name:', 1)[0]  # this step only
     assert 'continue-on-error: true' in step and 'ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}' in step
     assert wf.index('- name: Generate/lock in this week') < wf.index('- name: Read the consensus line')
