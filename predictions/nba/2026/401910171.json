@@ -1,0 +1,153 @@
+{
+ "game_id": "401910171",
+ "season": 2026,
+ "slate": "2026-12-22",
+ "start_utc": "2026-12-23T03:30:00Z",
+ "home": "GS",
+ "away": "DAL",
+ "model_a": 0.5141,
+ "model_b": 0.4327,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.6656,
+  "away": 0.8348
+ },
+ "features": {
+  "point_matchup": 0.090371,
+  "efficiency_matchup": 0.03532,
+  "availability_matchup": -0.169163
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2999,
+   "terms": {
+    "point_matchup": 0.0064,
+    "efficiency_matchup": 0.0024,
+    "availability_matchup": -0.2522
+   }
+  },
+  "model_b": {
+   "base": 0.3121,
+   "terms": {
+    "point_matchup": -0.0002,
+    "efficiency_matchup": -0.0001,
+    "availability_matchup": 0.0329,
+    "market_logit": -0.6154
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910171",
+  "home": "GS",
+  "away": "DAL",
+  "start_utc": "2026-12-23T03:30:00Z",
+  "read_utc": "2026-12-22T21:31:20Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 123.0,
+  "away_price": -145.0,
+  "home_prob": 0.4311
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-22T21:31:20Z",
+  "home": [
+   {
+    "athlete_id": "3213",
+    "name": "Al Horford",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4397886",
+    "name": "Charles Bassey",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6589",
+    "name": "Draymond Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134903",
+    "name": "Gary Payton II",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278594",
+    "name": "Naji Marshall",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-22T21:31:20Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-21",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14493,
+  "training_games_priced": 14452,
+  "training_ids_sha256": "f32bcc9ca8253bee3d9b8e249595f1b602f171461215eba5b4709fa8b1dd0f5f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "b1396e2258215e6f11ee0b8d80c05848c44e468c"
+}

@@ -1,0 +1,123 @@
+{
+ "game_id": "401910119",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:00:00Z",
+ "home": "DET",
+ "away": "PHX",
+ "model_a": 0.686,
+ "model_b": 0.6423,
+ "pick": "DET",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7225,
+  "away": 0.832
+ },
+ "features": {
+  "point_matchup": 4.515636,
+  "efficiency_matchup": 4.628724,
+  "availability_matchup": -0.109494
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": 0.3195,
+    "efficiency_matchup": 0.3276,
+    "availability_matchup": -0.1659
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": -0.0104,
+    "efficiency_matchup": -0.0145,
+    "availability_matchup": 0.0215,
+    "market_logit": 0.2762
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910119",
+  "home": "DET",
+  "away": "PHX",
+  "start_utc": "2026-12-17T00:00:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -202.0,
+  "away_price": 168.0,
+  "home_prob": 0.6419
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "4432166",
+    "name": "Cade Cunningham",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395702",
+    "name": "Isaiah Joe",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4433621",
+    "name": "Jalen Duren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2596112",
+    "name": "Javonte Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278562",
+    "name": "Paul Reed",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2990962",
+    "name": "Taurean Prince",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4278585",
+    "name": "Collin Gillespie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5041953",
+    "name": "Koa Peat",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3913174",
+    "name": "Luke Kennard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701232",
+    "name": "Mark Williams",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

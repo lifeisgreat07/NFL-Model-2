@@ -1,0 +1,119 @@
+{
+ "game_id": "2026020618",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-28T01:00:00Z",
+ "home": "ANA",
+ "away": "COL",
+ "model_a": 0.3894,
+ "model_b": 0.3846,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.081349,
+  "shot_matchup": -3.62547,
+  "goalie_matchup_2000": -0.004534
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1612,
+   "terms": {
+    "goal_matchup": -0.3404,
+    "shot_matchup": -0.1854,
+    "goalie_matchup_2000": -0.0854
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.2379,
+    "shot_matchup": -0.0456,
+    "goalie_matchup_2000": -0.0124,
+    "market_logit": -0.8069
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020618",
+  "start_utc": "2026-12-28T01:00:00Z",
+  "home": "ANA",
+  "away": "COL",
+  "book": "DraftKings",
+  "home_price": 145.0,
+  "away_price": -175.0,
+  "home_prob": 0.3908,
+  "read_utc": "2026-12-27T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8478024,
+   "name": "Ville Husso",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8475809,
+   "name": "Scott Wedgewood",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-27",
+  "read_utc": "2026-12-27T21:01:43Z",
+  "home": [
+   {
+    "name": "Jeff Malott",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Logan O'Connor",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "position": "G",
+    "status": "Out"
+   },
+   {
+    "name": "Trent Miner",
+    "position": "G",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15014,
+  "training_games_priced": 7946,
+  "training_ids_sha256": "a719e87638a37a4910b98ad9b1066de6f8498b821692226990857280549c03b7"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "df3f80f17ba4506a96088aeea494d4b4fe7ba53c"
+}

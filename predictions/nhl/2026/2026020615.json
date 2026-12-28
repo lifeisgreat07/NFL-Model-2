@@ -1,0 +1,129 @@
+{
+ "game_id": "2026020615",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-28T00:00:00Z",
+ "home": "MTL",
+ "away": "DAL",
+ "model_a": 0.498,
+ "model_b": 0.4728,
+ "pick": "DAL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.234859,
+  "shot_matchup": -1.762297,
+  "goalie_matchup_2000": -9.9e-05
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1612,
+   "terms": {
+    "goal_matchup": -0.074,
+    "shot_matchup": -0.0902,
+    "goalie_matchup_2000": -0.0049
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.0514,
+    "shot_matchup": -0.0221,
+    "goalie_matchup_2000": -0.0007,
+    "market_logit": -0.2945
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020615",
+  "start_utc": "2026-12-28T00:00:00Z",
+  "home": "MTL",
+  "away": "DAL",
+  "book": "DraftKings",
+  "home_price": -102.0,
+  "away_price": -118.0,
+  "home_prob": 0.4826,
+  "read_utc": "2026-12-27T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8484170,
+   "name": "Jacob Fowler",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8479979,
+   "name": "Jake Oettinger",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MikeHeika/status/2137238414076346372?Ow=1noemDOzUpDlFtxGT24&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-27",
+  "read_utc": "2026-12-27T21:01:43Z",
+  "home": [
+   {
+    "name": "Dylan Larkin",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Juraj Slafkovsky",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jason Robertson",
+    "position": "LW",
+    "status": "Out"
+   },
+   {
+    "name": "Matt Duchene",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mikko Rantanen",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Radek Faksa",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tyler Seguin",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15014,
+  "training_games_priced": 7946,
+  "training_ids_sha256": "a719e87638a37a4910b98ad9b1066de6f8498b821692226990857280549c03b7"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "df3f80f17ba4506a96088aeea494d4b4fe7ba53c"
+}

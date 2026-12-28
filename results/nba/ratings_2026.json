@@ -1,155 +1,155 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-28",
  "teams": [
   {
    "team": "SA",
-   "point": 7.1581,
-   "efficiency": 7.0115
+   "point": 7.1924,
+   "efficiency": 7.0892
   },
   {
    "team": "BOS",
-   "point": 6.6422,
-   "efficiency": 6.7526
+   "point": 7.1583,
+   "efficiency": 7.2121
   },
   {
    "team": "HOU",
-   "point": 5.0222,
-   "efficiency": 5.0563
+   "point": 5.2741,
+   "efficiency": 5.2881
   },
   {
    "team": "OKC",
-   "point": 4.907,
-   "efficiency": 4.7614
-  },
-  {
-   "team": "NY",
-   "point": 4.3564,
-   "efficiency": 4.4503
-  },
-  {
-   "team": "MIN",
-   "point": 4.2737,
-   "efficiency": 4.1521
+   "point": 4.871,
+   "efficiency": 4.7325
   },
   {
    "team": "DET",
-   "point": 3.8628,
-   "efficiency": 3.8515
+   "point": 3.5535,
+   "efficiency": 3.5438
   },
   {
-   "team": "LAL",
-   "point": 2.531,
-   "efficiency": 2.4581
+   "team": "NY",
+   "point": 3.4915,
+   "efficiency": 3.5704
   },
   {
-   "team": "MIA",
-   "point": 1.7036,
-   "efficiency": 1.6483
-  },
-  {
-   "team": "POR",
-   "point": 1.4725,
-   "efficiency": 1.4956
-  },
-  {
-   "team": "ATL",
-   "point": 1.3201,
-   "efficiency": 1.3172
+   "team": "MIN",
+   "point": 3.1987,
+   "efficiency": 3.0919
   },
   {
    "team": "DEN",
-   "point": 1.2411,
-   "efficiency": 1.1357
+   "point": 2.6471,
+   "efficiency": 2.5076
+  },
+  {
+   "team": "LAL",
+   "point": 2.0903,
+   "efficiency": 2.055
   },
   {
    "team": "MEM",
-   "point": 1.0908,
-   "efficiency": 1.0903
+   "point": 1.3697,
+   "efficiency": 1.3327
   },
   {
-   "team": "TOR",
-   "point": 0.9225,
-   "efficiency": 0.7042
+   "team": "ATL",
+   "point": 1.3242,
+   "efficiency": 1.3004
+  },
+  {
+   "team": "POR",
+   "point": 0.8316,
+   "efficiency": 0.8963
   },
   {
    "team": "ORL",
-   "point": 0.4854,
-   "efficiency": 0.5254
-  },
-  {
-   "team": "GS",
-   "point": 0.0957,
-   "efficiency": 0.0765
+   "point": 0.5491,
+   "efficiency": 0.5372
   },
   {
    "team": "CLE",
-   "point": -0.4108,
-   "efficiency": -0.509
+   "point": 0.4117,
+   "efficiency": 0.325
   },
   {
-   "team": "PHX",
-   "point": -0.6508,
-   "efficiency": -0.7752
+   "team": "MIA",
+   "point": 0.0757,
+   "efficiency": 0.0631
   },
   {
    "team": "DAL",
-   "point": -0.7192,
-   "efficiency": -0.6708
+   "point": 0.0479,
+   "efficiency": 0.1049
   },
   {
-   "team": "PHI",
-   "point": -1.1985,
-   "efficiency": -1.2989
-  },
-  {
-   "team": "LAC",
-   "point": -1.2288,
-   "efficiency": -1.24
+   "team": "TOR",
+   "point": -0.1321,
+   "efficiency": -0.3444
   },
   {
    "team": "CHA",
-   "point": -1.9463,
-   "efficiency": -1.9336
+   "point": -0.4122,
+   "efficiency": -0.3126
+  },
+  {
+   "team": "PHX",
+   "point": -0.6002,
+   "efficiency": -0.7356
+  },
+  {
+   "team": "GS",
+   "point": -0.6929,
+   "efficiency": -0.7127
+  },
+  {
+   "team": "PHI",
+   "point": -1.0641,
+   "efficiency": -1.1717
   },
   {
    "team": "IND",
-   "point": -2.317,
-   "efficiency": -2.2408
+   "point": -1.2982,
+   "efficiency": -1.2341
   },
   {
    "team": "CHI",
-   "point": -3.8736,
-   "efficiency": -3.6281
+   "point": -2.3894,
+   "efficiency": -2.2367
   },
   {
-   "team": "NO",
-   "point": -4.1827,
-   "efficiency": -4.1795
+   "team": "LAC",
+   "point": -3.1481,
+   "efficiency": -3.1107
   },
   {
    "team": "UTAH",
-   "point": -4.4355,
-   "efficiency": -4.26
+   "point": -4.5815,
+   "efficiency": -4.359
   },
   {
    "team": "BKN",
-   "point": -5.3745,
-   "efficiency": -5.3292
+   "point": -4.5877,
+   "efficiency": -4.569
   },
   {
-   "team": "MIL",
-   "point": -6.3543,
-   "efficiency": -6.3484
+   "team": "NO",
+   "point": -4.7028,
+   "efficiency": -4.6956
   },
   {
    "team": "WSH",
-   "point": -6.769,
-   "efficiency": -6.602
+   "point": -5.9266,
+   "efficiency": -5.7865
+  },
+  {
+   "team": "MIL",
+   "point": -6.7099,
+   "efficiency": -6.7204
   },
   {
    "team": "SAC",
-   "point": -7.6241,
-   "efficiency": -7.4713
+   "point": -7.8412,
+   "efficiency": -7.6614
   }
  ]
 }
