@@ -1,0 +1,90 @@
+{
+ "game_id": "2026020560",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-18T18:00:00Z",
+ "home": "OTT",
+ "away": "CHI",
+ "model_a": 0.773,
+ "model_b": null,
+ "pick": "OTT",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 1.678336,
+  "shot_matchup": 8.447808,
+  "goalie_matchup_2000": 0.005697
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1603,
+   "terms": {
+    "goal_matchup": 0.528,
+    "shot_matchup": 0.4352,
+    "goalie_matchup_2000": 0.1017
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8476999,
+   "name": "Linus Ullmark",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/GraemeNichols/status/2133856216560422924"
+  },
+  "away": {
+   "player_id": 8482123,
+   "name": "Drew Commesso",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/BenPopeCST/status/2133878097397035093"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-18",
+  "read_utc": "2026-12-18T14:01:33Z",
+  "home": [
+   {
+    "name": "Warren Foegele",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Eklund",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T14:01:33Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14961,
+  "training_games_priced": 7899,
+  "training_ids_sha256": "acee4f500b86963f01a084ef7dae6fb55888f9d6e16ba6f128708a85ebae5d8d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "b4346959051ef920a43ffa8bdbceb57bda3bf02b"
+}

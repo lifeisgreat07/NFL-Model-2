@@ -1,0 +1,90 @@
+{
+ "game_id": "2026020612",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-27T20:00:00Z",
+ "home": "CHI",
+ "away": "PHI",
+ "model_a": 0.4023,
+ "model_b": null,
+ "pick": "PHI",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.924241,
+  "shot_matchup": -5.300345,
+  "goalie_matchup_2000": 0.00044
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1612,
+   "terms": {
+    "goal_matchup": -0.291,
+    "shot_matchup": -0.271,
+    "goalie_matchup_2000": 0.0049
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8482123,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Drew Commesso"
+  },
+  "away": {
+   "player_id": 8479361,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Joseph Woll"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-27",
+  "read_utc": "2026-12-27T14:01:42Z",
+  "home": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Dan Vladar",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Grebenkin",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Owen Tippett",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T14:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15014,
+  "training_games_priced": 7946,
+  "training_ids_sha256": "a719e87638a37a4910b98ad9b1066de6f8498b821692226990857280549c03b7"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "86737f9a2064debcf8c53fb87a67df76e6be67da"
+}

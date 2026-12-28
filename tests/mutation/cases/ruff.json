@@ -27,7 +27,7 @@
       "id": "ruff-unpinned",
       "target": "requirements-dev.txt",
       "why": "a new ruff release can add findings to a rule, so the same commit passes one day and fails the next",
-      "find": "ruff==0.16.9",
+      "find": "ruff==0.17.6",
       "replace": "ruff",
       "expect_caught_by": "test_ruff_is_pinned_with_the_test_requirements"
     },

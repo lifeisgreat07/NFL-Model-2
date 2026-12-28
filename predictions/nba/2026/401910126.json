@@ -1,0 +1,103 @@
+{
+ "game_id": "401910126",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T01:00:00Z",
+ "home": "NO",
+ "away": "NY",
+ "model_a": 0.3019,
+ "model_b": 0.3196,
+ "pick": "NY",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9369,
+  "away": 0.8812
+ },
+ "features": {
+  "point_matchup": -8.524165,
+  "efficiency_matchup": -8.614848,
+  "availability_matchup": 0.055649
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": -0.6025,
+    "efficiency_matchup": -0.6095,
+    "availability_matchup": 0.0737
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": 0.0197,
+    "efficiency_matchup": 0.0271,
+    "availability_matchup": -0.0096,
+    "market_logit": -1.1056
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910126",
+  "home": "NO",
+  "away": "NY",
+  "start_utc": "2026-12-17T01:00:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 199.0,
+  "away_price": -242.0,
+  "home_prob": 0.321
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "5170947",
+    "name": "AJ Johnson",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4683634",
+    "name": "Bennedict Mathurin",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997538",
+    "name": "Karlo Matkovic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "2528426",
+    "name": "Jordan Clarkson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431823",
+    "name": "Miles McBride",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5289900",
+    "name": "Mohamed Diawara",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

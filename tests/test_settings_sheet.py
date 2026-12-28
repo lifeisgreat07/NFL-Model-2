@@ -182,7 +182,7 @@ def test_compact_cards_and_the_opening_sport_are_read_before_the_page_draws():
     for rel in ('src/dashboard/page.html', 'src/sports/nhl/pages/page.html', 'src/sports/nba/pages/page.html'):
         page = (ROOT / rel).read_text(encoding='utf-8')
         assert "if(localStorage.getItem('site:cards') === 'compact') document.documentElement.setAttribute('data-cards','compact');" in page, rel
-    assert 'html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .why-by,' in CSS
+    assert 'html[data-cards="compact"] .game-card > :is(.card-keys, .market-ref, .card-qbs, .pick-parts, .why-by,' in CSS
     home = (ROOT / 'src' / 'site' / 'home' / 'page.html').read_text(encoding='utf-8')
     assert "if(/^(nfl|nhl|nba)$/.test(start || '') && !fromSite && !location.hash) location.replace(start + '/');" in home
 

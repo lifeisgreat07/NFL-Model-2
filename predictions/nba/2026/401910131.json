@@ -1,0 +1,133 @@
+{
+ "game_id": "401910131",
+ "season": 2026,
+ "slate": "2026-12-17",
+ "start_utc": "2026-12-18T00:00:00Z",
+ "home": "PHI",
+ "away": "DAL",
+ "model_a": 0.5882,
+ "model_b": 0.7344,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9235,
+  "away": 0.8254
+ },
+ "features": {
+  "point_matchup": -0.482252,
+  "efficiency_matchup": -0.638526,
+  "availability_matchup": 0.098177
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3002,
+   "terms": {
+    "point_matchup": -0.034,
+    "efficiency_matchup": -0.0452,
+    "availability_matchup": 0.1355
+   }
+  },
+  "model_b": {
+   "base": 0.3125,
+   "terms": {
+    "point_matchup": 0.0011,
+    "efficiency_matchup": 0.0019,
+    "availability_matchup": -0.0174,
+    "market_logit": 0.7189
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910131",
+  "home": "PHI",
+  "away": "DAL",
+  "start_utc": "2026-12-18T00:00:00Z",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -323.0,
+  "away_price": 260.0,
+  "home_prob": 0.7333
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-17T21:31:29Z",
+  "home": [
+   {
+    "athlete_id": "4871141",
+    "name": "Ariel Hukporti",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3912848",
+    "name": "Dean Wade",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432446",
+    "name": "Jabari Walker",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3917376",
+    "name": "Jaylen Brown",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4873090",
+    "name": "Labaron Philon Jr.",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279129",
+    "name": "Sergio de Larrea",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5148538",
+    "name": "Tarik Biberovic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106040",
+    "name": "Tobi Lawal",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-17T21:31:29Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-16",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14454,
+  "training_games_priced": 14413,
+  "training_ids_sha256": "05d6be51e5033a45ee019e95eb3916377ad00fa3e67cdf50e5bcfe4477b62fa3"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "84a45ae4fcd00e030c50d47331864b8813f48528"
+}
