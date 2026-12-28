@@ -1,0 +1,98 @@
+{
+ "game_id": "401910144",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T01:00:00Z",
+ "home": "SA",
+ "away": "CHI",
+ "model_a": 0.8171,
+ "model_b": 0.8259,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8133,
+  "away": 0.9734
+ },
+ "features": {
+  "point_matchup": 10.31993,
+  "efficiency_matchup": 9.972065,
+  "availability_matchup": -0.16016
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3,
+   "terms": {
+    "point_matchup": 0.7301,
+    "efficiency_matchup": 0.706,
+    "availability_matchup": -0.2395
+   }
+  },
+  "model_b": {
+   "base": 0.3123,
+   "terms": {
+    "point_matchup": -0.0227,
+    "efficiency_matchup": -0.0301,
+    "availability_matchup": 0.0309,
+    "market_logit": 1.2664
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910144",
+  "home": "SA",
+  "away": "CHI",
+  "start_utc": "2026-12-19T01:00:00Z",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -599.0,
+  "away_price": 444.0,
+  "home_prob": 0.8234
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "home": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5095151",
+    "name": "Caleb Wilson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5242496",
+    "name": "Noa Essengue",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:31:41Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14457,
+  "training_games_priced": 14416,
+  "training_ids_sha256": "70c6dfc8fb65c6ad77e83012132b26e8687997f375b4d093ca7a057948b8a9af"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "978c0492df07410ea65f9d7fc3c7750b6f4a8292"
+}

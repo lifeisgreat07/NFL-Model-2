@@ -2085,5 +2085,267 @@
   ],
   "only_in_preview": [],
   "only_in_lock": []
+ },
+ "2026_week16": {
+  "season": 2026,
+  "week": 16,
+  "previewed_utc": "2026-12-22T11:02:24.738409+00:00",
+  "locked_utc": "2026-12-24T11:02:10.708416+00:00",
+  "games": [
+   {
+    "away": "HOU",
+    "home": "PHI",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.2174,
+     "pick": "HOU"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.2174,
+     "pick": "HOU"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "GB",
+    "home": "CHI",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.6099,
+     "pick": "CHI"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.6099,
+     "pick": "CHI"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "BUF",
+    "home": "DEN",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.3502,
+     "pick": "BUF"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.3502,
+     "pick": "BUF"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "LA",
+    "home": "SEA",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.5977,
+     "pick": "SEA"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.5977,
+     "pick": "SEA"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "CIN",
+    "home": "IND",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.2341,
+     "pick": "CIN"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.2208,
+     "pick": "CIN"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "WAS",
+    "home": "MIN",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.685,
+     "pick": "MIN"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.685,
+     "pick": "MIN"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "ARI",
+    "home": "NO",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.686,
+     "pick": "NO"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.686,
+     "pick": "NO"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "CAR",
+    "home": "PIT",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.2918,
+     "pick": "CAR"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.2918,
+     "pick": "CAR"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "CLE",
+    "home": "BAL",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.6174,
+     "pick": "BAL"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.6174,
+     "pick": "BAL"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "LAC",
+    "home": "MIA",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.2951,
+     "pick": "LAC"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.3266,
+     "pick": "LAC"
+    },
+    "changed_side": false,
+    "qb": {
+     "home": [
+      "Kyle McCord",
+      "Malik Willis"
+     ]
+    }
+   },
+   {
+    "away": "NE",
+    "home": "NYJ",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.5245,
+     "pick": "NYJ"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.5803,
+     "pick": "NYJ"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "TB",
+    "home": "ATL",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.374,
+     "pick": "TB"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.3294,
+     "pick": "TB"
+    },
+    "changed_side": false,
+    "qb": {
+     "home": [
+      "Andy Dalton",
+      "Daniel Jones"
+     ]
+    }
+   },
+   {
+    "away": "TEN",
+    "home": "LV",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.5676,
+     "pick": "LV"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.586,
+     "pick": "LV"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "SF",
+    "home": "KC",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.3602,
+     "pick": "SF"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.3601,
+     "pick": "SF"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "JAX",
+    "home": "DAL",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.4482,
+     "pick": "JAX"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.4482,
+     "pick": "JAX"
+    },
+    "changed_side": false
+   },
+   {
+    "away": "NYG",
+    "home": "DET",
+    "preview": {
+     "model": "model_b",
+     "home_prob": 0.6943,
+     "pick": "DET"
+    },
+    "lock": {
+     "model": "model_b",
+     "home_prob": 0.6943,
+     "pick": "DET"
+    },
+    "changed_side": false
+   }
+  ],
+  "only_in_preview": [],
+  "only_in_lock": []
  }
 }

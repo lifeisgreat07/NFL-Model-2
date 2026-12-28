@@ -1,0 +1,124 @@
+{
+ "game_id": "2026020590",
+ "season": 2026,
+ "slate": "2026-12-22",
+ "start_utc": "2026-12-23T00:00:00Z",
+ "home": "TBL",
+ "away": "STL",
+ "model_a": 0.6072,
+ "model_b": 0.7317,
+ "pick": "TBL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.113687,
+  "shot_matchup": 6.358204,
+  "goalie_matchup_2000": -0.00453
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": 0.0357,
+    "shot_matchup": 0.326,
+    "goalie_matchup_2000": -0.0862
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": -0.026,
+    "shot_matchup": 0.0806,
+    "goalie_matchup_2000": -0.0134,
+    "market_logit": 0.8075
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020590",
+  "start_utc": "2026-12-23T00:00:00Z",
+  "home": "TBL",
+  "away": "STL",
+  "book": "DraftKings",
+  "home_price": -238.0,
+  "away_price": 195.0,
+  "home_prob": 0.675,
+  "read_utc": "2026-12-22T21:01:37Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8476883,
+   "name": "Andrei Vasilevskiy",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/Diandra_loux/status/2135411041442144665"
+  },
+  "away": {
+   "player_id": 8480981,
+   "name": "Joel Hofer",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/lkorac10/status/2135062954433532328"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-22",
+  "read_utc": "2026-12-22T21:01:37Z",
+  "home": [
+   {
+    "name": "Andrei Vasilevskiy",
+    "position": "G",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Brandon Hagel",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Conor Geekie",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Emil Lilleberg",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Pontus Holmberg",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yanni Gourde",
+    "position": "C",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Dillon Dube",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Torey Krug",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-22T21:01:37Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-21",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14992,
+  "training_games_priced": 7924,
+  "training_ids_sha256": "c28900a1e9c11cd03f2779ae7f5dd526f2fa18f2b0d51691fa888b61972b79fd"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "300983b72a226116c7081ac95c9030a732c58e89"
+}

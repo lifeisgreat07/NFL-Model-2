@@ -2920,5 +2920,419 @@
   "pick": "VGK",
   "result": "wrong",
   "saved_utc": "2026-12-16T21:01:42Z"
+ },
+ {
+  "game_id": "2026020551",
+  "pick": "BOS",
+  "result": "wrong",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020552",
+  "pick": "TBL",
+  "result": "correct",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020553",
+  "pick": "NJD",
+  "result": "correct",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020554",
+  "pick": "PIT",
+  "result": "wrong",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020555",
+  "pick": "WSH",
+  "result": "wrong",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020556",
+  "pick": "CBJ",
+  "result": "correct",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020557",
+  "pick": "EDM",
+  "result": "correct",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020558",
+  "pick": "CAR",
+  "result": "wrong",
+  "saved_utc": "2026-12-17T21:01:52Z"
+ },
+ {
+  "game_id": "2026020559",
+  "pick": "MTL",
+  "result": "wrong",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020560",
+  "pick": "OTT",
+  "result": "wrong",
+  "saved_utc": "2026-12-18T14:01:33Z"
+ },
+ {
+  "game_id": "2026020561",
+  "pick": "NSH",
+  "result": "correct",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020562",
+  "pick": "PHI",
+  "result": "correct",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020563",
+  "pick": "PIT",
+  "result": "correct",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020564",
+  "pick": "MIN",
+  "result": "correct",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020565",
+  "pick": "CAR",
+  "result": "correct",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020566",
+  "pick": "VGK",
+  "result": "wrong",
+  "saved_utc": "2026-12-18T21:01:38Z"
+ },
+ {
+  "game_id": "2026020567",
+  "pick": "NJD",
+  "result": "correct",
+  "saved_utc": "2026-12-19T14:01:44Z"
+ },
+ {
+  "game_id": "2026020568",
+  "pick": "FLA",
+  "result": "correct",
+  "saved_utc": "2026-12-19T14:01:44Z"
+ },
+ {
+  "game_id": "2026020569",
+  "pick": "EDM",
+  "result": "correct",
+  "saved_utc": "2026-12-19T14:01:44Z"
+ },
+ {
+  "game_id": "2026020570",
+  "pick": "TBL",
+  "result": "correct",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020571",
+  "pick": "WSH",
+  "result": "wrong",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020572",
+  "pick": "LAK",
+  "result": "wrong",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020573",
+  "pick": "MIN",
+  "result": "wrong",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020574",
+  "pick": "DAL",
+  "result": "wrong",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020575",
+  "pick": "SJS",
+  "result": "correct",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020576",
+  "pick": "BOS",
+  "result": "wrong",
+  "saved_utc": "2026-12-20T14:01:35Z"
+ },
+ {
+  "game_id": "2026020577",
+  "pick": "OTT",
+  "result": "correct",
+  "saved_utc": "2026-12-19T21:01:40Z"
+ },
+ {
+  "game_id": "2026020578",
+  "pick": "DET",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020579",
+  "pick": "BUF",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020580",
+  "pick": "DAL",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020581",
+  "pick": "NJD",
+  "result": "wrong",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020582",
+  "pick": "NYI",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020583",
+  "pick": "EDM",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020584",
+  "pick": "COL",
+  "result": "correct",
+  "saved_utc": "2026-12-20T21:01:31Z"
+ },
+ {
+  "game_id": "2026020585",
+  "pick": "WSH",
+  "result": "correct",
+  "saved_utc": "2026-12-21T14:01:46Z"
+ },
+ {
+  "game_id": "2026020586",
+  "pick": "FLA",
+  "result": "wrong",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020587",
+  "pick": "CBJ",
+  "result": "correct",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020588",
+  "pick": "UTA",
+  "result": "wrong",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020589",
+  "pick": "CAR",
+  "result": "wrong",
+  "saved_utc": "2026-12-21T21:01:50Z"
+ },
+ {
+  "game_id": "2026020590",
+  "pick": "TBL",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020591",
+  "pick": "BOS",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020592",
+  "pick": "NJD",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020593",
+  "pick": "BUF",
+  "result": "correct",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020594",
+  "pick": "MTL",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020595",
+  "pick": "DET",
+  "result": "correct",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020596",
+  "pick": "NSH",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020597",
+  "pick": "DAL",
+  "result": "correct",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020598",
+  "pick": "MIN",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020599",
+  "pick": "SJS",
+  "result": "correct",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020600",
+  "pick": "VGK",
+  "result": "wrong",
+  "saved_utc": "2026-12-22T21:01:37Z"
+ },
+ {
+  "game_id": "2026020601",
+  "pick": "TBL",
+  "result": "wrong",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020602",
+  "pick": "BOS",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020603",
+  "pick": "NJD",
+  "result": "wrong",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020604",
+  "pick": "MTL",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020605",
+  "pick": "WSH",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020606",
+  "pick": "CAR",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020607",
+  "pick": "NSH",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020608",
+  "pick": "MIN",
+  "result": "wrong",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020609",
+  "pick": "CGY",
+  "result": "correct",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020610",
+  "pick": "UTA",
+  "result": "wrong",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020611",
+  "pick": "VGK",
+  "result": "wrong",
+  "saved_utc": "2026-12-26T21:01:41Z"
+ },
+ {
+  "game_id": "2026020612",
+  "pick": "PHI",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T14:01:42Z"
+ },
+ {
+  "game_id": "2026020613",
+  "pick": "EDM",
+  "result": "correct",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020614",
+  "pick": "STL",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020615",
+  "pick": "DAL",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020616",
+  "pick": "NJD",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020617",
+  "pick": "OTT",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020618",
+  "pick": "COL",
+  "result": "wrong",
+  "saved_utc": "2026-12-27T21:01:43Z"
+ },
+ {
+  "game_id": "2026020619",
+  "pick": "MIN",
+  "result": "pending",
+  "saved_utc": "2026-12-28T14:01:49Z"
  }
 ]

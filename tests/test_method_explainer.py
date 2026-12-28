@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = (ROOT / 'src' / 'dashboard' / 'app_pages.js').read_text(encoding='utf-8').replace('\r\n', '\n')
 BODY = (ROOT / 'src' / 'dashboard' / 'body.html').read_text(encoding='utf-8').replace('\r\n', '\n')
 ESC = (ROOT / 'src' / 'core' / 'escape.js').read_text(encoding='utf-8')
+CSS = (ROOT / 'src' / 'dashboard' / 'styles.css').read_text(encoding='utf-8').replace('\r\n', '\n')
 
 WHY = {'off_matchup': 0.0952, 'def_matchup': 0.0325, 'qb_matchup': -0.4374, 'qb_change': -0.0}
 GAME = {'away': 'MIN', 'home': 'NE', 'fbA_home': 45.76, 'why': WHY}
@@ -84,3 +85,12 @@ def test_without_a_locked_week_it_says_so():
 def test_the_methodology_page_holds_it_and_draws_it_on_load():
     assert '<div class="method-block" id="method-try">' in BODY and '<div id="method-explainer"></div>' in BODY
     assert '\nrenderMethodExplainer();\n' in APP
+
+
+def test_each_switch_is_a_24px_target():
+    """The check box itself is the control the browser check measures (WCAG 2.5.8's 24 CSS px), not its row."""
+    rule = re.search(r'^\.explain-part input\{([^}]*)\}', CSS, re.M)
+    assert rule, 'no .explain-part input rule'
+    decl = dict(d.strip().split(':', 1) for d in rule.group(1).split(';') if d.strip())
+    for side in ('width', 'height'):
+        assert side in decl and int(decl[side].strip().removesuffix('px')) >= 24, decl

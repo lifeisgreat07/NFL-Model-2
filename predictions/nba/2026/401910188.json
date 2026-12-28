@@ -1,0 +1,123 @@
+{
+ "game_id": "401910188",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-26T20:30:00Z",
+ "home": "ATL",
+ "away": "CHA",
+ "model_a": 0.6464,
+ "model_b": 0.6563,
+ "pick": "ATL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.7483,
+  "away": 0.7969
+ },
+ "features": {
+  "point_matchup": 2.755042,
+  "efficiency_matchup": 2.655907,
+  "availability_matchup": -0.04857
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2976,
+   "terms": {
+    "point_matchup": 0.1948,
+    "efficiency_matchup": 0.1879,
+    "availability_matchup": -0.0772
+   }
+  },
+  "model_b": {
+   "base": 0.3099,
+   "terms": {
+    "point_matchup": -0.0068,
+    "efficiency_matchup": -0.0086,
+    "availability_matchup": 0.0105,
+    "market_logit": 0.342
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910188",
+  "home": "ATL",
+  "away": "CHA",
+  "start_utc": "2026-12-26T20:30:00Z",
+  "read_utc": "2026-12-26T16:01:44Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -216.0,
+  "away_price": 179.0,
+  "home_prob": 0.656
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-26T16:01:44Z",
+  "home": [
+   {
+    "athlete_id": "4397183",
+    "name": "Aaron Wiggins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2490149",
+    "name": "CJ McCollum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701230",
+    "name": "Jalen Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4395651",
+    "name": "Coby White",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3135045",
+    "name": "Grayson Allen",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433249",
+    "name": "Moussa Diabate",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T16:01:44Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-25",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14516,
+  "training_games_priced": 14475,
+  "training_ids_sha256": "b0f25d91c8ec2e457b8f6609323d54bb8cdaef94fb9bd145d02781ff81a09c2e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "189c2663e5c6d01d892593a8b11ba4191be79514"
+}
