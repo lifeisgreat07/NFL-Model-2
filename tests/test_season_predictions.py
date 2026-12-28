@@ -92,7 +92,7 @@ def test_the_page_says_it_is_waiting_then_shows_the_grades():
 
 def test_the_weekly_run_registers_without_risking_a_pick_and_the_page_draws_it():
     wf = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
-    step = wf[wf.index('- name: Register the season predictions'):wf.index('- name: Is the ratings snapshot')]
+    step = wf[wf.index('- name: Register the season predictions'):].split('\n      - name:', 1)[0]  # this step only
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.season_predictions' in step
     app = (ROOT / 'src' / 'dashboard' / 'app_accuracy.js').read_text(encoding='utf-8')
     assert "el.insertAdjacentHTML('beforeend', seasonPredictionsHtml(accuracy.season_predictions));" in app
