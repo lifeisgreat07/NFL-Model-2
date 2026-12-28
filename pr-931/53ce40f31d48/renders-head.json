@@ -1,47 +1,11 @@
 [
  {
-  "page": "nfl",
-  "label": "head",
-  "viewport": "390x844",
-  "theme": "light",
-  "file": "nfl-390x844-light-head.png",
-  "bytes": 176391,
-  "parked": 3
- },
- {
-  "page": "nfl",
-  "label": "head",
-  "viewport": "390x844",
-  "theme": "dark",
-  "file": "nfl-390x844-dark-head.png",
-  "bytes": 177704,
-  "parked": 3
- },
- {
-  "page": "nfl",
-  "label": "head",
-  "viewport": "1440x900",
-  "theme": "light",
-  "file": "nfl-1440x900-light-head.png",
-  "bytes": 590926,
-  "parked": 4
- },
- {
-  "page": "nfl",
-  "label": "head",
-  "viewport": "1440x900",
-  "theme": "dark",
-  "file": "nfl-1440x900-dark-head.png",
-  "bytes": 692230,
-  "parked": 4
- },
- {
   "page": "nhl",
   "label": "head",
   "viewport": "390x844",
   "theme": "light",
   "file": "nhl-390x844-light-head.png",
-  "bytes": 78509,
+  "bytes": 78657,
   "parked": 3
  },
  {
@@ -50,7 +14,7 @@
   "viewport": "390x844",
   "theme": "dark",
   "file": "nhl-390x844-dark-head.png",
-  "bytes": 79713,
+  "bytes": 79867,
   "parked": 3
  },
  {
@@ -59,7 +23,7 @@
   "viewport": "1440x900",
   "theme": "light",
   "file": "nhl-1440x900-light-head.png",
-  "bytes": 165066,
+  "bytes": 165175,
   "parked": 4
  },
  {
@@ -68,7 +32,7 @@
   "viewport": "1440x900",
   "theme": "dark",
   "file": "nhl-1440x900-dark-head.png",
-  "bytes": 166655,
+  "bytes": 166764,
   "parked": 4
  },
  {
@@ -77,7 +41,7 @@
   "viewport": "390x844",
   "theme": "light",
   "file": "nba-390x844-light-head.png",
-  "bytes": 70362,
+  "bytes": 70415,
   "parked": 3
  },
  {
@@ -86,7 +50,7 @@
   "viewport": "390x844",
   "theme": "dark",
   "file": "nba-390x844-dark-head.png",
-  "bytes": 71252,
+  "bytes": 71308,
   "parked": 3
  },
  {
@@ -95,7 +59,7 @@
   "viewport": "1440x900",
   "theme": "light",
   "file": "nba-1440x900-light-head.png",
-  "bytes": 136421,
+  "bytes": 136425,
   "parked": 4
  },
  {
@@ -104,7 +68,7 @@
   "viewport": "1440x900",
   "theme": "dark",
   "file": "nba-1440x900-dark-head.png",
-  "bytes": 137201,
+  "bytes": 137193,
   "parked": 4
  }
 ]
