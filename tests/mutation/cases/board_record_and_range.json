@@ -1,0 +1,29 @@
+{
+ "target": "src/core/day_board.js",
+ "tests": "tests/test_board_record_and_range.py",
+ "cases": [
+  {"id": "record-counts-cancelled", "why": "a cancelled or ungraded game joins the record and the bands (Stage 119 items 63 and 67).",
+   "find": "  return Object.entries(picks || {}).filter(([id, p]) => byId[id] && (p.result === 'correct' || p.result === 'wrong'))\n",
+   "replace": "  return Object.entries(picks || {}).filter(([id, p]) => byId[id])\n",
+   "expect_caught_by": "test_the_pool_is_graded_picks_only_with_each_picks_own_chance"},
+  {"id": "record-losses-are-all-picks", "why": "the record's second number is every graded pick, not the misses (Stage 119 item 63).",
+   "find": "  return `<div class=\"board-record\"><span>This season: <b>${w}&ndash;${pool.length - w}</b>",
+   "replace": "  return `<div class=\"board-record\"><span>This season: <b>${w}&ndash;${pool.length}</b>",
+   "expect_caught_by": "test_the_record_line_counts_and_links_to_every_pick"},
+  {"id": "wilson-narrow", "why": "the band uses one standard error instead of 1.96, so it claims far more certainty than 95% (Stage 119 item 67).",
+   "find": "  const z = 1.96, p = k / n, d = 1 + z * z / n;\n", "replace": "  const z = 1, p = k / n, d = 1 + z * z / n;\n",
+   "expect_caught_by": "test_the_wilson_interval"},
+  {"id": "like-bin-float-floor", "why": "the band is found without the nudge, so a pick at exactly 60% lands in 55-60% (Stage 119 item 67).",
+   "find": "  const lo = Math.floor(c * 20 + 1e-9) / 20;\n", "replace": "  const lo = Math.floor(c / LIKE_STEP) * LIKE_STEP;\n",
+   "expect_caught_by": "test_each_chance_falls_in_its_five_point_band"},
+  {"id": "like-this-counts-itself", "why": "a graded pick counts itself among the picks like it, so its own result props up its band (Stage 119 item 67).",
+   "find": "  const same = pool.filter(x => x.id !== id && x.c >= lo && x.c < hi);\n", "replace": "  const same = pool.filter(x => x.c >= lo && x.c < hi);\n",
+   "expect_caught_by": "test_like_this_reads_the_other_picks_in_the_same_band"},
+  {"id": "like-this-no-minimum", "why": "a band is drawn from a handful of picks, which says nothing (Stage 119 item 67).",
+   "find": "  if(n < LIKE_MIN) return", "replace": "  if(n < 1) return",
+   "expect_caught_by": "test_too_few_says_so"},
+  {"id": "like-this-marker-at-the-rate", "why": "the marker sits at the band's rate rather than this pick's chance, so the two cannot be compared (Stage 119 item 67).",
+   "find": "<span class=\"like-mark\" style=\"left:${Math.round(c * 100)}%\"></span>", "replace": "<span class=\"like-mark\" style=\"left:${Math.round(100 * k / n)}%\"></span>",
+   "expect_caught_by": "test_like_this_reads_the_other_picks_in_the_same_band"}
+ ]
+}

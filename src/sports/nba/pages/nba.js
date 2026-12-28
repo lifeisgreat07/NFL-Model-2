@@ -278,6 +278,7 @@ function pickedCard(g, p){
       <span class="card-end">${badge(p.pick === g.home, p.result)}${endTeam(g.home)}${favStar('nba', g.home, escapeHtml((BD.teams[g.home] || {}).name || g.home))}</span>
     </div>
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
+    ${likeThisHtml(pickChance(p, g), gradedPoolNow(), g.id)}
     <div class="market-ref">${marketText(g, p)}</div>
     <div class="card-qbs">${availText(g, p)}</div>
     ${partsHtml(p.parts, g, partLabel, 'home court')}
@@ -456,7 +457,11 @@ function sideHtml(day, byDay){
     : `<p class="nba-side-note">No graded pick on ${escapeHtml(FMT_DAY.format(dayDate(prev)))}.</p>`;
   return `<h3 class="nba-side-title">Who is out</h3>${out}<h3 class="nba-side-title">The day before</h3>${record}`;
 }
+/* Stage 119 items 63 and 67: the season's graded picks, read once. */
+let POOL_NOW = null;
+function gradedPoolNow(){ return POOL_NOW || (POOL_NOW = gradedPool(BD.picks, BD.games, pickChance)); }
 function renderBoard(){
+  document.getElementById('board-record').innerHTML = seasonRecordHtml(gradedPoolNow());
   const grid = document.getElementById('game-grid');
   if(!BD.games.length){
     /* The shared stylesheet sets .week-step's display, which beats the hidden
