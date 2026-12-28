@@ -95,7 +95,7 @@ def test_nothing_until_a_pick_has_a_close(c):
 
 def test_the_weekly_run_writes_it_after_grading_without_risking_the_run():
     wf = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
-    step = wf[wf.index('- name: Closing line value'):wf.index('- name: Check for model drift')]
+    step = wf[wf.index('- name: Closing line value'):].split('\n      - name:', 1)[0]  # this step only
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.closing_line' in step
     assert wf.index('- name: Grade any completed weeks') < wf.index('- name: Closing line value')
     assert APP.index('+ againstMarketHtml(accuracy.against_market);\n') < APP.index('  el.innerHTML += nflClvHtml(accuracy.clv);\n')

@@ -116,7 +116,7 @@ def test_nothing_shows_before_grading_or_without_a_row(g):
 def test_the_card_draws_it_and_the_weekly_run_writes_it_without_risking_the_run():
     assert '${deservedLine(g) ? `<div class="card-news">${deservedLine(g)}</div>` : \'\'}' in BOARD
     wf = (ROOT / '.github' / 'workflows' / 'nfl-weekly-update.yml').read_text(encoding='utf-8')
-    step = wf[wf.index('- name: Who deserved to win'):wf.index('- name: Check for model drift')]
+    step = wf[wf.index('- name: Who deserved to win'):].split('\n      - name:', 1)[0]  # this step only
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.deserved' in step
     assert wf.index('- name: Grade any completed weeks') < wf.index('- name: Who deserved to win')
 
