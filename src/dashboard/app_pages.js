@@ -58,7 +58,7 @@ const AUDIT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 function auditMonthsHtml(months){
   if(!Array.isArray(months) || !months.length) return '';
   const name = m => `${AUDIT_MONTHS[Number(m.slice(5, 7)) - 1] || '?'} ${m.slice(0, 4)}`;
-  const rows = months.map(m => `<tr><th scope="row">${escapeHtml(name(String(m.month)))}</th>`
+  const rows = months.map(m => `<tr><td>${escapeHtml(name(String(m.month)))}</td>`
     + `<td class="num">${m.reviews}</td><td class="num">${m.claims}</td><td class="num">${m.discrepancies}</td>`
     + `<td class="num">${m.unverifiable}</td><td class="num">${m.safe}</td><td class="num">${m.review}</td>`
     + `<td class="num">${m.do_not}</td></tr>`).join('');
@@ -80,7 +80,7 @@ function auditMonthsHtml(months){
    subscription, not a metered key, so a run has no price of its own. */
 function agentTimeHtml(times){
   if(!times || !Object.keys(times).length) return '';
-  const rows = Object.entries(times).map(([name, t]) => `<tr><th scope="row">${escapeHtml(name)}</th>`
+  const rows = Object.entries(times).map(([name, t]) => `<tr><td>${escapeHtml(name)}</td>`
     + `<td class="num">${Number(t.runs)}</td><td class="num">${Number(t.median_minutes).toFixed(1)}</td>`
     + `<td class="num">${Math.round(Number(t.total_minutes))}</td></tr>`).join('');
   return `<div class="method-block">
