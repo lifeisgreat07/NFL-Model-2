@@ -185,7 +185,9 @@ def test_the_numbers_shown_are_the_ones_the_collector_produces():
     page = _page()
     render = re.search(r'function renderAgentLog\(\)\{.*?\n\}', page, re.S)
     assert render, "renderAgentLog is gone"
-    used = set(re.findall(r's\.([a-z_]+)', render.group(0)))
+    # \b: `recentRuns.agents` (Stage 122 item 80) ends in an s and is not the summary.
+    used = set(re.findall(r'\bs\.([a-z_]+)', render.group(0)))
+    assert len(used) >= 5, f'only {sorted(used)} read from the summary: the pattern has gone blind'
     produced = set(re.findall(r"'([a-z_]+)':", (REPO_ROOT / 'src' / 'agents' / 'collect_agent_log.py')
                               .read_text(encoding='utf-8').split('def summarise')[1]))
     missing = used - produced
