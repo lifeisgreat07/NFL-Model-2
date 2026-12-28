@@ -205,6 +205,8 @@ RENDERERS = {
     'agentsAtWork': 'reliability',
     # Stage 122 item 77: the reviews by month.
     'auditMonthsHtml': 'reliability',
+    # Stage 122 item 80: what the agents' runs take.
+    'agentTimeHtml': 'reliability',
     'renderRecentRuns': 'reliability',
     # Stage 46 item 6: the Late by cell of the runs table.
     'lateText': 'reliability',

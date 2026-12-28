@@ -26,8 +26,8 @@
   {
    "id": "audit-months-table-not-drawn",
    "why": "the Checking page never draws the table.",
-   "find": "  </div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}`;\n",
-   "replace": "  </div>${agentsAtWork(agentLog.recent)}`;\n",
+   "find": "  </div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}",
+   "replace": "  </div>${agentsAtWork(agentLog.recent)}",
    "expect_caught_by": "test_the_checking_page_draws_it",
    "target": "src/dashboard/app_pages.js",
    "tests": "tests/test_audit_months.py"

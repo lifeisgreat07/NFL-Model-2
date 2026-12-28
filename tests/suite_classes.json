@@ -17,6 +17,7 @@
   "tests/test_after_save.py": "isolated behavioural",
   "tests/test_against_market.py": "isolated behavioural",
   "tests/test_agent_log_page.py": "mixed",
+  "tests/test_agent_time.py": "mixed",
   "tests/test_agents_at_work.py": "template/JS",
   "tests/test_alerts.py": "mixed",
   "tests/test_alerts_raised.py": "workflow/docs/tests-of-tests",

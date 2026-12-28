@@ -66,4 +66,4 @@ def test_no_months_no_table(months):
 
 
 def test_the_checking_page_draws_it():
-    assert '</div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}`;' in APP
+    assert '</div>${auditMonthsHtml(agentLog.months)}${agentsAtWork(agentLog.recent)}' in APP

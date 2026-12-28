@@ -51,8 +51,8 @@
       "id": "ops-runs-per-job-unbounded",
       "target": "src/sports/nfl/recent_runs.py",
       "why": "each job's whole read is kept, so the bars run to 30 for some jobs and the page's last-14 note is wrong.",
-      "find": "                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()}},",
-      "replace": "                               'by_workflow': by_workflow},",
+      "find": "                               'by_workflow': {k: v[:PER_WORKFLOW] for k, v in by_workflow.items()},",
+      "replace": "                               'by_workflow': by_workflow,",
       "expect_caught_by": "test_each_job_keeps_its_last_fourteen_runs_newest_first"
     },
     {
