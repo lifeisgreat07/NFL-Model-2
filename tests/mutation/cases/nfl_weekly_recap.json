@@ -58,6 +58,14 @@
    "find": "    ${r.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}\n",
    "replace": "    ${r.paragraphs.map(p => `<p>${p}</p>`).join('')}\n",
    "expect_caught_by": "test_the_page_shows_it_escaped"
+  },
+  {
+   "id": "recap-checked-against-the-agents-facts",
+   "target": ".github/workflows/nfl-weekly-recap.yml",
+   "why": "the publishing job checks the recap against the facts file the agent could have rewritten, so a changed fact passes its own check (Stage 122 item 71).",
+   "find": "        run: python -m src.sports.nfl.recap facts --season \"$(python -m src.sports.nfl.paths --current-season)\" --out \"data/nfl/recap_run/facts.json\"\n",
+   "replace": "        run: echo \"the uploaded facts are used\"\n",
+   "expect_caught_by": "test_the_check_reads_facts_no_model_could_have_changed"
   }
  ]
 }

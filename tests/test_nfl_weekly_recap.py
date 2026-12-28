@@ -10,8 +10,6 @@ import re
 import subprocess
 from pathlib import Path
 
-import yaml
-
 from src.sports.nfl import recap
 from tests.optional import require_tool
 
@@ -89,15 +87,31 @@ def test_the_cli_refuses_and_publishes_nothing(tmp_path, monkeypatch):
     assert not (tmp_path / 'recaps').exists()
 
 
+def job(name):
+    """One job's text from the workflow."""
+    text = WF.read_text(encoding='utf-8').replace('\r\n', '\n')
+    return re.search(rf'^  {name}:\n(?:(?:    .*)?\n)+', text.split('\njobs:\n', 1)[1], re.M).group(0)
+
+
 def test_no_model_holds_a_write_token():
-    wf = yaml.safe_load(WF.read_text(encoding='utf-8'))
-    write, publish = wf['jobs']['write'], wf['jobs']['publish']
-    assert write['permissions'] == {'contents': 'read'}
-    assert any('claude-code-action' in str(s.get('uses', '')) for s in write['steps'])
-    assert not any('claude-code-action' in str(s.get('uses', '')) for s in publish['steps'])
-    assert '--allowedTools "Read,Write"' in WF.read_text(encoding='utf-8')
-    run = [s for s in publish['steps'] if s.get('name') == 'Check and publish the recap'][0]['run']
-    assert 'python -m src.sports.nfl.recap publish' in run
+    write, publish = job('write'), job('publish')
+    assert re.search(r'^    permissions:\n((?:      .*\n)+)', write, re.M).group(1) == '      contents: read\n'
+    assert 'uses: anthropics/claude-code-action@' in write
+    assert 'claude-code-action' not in publish
+    assert '--allowedTools "Read,Write"' in write
+    assert 'run: python -m src.sports.nfl.recap publish' in publish
+
+
+def test_the_check_reads_facts_no_model_could_have_changed():
+    """The agent can write to the folder its facts are in, so the publishing job rebuilds them after the download and
+    before the check."""
+    publish = job('publish')
+    fetch = publish.index('uses: actions/download-artifact@')
+    rebuild = publish.index('run: python -m src.sports.nfl.recap facts --season')
+    check = publish.index('run: python -m src.sports.nfl.recap publish')
+    assert fetch < rebuild < check
+    out = re.search(r'recap facts .*--out "([^"]+)"', publish).group(1)
+    assert f'--facts "{out}"' in publish
 
 
 def test_the_page_shows_it_escaped():

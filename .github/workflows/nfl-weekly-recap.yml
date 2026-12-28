@@ -5,7 +5,7 @@ name: NFL weekly recap
 #
 #   facts   (code)  the week's numbers into one file;
 #   write   (model) the recap from that file alone; read-only token;
-#   publish (code)  `recap check` refuses any number the facts do not hold,
+#   publish (code)  the facts again, from the repository; `recap check` refuses any number the facts do not hold,
 #                   betting language, links or @ mentions; a passing recap is
 #                   committed to results/nfl/recaps/ and shown on Season Accuracy.
 #
@@ -52,7 +52,7 @@ jobs:
           mkdir -p data/nfl/recap_run
           python -m src.sports.nfl.recap facts --season ${{ steps.season.outputs.season }} --out "data/nfl/recap_run/facts.json"
       - name: Write the recap
-        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -100,6 +100,11 @@ jobs:
         with:
           name: nfl-recap
           path: data/nfl/recap_run
+      # The writing job's agent could have changed the facts file it was given,
+      # so the check never reads that copy: these are rebuilt from the repository.
+      - name: Rebuild the facts the recap is checked against
+        timeout-minutes: 2
+        run: python -m src.sports.nfl.recap facts --season "$(python -m src.sports.nfl.paths --current-season)" --out "data/nfl/recap_run/facts.json"
       # Code, not a model, decides: a recap with a number the facts do not
       # hold is refused here and nothing is published.
       - name: Check and publish the recap
