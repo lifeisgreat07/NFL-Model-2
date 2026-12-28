@@ -56,8 +56,8 @@ def table(months):
 
 def test_the_table_has_a_row_per_month_in_words():
     html = table(gd.audit_months(AUDITS))
-    assert '<th scope="row">Nov 2026</th><td class="num">2</td><td class="num">11</td><td class="num">1</td>' in html
-    assert '<th scope="row">Dec 2026</th>' in html and 'Sent to a person' in html
+    assert '<td>Nov 2026</td><td class="num">2</td><td class="num">11</td><td class="num">1</td>' in html
+    assert '<td>Dec 2026</td>' in html and 'Sent to a person' in html
 
 
 @pytest.mark.parametrize('months', [[], None])
