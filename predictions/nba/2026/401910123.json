@@ -1,0 +1,128 @@
+{
+ "game_id": "401910123",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:30:00Z",
+ "home": "TOR",
+ "away": "SA",
+ "model_a": 0.4382,
+ "model_b": 0.5961,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9816,
+  "away": 0.7495
+ },
+ "features": {
+  "point_matchup": -6.176591,
+  "efficiency_matchup": -6.247564,
+  "availability_matchup": 0.232127
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": -0.4365,
+    "efficiency_matchup": -0.442,
+    "availability_matchup": 0.3296
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": 0.0143,
+    "efficiency_matchup": 0.0196,
+    "availability_matchup": -0.0428,
+    "market_logit": 0.0854
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910123",
+  "home": "TOR",
+  "away": "SA",
+  "start_utc": "2026-12-17T00:30:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -166.0,
+  "away_price": 139.0,
+  "home_prob": 0.5986
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "5093267",
+    "name": "Collin Murray-Boyles",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4431893",
+    "name": "Jamison Battle",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6450",
+    "name": "Kawhi Leonard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431684",
+    "name": "Trayce Jackson-Davis",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5037871",
+    "name": "Dylan Harper",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3064560",
+    "name": "Luke Kornet",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6440",
+    "name": "Tobias Harris",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5104157",
+    "name": "Victor Wembanyama",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

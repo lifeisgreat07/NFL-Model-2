@@ -1,0 +1,139 @@
+{
+ "game_id": "2026020602",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-27T00:00:00Z",
+ "home": "BOS",
+ "away": "NYI",
+ "model_a": 0.4926,
+ "model_b": 0.5402,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.018895,
+  "shot_matchup": -0.808152,
+  "goalie_matchup_2000": -0.007595
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": -0.006,
+    "shot_matchup": -0.0416,
+    "goalie_matchup_2000": -0.1421
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": 0.0038,
+    "shot_matchup": -0.0103,
+    "goalie_matchup_2000": -0.0224,
+    "market_logit": 0.0354
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020602",
+  "start_utc": "2026-12-27T00:00:00Z",
+  "home": "BOS",
+  "away": "NYI",
+  "book": "DraftKings",
+  "home_price": -130.0,
+  "away_price": 110.0,
+  "home_prob": 0.5427,
+  "read_utc": "2026-12-26T21:01:41Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480280,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Jeremy Swayman"
+  },
+  "away": {
+   "player_id": 8478009,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Ilya Sorokin"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-26",
+  "read_utc": "2026-12-26T21:01:41Z",
+  "home": [
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Alexander Romanov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Anthony Duclair",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Bo Horvat",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ilya Sorokin",
+    "position": "G",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Kyle Palmieri",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mitchell Chaffee",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Ryan Pulock",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T21:01:41Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15003,
+  "training_games_priced": 7935,
+  "training_ids_sha256": "8836f53c9fb799a9c5dcc98b0c8cbdd3c96d0877451db2195dcb15a3c6a5759d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "79737286e4834d1c3180aa283969021f1f7b8731"
+}

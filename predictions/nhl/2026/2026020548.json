@@ -1,0 +1,119 @@
+{
+ "game_id": "2026020548",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T02:00:00Z",
+ "home": "COL",
+ "away": "NYI",
+ "model_a": 0.6871,
+ "model_b": 0.7221,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.982085,
+  "shot_matchup": 6.185836,
+  "goalie_matchup_2000": 7.2e-05
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1599,
+   "terms": {
+    "goal_matchup": 0.3106,
+    "shot_matchup": 0.3178,
+    "goalie_matchup_2000": -0.0018
+   }
+  },
+  "model_b": {
+   "base": 0.1536,
+   "terms": {
+    "goal_matchup": -0.221,
+    "shot_matchup": 0.0796,
+    "goalie_matchup_2000": -0.0003,
+    "market_logit": 0.9432
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020548",
+  "start_utc": "2026-12-17T02:00:00Z",
+  "home": "COL",
+  "away": "NYI",
+  "book": "DraftKings",
+  "home_price": -265.0,
+  "away_price": 215.0,
+  "home_prob": 0.6958,
+  "read_utc": "2026-12-16T21:01:42Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8484996,
+   "name": "Ilya Nabokov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ConorMcGahey/status/2133267875075084313?a=bkYrfH0_oEmXsXOOdmY&s=20"
+  },
+  "away": {
+   "player_id": 8473575,
+   "name": "Semyon Varlamov",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/stefen_rosner/status/2133259288600859034?a=jvFc-rMlU1Hpi5k8lBA&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-16",
+  "read_utc": "2026-12-16T21:01:42Z",
+  "home": [
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "position": "G",
+    "status": "Out"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Alexander Romanov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Anthony Duclair",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Kyle Palmieri",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Pulock",
+    "position": "D",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:01:42Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14949,
+  "training_games_priced": 7887,
+  "training_ids_sha256": "1866dbc833e04af77d477ad57679611e122e382176a51c792ca08f1495bc0f38"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "4ab03ed1f6126301dbb21993f0361874c2b86a98"
+}

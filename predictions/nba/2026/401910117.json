@@ -1,0 +1,93 @@
+{
+ "game_id": "401910117",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T00:00:00Z",
+ "home": "BOS",
+ "away": "WSH",
+ "model_a": 0.8909,
+ "model_b": 0.8077,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8731,
+  "away": 0.9315
+ },
+ "features": {
+  "point_matchup": 13.396613,
+  "efficiency_matchup": 13.340023,
+  "availability_matchup": -0.058398
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": 0.9474,
+    "efficiency_matchup": 0.9441,
+    "availability_matchup": -0.0918
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": -0.0309,
+    "efficiency_matchup": -0.0419,
+    "availability_matchup": 0.0119,
+    "market_logit": 1.1832
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910117",
+  "home": "BOS",
+  "away": "WSH",
+  "start_utc": "2026-12-17T00:00:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -543.0,
+  "away_price": 409.0,
+  "home_prob": 0.8113
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "3078576",
+    "name": "Derrick White",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

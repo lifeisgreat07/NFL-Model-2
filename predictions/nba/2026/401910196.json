@@ -1,0 +1,108 @@
+{
+ "game_id": "401910196",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-27T23:00:00Z",
+ "home": "CLE",
+ "away": "WSH",
+ "model_a": 0.7774,
+ "model_b": 0.7632,
+ "pick": "CLE",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9276,
+  "away": 0.832
+ },
+ "features": {
+  "point_matchup": 5.916339,
+  "efficiency_matchup": 5.704993,
+  "availability_matchup": 0.095571
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2974,
+   "terms": {
+    "point_matchup": 0.4181,
+    "efficiency_matchup": 0.4035,
+    "availability_matchup": 0.1315
+   }
+  },
+  "model_b": {
+   "base": 0.3097,
+   "terms": {
+    "point_matchup": -0.015,
+    "efficiency_matchup": -0.0188,
+    "availability_matchup": -0.0182,
+    "market_logit": 0.9127
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910196",
+  "home": "CLE",
+  "away": "WSH",
+  "start_utc": "2026-12-27T23:00:00Z",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -397.0,
+  "away_price": 313.0,
+  "home_prob": 0.7674
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "home": [
+   {
+    "athlete_id": "4683747",
+    "name": "Jaylon Tyson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106268",
+    "name": "Nae'Qwan Tomlin",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5174563",
+    "name": "Kyshawn George",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5144126",
+    "name": "Will Riley",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:31:22Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14524,
+  "training_games_priced": 14483,
+  "training_ids_sha256": "2217356d3c33a8f58f9f80b22acf08802bb1f25bb54983f47a65c432f347188f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "10fa1452f90ac9cf5d142e4f069e269d6ec473cb"
+}
