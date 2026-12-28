@@ -1,0 +1,55 @@
+{
+ "target": "src/dashboard/app_board.js",
+ "tests": "tests/test_survivor.py",
+ "cases": [
+  {
+   "id": "survivor-keeps-used-teams",
+   "why": "a team already used is still offered, the one move a survivor pool forbids (Stage 124 item 99).",
+   "find": "  return out.filter(o => !gone.has(o.team)).sort((a, b) => b.chance - a.chance || a.team.localeCompare(b.team));\n",
+   "replace": "  return out.sort((a, b) => b.chance - a.chance || a.team.localeCompare(b.team));\n",
+   "expect_caught_by": "test_each_unused_side_most_likely_first"
+  },
+  {
+   "id": "survivor-away-chance-is-home-chance",
+   "why": "the away side is given the home side's chance, so a heavy underdog on the road tops the list (Stage 124 item 99).",
+   "find": "    out.push({team: g.away, opp: g.home, home: false, chance: 100 - g.mktB_home});\n",
+   "replace": "    out.push({team: g.away, opp: g.home, home: false, chance: g.mktB_home});\n",
+   "expect_caught_by": "test_each_unused_side_most_likely_first"
+  },
+  {
+   "id": "survivor-least-likely-first",
+   "why": "the list runs least likely first, steering a survivor pick to the underdog (Stage 124 item 99).",
+   "find": "  return out.filter(o => !gone.has(o.team)).sort((a, b) => b.chance - a.chance || a.team.localeCompare(b.team));\n",
+   "replace": "  return out.filter(o => !gone.has(o.team)).sort((a, b) => a.chance - b.chance || a.team.localeCompare(b.team));\n",
+   "expect_caught_by": "test_each_unused_side_most_likely_first"
+  },
+  {
+   "id": "survivor-keeps-games-without-a-number",
+   "why": "a game without Model B's number is offered with no chance at all (Stage 124 item 99).",
+   "find": "    if(typeof g.mktB_home !== 'number' || (started && started(g))) return;\n",
+   "replace": "    if(started && started(g)) return;\n",
+   "expect_caught_by": "test_a_game_without_model_bs_number_is_left_out"
+  },
+  {
+   "id": "survivor-shows-every-team",
+   "why": "the whole week is listed, burying the few teams worth a survivor pick (Stage 124 item 99).",
+   "find": "  const opts = survivorOptions(gamesList, used, started).slice(0, SURVIVOR_SHOWN);\n",
+   "replace": "  const opts = survivorOptions(gamesList, used, started);\n",
+   "expect_caught_by": "test_the_block_shows_the_top_few_and_the_used_teams"
+  },
+  {
+   "id": "survivor-shown-on-a-shared-week",
+   "why": "someone else's shared week shows this browser's survivor teams beside their picks (Stage 124 item 99).",
+   "find": "  el.innerHTML = sharedPicksView || !weekData ? '' : survivorHtml(weekData.games, loadSurvivorUsed(), g => isPickLocked(g, Date.now()));\n",
+   "replace": "  el.innerHTML = !weekData ? '' : survivorHtml(weekData.games, loadSurvivorUsed(), g => isPickLocked(g, Date.now()));\n",
+   "expect_caught_by": "test_a_shared_week_never_shows_this_browsers_survivor_teams"
+  },
+  {
+   "id": "survivor-offers-started-games",
+   "why": "a team whose game has already kicked off is offered, a pick no pool will take (Stage 124 item 99).",
+   "find": "    if(typeof g.mktB_home !== 'number' || (started && started(g))) return;\n",
+   "replace": "    if(typeof g.mktB_home !== 'number') return;\n",
+   "expect_caught_by": "test_a_game_already_started_is_not_offered"
+  }
+ ]
+}

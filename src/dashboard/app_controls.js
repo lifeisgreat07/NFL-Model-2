@@ -25,6 +25,8 @@ const ACTIONS = {
   'export-my-picks': () => exportMyPicks(),
   'choose-picks-file': () => document.getElementById('picks-import-input').click(),
   'show-all-games': () => document.querySelector('#filter-row [data-filter=all]').click(),
+  'survivor-use': b => survivorToggle(b.dataset.team, true),
+  'survivor-unuse': b => survivorToggle(b.dataset.team, false),
 };
 document.addEventListener('click', e => {
   const b = e.target instanceof Element ? e.target.closest('[data-act]') : null;
