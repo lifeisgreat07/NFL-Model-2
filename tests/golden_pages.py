@@ -144,10 +144,12 @@ def build(sport: str) -> tuple[dict[str, Any], str]:
     """The payload and the page the frozen week builds now. The page is kept
     with the payload taken out (it is in payload.json, one field a line), so
     a change to the data and a change to the page each show up in one file."""
+    from src.core.columns import pack_board
     with frozen(sport) as site:
         data = site.payload(SEASON, FIXED_NOW) if sport == 'nhl' else site.payload(FIXED_NOW)
         page = site.render(data)
-        embedded = site.safe_json(data)
+        # The page carries the games and picks in columns (src/core/columns.py); payload.json keeps them in full.
+        embedded = site.safe_json(pack_board(data) if sport == 'nhl' else dict(data, board=pack_board(data['board'])))
         if page.count(embedded) != 1:
             raise AssertionError(f'{sport}: the payload is not embedded exactly once in the page')
         return data, page.replace(embedded, PAYLOAD)
