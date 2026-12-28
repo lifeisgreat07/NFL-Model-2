@@ -58,7 +58,7 @@ const AUDIT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 function auditMonthsHtml(months){
   if(!Array.isArray(months) || !months.length) return '';
   const name = m => `${AUDIT_MONTHS[Number(m.slice(5, 7)) - 1] || '?'} ${m.slice(0, 4)}`;
-  const rows = months.map(m => `<tr><th scope="row">${escapeHtml(name(String(m.month)))}</th>`
+  const rows = months.map(m => `<tr><td>${escapeHtml(name(String(m.month)))}</td>`
     + `<td class="num">${m.reviews}</td><td class="num">${m.claims}</td><td class="num">${m.discrepancies}</td>`
     + `<td class="num">${m.unverifiable}</td><td class="num">${m.safe}</td><td class="num">${m.review}</td>`
     + `<td class="num">${m.do_not}</td></tr>`).join('');
