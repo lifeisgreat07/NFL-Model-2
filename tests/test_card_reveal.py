@@ -35,7 +35,8 @@ def test_opening_a_row_reveals_its_card(sport):
     assert src.count('if(open) revealOpened(card);') == 1, sport
     helper = src[src.index('function revealOpened(panel){'):]
     helper = helper[:helper.index('\n}\n')]
-    assert "block: 'nearest'" in helper and "prefers-reduced-motion: reduce" in helper, sport
+    assert "panel.scrollIntoView({block: 'nearest', behavior: still ? 'auto' : 'smooth'});" in helper, sport
+    assert "prefers-reduced-motion: reduce" in helper, sport
 
 
 @pytest.mark.parametrize('sheet, selector', [
