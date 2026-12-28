@@ -796,9 +796,9 @@ function nflClvHtml(c){
   const ll = c.log_loss || {}, f = v => (v === null || v === undefined) ? '–' : v.toFixed(4);
   const table = c.graded_with_close ? `<div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Forecast score on the games with a closing spread; lower is better</caption>
     <thead><tr><th scope="col">Forecast</th><th scope="col" class="num">Score (lower is better)</th></tr></thead>
-    <tbody><tr><th scope="row">The pick&#39;s model</th><td class="num">${f(ll.model)}</td></tr>
-    <tr><th scope="row">The market when the pick was saved</th><td class="num">${f(ll.lock_price)}</td></tr>
-    <tr><th scope="row">The market at kickoff</th><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
+    <tbody><tr><td>The pick&#39;s model</td><td class="num">${f(ll.model)}</td></tr>
+    <tr><td>The market when the pick was saved</td><td class="num">${f(ll.lock_price)}</td></tr>
+    <tr><td>The market at kickoff</td><td class="num">${f(ll.closing_price)}</td></tr></tbody></table></div>` : '';
   return `<div class="method-block"><h3>Did the spread move toward the picks?</h3>
     <p>Between the lock and kickoff the spread moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'}: on average <b>${signed}</b> points toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games graded, the three forecasts scored as below, on the same forecast score as above; the closing spread is the strongest forecast there is.` : ''}</p>
     ${table}${spreadErrorHtml(c.spread_error)}${consensusHtml(c.consensus)}</div>`;
