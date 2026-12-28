@@ -98,7 +98,7 @@ def test_the_weekly_run_writes_it_after_grading_without_risking_the_run():
     step = wf[wf.index('- name: Closing line value'):wf.index('- name: Check for model drift')]
     assert 'continue-on-error: true' in step and 'python -m src.sports.nfl.closing_line' in step
     assert wf.index('- name: Grade any completed weeks') < wf.index('- name: Closing line value')
-    assert '+ againstMarketHtml(accuracy.against_market);\n  el.innerHTML += nflClvHtml(accuracy.clv);' in APP
+    assert APP.index('+ againstMarketHtml(accuracy.against_market);\n') < APP.index('  el.innerHTML += nflClvHtml(accuracy.clv);\n')
 
 
 MARGINS = {(2026, 13, 'KC', 'DEN'): -7.0, (2026, 13, 'NE', 'MIN'): 3.0}

@@ -710,6 +710,9 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
     results = [build_sport(s, out, live_url, runner, fetcher) for s in sports]
     assemble_shared(out)
     add_sbom(out)
+    # Stage 123 item 85: the README's badges, read by img.shields.io (src/site/badges.py).
+    from src.site.badges import add_badges
+    add_badges(out)
     march, lock = build_march(out, runner)
     unpublished = tuple(r.sport for r in results if not r.published)
     if march.built or march.error:  # no page to build is not a failure, so not reported
@@ -728,9 +731,6 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
     add_expand(out)
     add_csp(out)
     add_offline(out)
-    # Stage 123 item 85: the README's badges, read by img.shields.io (src/site/badges.py).
-    from src.site.badges import add_badges
-    add_badges(out)
     return results
 
 
