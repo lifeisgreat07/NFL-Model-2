@@ -76,6 +76,7 @@
   "tests/test_closing.py": "mixed",
   "tests/test_collect_agent_log.py": "mixed",
   "tests/test_collect_agent_log_unchanged.py": "isolated behavioural",
+  "tests/test_columns.py": "mixed",
   "tests/test_compare_data_sources.py": "isolated behavioural",
   "tests/test_compare_mode.py": "template/JS",
   "tests/test_config_pins.py": "mixed",

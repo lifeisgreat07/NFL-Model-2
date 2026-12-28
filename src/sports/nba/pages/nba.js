@@ -72,7 +72,7 @@ function better(diff){ return diff < 0 ? 'lower' : 'higher'; }
    card names the goalies, this one says who was listed Out and the
    availability each side was given; where a game had no price it says
    "no price" and why, and that Model A made the pick. */
-const BD = DATA.board;
+const BD = unpackBoard(DATA.board);
 /* Opening night, read from the schedule rather than written in three places
    (Stage 68 item 6): the season's first game and its day. */
 const FIRST_GAME = BD.games.filter(g => g.start).sort((a, b) => a.start.localeCompare(b.start))[0] || null;

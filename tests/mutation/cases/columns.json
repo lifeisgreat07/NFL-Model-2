@@ -1,0 +1,52 @@
+{
+ "target": "src/core/columns.py",
+ "tests": "tests/test_columns.py",
+ "cases": [
+  {
+   "id": "columns-missing-becomes-null",
+   "why": "a field a row does not have comes back as null, so the board shows a price or a reason that was never there.",
+   "find": "            index.append(-1)\n            continue\n",
+   "replace": "            index.append(len(distinct))\n            distinct.append(None)\n            continue\n",
+   "expect_caught_by": "test_every_shape_of_row_comes_back_as_it_was"
+  },
+  {
+   "id": "columns-one-and-true-are-the-same",
+   "why": "values that Python calls equal (1 and true) are merged, so one row takes the other row's value.",
+   "find": "        key = json.dumps(v, sort_keys=True)  # 1, 1.0 and True are different values here\n",
+   "replace": "        key = str(hash(v)) if not isinstance(v, (list, dict)) else json.dumps(v)\n",
+   "expect_caught_by": "test_every_shape_of_row_comes_back_as_it_was"
+  },
+  {
+   "id": "columns-page-shares-one-list",
+   "target": "src/core/day_board.js",
+   "why": "two picks share one list in the page, so sorting one sorts the other.",
+   "find": "    return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;\n",
+   "replace": "    return v;\n",
+   "expect_caught_by": "test_two_rows_never_share_one_list"
+  },
+  {
+   "id": "columns-nba-page-written-out-in-full",
+   "target": "src/sports/nba/site.py",
+   "why": "the NBA page spells every field once a game again and passes its byte budget by January.",
+   "find": "    data = dict(data, board=columns.pack_board(data['board']))\n",
+   "replace": "",
+   "expect_caught_by": "test_the_real_page_carries_the_whole_season_in_columns"
+  },
+  {
+   "id": "columns-nhl-page-written-out-in-full",
+   "target": "src/sports/nhl/site.py",
+   "why": "the NHL page spells every field once a game again.",
+   "find": "    data = columns.pack_board(data)\n",
+   "replace": "",
+   "expect_caught_by": "test_the_real_page_carries_the_whole_season_in_columns"
+  },
+  {
+   "id": "columns-nba-board-never-unpacked",
+   "target": "src/sports/nba/pages/nba.js",
+   "why": "the NBA page reads the columns as if they were games, and draws nothing.",
+   "find": "const BD = unpackBoard(DATA.board);\n",
+   "replace": "const BD = DATA.board;\n",
+   "expect_caught_by": "test_each_board_is_unpacked_before_anything_reads_it"
+  }
+ ]
+}

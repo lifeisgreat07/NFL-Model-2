@@ -10,7 +10,7 @@ document.addEventListener('error', e => {
    Times are shown in US Eastern, as the NFL board shows them, and the board
    pages by week with the week grouped by day (Mark, 2026-10-05, option C),
    with a strip of the week's days pinned above as jump links. */
-const DATA = JSON.parse(document.getElementById('nhl-data').textContent);
+const DATA = unpackBoard(JSON.parse(document.getElementById('nhl-data').textContent));
 const ET = 'America/New_York';
 
 function pct(x, digits){ return (x * 100).toFixed(digits ?? 0) + '%'; }

@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from src.core import columns
+
 ROOT = Path(__file__).resolve().parents[1]
 JS = ROOT / 'src' / 'sports' / 'nhl' / 'pages' / 'nhl.js'
 
@@ -37,7 +39,7 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> dict:
     html = out.read_text(encoding='utf-8')
     block = re.search(r'<script id="nhl-data" type="application/json">(.*?)</script>', html, re.S)
     assert block is not None
-    return json.loads(block.group(1))
+    return columns.unpack_board(json.loads(block.group(1)))  # written in columns
 
 
 def test_the_sample_has_final_postponed_and_unsaved_games_and_every_way_a_final_ends(built: dict) -> None:
