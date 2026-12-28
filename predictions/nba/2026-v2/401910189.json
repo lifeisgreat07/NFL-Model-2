@@ -1,0 +1,39 @@
+{
+ "game_id": "401910189",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-26T22:00:00Z",
+ "home": "UTAH",
+ "away": "IND",
+ "model_a": 0.403,
+ "model_b": 0.4197,
+ "neutral_site": false,
+ "market_source": "espn",
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "point_matchup": -3.67451,
+  "efficiency_matchup": -3.520872,
+  "availability_matchup": -0.143916
+ },
+ "market": {
+  "source": "espn",
+  "home_price": 125.0,
+  "away_price": -148.0,
+  "home_prob": 0.4269,
+  "read_utc": "2026-12-26T16:01:44Z"
+ },
+ "saved_utc": "2026-12-26T16:01:44Z",
+ "code": "nba-day-sport-v2",
+ "registry": "experiments/nba/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "lambda": 10.0,
+ "never_a_pick": true,
+ "training_through": "2026-12-25",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14511,
+  "training_games_priced": 14463,
+  "training_ids_sha256": "71cdba0f8fdeed3bafa17ee950a46866637f568561d33c255177f6fe288f26b6"
+ }
+}

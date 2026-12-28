@@ -161,6 +161,16 @@ jobs:
         shell: bash
         run: python -m src.sports.nfl.weekly_update --season ${{ steps.season.outputs.season }} 2>&1 | tee weekly-update.log
 
+      # Stage 119 item 64: the week this run locked, timestamped outside GitHub by two
+      # OpenTimestamps calendars (src/sports/nfl/outside_stamp.py); the proof is committed
+      # with the picks under data/nfl/stamps/. Evidence about a pick, never a reason to
+      # lose one, so it cannot fail the run.
+      - name: Timestamp the locked week outside GitHub
+        timeout-minutes: 3
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.outside_stamp --new
+
       # Stage 124 item 69: keep this week's playoff and division chances as
       # they stood, once, and grade them all when the regular season is over
       # (src/sports/nfl/season_predictions.py). It cannot cost a pick.
@@ -277,6 +287,15 @@ jobs:
               python -m src.sports.nfl.grade_predictions --season "$season" --week "$week"
             fi
           done
+
+      # Stage 119 item 62: each finished game's offence EPA per play, side by side,
+      # for the graded cards (src/sports/nfl/deserved.py). Context only, never a
+      # pick or a grade, so a failure here must not stop the run.
+      - name: Who deserved to win
+        timeout-minutes: 15
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.deserved --season ${{ steps.season.outputs.season }}
 
       # After grading, so it sees this week's results. An issue when the drift
       # check flags; never a failed run, because drift is a question for a

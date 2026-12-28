@@ -1,0 +1,119 @@
+{
+ "game_id": "2026020584",
+ "season": 2026,
+ "slate": "2026-12-20",
+ "start_utc": "2026-12-21T01:00:00Z",
+ "home": "COL",
+ "away": "SEA",
+ "model_a": 0.756,
+ "model_b": 0.7963,
+ "pick": "COL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 1.32992,
+  "shot_matchup": 10.87509,
+  "goalie_matchup_2000": -0.000205
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1602,
+   "terms": {
+    "goal_matchup": 0.4189,
+    "shot_matchup": 0.5586,
+    "goalie_matchup_2000": -0.0069
+   }
+  },
+  "model_b": {
+   "base": 0.1541,
+   "terms": {
+    "goal_matchup": -0.3004,
+    "shot_matchup": 0.1412,
+    "goalie_matchup_2000": -0.0012,
+    "market_logit": 1.3695
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020584",
+  "start_utc": "2026-12-21T01:00:00Z",
+  "home": "COL",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -375.0,
+  "away_price": 295.0,
+  "home_prob": 0.7572,
+  "read_utc": "2026-12-20T21:01:31Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8484996,
+   "name": "Ilya Nabokov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/evanrawal/status/2134383770044367267"
+  },
+  "away": {
+   "player_id": 8475831,
+   "name": "Philipp Grubauer",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-20",
+  "read_utc": "2026-12-20T21:01:31Z",
+  "home": [
+   {
+    "name": "Josh Manson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Logan O'Connor",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Mackenzie Blackwood",
+    "position": "G",
+    "status": "Out"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Trent Miner",
+    "position": "G",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Berkly Catton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mackie Samoskevich",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-20T21:01:31Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-19",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14978,
+  "training_games_priced": 7913,
+  "training_ids_sha256": "a21c8dae0b5a944fb2fd197452653c33570391891b484c2b2c70d090258974e8"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "0596a3b5943f6fe111c361a0a5ba9be308ea5e31"
+}

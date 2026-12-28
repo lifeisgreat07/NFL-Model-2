@@ -26,7 +26,7 @@ from src.core.template_parts import read_template
 # generate_picks_pdf below there is nothing here for a module-level import to
 # take down. It resolves the same way run as `python -m` or imported by a
 # test: both put the repository root on the path.
-from src.sports.nfl import ratings_snapshot
+from src.sports.nfl import ratings_snapshot, version_record
 from src.sports.nfl.config import MODEL_VERSION, TRAIN_SEASONS, VERSION_HISTORY
 
 # generate_picks_pdf is imported lazily, inside the PDF loop in main() --
@@ -575,6 +575,27 @@ def week_news(preds: list[Pick], graded: list[Pick], news: dict[str, Any] | None
     return news
 
 
+def load_deserved(results_dir: Path | None = None) -> dict[WeekKey, dict[tuple[str, str], dict[str, Any]]]:
+    """{(season, week): {(home, away): row}} from results/nfl/deserved_<season>.json (Stage 119 item 62,
+    src/sports/nfl/deserved.py): each finished game's offence EPA per play, side by side."""
+    out: dict[WeekKey, dict[tuple[str, str], dict[str, Any]]] = {}
+    for f in sorted((RESULTS_DIR if results_dir is None else results_dir).glob('deserved_*.json')):
+        for rows in json.loads(f.read_text(encoding='utf-8')).values():
+            for r in rows:
+                out.setdefault((int(r['season']), int(r['week'])), {})[(r['home'], r['away'])] = r
+    return out
+
+
+def attach_deserved(games: list[Game], rows: dict[tuple[str, str], dict[str, Any]]) -> list[Game]:
+    """A graded game's card gets who deserved to win; an ungraded one never does (the game is not over
+    for the board yet, and the play-by-play may be partial)."""
+    for g in games:
+        r = rows.get((g['home'], g['away']))
+        if g.get('graded') and r:
+            g['deserved'] = {k: r[k] for k in ('home_epa_play', 'away_epa_play', 'deserved')}
+    return games
+
+
 def build_games_js(preds: list[Pick], graded_lookup_by_key: dict[tuple[str, str], Pick],
                    status_by_key: dict[tuple[str, str], dict] | None = None,
                    tv_by_key: dict[tuple[str, str], dict] | None = None) -> list[Game]:
@@ -1020,6 +1041,7 @@ def main() -> None:
     all_status = load_game_status()
     all_news = load_team_news()
     all_tv = load_tv()
+    deserved = load_deserved()
     since_preview = load_preview_changes()
 
     weeks_js = {}
@@ -1029,7 +1051,8 @@ def main() -> None:
         graded_lookup = {(g['home'], g['away']): g for g in graded}
         weeks_js[f"{season}_week{week}"] = {
             'season': season, 'week': week,
-            'games': build_games_js(preds, graded_lookup, all_status.get(key), all_tv.get(key)),
+            'games': attach_deserved(build_games_js(preds, graded_lookup, all_status.get(key), all_tv.get(key)),
+                                     deserved.get(key, {})),
         }
         news = week_news(preds, graded, all_news.get(key))
         if news is not None:
@@ -1150,8 +1173,10 @@ def main() -> None:
         '__LOCK_PROOF_JSON__': safe_json(lock_proof, **COMPACT),
         # The Changelog page is rendered from config.VERSION_HISTORY, so the
         # release notes on the site and the constant the model actually runs under
-        # cannot drift apart -- they are the same object.
-        '__VERSION_HISTORY_JSON__': safe_json(VERSION_HISTORY, **COMPACT),
+        # cannot drift apart -- they are the same entries. Each one also carries its
+        # record on the live picks saved under it (Stage 119 item 65).
+        '__VERSION_HISTORY_JSON__': safe_json(
+            version_record.with_records(VERSION_HISTORY, version_record.by_version(all_graded)), **COMPACT),
         '__MODEL_VERSION__': safe_json(MODEL_VERSION),
         '__SIDEBAR_FOOT__': foot_html,
         '__BOARD_UPDATED__': updated_html,

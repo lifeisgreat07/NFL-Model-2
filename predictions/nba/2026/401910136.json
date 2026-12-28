@@ -1,0 +1,93 @@
+{
+ "game_id": "401910136",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-19T00:30:00Z",
+ "home": "BOS",
+ "away": "UTAH",
+ "model_a": 0.8722,
+ "model_b": 0.8223,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8873,
+  "away": 0.8883
+ },
+ "features": {
+  "point_matchup": 11.563487,
+  "efficiency_matchup": 11.451817,
+  "availability_matchup": -0.000966
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3,
+   "terms": {
+    "point_matchup": 0.8181,
+    "efficiency_matchup": 0.8107,
+    "availability_matchup": -0.0084
+   }
+  },
+  "model_b": {
+   "base": 0.3123,
+   "terms": {
+    "point_matchup": -0.0254,
+    "efficiency_matchup": -0.0346,
+    "availability_matchup": 0.0011,
+    "market_logit": 1.2786
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910136",
+  "home": "BOS",
+  "away": "UTAH",
+  "start_utc": "2026-12-19T00:30:00Z",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -610.0,
+  "away_price": 449.0,
+  "home_prob": 0.8251
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-18T21:31:41Z",
+  "home": [
+   {
+    "athlete_id": "4593841",
+    "name": "Baylor Scheierman",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4066354",
+    "name": "Payton Pritchard",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5041955",
+    "name": "Darryn Peterson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-18T21:31:41Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14457,
+  "training_games_priced": 14416,
+  "training_ids_sha256": "70c6dfc8fb65c6ad77e83012132b26e8687997f375b4d093ca7a057948b8a9af"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "978c0492df07410ea65f9d7fc3c7750b6f4a8292"
+}

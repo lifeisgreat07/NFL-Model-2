@@ -1,0 +1,124 @@
+{
+ "game_id": "2026020614",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-27T22:00:00Z",
+ "home": "STL",
+ "away": "NYR",
+ "model_a": 0.5977,
+ "model_b": 0.5376,
+ "pick": "STL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.444849,
+  "shot_matchup": -0.912354,
+  "goalie_matchup_2000": 0.007971
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1612,
+   "terms": {
+    "goal_matchup": 0.1399,
+    "shot_matchup": -0.0468,
+    "goalie_matchup_2000": 0.1417
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": -0.0983,
+    "shot_matchup": -0.0114,
+    "goalie_matchup_2000": 0.0204,
+    "market_logit": 0.0832
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020614",
+  "start_utc": "2026-12-27T22:00:00Z",
+  "home": "STL",
+  "away": "NYR",
+  "book": "DraftKings",
+  "home_price": -135.0,
+  "away_price": 114.0,
+  "home_prob": 0.5514,
+  "read_utc": "2026-12-27T21:01:43Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480981,
+   "name": "Joel Hofer",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/lkorac10/status/2137289320205554111?P7=3RS8dA8x-IoPwtQY3MY&s=20"
+  },
+  "away": {
+   "player_id": 8476914,
+   "name": "Joonas Korpisalo",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/MollieeWalkerr/status/2137272578876027237?RO=VkapQk10zWjMKJ3Ib3Q&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-27",
+  "read_utc": "2026-12-27T21:01:43Z",
+  "home": [
+   {
+    "name": "Dillon Dube",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Torey Krug",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Eeli Tolvanen",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:01:43Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15014,
+  "training_games_priced": 7946,
+  "training_ids_sha256": "a719e87638a37a4910b98ad9b1066de6f8498b821692226990857280549c03b7"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "df3f80f17ba4506a96088aeea494d4b4fe7ba53c"
+}
