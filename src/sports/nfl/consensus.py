@@ -27,10 +27,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from src.sports.nfl.paths import TEAM_NAMES
+from src.sports.nfl.paths import DATA_DIR, TEAM_NAMES
 
-ROOT = Path(__file__).resolve().parents[3]
-FOLDER = ROOT / 'data' / 'nfl' / 'consensus'
+FOLDER = DATA_DIR / 'consensus'
 URL = 'https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds/'
 #: The Odds API's team names, where they differ from the page's.
 OUTSIDE_NAMES = {'LA': 'Los Angeles Rams', 'LAC': 'Los Angeles Chargers', 'NYG': 'New York Giants',

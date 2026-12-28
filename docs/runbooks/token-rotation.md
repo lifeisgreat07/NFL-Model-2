@@ -59,3 +59,27 @@ minute, started by `workflow_dispatch`.
 **If it leaks:** delete it at once at https://github.com/settings/personal-access-tokens (step 7 first), then do
 steps 1 to 6. Until step 6 is done the runs start late from GitHub's own cron, which is the designed fallback:
 nothing is lost but time.
+
+## ODDS_API_KEY
+
+Used by the NFL Weekly update's "Read the consensus line" step (`src/sports/nfl/consensus.py`). Without it the step
+says it has no key and does nothing: every pick and grade is the same, and Season Accuracy goes without the
+several-book check. **The secret is not set yet**; the same steps add it the first time.
+
+**Routine renewal**, at the review date, or the first time the key is added:
+
+1. Go to https://the-odds-api.com and sign in to the account page, or ask for a free key with **Get API Key** (it
+   arrives by email). Copy the key.
+2. Go to https://github.com/lifeisgreat07/NFL-Model-2/settings/secrets/actions (signed in).
+3. Under **Repository secrets**, click the pencil next to **ODDS_API_KEY**. The first time, click **New repository
+   secret** instead and type `ODDS_API_KEY` as the **Name**.
+4. Paste the key into **Secret** and save it.
+5. In `.github/credentials.json`, set this entry's `expires` to one year from today (free keys carry no expiry date;
+   it is a date to look again) and say so in `expires_basis`. Commit it on a branch and merge it as usual.
+
+**Check it worked:** open the next NFL weekly update run on
+https://github.com/lifeisgreat07/NFL-Model-2/actions and read its "Read the consensus line" step: it should say how
+many games The Odds API priced.
+
+**If it leaks:** ask for a new key and do steps 1 to 4 at once. The key can only read odds and spend the free
+plan's monthly credits, so nothing in this repository is at risk.
