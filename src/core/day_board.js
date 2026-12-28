@@ -129,6 +129,35 @@ function daySummary(games, picks){
   return s;
 }
 
+/* The season's games and picks come in columns, each field's name written
+   once (src/core/columns.py says how and why). unpackBoard turns them back
+   into the objects the page reads, before anything reads them. A row without
+   a field stays without it, which is not the same as null, and a value kept
+   once for many rows is copied for each. A part that is not packed is left
+   as it is: the browser checks rewrite a page's data as plain JSON. */
+function columnValues(c){
+  if(Array.isArray(c)) return c;
+  if(c.i) return c.i.map(i => {
+    const v = i < 0 ? undefined : c.v[i];
+    return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
+  });
+  const rows = Array.from({length: c.n}, () => ({}));
+  for(const name of Object.keys(c.c)) columnValues(c.c[name]).forEach((v, i) => { if(v !== undefined) rows[i][name] = v; });
+  if(!c.at) return rows;
+  const out = new Array(c.len).fill(undefined);
+  c.at.forEach((at, i) => { out[at] = rows[i]; });
+  return out;
+}
+function unpackBoard(board){
+  for(const part of ['games', 'picks', 'proof', 'shots']){
+    const p = board[part];
+    if(!p || !p.$x) continue;
+    const values = columnValues(p.$x);
+    board[part] = p.$k ? Object.fromEntries(p.$k.map((id, i) => [id, values[i]])) : values;
+  }
+  return board;
+}
+
 /* Stage 75 item 3: an opened card is brought on screen. A row near the
    bottom of a phone opened its card below the fold and never scrolled
    (NHL card 612 to 1052 px, NFL 704 to 1195 px, on an 844 px phone). 'nearest'
