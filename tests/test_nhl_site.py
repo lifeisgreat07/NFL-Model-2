@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from src.core import columns
 from src.core.sport import SportPaths
 from src.sports.nhl import site
 
@@ -136,7 +137,8 @@ def test_the_built_page_fills_every_placeholder_and_embeds_the_data(nhl_root: Pa
     assert '{% include' not in html and '__NHL_JSON__' not in html and '__FONT_FACES__' not in html
     block = re.search(r'<script id="nhl-data" type="application/json">(.*?)</script>', html, re.S)
     assert block is not None
-    assert json.loads(block.group(1))['picks']['2026020003']['market']['book'] == 'DraftKings'
+    data = columns.unpack_board(json.loads(block.group(1)))  # written in columns
+    assert data['picks']['2026020003']['market']['book'] == 'DraftKings'
     assert '<html lang="en" data-sport="nhl">' in html
 
 
