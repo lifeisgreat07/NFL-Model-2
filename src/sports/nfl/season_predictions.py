@@ -20,8 +20,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / 'data' / 'nfl'
+from src.sports.nfl.paths import DATA_DIR
+
 #: The flat forecaster the registrations are judged against: 14 of 32 teams make the playoffs, and each
 #: of 8 divisions has 4 teams.
 FLAT = {'playoff': 14 / 32, 'division': 1 / 4}
@@ -66,11 +66,11 @@ def grade(saved: dict[str, Any], result: Mapping[str, list[int]]) -> dict[str, A
 
 
 def path_for(season: int, data_dir: Path | None = None) -> Path:
-    return (DATA if data_dir is None else data_dir) / 'season_predictions' / f'{season}.json'
+    return (DATA_DIR if data_dir is None else data_dir) / 'season_predictions' / f'{season}.json'
 
 
 def run(season: int, now: datetime, data_dir: Path | None = None) -> str:
-    folder = DATA if data_dir is None else data_dir
+    folder = DATA_DIR if data_dir is None else data_dir
     odds = json.loads((folder / 'playoff_odds.json').read_text(encoding='utf-8'))
     if int(odds['season']) != season:
         return f'playoff_odds.json is for {odds["season"]}, not {season}: nothing registered.'
