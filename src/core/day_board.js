@@ -132,10 +132,21 @@ function daySummary(games, picks){
 /* Stage 75 item 3: an opened card is brought on screen. A row near the
    bottom of a phone opened its card below the fold and never scrolled
    (NHL card 612 to 1052 px, NFL 704 to 1195 px, on an 844 px phone). 'nearest'
-   leaves a card that is already in view where it is. */
+   leaves a card that is already in view where it is.
+   A game's own address opens its card while the web fonts are still loading;
+   when they arrive the text above and in it reflows and pushes the card back
+   off the screen (24 px on a 900 px window, Stage 119). So on arrival it
+   jumps rather than glides, and is revealed once more when the fonts are in,
+   unless the reader has touched the page meanwhile (their input is the sign:
+   the scroll position moves by a pixel on its own as the text settles). */
 function revealOpened(panel){
-  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arriving = !!document.fonts && document.fonts.status === 'loading';
+  const still = arriving || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   panel.scrollIntoView({block: 'nearest', behavior: still ? 'auto' : 'smooth'});
+  if(!arriving) return;
+  let moved = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, {once: true, passive: true}));
+  document.fonts.ready.then(() => { if(!moved && panel.isConnected) panel.scrollIntoView({block: 'nearest'}); });
 }
 
 function stepWeek(by){
