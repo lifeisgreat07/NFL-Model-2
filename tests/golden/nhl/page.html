@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-du5LlF2QD1uzqS/YkKa3sQeJmyePaKT0isABV3Tlnlk='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-awpZ6i0F2vXY0oFTik3sy4mzhpH6z7HECx1n9rNSdiM=' 'sha256-vjQquJzGrVdq6uh5uhZq6YRZrTGjURjZzbZGDqnnxro='; style-src 'unsafe-inline'; img-src 'self' data: https://a.espncdn.com https://assets.nhle.com; font-src data:; connect-src https://site.api.espn.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://lifeisgreat07.github.io/NFL-Model-2/nhl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "NHL Board, Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/nhl/", "isPartOf": {"@type": "WebSite", "name": "Sportalytics", "url": "https://lifeisgreat07.github.io/NFL-Model-2/"}}</script>
 <meta name="theme-color" content="#0B0D10">
@@ -169,6 +169,21 @@
   .page-head h2{font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; font-size:var(--fs-32); letter-spacing:.005em;}
   .page-head .desc{color:var(--text-2); font-size:var(--fs-14); margin-top:var(--s1); max-width:560px; line-height:1.55;}
   .board-updated{color:var(--text-2); font-size:var(--fs-12); margin-top:var(--s1);}
+  .board-record{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); flex-wrap:wrap; margin:var(--s2) 0 var(--s4); padding:var(--s3) var(--s4); border:1px solid var(--border); border-radius:var(--r-lg); font-size:var(--fs-14); color:var(--text-2);}
+  .board-record b{color:var(--text);}
+  .board-record a{color:var(--text); min-height:44px; display:inline-flex; align-items:center;}
+  .like-this{margin-top:var(--s3); font-size:var(--fs-13); color:var(--text-2);}
+  .like-this b{color:var(--text);}
+  .like-bar{position:relative; height:8px; border-radius:999px; background:var(--surface-2); margin:var(--s2) 0 var(--s1);}
+  .like-band{position:absolute; top:0; bottom:0; border-radius:999px; background:var(--accent); opacity:.7;}
+  .like-mark{position:absolute; top:-4px; width:3px; height:16px; margin-left:-1.5px; border-radius:2px; background:var(--text);}
+  .like-scale{display:flex; justify-content:space-between; font-size:var(--fs-12); color:var(--text-2);}
+  .pct-block{margin:var(--s3) 0 var(--s4); display:grid; gap:var(--s2);}
+  .pct-row{display:grid; grid-template-columns:minmax(0, 8.5em) minmax(0, 1fr) auto; align-items:center; gap:var(--s3); font-size:var(--fs-13);}
+  .pct-label{color:var(--text);}
+  .pct-track{height:8px; border-radius:var(--r-full); background:var(--surface-2); overflow:hidden;}
+  .pct-fill{height:100%; border-radius:var(--r-full); background:var(--accent);}
+  .pct-say{color:var(--text-2); font-variant-numeric:tabular-nums; white-space:nowrap;}
   .badge{font-family:'Plus Jakarta Sans', sans-serif; font-size:var(--fs-11); letter-spacing:.05em; padding:var(--s2) var(--s3); border-radius:20px;
     background:var(--surface-2); color:var(--text-2); border:1px solid var(--border); white-space:nowrap;}
 
@@ -1235,7 +1250,7 @@ html[data-density="compact"] #game-grid .nfl-row{min-height:40px;}
 .nhl-row-result.locked{color:var(--text-2);}
 .nhl-row-result.live{color:var(--accent);}
 .nhl-row-result.open, .nhl-row-result.off{color:var(--text-3); font-weight:500;}
-.nhl-row-detail{padding:0 0 var(--s3);}
+.nhl-row-detail{padding:0 0 var(--s3); scroll-margin:var(--s5) 0;}
 .nhl-goalie{margin-left:var(--s1); vertical-align:1px;}
 .game-card.nhl-not-saved{opacity:.92;}
 .game-card.nhl-not-saved .nhl-wait-note{font-size:var(--fs-13); color:var(--text-2);}
@@ -1380,6 +1395,7 @@ html[data-density="compact"] .nhl-row{min-height:40px;}
         <div class="board-updated" id="board-updated"></div>
       </div>
     </div>
+    <div id="board-record"></div>
     <div class="ts" id="site-strip" role="region" aria-labelledby="ts-title" data-sport="nhl" hidden></div>
     <div class="filter-row">
       <div class="week-step" id="week-step">
@@ -1727,6 +1743,26 @@ function clvHtml(c, sport){
     <p class="${sport}-lede">Between the moment a pick was saved and the start, the market moved toward the picked side <b>${c.toward_model}</b> times, away from it <b>${c.against_model}</b>, and not at all <b>${c.no_move}</b>, over ${n} pick${n === 1 ? '' : 's'} with a closing price. On average it moved <b>${signed}</b> points of chance toward the picks. A market that keeps moving the model&#39;s way is the sign of a forecaster seeing something early; it is a measure of the forecasts, never a bet.${c.graded_with_close ? ` On the ${c.graded_with_close} of these games already graded, the three forecasts scored as below; the closing price is the strongest forecast there is.` : ''}</p>
     ${table}`;
 }
+function flatStake(graded){
+  let n = 0, won = 0, net = 0;
+  for(const {g, p} of graded || []){
+    const m = p && p.market;
+    if(!m || !p.pick || (p.result !== 'correct' && p.result !== 'wrong')) continue;
+    const price = Number(p.pick === g.home ? m.hp : m.ap);
+    if(!isFinite(price) || Math.abs(price) < 100) continue;
+    n += 1;
+    if(p.result === 'correct'){ won += 1; net += price > 0 ? price / 100 : 100 / -price; }
+    else net -= 1;
+  }
+  return {n, won, net};
+}
+function flatStakeHtml(graded, sport){
+  const {n, won, net} = flatStake(graded);
+  if(!n) return '';
+  const signed = `${net > 0 ? '+' : net < 0 ? '&minus;' : ''}${Math.abs(net).toFixed(2)}`;
+  return `<h2 class="section-title">If you had followed the picks</h2>
+    <p class="${sport}-lede">One unit on each of the <b>${n}</b> graded pick${n === 1 ? '' : 's'} that had a price, at the price saved with the pick: <b>${won}</b> won, and the net is <b>${signed} units</b> (${net < 0 ? '&minus;' : net > 0 ? '+' : ''}${Math.abs(100 * net / n).toFixed(1)}% of the ${n} staked). For education only: it is arithmetic on the record above, the prices include the bookmaker's margin, a sample this size swings either way, and nothing on this page is advice to bet.</p>`;
+}
 const FAV_KEY = 'site:favs';
 const FAV_STAR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 function favsAll(){
@@ -1892,8 +1928,13 @@ function daySummary(games, picks){
 }
 
 function revealOpened(panel){
-  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arriving = !!document.fonts && document.fonts.status === 'loading';
+  const still = arriving || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   panel.scrollIntoView({block: 'nearest', behavior: still ? 'auto' : 'smooth'});
+  if(!arriving) return;
+  let moved = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, {once: true, passive: true}));
+  document.fonts.ready.then(() => { if(!moved && panel.isConnected) panel.scrollIntoView({block: 'nearest'}); });
 }
 
 function stepWeek(by){
@@ -2109,6 +2150,42 @@ function intervalGlyph(d, lo, hi){
     + `<circle class="lab-ci-point" cx="${x(d)}" cy="${mid}" r="3"/></svg>`;
 }
 
+function gradedPool(picks, games, chance){
+  const byId = Object.fromEntries(games.map(g => [g.id, g]));
+  return Object.entries(picks || {}).filter(([id, p]) => byId[id] && (p.result === 'correct' || p.result === 'wrong'))
+    .map(([id, p]) => ({id, c: chance(p, byId[id]), right: p.result === 'correct'}));
+}
+function seasonRecordHtml(pool){
+  if(!pool.length) return '';
+  const w = pool.filter(x => x.right).length;
+  return `<div class="board-record"><span>This season: <b>${w}&ndash;${pool.length - w}</b> on graded picks (${Math.round(100 * w / pool.length)}%)</span><a href="#accuracy">Every pick &rarr;</a></div>`;
+}
+function wilson(k, n){
+  const z = 1.96, p = k / n, d = 1 + z * z / n;
+  const centre = (p + z * z / (2 * n)) / d, half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, centre - half), Math.min(1, centre + half)];
+}
+const LIKE_STEP = 0.05, LIKE_TOP = 0.7, LIKE_MIN = 10;
+function likeBin(c){
+  if(c >= LIKE_TOP) return [LIKE_TOP, 1.01];
+  const lo = Math.floor(c * 20 + 1e-9) / 20;
+  return [lo, lo + LIKE_STEP];
+}
+function likeThisHtml(c, pool, id){
+  const [lo, hi] = likeBin(c);
+  const same = pool.filter(x => x.id !== id && x.c >= lo && x.c < hi);
+  const label = hi > 1 ? `${Math.round(lo * 100)}% or more` : `${Math.round(lo * 100)}&ndash;${Math.round(hi * 100)}%`;
+  const n = same.length;
+  if(n < LIKE_MIN) return `<div class="like-this"><p>${n} other graded pick${n === 1 ? '' : 's'} at ${label} this season: too few yet to say how picks like this do.</p></div>`;
+  const k = same.filter(x => x.right).length, [a, b] = wilson(k, n);
+  const A = Math.round(a * 100), B = Math.round(b * 100);
+  return `<div class="like-this">
+      <div class="like-bar" role="img" aria-label="Picks at ${label.replace('&ndash;', ' to ')} won ${Math.round(100 * k / n)}%, plausibly ${A} to ${B}%; this pick ${Math.round(c * 100)}%"><span class="like-band" style="left:${A}%; width:${B - A}%"></span><span class="like-mark" style="left:${Math.round(c * 100)}%"></span></div>
+      <div class="like-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p>Picks the model gave ${label} this season won <b>${Math.round(100 * k / n)}%</b> of the time (${k} of ${n}); the band, <b>${A}&ndash;${B}%</b>, is where that rate plausibly sits (95%).</p>
+    </div>`;
+}
+
 function partsHtml(parts, g, label, homeWord){
   if(!parts || !parts.terms || !isFinite(parts.base)) return '';
   const chance = z => 100 / (1 + Math.exp(-z));
@@ -2301,6 +2378,7 @@ function pickedCard(g, p){
       <span class="card-end">${badge(p.pick === g.home, p.result)}${endTeam(g.home)}${favStar('nhl', g.home, escapeHtml(teamName(g.home)))}</span>
     </div>
     <div class="card-keys">${key('b')}${key('market')}${key('a')}</div>
+    ${likeThisHtml(pickChance(p, g), gradedPoolNow(), g.id)}
     <div class="market-ref">${market}</div>
     <div class="card-qbs">Goalies: ${goalieText(g.away, p.goalies.away, g.status !== 'scheduled')} · ${goalieText(g.home, p.goalies.home, g.status !== 'scheduled')}</div>
     ${partsHtml(p.parts, g, partLabel, 'home ice')}
@@ -2453,7 +2531,10 @@ function rowHtml(g, p, nowMs){
 let currentDay = null;
 let replaceRoute = () => {};
 const OPEN_ROWS = new Set();
+let POOL_NOW = null;
+function gradedPoolNow(){ return POOL_NOW || (POOL_NOW = gradedPool(DATA.picks, DATA.games, pickChance)); }
 function renderBoard(){
+  document.getElementById('board-record').innerHTML = seasonRecordHtml(gradedPoolNow());
   const games = (WEEKS[currentWeek] || []).slice().sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.id.localeCompare(b.id));
   const label = document.getElementById('week-step-label');
   label.textContent = `Week of ${FMT_MONTHDAY.format(dayDate(currentWeek))} · ${games.length} game${games.length === 1 ? '' : 's'}`;
@@ -2645,6 +2726,7 @@ function renderAccuracy(){
     <h2 class="section-title">The forward test so far</h2>
     ${forwardHtml(DATA.forward, 'nhl')}
     ${clvHtml(DATA.clv, 'nhl')}
+    ${flatStakeHtml(graded, 'nhl')}
     ${accuracyHtml(accGames(graded))}
     ${calibrationHtml(graded)}
     ${gradedListHtml(list, 'nhl')}`;

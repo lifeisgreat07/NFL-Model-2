@@ -31,6 +31,8 @@ Exits 0 always. This is an orientation tool, not a gate -- `session_wrapup.py`
 is the gate.
 """
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -114,6 +116,48 @@ def branches() -> None:
             continue
         state = 'merged into main -- safe to delete' if name in merged else 'NOT merged'
         print(f'  {name:<38} {state}')
+
+
+def parse_worktrees(porcelain: str) -> list[dict[str, str]]:
+    """`git worktree list --porcelain`, one dict per worktree: worktree (its path), HEAD, branch (if any)."""
+    out: list[dict[str, str]] = []
+    cur: dict[str, str] = {}
+    for line in porcelain.splitlines():
+        if not line.strip():
+            if cur:
+                out.append(cur)
+            cur = {}
+            continue
+        key, _, value = line.partition(' ')
+        cur[key] = value
+    if cur:
+        out.append(cur)
+    return out
+
+
+def worktree_lines(trees: list[dict[str, str]], git: Callable[..., str]) -> list[str]:
+    """Stage 122 item 79: each worktree other than main's, with its branch, its head, how many of its commits
+    main does not have, and whether origin holds that head: the unfinished work a session leaves behind lives
+    in worktrees, and `git branch` alone says nothing about where."""
+    lines = []
+    for w in trees:
+        branch = w.get('branch', '').removeprefix('refs/heads/')
+        if branch == 'main':
+            continue
+        head = w.get('HEAD', '')
+        ahead = git('rev-list', '--count', f'origin/main..{head}') or '?'
+        pushed = bool(branch) and git('rev-parse', '--verify', '-q', f'origin/{branch}') == head
+        state = 'pushed' if pushed else 'NOT pushed' if branch else 'detached'
+        lines.append(f'  {w.get("worktree", "?")}  {branch or "(detached)"} {head[:8]}  '
+                     f'{ahead} commit(s) not on main, {state}')
+    return lines
+
+
+def worktrees() -> None:
+    section('Worktrees')
+    lines = worktree_lines(parse_worktrees(_git('worktree', 'list', '--porcelain')), _git)
+    for line in lines or ['  none besides main']:
+        print(line)
 
 
 def context_file() -> None:
@@ -305,11 +349,34 @@ def print_context() -> None:
         print('  ' + line if line.strip() else '')
 
 
+def append_handoff(path: Path, offline: bool, now: datetime | None = None,
+                   github: Callable[[], None] | None = None) -> str:
+    """Stage 122 item 79: the handoff's derived half, written by the machine instead of typed. Appends the
+    repository, branch and worktree state, and GitHub's (unless offline), under a dated heading, and returns
+    what it appended. No suite run and no context.md: those are the session's to judge."""
+    now = now or datetime.now(UTC)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        repo_state()
+        branches()
+        worktrees()
+        if not offline:
+            (github or github_state)()
+    text = (f'\n## Derived state, {now:%Y-%m-%d %H:%M} UTC (python -m src.agents.session_start --handoff)\n\n'
+            '```\n' + buf.getvalue().strip('\n') + '\n```\n')
+    with path.open('a', encoding='utf-8') as fh:
+        fh.write(text)
+    print(text)
+    return text
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--skip-tests', action='store_true')
     ap.add_argument('--offline', action='store_true',
                     help='do not read GitHub (the test suite always passes this)')
+    ap.add_argument('--handoff', type=Path, default=None,
+                    help='also append the derived state (no suite run, no context.md) to this file, dated')
     args = ap.parse_args(argv)
 
     # docs/context.md is written by whoever last had an opinion, and this
@@ -330,10 +397,14 @@ def main(argv: list[str] | None = None) -> int:
         except (AttributeError, ValueError, OSError):
             pass
 
+    if args.handoff is not None:
+        append_handoff(args.handoff, offline=args.offline)
+        return 0
     print('Session start -- {}'.format(datetime.now().strftime('%Y-%m-%d %H:%M')))
     print('=' * 60)
     repo_state()
     branches()
+    worktrees()
     context_file()
     suite(args.skip_tests)
     if not args.offline:

@@ -1,0 +1,161 @@
+{
+ "target": "src/sports/nfl/closing_line.py",
+ "tests": "tests/test_nfl_closing_line.py",
+ "cases": [
+  {
+   "id": "nfl-clv-sign-ignores-the-pick",
+   "why": "the move is measured toward the home side whatever was picked, so an away pick the market came round to reads as a miss (Stage 114).",
+   "find": "        moved = (float(close) - float(lock)) * (1 if pick == g['home'] else -1)\n",
+   "replace": "        moved = (float(close) - float(lock))\n",
+   "expect_caught_by": "test_each_pick_is_measured_toward_its_own_side_in_points_and_in_chance"
+  },
+  {
+   "id": "nfl-clv-pick-ignores-model-b",
+   "why": "the pick is read from Model A even when Model B, the lead model, has a number, so the side measured is not the side shown (Stage 114).",
+   "find": "    b = p.get('model_b_home_win_prob')\n",
+   "replace": "    b = None\n",
+   "expect_caught_by": "test_each_pick_is_measured_toward_its_own_side_in_points_and_in_chance"
+  },
+  {
+   "id": "nfl-clv-spread-scale-drifts",
+   "why": "the spread is read on another scale from the weekly run's, so the lock and closing chances disagree with the market chance the site shows (Stage 114).",
+   "find": "SPREAD_SCALE = 5.5\n",
+   "replace": "SPREAD_SCALE = 6.5\n",
+   "expect_caught_by": "test_the_spread_reads_as_the_weekly_runs_market_chance"
+  },
+  {
+   "id": "nfl-clv-mean-sums",
+   "why": "the mean points moved is the sum, so it grows with the season instead of saying how far a typical pick's line moved (Stage 114).",
+   "find": "    out['mean_points_moved'] = round(sum(moved) / len(moved), 2) if moved else None\n",
+   "replace": "    out['mean_points_moved'] = round(sum(moved), 2) if moved else None\n",
+   "expect_caught_by": "test_the_summary_counts_both_moves_and_the_mean_in_points"
+  },
+  {
+   "id": "nfl-clv-unplayed-game-closes",
+   "why": "a game not yet played gives a 'close', which is only the spread today, so a pick is scored against a line that has not closed (Stage 114).",
+   "find": "        if getattr(r, 'home_score', None) is None or r.home_score != r.home_score or r.spread_line != r.spread_line:\n",
+   "replace": "        if r.spread_line != r.spread_line:\n",
+   "expect_caught_by": "test_only_played_games_give_a_close"
+  },
+  {
+   "id": "nfl-clv-dashboard-reads-the-oldest-season",
+   "target": "src/sports/nfl/generate_dashboard.py",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the dashboard reads the first season's closing-line file instead of the latest, so Season Accuracy shows last year's numbers all season (Stage 114).",
+   "find": "    return json.loads(files[-1].read_text(encoding='utf-8')) if files else None\n",
+   "replace": "    return json.loads(files[0].read_text(encoding='utf-8')) if files else None\n",
+   "expect_caught_by": "test_the_file_is_written_and_the_dashboard_reads_the_latest"
+  },
+  {
+   "id": "nfl-clv-section-not-shown",
+   "target": "src/dashboard/app_accuracy.js",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the closing-line section is built but never drawn on Season Accuracy (Stage 114).",
+   "find": "  el.innerHTML += nflClvHtml(accuracy.clv);\n",
+   "replace": "\n",
+   "expect_caught_by": "test_the_weekly_run_writes_it_after_grading_without_risking_the_run"
+  },
+  {
+   "id": "nfl-clv-spread-error-against-the-lock-only",
+   "why": "the closing spread's error is worked out from the lock spread, so the close looks exactly as good as the lock (Stage 114 item 2).",
+   "find": "                           lock_spread=float(lock), close_spread=float(close))\n",
+   "replace": "                           lock_spread=float(lock), close_spread=float(lock))\n",
+   "expect_caught_by": "test_each_forecast_is_read_as_a_spread_against_the_final_margin"
+  },
+  {
+   "id": "nfl-clv-margin-from-the-away-side",
+   "why": "the final margin is taken from the away side, against the spread's sign, so every forecast's miss is measured backwards (Stage 114 item 2).",
+   "find": "        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(hs) - float(as_)\n",
+   "replace": "        out[(int(r.season), int(r.week), str(r.home_team), str(r.away_team))] = float(as_) - float(hs)\n",
+   "expect_caught_by": "test_only_finished_games_give_a_margin"
+  },
+  {
+   "id": "nfl-clv-implied-spread-unscaled",
+   "why": "the model's chance is turned into points without the weekly run's scale, so its spread is a fifth the size and its miss looks huge (Stage 114 item 2).",
+   "find": "    return SPREAD_SCALE * math.log(p / (1 - p))\n",
+   "replace": "    return math.log(p / (1 - p))\n",
+   "expect_caught_by": "test_each_forecast_is_read_as_a_spread_against_the_final_margin"
+  },
+  {
+   "id": "nfl-clv-spread-error-not-shown",
+   "target": "src/dashboard/app_accuracy.js",
+   "tests": "tests/test_nfl_closing_line.py",
+   "why": "the spreads' misses are worked out but never shown on Season Accuracy (Stage 114 item 2).",
+   "find": "    ${table}${spreadErrorHtml(c.spread_error)}${consensusHtml(c.consensus)}</div>`;\n",
+   "replace": "    ${table}${consensusHtml(c.consensus)}</div>`;\n",
+   "expect_caught_by": "test_the_section_says_each_forecasts_miss_in_points"
+  },
+  {
+   "id": "nfl-consensus-sign-unflipped",
+   "target": "src/sports/nfl/consensus.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "the books' home point is kept in the books' sign, the opposite of nflverse's, so every consensus favours the wrong side (Stage 114 item 12).",
+   "find": "                    out.append(-float(o['point']))\n",
+   "replace": "                    out.append(float(o['point']))\n",
+   "expect_caught_by": "test_the_median_of_the_books_in_nflverses_sign"
+  },
+  {
+   "id": "nfl-consensus-mean-not-median",
+   "target": "src/sports/nfl/consensus.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "the consensus is the books' mean, so one stale book drags it (Stage 114 item 12).",
+   "find": "            out[(home, away)] = {'spread': round(statistics.median(spreads), 1), 'books': len(spreads),\n",
+   "replace": "            out[(home, away)] = {'spread': round(statistics.mean(spreads), 1), 'books': len(spreads),\n",
+   "expect_caught_by": "test_the_first_is_kept_the_last_replaced_and_started_games_left"
+  },
+  {
+   "id": "nfl-consensus-first-overwritten",
+   "target": "src/sports/nfl/consensus.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "every run overwrites the first consensus, so the lock's consensus is lost to the latest (Stage 114 item 12).",
+   "find": "        saved.setdefault(gid, {'first': entry})['last'] = entry\n",
+   "replace": "        saved[gid] = {'first': entry, 'last': entry}\n",
+   "expect_caught_by": "test_the_first_is_kept_the_last_replaced_and_started_games_left"
+  },
+  {
+   "id": "nfl-consensus-started-games-kept",
+   "target": "src/sports/nfl/consensus.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "a game already under way gets a consensus, which is an in-game line, not a forecast (Stage 114 item 12).",
+   "find": "        if gid is None or (c.get('kickoff') and str(c['kickoff']) <= stamp):\n",
+   "replace": "        if gid is None:\n",
+   "expect_caught_by": "test_the_first_is_kept_the_last_replaced_and_started_games_left"
+  },
+  {
+   "id": "nfl-consensus-costs-more-credits",
+   "target": "src/sports/nfl/consensus.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "the request asks for every market, which costs three credits a call and runs the free plan out (Stage 114 item 12).",
+   "find": "    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'markets': 'spreads', 'oddsFormat': 'american'})\n",
+   "replace": "    q = urllib.parse.urlencode({'apiKey': key, 'regions': 'us', 'markets': 'h2h,spreads,totals', 'oddsFormat': 'american'})\n",
+   "expect_caught_by": "test_the_request_asks_for_spreads_only_so_it_costs_one_credit"
+  },
+  {
+   "id": "nfl-consensus-check-ignores-the-pick",
+   "target": "src/sports/nfl/closing_line.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "every pick counts as against the consensus, so the check reads as a contrarian model whatever it did (Stage 114 item 19).",
+   "find": "    against = [r for r in have if favourite(r) not in (None, r['pick'])]\n",
+   "replace": "    against = [r for r in have if favourite(r) is not None]\n",
+   "expect_caught_by": "test_the_check_counts_picks_with_and_against_the_consensus"
+  },
+  {
+   "id": "nfl-consensus-id-order",
+   "target": "src/sports/nfl/closing_line.py",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "the game id is built home first, the opposite of nflverse's, so no game ever finds its consensus (Stage 114 item 12).",
+   "find": "    return f'{season}_{week:02d}_{away}_{home}'\n",
+   "replace": "    return f'{season}_{week:02d}_{home}_{away}'\n",
+   "expect_caught_by": "test_the_id_is_nflverses"
+  },
+  {
+   "id": "nfl-consensus-not-shown",
+   "target": "src/dashboard/app_accuracy.js",
+   "tests": "tests/test_nfl_consensus.py",
+   "why": "the check is worked out but never drawn on Season Accuracy (Stage 114 item 19).",
+   "find": "    ${table}${spreadErrorHtml(c.spread_error)}${consensusHtml(c.consensus)}</div>`;\n",
+   "replace": "    ${table}${spreadErrorHtml(c.spread_error)}</div>`;\n",
+   "expect_caught_by": "test_the_page_says_the_check"
+  }
+ ]
+}
