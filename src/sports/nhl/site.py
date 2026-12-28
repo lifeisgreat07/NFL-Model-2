@@ -32,7 +32,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from src.core import colour, page_render, pick_proof
+from src.core import colour, columns, page_render, pick_proof
 from src.core.page_fill import (
     ACCURACY_JS,
     DAY_BOARD_JS,
@@ -176,7 +176,9 @@ SHARED_PARTS = {'styles.css': SHARED_STYLES, 'escape.js': ESCAPE_JS, 'routes.js'
 
 
 def render(data: dict[str, Any]) -> str:
-    """The page, by the renderer every page shares (Stage 87 item 3, src/core/page_render.py)."""
+    """The page, by the renderer every page shares (Stage 87 item 3, src/core/page_render.py). The season's games
+    and picks are written in columns (src/core/columns.py)."""
+    data = columns.pack_board(data)
     return page_render.finish(page_render.assemble(TEMPLATE, SHARED_PARTS),
                               {'__FONT_FACES__': font_faces_css(), '__NHL_JSON__': safe_json(data)})
 

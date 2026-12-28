@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from playwright.async_api import async_playwright
-from pre_opening import pre_opening
+from pre_opening import pre_opening, unpack_board
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tests/browser, when imported from elsewhere
 from page_edit import rehash
@@ -102,6 +102,7 @@ def flag_first_game(html):
     """The page with the first game that has a start marked by ESPN as not set."""
     m = DATA.search(html)
     data = json.loads(m.group(2))
+    data['board'] = unpack_board(data['board'])
     # check_page rewinds every game to scheduled, so any game with a start can be flagged, and the first one
     # is inside the weeks the check walks. (Picking the first game still scheduled on the real page broke
     # twice: on opening night, and again once the season had passed the three weeks the check walks.)
