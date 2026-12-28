@@ -439,6 +439,7 @@
   "tests/test_season_prices.py": "isolated behavioural",
   "tests/test_season_spread.py": "template/JS",
   "tests/test_self_hosted_font.py": "mixed",
+  "tests/test_session_handoff.py": "isolated behavioural",
   "tests/test_session_start.py": "mixed",
   "tests/test_settings_sheet.py": "template/JS",
   "tests/test_share_card.py": "template/JS",
