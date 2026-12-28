@@ -1,0 +1,133 @@
+{
+ "game_id": "401910204",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-28T01:30:00Z",
+ "home": "GS",
+ "away": "MIN",
+ "model_a": 0.4936,
+ "model_b": 0.4916,
+ "pick": "MIN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8834,
+  "away": 0.7149
+ },
+ "features": {
+  "point_matchup": -4.01174,
+  "efficiency_matchup": -3.921359,
+  "availability_matchup": 0.168534
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2974,
+   "terms": {
+    "point_matchup": -0.283,
+    "efficiency_matchup": -0.277,
+    "availability_matchup": 0.2371
+   }
+  },
+  "model_b": {
+   "base": 0.3097,
+   "terms": {
+    "point_matchup": 0.0102,
+    "efficiency_matchup": 0.0129,
+    "availability_matchup": -0.0328,
+    "market_logit": -0.3336
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910204",
+  "home": "GS",
+  "away": "MIN",
+  "start_utc": "2026-12-28T01:30:00Z",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -108.0,
+  "away_price": -109.0,
+  "home_prob": 0.4989
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-27T21:31:22Z",
+  "home": [
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4594268",
+    "name": "Anthony Edwards",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592492",
+    "name": "Bones Hyland",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3934673",
+    "name": "Donte DiVincenzo",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432247",
+    "name": "Jaylen Clark",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5279133",
+    "name": "Joan Beringer",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433247",
+    "name": "Jonathan Kuminga",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4432847",
+    "name": "Terrence Shannon Jr.",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T21:31:22Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14524,
+  "training_games_priced": 14483,
+  "training_ids_sha256": "2217356d3c33a8f58f9f80b22acf08802bb1f25bb54983f47a65c432f347188f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "10fa1452f90ac9cf5d142e4f069e269d6ec473cb"
+}

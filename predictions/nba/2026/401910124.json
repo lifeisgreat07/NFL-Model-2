@@ -1,0 +1,88 @@
+{
+ "game_id": "401910124",
+ "season": 2026,
+ "slate": "2026-12-16",
+ "start_utc": "2026-12-17T01:00:00Z",
+ "home": "CHI",
+ "away": "UTAH",
+ "model_a": 0.6238,
+ "model_b": 0.4889,
+ "pick": "UTAH",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9727,
+  "away": 0.8853
+ },
+ "features": {
+  "point_matchup": 0.570135,
+  "efficiency_matchup": 0.64009,
+  "availability_matchup": 0.087401
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.3003,
+   "terms": {
+    "point_matchup": 0.0405,
+    "efficiency_matchup": 0.0454,
+    "availability_matchup": 0.1197
+   }
+  },
+  "model_b": {
+   "base": 0.3126,
+   "terms": {
+    "point_matchup": -0.0013,
+    "efficiency_matchup": -0.002,
+    "availability_matchup": -0.0156,
+    "market_logit": -0.338
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910124",
+  "home": "CHI",
+  "away": "UTAH",
+  "start_utc": "2026-12-17T01:00:00Z",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -108.0,
+  "away_price": -110.0,
+  "home_prob": 0.4978
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-16T21:31:39Z",
+  "home": [
+   {
+    "athlete_id": "5095151",
+    "name": "Caleb Wilson",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5041955",
+    "name": "Darryn Peterson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-16T21:31:39Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-15",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14441,
+  "training_games_priced": 14400,
+  "training_ids_sha256": "ec7282101278d08c9db2ab9215092b82a8706d142c07016c76a08c2ec36b7387"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "ed523282afa580d44907aa72ecbbe61f9de4586d"
+}

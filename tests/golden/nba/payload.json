@@ -784,6 +784,7 @@
      ],
      "home": []
     },
+    "parts": null,
     "pick": "SA",
     "result": "wrong",
     "saved": "2026-12-11T21:31:39Z",
@@ -820,6 +821,7 @@
       "Ty Jerome"
      ]
     },
+    "parts": null,
     "pick": "MEM",
     "result": "correct",
     "saved": "2026-12-12T16:01:46Z",
@@ -854,6 +856,7 @@
       "Tristan Vukcevic"
      ]
     },
+    "parts": null,
     "pick": "CHA",
     "result": "correct",
     "saved": "2026-12-12T21:31:20Z",
@@ -891,6 +894,7 @@
       "Jaylen Brown"
      ]
     },
+    "parts": null,
     "pick": "PHI",
     "result": "wrong",
     "saved": "2026-12-12T21:31:20Z",
@@ -927,6 +931,7 @@
       "Norchad Omier"
      ]
     },
+    "parts": null,
     "pick": "CLE",
     "result": "wrong",
     "saved": "2026-12-12T21:31:20Z",
@@ -960,6 +965,7 @@
       "Pelle Larsson"
      ]
     },
+    "parts": null,
     "pick": "MIA",
     "result": "correct",
     "saved": "2026-12-12T21:31:20Z",
@@ -995,6 +1001,7 @@
       "Mark Williams"
      ]
     },
+    "parts": null,
     "pick": "MIN",
     "result": "correct",
     "saved": "2026-12-12T21:31:20Z",
@@ -1029,6 +1036,7 @@
       "Svi Mykhailiuk"
      ]
     },
+    "parts": null,
     "pick": "DEN",
     "result": "correct",
     "saved": "2026-12-12T21:31:20Z",
@@ -1068,6 +1076,7 @@
       "Vit Krejci"
      ]
     },
+    "parts": null,
     "pick": "POR",
     "result": "wrong",
     "saved": "2026-12-12T21:31:20Z",
@@ -1102,6 +1111,7 @@
       "Nolan Traore"
      ]
     },
+    "parts": null,
     "pick": "BOS",
     "result": "pending",
     "saved": "2026-12-13T16:01:45Z",
@@ -1138,6 +1148,7 @@
       "Thomas Sorber"
      ]
     },
+    "parts": null,
     "pick": "OKC",
     "result": "pending",
     "saved": "2026-12-13T16:01:45Z",
@@ -1175,6 +1186,7 @@
       "Quenton Jackson"
      ]
     },
+    "parts": null,
     "pick": "IND",
     "result": "pending",
     "saved": "2026-12-13T16:01:45Z",
@@ -1207,6 +1219,7 @@
       "Norman Powell"
      ]
     },
+    "parts": null,
     "pick": "HOU",
     "result": "pending",
     "saved": "2026-12-13T21:31:36Z",
@@ -1244,6 +1257,7 @@
       "Tobias Harris"
      ]
     },
+    "parts": null,
     "pick": "SA",
     "result": "pending",
     "saved": "2026-12-13T21:31:36Z",
@@ -1277,6 +1291,7 @@
       "Ben Simmons"
      ]
     },
+    "parts": null,
     "pick": "NO",
     "result": "pending",
     "saved": "2026-12-13T21:31:36Z",
@@ -1311,6 +1326,7 @@
       "Mouhamed Gueye"
      ]
     },
+    "parts": null,
     "pick": "BOS",
     "result": "correct",
     "saved": "2026-12-08T21:31:31Z",
@@ -1350,6 +1366,7 @@
       "Ty Jerome"
      ]
     },
+    "parts": null,
     "pick": "SA",
     "result": "correct",
     "saved": "2026-12-08T21:31:31Z",
@@ -1382,6 +1399,7 @@
       "Quenton Jackson"
      ]
     },
+    "parts": null,
     "pick": "IND",
     "result": "correct",
     "saved": "2026-12-07T21:31:37Z",
@@ -1416,6 +1434,7 @@
       "Trayce Jackson-Davis"
      ]
     },
+    "parts": null,
     "pick": "TOR",
     "result": "correct",
     "saved": "2026-12-07T21:31:37Z",
@@ -1450,6 +1469,7 @@
       "Norman Powell"
      ]
     },
+    "parts": null,
     "pick": "CHI",
     "result": "wrong",
     "saved": "2026-12-07T21:31:37Z",
@@ -1487,6 +1507,7 @@
       "Karlo Matkovic"
      ]
     },
+    "parts": null,
     "pick": "GS",
     "result": "correct",
     "saved": "2026-12-07T21:31:37Z",
@@ -1519,6 +1540,7 @@
       "Kon Knueppel"
      ]
     },
+    "parts": null,
     "pick": "NY",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",
@@ -1554,6 +1576,7 @@
       "Paolo Banchero"
      ]
     },
+    "parts": null,
     "pick": "ORL",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1590,6 +1613,7 @@
       "Tristan Vukcevic"
      ]
     },
+    "parts": null,
     "pick": "IND",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1621,6 +1645,7 @@
       "Nolan Traore"
      ]
     },
+    "parts": null,
     "pick": "NO",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1654,6 +1679,7 @@
      ],
      "home": []
     },
+    "parts": null,
     "pick": "MIA",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",
@@ -1689,6 +1715,7 @@
       "Myles Turner"
      ]
     },
+    "parts": null,
     "pick": "TOR",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",
@@ -1725,6 +1752,7 @@
       "Mark Williams"
      ]
     },
+    "parts": null,
     "pick": "OKC",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",
@@ -1759,6 +1787,7 @@
       "Moses Moody"
      ]
     },
+    "parts": null,
     "pick": "DEN",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1794,6 +1823,7 @@
       "Luka Doncic"
      ]
     },
+    "parts": null,
     "pick": "LAL",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1831,6 +1861,7 @@
       "Zach LaVine"
      ]
     },
+    "parts": null,
     "pick": "MIN",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1863,6 +1894,7 @@
       "Yanic Konan Niederhauser"
      ]
     },
+    "parts": null,
     "pick": "HOU",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",
@@ -1901,6 +1933,7 @@
       "Jaylen Brown"
      ]
     },
+    "parts": null,
     "pick": "PHI",
     "result": "wrong",
     "saved": "2026-12-10T21:31:35Z",
@@ -1938,6 +1971,7 @@
       "Tarik Biberovic"
      ]
     },
+    "parts": null,
     "pick": "DAL",
     "result": "correct",
     "saved": "2026-12-10T21:31:35Z",

@@ -1,0 +1,77 @@
+{
+ "game_id": "401910190",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-26T23:00:00Z",
+ "home": "BKN",
+ "away": "NO",
+ "model_a": 0.5573,
+ "model_b": 0.54,
+ "pick": "BKN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.953,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": 0.044322,
+  "efficiency_matchup": 0.05521,
+  "availability_matchup": -0.046967
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2976,
+   "terms": {
+    "point_matchup": 0.0033,
+    "efficiency_matchup": 0.004,
+    "availability_matchup": -0.0748
+   }
+  },
+  "model_b": {
+   "base": 0.3099,
+   "terms": {
+    "point_matchup": -0.0001,
+    "efficiency_matchup": -0.0002,
+    "availability_matchup": 0.0102,
+    "market_logit": -0.1594
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910190",
+  "home": "BKN",
+  "away": "NO",
+  "start_utc": "2026-12-26T23:00:00Z",
+  "read_utc": "2026-12-26T21:31:21Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -129.0,
+  "away_price": 109.0,
+  "home_prob": 0.5407
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-26T21:31:21Z",
+  "home": [
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-26T21:31:21Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-25",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14516,
+  "training_games_priced": 14475,
+  "training_ids_sha256": "b0f25d91c8ec2e457b8f6609323d54bb8cdaef94fb9bd145d02781ff81a09c2e"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "4d956126369ee760e23fefee5e2807494ba0cb6d"
+}

@@ -1,0 +1,124 @@
+{
+ "game_id": "2026020611",
+ "season": 2026,
+ "slate": "2026-12-26",
+ "start_utc": "2026-12-27T03:00:00Z",
+ "home": "SJS",
+ "away": "VGK",
+ "model_a": 0.3613,
+ "model_b": 0.3984,
+ "pick": "VGK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.215499,
+  "shot_matchup": -6.15544,
+  "goalie_matchup_2000": -0.001608
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1601,
+   "terms": {
+    "goal_matchup": -0.3815,
+    "shot_matchup": -0.3159,
+    "goalie_matchup_2000": -0.0325
+   }
+  },
+  "model_b": {
+   "base": 0.1547,
+   "terms": {
+    "goal_matchup": 0.2717,
+    "shot_matchup": -0.0791,
+    "goalie_matchup_2000": -0.0052,
+    "market_logit": -0.7541
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020611",
+  "start_utc": "2026-12-27T03:00:00Z",
+  "home": "SJS",
+  "away": "VGK",
+  "book": "DraftKings",
+  "home_price": 140.0,
+  "away_price": -166.0,
+  "home_prob": 0.4004,
+  "read_utc": "2026-12-26T21:01:41Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482137,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Yaroslav Askarov"
+  },
+  "away": {
+   "player_id": 8479394,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Carter Hart"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-26",
+  "read_utc": "2026-12-26T21:01:41Z",
+  "home": [
+   {
+    "name": "Igor Chernyshov",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ivar Stenberg",
+    "position": "LW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Michael Misa",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Quentin Musty",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Yaroslav Askarov",
+    "position": "G",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brett Howden",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Rasmus Andersson",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Victor Olofsson",
+    "position": "LW",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-26T21:01:41Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-22",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15003,
+  "training_games_priced": 7935,
+  "training_ids_sha256": "8836f53c9fb799a9c5dcc98b0c8cbdd3c96d0877451db2195dcb15a3c6a5759d"
+ },
+ "code_sha256": "7c10d1501a9bea4b12746d4f95309710a6cb7dd40b80c1876bfc407684950352",
+ "code_commit": "79737286e4834d1c3180aa283969021f1f7b8731"
+}

@@ -1,0 +1,168 @@
+{
+  "season": 2026,
+  "week": 16,
+  "source": "nflverse schedule, via nflreadpy.load_schedules",
+  "read_at": "2026-12-28T05:37:34Z",
+  "games": [
+    {
+      "away": "HOU",
+      "home": "PHI",
+      "status": "final",
+      "away_score": 17,
+      "home_score": 13,
+      "spread_line": -6.5,
+      "neutral_site": false,
+      "venue": "Lincoln Financial Field"
+    },
+    {
+      "away": "GB",
+      "home": "CHI",
+      "status": "final",
+      "away_score": 19,
+      "home_score": 21,
+      "spread_line": 3.5,
+      "neutral_site": false,
+      "venue": "Soldier Field"
+    },
+    {
+      "away": "BUF",
+      "home": "DEN",
+      "status": "final",
+      "away_score": 24,
+      "home_score": 20,
+      "spread_line": -3.0,
+      "neutral_site": false,
+      "venue": "Empower Field at Mile High"
+    },
+    {
+      "away": "LA",
+      "home": "SEA",
+      "status": "final",
+      "away_score": 13,
+      "home_score": 20,
+      "spread_line": 3.5,
+      "neutral_site": false,
+      "venue": "Lumen Field"
+    },
+    {
+      "away": "TB",
+      "home": "ATL",
+      "status": "final",
+      "away_score": 26,
+      "home_score": 9,
+      "spread_line": -3.0,
+      "neutral_site": false,
+      "venue": "Mercedes-Benz Stadium"
+    },
+    {
+      "away": "CLE",
+      "home": "BAL",
+      "status": "final",
+      "away_score": 20,
+      "home_score": 23,
+      "spread_line": 3.0,
+      "neutral_site": false,
+      "venue": "M&T Bank Stadium"
+    },
+    {
+      "away": "CIN",
+      "home": "IND",
+      "status": "final",
+      "away_score": 41,
+      "home_score": 23,
+      "spread_line": -9.5,
+      "neutral_site": false,
+      "venue": "Lucas Oil Stadium"
+    },
+    {
+      "away": "LAC",
+      "home": "MIA",
+      "status": "final",
+      "away_score": 22,
+      "home_score": 20,
+      "spread_line": -4.5,
+      "neutral_site": false,
+      "venue": "Hard Rock Stadium"
+    },
+    {
+      "away": "WAS",
+      "home": "MIN",
+      "status": "final",
+      "away_score": 17,
+      "home_score": 10,
+      "spread_line": 7.0,
+      "neutral_site": false,
+      "venue": "U.S. Bank Stadium"
+    },
+    {
+      "away": "ARI",
+      "home": "NO",
+      "status": "final",
+      "away_score": 16,
+      "home_score": 41,
+      "spread_line": 7.5,
+      "neutral_site": false,
+      "venue": "Caesars Superdome"
+    },
+    {
+      "away": "NE",
+      "home": "NYJ",
+      "status": "final",
+      "away_score": 0,
+      "home_score": 34,
+      "spread_line": 2.5,
+      "neutral_site": false,
+      "venue": "MetLife Stadium"
+    },
+    {
+      "away": "CAR",
+      "home": "PIT",
+      "status": "final",
+      "away_score": 16,
+      "home_score": 6,
+      "spread_line": -3.0,
+      "neutral_site": false,
+      "venue": "Acrisure Stadium"
+    },
+    {
+      "away": "TEN",
+      "home": "LV",
+      "status": "final",
+      "away_score": 10,
+      "home_score": 16,
+      "spread_line": 2.5,
+      "neutral_site": false,
+      "venue": "Allegiant Stadium"
+    },
+    {
+      "away": "SF",
+      "home": "KC",
+      "status": "final",
+      "away_score": 9,
+      "home_score": 20,
+      "spread_line": -1.5,
+      "neutral_site": false,
+      "venue": "GEHA Field at Arrowhead Stadium"
+    },
+    {
+      "away": "JAX",
+      "home": "DAL",
+      "status": "final",
+      "away_score": 30,
+      "home_score": 24,
+      "spread_line": -3.0,
+      "neutral_site": false,
+      "venue": "AT&T Stadium"
+    },
+    {
+      "away": "NYG",
+      "home": "DET",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 6.5,
+      "neutral_site": false,
+      "venue": "Ford Field"
+    }
+  ]
+}

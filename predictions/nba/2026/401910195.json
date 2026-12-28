@@ -1,0 +1,123 @@
+{
+ "game_id": "401910195",
+ "season": 2026,
+ "slate": "2026-12-27",
+ "start_utc": "2026-12-27T20:30:00Z",
+ "home": "HOU",
+ "away": "OKC",
+ "model_a": 0.7744,
+ "model_b": 0.8875,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.4698
+ },
+ "features": {
+  "point_matchup": 1.156031,
+  "efficiency_matchup": 1.322375,
+  "availability_matchup": 0.530201
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2974,
+   "terms": {
+    "point_matchup": 0.0819,
+    "efficiency_matchup": 0.0937,
+    "availability_matchup": 0.7604
+   }
+  },
+  "model_b": {
+   "base": 0.3097,
+   "terms": {
+    "point_matchup": -0.0029,
+    "efficiency_matchup": -0.0044,
+    "availability_matchup": -0.1051,
+    "market_logit": 1.8683
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910195",
+  "home": "HOU",
+  "away": "OKC",
+  "start_utc": "2026-12-27T20:30:00Z",
+  "read_utc": "2026-12-27T16:01:37Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -1300.0,
+  "away_price": 790.0,
+  "home_prob": 0.8921
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-27T16:01:37Z",
+  "home": [
+   {
+    "athlete_id": "4432639",
+    "name": "Jabari Smith Jr.",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4900671",
+    "name": "Ajay Mitchell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2991350",
+    "name": "Alex Caruso",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4222252",
+    "name": "Isaiah Hartenstein",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278073",
+    "name": "Shai Gilgeous-Alexander",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-27T16:01:37Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-26",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14524,
+  "training_games_priced": 14483,
+  "training_ids_sha256": "2217356d3c33a8f58f9f80b22acf08802bb1f25bb54983f47a65c432f347188f"
+ },
+ "code_sha256": "4e167cd4375e35ca5141ce2b284e89514f4f71fd255150cfae267f8650165d5a",
+ "code_commit": "95c120ebd1d98ee8f1765a6050c9b640e3230e3a"
+}

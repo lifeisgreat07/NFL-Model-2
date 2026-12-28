@@ -466,5 +466,161 @@
   "slot": "2026-12-14T21:30:00Z",
   "started": "2026-12-15T15:35:56Z",
   "delay_minutes": 1085
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-15T16:00:00Z",
+  "started": "2026-12-16T07:33:04Z",
+  "delay_minutes": 933
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-15T21:30:00Z",
+  "started": "2026-12-16T09:34:50Z",
+  "delay_minutes": 724
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-16T16:00:00Z",
+  "started": "2026-12-16T22:49:23Z",
+  "delay_minutes": 409
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-16T21:30:00Z",
+  "started": "2026-12-17T01:53:17Z",
+  "delay_minutes": 263
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-17T16:00:00Z",
+  "started": "2026-12-17T20:06:36Z",
+  "delay_minutes": 246
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-17T21:30:00Z",
+  "started": "2026-12-18T00:54:46Z",
+  "delay_minutes": 204
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-18T16:00:00Z",
+  "started": "2026-12-18T20:12:57Z",
+  "delay_minutes": 252
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-18T21:30:00Z",
+  "started": "2026-12-19T00:49:45Z",
+  "delay_minutes": 199
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-19T16:00:00Z",
+  "started": "2026-12-19T19:24:20Z",
+  "delay_minutes": 204
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-19T21:30:00Z",
+  "started": "2026-12-19T23:57:33Z",
+  "delay_minutes": 147
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-20T16:00:00Z",
+  "started": "2026-12-20T19:40:54Z",
+  "delay_minutes": 220
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-20T21:30:00Z",
+  "started": "2026-12-21T00:36:51Z",
+  "delay_minutes": 186
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-21T16:00:00Z",
+  "started": "2026-12-21T22:46:30Z",
+  "delay_minutes": 406
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-21T21:30:00Z",
+  "started": "2026-12-22T02:49:16Z",
+  "delay_minutes": 319
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-22T16:00:00Z",
+  "started": "2026-12-22T21:08:57Z",
+  "delay_minutes": 308
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-22T21:30:00Z",
+  "started": "2026-12-23T01:36:46Z",
+  "delay_minutes": 246
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-23T16:00:00Z",
+  "started": "2026-12-23T20:57:38Z",
+  "delay_minutes": 297
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-23T21:30:00Z",
+  "started": "2026-12-24T01:43:52Z",
+  "delay_minutes": 253
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-24T16:00:00Z",
+  "started": "2026-12-24T20:55:42Z",
+  "delay_minutes": 295
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-24T21:30:00Z",
+  "started": "2026-12-25T01:37:15Z",
+  "delay_minutes": 247
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-25T16:00:00Z",
+  "started": "2026-12-25T20:58:47Z",
+  "delay_minutes": 298
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-25T21:30:00Z",
+  "started": "2026-12-26T01:30:33Z",
+  "delay_minutes": 240
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-26T16:00:00Z",
+  "started": "2026-12-26T19:47:20Z",
+  "delay_minutes": 227
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-26T21:30:00Z",
+  "started": "2026-12-27T00:59:15Z",
+  "delay_minutes": 209
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-27T16:00:00Z",
+  "started": "2026-12-27T20:15:22Z",
+  "delay_minutes": 255
+ },
+ {
+  "workflow": "nba-daily.yml",
+  "slot": "2026-12-27T21:30:00Z",
+  "started": "2026-12-28T01:31:15Z",
+  "delay_minutes": 241
  }
 ]
