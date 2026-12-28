@@ -1,0 +1,36 @@
+{
+ "game_id": "2026020560",
+ "season": 2026,
+ "slate": "2026-12-18",
+ "start_utc": "2026-12-18T18:00:00Z",
+ "home": "OTT",
+ "away": "CHI",
+ "model_a": 0.7325,
+ "model_b": null,
+ "neutral_site": true,
+ "price_used": false,
+ "price_note": "no price",
+ "features": {
+  "goal_matchup": 1.678336,
+  "shot_matchup": 8.447808
+ },
+ "goalies": {
+  "home": 8476999,
+  "away": 8482123,
+  "used": false
+ },
+ "market": null,
+ "saved_utc": "2026-12-18T14:01:33Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-17",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14961,
+  "training_games_priced": 7890,
+  "training_ids_sha256": "acee4f500b86963f01a084ef7dae6fb55888f9d6e16ba6f128708a85ebae5d8d"
+ }
+}

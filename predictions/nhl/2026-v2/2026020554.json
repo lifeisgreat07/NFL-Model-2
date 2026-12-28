@@ -1,0 +1,41 @@
+{
+ "game_id": "2026020554",
+ "season": 2026,
+ "slate": "2026-12-17",
+ "start_utc": "2026-12-18T00:00:00Z",
+ "home": "PIT",
+ "away": "LAK",
+ "model_a": 0.5738,
+ "model_b": 0.5159,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": 0.218463,
+  "shot_matchup": 1.235806
+ },
+ "goalies": {
+  "home": 8483703,
+  "away": 8475311,
+  "used": false
+ },
+ "market": {
+  "home_price": -122.0,
+  "away_price": 102.0,
+  "home_prob": 0.5261,
+  "read_utc": "2026-12-17T21:01:52Z"
+ },
+ "saved_utc": "2026-12-17T21:01:52Z",
+ "code": "nhl-day-sport-v2",
+ "registry": "experiments/nhl/stage95_v2/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-16",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14953,
+  "training_games_priced": 7882,
+  "training_ids_sha256": "fbeaa71721099cb3b8c09598643cd219dcfbae7da2e85e0d1ba60a64dbd72d3f"
+ }
+}
