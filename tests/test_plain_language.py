@@ -146,6 +146,8 @@ RENDERERS = {
     # Stage 37 item 2: one header per kickoff slot on the Week Board.
     'slotHeadBefore': 'board',
     'renderPicksGrid': 'picks',
+    'renderSurvivor': 'picks',
+    'survivorHtml': 'picks',
     'renderPicksStreak': 'picks',
     # The pick tile: a logo above the team abbreviation. My Picks only.
     'pickButton': 'picks',
