@@ -52,7 +52,7 @@ jobs:
           mkdir -p data/nfl/recap_run
           python -m src.sports.nfl.recap facts --season ${{ steps.season.outputs.season }} --out "data/nfl/recap_run/facts.json"
       - name: Write the recap
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -119,7 +119,7 @@ jobs:
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               pull --rebase --autostash origin main
       - name: Commit the recap
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "Weekly recap: the latest graded NFL week"
           file_pattern: 'results/nfl/recaps/**'
