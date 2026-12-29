@@ -715,6 +715,13 @@ def build_games_js(preds: list[Pick], graded_lookup_by_key: dict[tuple[str, str]
     return games
 
 
+def load_clv(results_dir: Path | None = None) -> dict[str, Any] | None:
+    """The latest season's results/nfl/clv_<season>.json, or None before the first is written."""
+    files = sorted((RESULTS_DIR if results_dir is None else results_dir).glob('clv_*.json'),
+                   key=lambda f: int(f.stem.split('_')[1]) if f.stem.split('_')[1].isdigit() else 0)
+    return json.loads(files[-1].read_text(encoding='utf-8')) if files else None
+
+
 def build_accuracy_summary(all_graded: dict[WeekKey, list[Pick]]) -> dict[str, Any]:
     """Aggregate every graded week into a season-level record + a
     per-week trend + calibration buckets (predicted probability vs
@@ -1122,6 +1129,8 @@ def main() -> None:
     # Stage 122 item 71: the latest checked weekly recap (src/sports/nfl/recap.py).
     from src.sports.nfl import recap
     accuracy_js['recap'] = recap.latest()
+    # Stage 114: closing line value for the latest season with a file (src/sports/nfl/closing_line.py).
+    accuracy_js['clv'] = load_clv()
 
     calibration_js = load_calibration()
     if calibration_js is None:
