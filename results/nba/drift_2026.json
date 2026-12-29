@@ -1,7 +1,7 @@
 {
- "games": 480,
- "mean_log_loss": 0.6356494389069701,
- "baseline": 0.5986947421427171,
+ "games": 482,
+ "mean_log_loss": 0.6360074414495649,
+ "baseline": 0.5986931922530152,
  "without_availability": 15,
  "flagged": false,
  "looks": [
@@ -27,7 +27,7 @@
  "next_look": 800,
  "leak": {
   "better_than_spread": false,
-  "margin": -0.036955,
+  "margin": -0.037314,
   "spread_range": 0.04969737949918407,
   "leaked_picks": 5
  }
