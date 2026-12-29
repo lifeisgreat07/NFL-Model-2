@@ -148,6 +148,7 @@ the NFL page's "Checking the AI's work" counts them live from
 - [docs/overview.md](docs/overview.md): the whole project in one page: the problem, the approach, what it shows.
 - [docs/decisions/](docs/decisions/README.md): the seven decisions the rest rests on, one page each.
 - [docs/case-studies/](docs/case-studies/): real problems, how they were found and what they cost.
+- [docs/blog/](docs/blog/): short posts on the hard problems, for a general reader.
 - [docs/operations.md](docs/operations.md): running it, the scheduled jobs, and what to do when an alert opens.
 - [CHANGELOG.md](CHANGELOG.md): what changed, month by month.
 - [VERIFICATION.md](VERIFICATION.md): the rule that no claim here is made without evidence that was run.
