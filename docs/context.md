@@ -4,7 +4,7 @@
 One screen, present tense, no history; history lives in `memory/`.
 If this contradicts CLAUDE.md, this file wins.
 
-Last updated: 2026-12-17 (session 1217: Thursday with Mark; #909 to #914)
+Last updated: 2026-12-28 (session 1228: Monday with Mark; #930 to #947)
 
 ---
 
@@ -20,9 +20,9 @@ Last updated: 2026-12-17 (session 1217: Thursday with Mark; #909 to #914)
 **Merge rule (Mark):** Booth SAFE TO MERGE with 0 discrepancies, audited head = PR head, every check green; or (Mark, 2026-11-23) NEEDS HUMAN REVIEW with 0 discrepancies, every check green, and the only unverifiable claims the full-suite count and/or the archive-built mutation-scope list. Anything else, a second Booth timeout, and any PR that changes booth-pr-audit.yml (Scout's auditor-edits rule) go to Mark. (On 2026-11-28 Mark said "you can handle all merges" for that session; #853, #854 were merged under it.) `merge_item.py PR WT_NAME BRANCH "Title"`.
 **At the final head, before opening:** prechecks (ruff, the three mypy steps at run-tests.yml lines 79, 84, 89), every figure and mutation case by exact id, the suite (the session archive's prep and go scripts; CLAUDE.local.md has the paths). A body may be corrected after opening (the session archive's set-body script, which re-triggers Booth).
 **Mutation scope = every case whose own target or tests file the branch changes** (scope_by_target.py; full_prep.ps1 -Scope). Name the cases a scoped file holds but the scope leaves out (the session archive's scope-left script), or Booth counts the whole file and calls it a discrepancy.
-**Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`; every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl, src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once** (CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
+**The NHL's and NBA's pages carry their games and picks in columns (#931, `src/core/columns.py`; the page's `unpackBoard` restores them)**, so a page's embedded data is read through `unpack_board`. `main` is protected by a ruleset against deletion and force pushes (2026-12-28). **Rules on main that bind every branch:** every workflow installs with `pip install --require-hashes -r requirements.lock`; every python or pip step of an alerting scheduled job has its own `timeout-minutes`; src/core, src/site, src/sports/nhl, src/sports/nba and src/sports/mlb pass `mypy --strict`; **a new test file needs a line in `tests/suite_classes.json`**, and two branches adding lines beside each other conflict there, so merge main before opening; **no test skips on a missing node by hand**: `require_tool('node')`; **every mutation case names its real file**; **a new page meets every page guard at once** (CSP `PAGES`, `SPORT_SHEETS`, Spotter's `RULES` and spotter.yml paths, the day boards' three-way copy guard); **a title a workflow closes with `--resolve` is raised in the same file** (`tests/test_alerts_raised.py`, #814); **tasks.py's browser-check task runs what browser-checks.yml runs, in order** (`tests/test_tasks.py`).
 
-**Single next action:** open Stage 119 items 63 and 67 (branch s119-record-and-range): merge main into it (it carries an older s119f head), rebuild the golden pages, run its suite and its mutation scope, then its description, Scout, the pull request, Booth and the merge. The other built branches follow one at a time in the order the handoff file outside the repository lists.
+**Single next action:** read the weekly recap's first real run (`.github/workflows/nfl-weekly-recap.yml`, Tuesday 2026-12-29 at 15:23 UTC or later: GitHub's cron): that the publish job checked it, committed it to `results/nfl/recaps/`, and Season Accuracy shows it; or, if its alert is open, why it was refused.
 
 ## Open work, and what each is waiting on
 
@@ -32,14 +32,14 @@ Last updated: 2026-12-17 (session 1217: Thursday with Mark; #909 to #914)
 | MLB Stage 101 | Registered (#831); spring probables measurement scheduled Feb-Mar (#832); lock #833, drift #834, market #835, daily run #836 with its forward-test file #838 and page files #839, all run by hand only; nightly canary (#837) started at 07:10 UTC by the cron-job.org job "MLB canary" from 2026-11-29 (GitHub's own cron starts it 9 to 11 hours late); the board shows saved picks as the NBA's does (#842, Mark's choice). Left: the daily workflow, MLB in `tests/browser/check_board_picks.py` once it has picks, going live (`build.SPORTS`, the strip's names, the home layout of four cards), and removing mlb-spring-probables.yml after `choose` | The run times (after 2027-03-21), the drift baselines (Stage 99's confirmation), Opening Day 2027 (Thu Mar 25) |
 | v2 and v3 shadows (Stage 95, Stage 105) | Writers live | Decided once after the 2026 regular season |
 | NCAAM Stage 103 | Everything built | The lock between Selection Sunday and the First Four |
-| Stage 119 (local branch s119g) | Items 61, 66, 65, 62, 64, 68 merged (#905, #901, #906, #907, #912, #914); 63 and 67 (s119g, Mark's A and B) suite clean, scope after main | One at a time |
-| Stage 120 (s120a, local) | Item 59 flat-stake view built; 56, 58, 57, 60, 51 already existed | Item 53: where the percentile bars go (Mark); 54, 55 Mark |
+| Stage 119 | Done: 61 to 68 (#905 to #930) | Nothing |
+| Stage 120 | 59 and 53 merged (#932, #933); 51, 56, 57, 58, 60 already existed | 54 (private groups), 55 (notifications): Mark |
 | Stage 121 shadows | Not started | Registrations before any result |
-| Stage 122 (s122a, s122b, s122c, local) | Items 79, 77, 80 built | Items 71, 72, 75, 76, 78 (usage cost) and 74 (changes Booth's workflow): Mark |
-| Stage 123 (s123a, local) | Items 81 (docs/overview.md) and 85 (README badges) built; 82, 86, 88, 90 already existed | Items 83, 84, 87, 89: Mark's words, or Claude drafts on his say |
-| Stage 114 part two (s114b, local) | NFL closing line value and item 2 (each forecast's miss as a spread) built | Items 12 (needs a multi-book source) and 19 (Kalshi; its terms bar public display): Mark |
-| Stage 124 (s124a, s124b, local) | Item 97 picks feed (`picks.xml`), item 99 survivor helper built; 70 already existed | 98, 100, 91 need Mark or a date; 52, 69, 92-96 are large, for Mark to order |
-| Open alerts | #671 (NHL degraded inputs), #541 (Line Judge weekly digest, open by design); | Mark |
+| Stage 122 | 79, 77, 80, 71 merged (#934, #935, #938, #940); 75 already existed; 72 and 76 not taken up (cost against noise) | 74 (changes Booth's workflow): Mark; 78 later |
+| Stage 123 | 81, 85, 84 merged (#941, #943); 82, 86, 88, 90 already existed; 83, 87, 89 drafted for Mark outside the repository | Nothing |
+| Stage 114 part two | NFL closing line value, each forecast as a spread, the consensus check merged (#944) | The consensus step does nothing until `ODDS_API_KEY` is set: Mark is holding off |
+| Stage 124 | 97, 99, 69 merged (#945, #946, #947); 70 already existed | 98 (an account), 100 (Kalshi's permission), 94 (a paid plan), 91 (after 2027-03-21); 52, 92, 93, 95, 96 are large, for Mark to order |
+| Open alerts | #910 (NHL inputs a run could not read), #920 (a Pillow advisory with no fixed version; the repository never calls the function), #921 (Dependabot actions group; changes booth-pr-audit.yml, so Mark's), #908 until the lock net's cron-job.org job fires on time, #541 (weekly digest, open by design) | Mark |
 
 ## Known and deliberately not fixed
 
@@ -55,6 +55,7 @@ Last updated: 2026-12-17 (session 1217: Thursday with Mark; #909 to #914)
 - **Booth's prose can disagree with its own verdict block** (#286 ... #433). Re-run once; red again for the same reason, merge and log it.
 - **Booth can say NEEDS HUMAN REVIEW on an all-green PR.** When the only unverifiable claims are the full-suite count and/or the archive-built mutation-scope list, the merge rule above covers it (Mark, 2026-11-23). When a browser render is among them (Booth's runner has no Chromium, #826), it is Mark's call, not a re-run.
 - **Booth's runner has no Playwright**, so a Chromium claim in a PR body is UNVERIFIABLE there. Mark's PC has none either; the container has Playwright and Chromium and can run a `tests/browser` check, but its Python cannot install the repo's pinned pandas.
+- **A pull request body that lists the tests which found a problem reads as "this changes them"** to Booth (#941): say they are unchanged. A claim Booth cannot check stops a merge, so give the command or the CI check that shows it (#944, #947).
 - **Scout's body check ties any number near a test file's name to that file's whole count**, and reads `--id "glob"` as a mutation scope: quote the file's total, and run mutation cases by exact id.
 - **The file bridge can report a write and keep the old file**: commit to a new name, copy into place, compare hashes. **A PowerShell `>` redirect writes UTF-16**, which `git apply` refuses: write patches with `git format-patch -o`, or a Python script written with the file tool.
 - **The drift check re-tests a growing sample every week**, so it will sometimes flag by chance.
