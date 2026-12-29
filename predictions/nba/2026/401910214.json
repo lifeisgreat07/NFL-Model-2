@@ -1,0 +1,97 @@
+{
+ "game_id": "401910214",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T01:00:00Z",
+ "home": "DAL",
+ "away": "MIA",
+ "model_a": 0.5183,
+ "model_b": 0.4751,
+ "pick": "MIA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.848,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -0.02862,
+  "efficiency_matchup": 0.040702,
+  "availability_matchup": -0.151985
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.298,
+   "terms": {
+    "point_matchup": -0.0019,
+    "efficiency_matchup": 0.0029,
+    "availability_matchup": -0.226
+   }
+  },
+  "model_b": {
+   "base": 0.3103,
+   "terms": {
+    "point_matchup": 0.0001,
+    "efficiency_matchup": -0.0001,
+    "availability_matchup": 0.0316,
+    "market_logit": -0.4414
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910214",
+  "home": "DAL",
+  "away": "MIA",
+  "start_utc": "2026-12-30T01:00:00Z",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 103.0,
+  "away_price": -122.0,
+  "home_prob": 0.4727
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "home": [
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106040",
+    "name": "Tobi Lawal",
+    "status": "Out"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-29T21:31:38Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14540,
+  "training_games_priced": 14499,
+  "training_ids_sha256": "55f9d0a25759ddcf33417b8cb14d1d659feeebabfa4b21fdaa2018be75ded55d"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "d2edcfca0f55d610fb5c71c338898fc70aeb839e"
+}

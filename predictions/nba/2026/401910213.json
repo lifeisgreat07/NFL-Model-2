@@ -1,0 +1,123 @@
+{
+ "game_id": "401910213",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T00:00:00Z",
+ "home": "IND",
+ "away": "LAC",
+ "model_a": 0.6235,
+ "model_b": 0.7536,
+ "pick": "IND",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9014,
+  "away": 0.935
+ },
+ "features": {
+  "point_matchup": 1.835409,
+  "efficiency_matchup": 1.863512,
+  "availability_matchup": -0.033595
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.298,
+   "terms": {
+    "point_matchup": 0.1299,
+    "efficiency_matchup": 0.1319,
+    "availability_matchup": -0.0553
+   }
+  },
+  "model_b": {
+   "base": 0.3103,
+   "terms": {
+    "point_matchup": -0.0039,
+    "efficiency_matchup": -0.0054,
+    "availability_matchup": 0.0077,
+    "market_logit": 0.8091
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910213",
+  "home": "IND",
+  "away": "LAC",
+  "start_utc": "2026-12-30T00:00:00Z",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -355.0,
+  "away_price": 284.0,
+  "home_prob": 0.7498
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "home": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106060",
+    "name": "Jarace Walker",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3149673",
+    "name": "Pascal Siakam",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5075626",
+    "name": "Baba Miller",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396907",
+    "name": "Darius Garland",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4432170",
+    "name": "Isaiah Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:31:38Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14540,
+  "training_games_priced": 14499,
+  "training_ids_sha256": "55f9d0a25759ddcf33417b8cb14d1d659feeebabfa4b21fdaa2018be75ded55d"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "d2edcfca0f55d610fb5c71c338898fc70aeb839e"
+}

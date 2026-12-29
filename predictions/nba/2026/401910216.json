@@ -1,0 +1,123 @@
+{
+ "game_id": "401910216",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T01:00:00Z",
+ "home": "OKC",
+ "away": "MIL",
+ "model_a": 0.8824,
+ "model_b": 0.8221,
+ "pick": "OKC",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.76,
+  "away": 0.6918
+ },
+ "features": {
+  "point_matchup": 11.552402,
+  "efficiency_matchup": 11.424813,
+  "availability_matchup": 0.068156
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.298,
+   "terms": {
+    "point_matchup": 0.817,
+    "efficiency_matchup": 0.8087,
+    "availability_matchup": 0.0914
+   }
+  },
+  "model_b": {
+   "base": 0.3103,
+   "terms": {
+    "point_matchup": -0.0244,
+    "efficiency_matchup": -0.0333,
+    "availability_matchup": -0.0128,
+    "market_logit": 1.2908
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910216",
+  "home": "OKC",
+  "away": "MIL",
+  "start_utc": "2026-12-30T01:00:00Z",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -620.0,
+  "away_price": 454.0,
+  "home_prob": 0.8267
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "home": [
+   {
+    "athlete_id": "4900671",
+    "name": "Ajay Mitchell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4683692",
+    "name": "Cason Wallace",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433255",
+    "name": "Chet Holmgren",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4593803",
+    "name": "Jalen Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432823",
+    "name": "Jaylin Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061603",
+    "name": "Thomas Sorber",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4591725",
+    "name": "Ryan Rollins",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:31:38Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14540,
+  "training_games_priced": 14499,
+  "training_ids_sha256": "55f9d0a25759ddcf33417b8cb14d1d659feeebabfa4b21fdaa2018be75ded55d"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "d2edcfca0f55d610fb5c71c338898fc70aeb839e"
+}

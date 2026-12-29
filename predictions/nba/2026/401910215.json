@@ -1,0 +1,138 @@
+{
+ "game_id": "401910215",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T01:00:00Z",
+ "home": "MEM",
+ "away": "SA",
+ "model_a": 0.3943,
+ "model_b": 0.3876,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9043,
+  "away": 0.8355
+ },
+ "features": {
+  "point_matchup": -5.827278,
+  "efficiency_matchup": -5.760907,
+  "availability_matchup": 0.068865
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.298,
+   "terms": {
+    "point_matchup": -0.4119,
+    "efficiency_matchup": -0.4078,
+    "availability_matchup": 0.0924
+   }
+  },
+  "model_b": {
+   "base": 0.3103,
+   "terms": {
+    "point_matchup": 0.0123,
+    "efficiency_matchup": 0.0168,
+    "availability_matchup": -0.0129,
+    "market_logit": -0.7838
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910215",
+  "home": "MEM",
+  "away": "SA",
+  "start_utc": "2026-12-30T01:00:00Z",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 145.0,
+  "away_price": -173.0,
+  "home_prob": 0.3918
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-29T21:31:38Z",
+  "home": [
+   {
+    "athlete_id": "5105550",
+    "name": "GG Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5231919",
+    "name": "Karim Lopez",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4594326",
+    "name": "Kris Murray",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4596528",
+    "name": "Lawson Lovering",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4593016",
+    "name": "Quinten Post",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105462",
+    "name": "Richie Saunders",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065733",
+    "name": "Ty Jerome",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134916",
+    "name": "Jordan McLaughlin",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105337",
+    "name": "Maliq Brown",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5104157",
+    "name": "Victor Wembanyama",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:31:38Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14540,
+  "training_games_priced": 14499,
+  "training_ids_sha256": "55f9d0a25759ddcf33417b8cb14d1d659feeebabfa4b21fdaa2018be75ded55d"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "d2edcfca0f55d610fb5c71c338898fc70aeb839e"
+}
