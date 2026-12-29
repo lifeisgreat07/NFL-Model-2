@@ -83,3 +83,4 @@ decision, leave it out.
 | [2026-12-14](2026-12-14.md) | Session 1214, Monday (Mark present): Stages 114 part one, 115, 116 merged (#890-#892); #894 (Stage 118) waits on Mark; Stages 117b, 119, 120, 122, 123, 124 and 114 part two built on local branches |
 | [2026-12-16](2026-12-16.md) | Session 1215, Tuesday evening (Mark present): #901, #902 (dependencies; Dependabot #866 and #879 closed), #905, #906, #907 merged; sandboxed weekly runs were writing into the real results folder |
 | [2026-12-17](2026-12-17.md) | Session 1217, Thursday (Mark present): #909, #912, #914 merged; #913 closed (its browser check found undersized switches) |
+| [2026-12-28](2026-12-28.md) | Session 1228, Monday (Mark present): the queue of built branches merged (#930 to #947), the day pages' data in columns (#931), a ruleset on `main` |
