@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-29T00:49:14Z",
+  "generated_utc": "2026-12-29T01:15:24Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 917,
+    "audits_total": 918,
     "audits_superseded": 161,
-    "pull_requests_audited": 756,
+    "pull_requests_audited": 757,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5416,
+    "claims_checked": 5421,
     "discrepancies_found": 41,
-    "unverifiable": 634,
+    "unverifiable": 635,
     "pull_requests_with_a_discrepancy": 28,
     "reports_disagreeing_with_themselves": 48
   },
@@ -16178,9 +16178,47 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 945,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/945#issuecomment-8169993673",
+      "posted_utc": "2026-12-29T01:06:37Z",
+      "head": "827c258",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 4,
+      "discrepancies": 0,
+      "unverifiable": 1,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 945,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/945#issuecomment-8169993673",
+      "when": "2026-12-29T01:06:37Z",
+      "says": "SAFE TO MERGE: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
+    },
+    {
+      "pr": 945,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/945#issuecomment-8169679245",
+      "when": "2026-12-29T00:52:06Z",
+      "agent": "Spotter",
+      "says": "#### What changed I opened 11 of the 32 pictures: the home, nba and nhl pages at 1440x900 dark, nba at 390x844 dark, nhl at 390x844 light, and home at 390x844 light (head only)."
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52419969393",
+      "when": "2026-12-29T00:49:06Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 944,
@@ -16271,27 +16309,6 @@
       "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/940#issuecomment-8167574688",
       "when": "2026-12-28T23:19:40Z",
       "says": "SAFE TO MERGE: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "pr": 940,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/940#issuecomment-8166918643",
-      "when": "2026-12-28T22:52:10Z",
-      "agent": "Spotter",
-      "says": "#### What changed Only the NFL page was rendered (Week Board, 2026 Week 16)."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52402485514",
-      "when": "2026-12-28T22:49:18Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 938,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/938#issuecomment-8166694874",
-      "when": "2026-12-28T22:42:38Z",
-      "says": "NEEDS HUMAN REVIEW: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
     }
   ]
 }
