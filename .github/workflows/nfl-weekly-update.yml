@@ -183,6 +183,15 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python -m src.sports.nfl.consensus --season ${{ steps.season.outputs.season }}
 
+      # Stage 124 item 69: keep this week's playoff and division chances as
+      # they stood, once, and grade them all when the regular season is over
+      # (src/sports/nfl/season_predictions.py). It cannot cost a pick.
+      - name: Register the season predictions
+        timeout-minutes: 3
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m src.sports.nfl.season_predictions --season ${{ steps.season.outputs.season }}
+
       # Stage 86 item 5 (the 2026-11-02 review). The run checks, after writing
       # them, that data/nfl/current_ratings.json is the latest week of the
       # season's team history (src/sports/nfl/ratings_snapshot.py); a mismatch

@@ -443,6 +443,7 @@
   "tests/test_scout_preflight.py": "template/JS",
   "tests/test_scrollable_regions.py": "template/JS",
   "tests/test_search_box.py": "template/JS",
+  "tests/test_season_predictions.py": "mixed",
   "tests/test_season_prices.py": "isolated behavioural",
   "tests/test_season_spread.py": "template/JS",
   "tests/test_self_hosted_font.py": "mixed",

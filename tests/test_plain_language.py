@@ -175,6 +175,7 @@ RENDERERS = {
     'nflClvHtml': 'accuracy',
     'spreadErrorHtml': 'accuracy',
     'consensusHtml': 'accuracy',
+    'seasonPredictionsHtml': 'accuracy',
     'buildCalibrationChart': 'accuracy',
     # Added when the trend chart gained a not-enough-data message. It used to
     # return '' in that case and so rendered no prose at all; the moment it

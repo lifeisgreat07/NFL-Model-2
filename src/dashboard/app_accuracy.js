@@ -816,6 +816,25 @@ function spreadErrorHtml(e){
   if(!e || !e.n) return '';
   return `<p>Read as a point spread, the pick&#39;s model missed the final margin by <b>${e.model.toFixed(1)}</b> points a game on average, the spread when the pick was saved by <b>${e.lock.toFixed(1)}</b>, and the spread at kickoff by <b>${e.close.toFixed(1)}</b>, over the same ${e.n} game${e.n === 1 ? '' : 's'}. Fewer points is closer.</p>`;
 }
+/* Stage 124 item 69: each week's playoff and division chances, registered
+   before the games they forecast and graded only after the regular season,
+   against a forecaster that gives every team the same chance. */
+function seasonPredictionsHtml(s){
+  if(!s || !s.count) return '';
+  const day = iso => new Date(iso).toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const head = '<h3>Playoff chances, registered in advance</h3>';
+  if(!s.graded){
+    return `<div class="method-block season-predictions">${head}
+      <p>Every week since ${day(s.first)}, each team&#39;s chance to make the playoffs and to win its division has been kept as it stood: ${s.count} registration${s.count === 1 ? '' : 's'} so far, the latest on ${day(s.last)}. None can change, and all are graded once the regular season is over, against a forecaster that gives every team the same chance.</p></div>`;
+  }
+  const f = v => (v === undefined || v === null) ? '&ndash;' : v.toFixed(3);
+  const rows = s.rows.map(r => `<tr><td>${day(r.registered_at)}</td><td class="num">${r.games_played}</td><td class="num">${f(r.playoff)}</td><td class="num">${f(r.division)}</td></tr>`).join('');
+  return `<div class="method-block season-predictions">${head}
+    <p>Each week&#39;s registered chances, scored now that the regular season is over (lower is better). Giving every team the same chance scores ${f(s.graded.flat.playoff)} for the playoffs and ${f(s.graded.flat.division)} for the divisions.</p>
+    <div class="table-wrap"><table class="metrics-table"><caption class="visually-hidden">Score of each registration; lower is better</caption>
+      <thead><tr><th scope="col">Registered</th><th scope="col" class="num">Games played</th><th scope="col" class="num">Playoffs</th><th scope="col" class="num">Divisions</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`;
+}
 function againstMarketHtml(m){
   if(!m) return '';
   const row = (label, r) => {
@@ -922,6 +941,7 @@ function renderAccuracy(){
     + againstMarketHtml(accuracy.against_market);
   el.insertAdjacentHTML('afterbegin', recapHtml(accuracy.recap));
   el.innerHTML += nflClvHtml(accuracy.clv);
+  el.insertAdjacentHTML('beforeend', seasonPredictionsHtml(accuracy.season_predictions));
 }
 renderAccuracy();
 /* Stage 79 item 49: the trend redrawn at its box's width whenever that
