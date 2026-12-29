@@ -3338,31 +3338,31 @@
  {
   "game_id": "2026020620",
   "pick": "BUF",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-28T21:01:49Z"
  },
  {
   "game_id": "2026020621",
   "pick": "FLA",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-28T21:01:49Z"
  },
  {
   "game_id": "2026020622",
   "pick": "WSH",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-28T21:01:49Z"
  },
  {
   "game_id": "2026020623",
   "pick": "CAR",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-28T21:01:49Z"
  },
  {
   "game_id": "2026020624",
   "pick": "WPG",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-28T21:01:49Z"
  },
  {
