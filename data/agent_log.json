@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-28T23:25:56Z",
+  "generated_utc": "2026-12-29T00:03:02Z",
   "note": "Every audit Booth has posted. Superseded runs are kept and flagged rather than deleted -- only the newest audit per pull request counts toward the totals. Reports predating the machine-readable verdict block are recorded as such.",
   "summary": {
-    "audits_total": 911,
-    "audits_superseded": 158,
-    "pull_requests_audited": 753,
+    "audits_total": 914,
+    "audits_superseded": 160,
+    "pull_requests_audited": 754,
     "audits_without_a_verdict_block": 14,
-    "claims_checked": 5400,
+    "claims_checked": 5405,
     "discrepancies_found": 41,
     "unverifiable": 631,
     "pull_requests_with_a_discrepancy": 28,
@@ -16066,9 +16066,112 @@
       "implicated": [],
       "inconsistencies": [],
       "superseded": false
+    },
+    {
+      "pr": 941,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/941#issuecomment-8167941137",
+      "posted_utc": "2026-12-28T23:35:52Z",
+      "head": "058397a",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 7,
+      "confirmed": 4,
+      "discrepancies": 1,
+      "unverifiable": 2,
+      "overall": "NEEDS HUMAN REVIEW",
+      "implicated": [
+        "tests/test_mutation_corpus.py",
+        "tests/test_offline_board.py",
+        "tests/test_settings_sheet.py"
+      ],
+      "inconsistencies": [
+        "prose says Confirmed: 5, block has 4",
+        "prose says Unverifiable: 1, block has 2"
+      ],
+      "superseded": true
+    },
+    {
+      "pr": 941,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/941#issuecomment-8168242106",
+      "posted_utc": "2026-12-28T23:49:29Z",
+      "head": "058397a",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 4,
+      "confirmed": 4,
+      "discrepancies": 0,
+      "unverifiable": 0,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [
+        "prose says Confirmed: 3, block has 4",
+        "prose says Unverifiable: 1, block has 0"
+      ],
+      "superseded": true
+    },
+    {
+      "pr": 941,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/941#issuecomment-8168492383",
+      "posted_utc": "2026-12-29T00:00:20Z",
+      "head": "058397a",
+      "records_head": true,
+      "has_verdict_block": true,
+      "block_error": null,
+      "claims": 5,
+      "confirmed": 5,
+      "discrepancies": 0,
+      "unverifiable": 0,
+      "overall": "SAFE TO MERGE",
+      "implicated": [],
+      "inconsistencies": [],
+      "superseded": false
     }
   ],
   "recent": [
+    {
+      "agent": "Booth",
+      "pr": 941,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/941#issuecomment-8168492383",
+      "when": "2026-12-29T00:00:20Z",
+      "says": "SAFE TO MERGE: 5 of 5 claims confirmed, 0 wrong, 0 unverifiable"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52410469451",
+      "when": "2026-12-28T23:41:53Z",
+      "says": "found nothing to fix in the description"
+    },
+    {
+      "agent": "Scout",
+      "pr": 921,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52408808716",
+      "when": "2026-12-28T23:30:28Z",
+      "says": "found the description needs fixing before an audit"
+    },
+    {
+      "pr": 941,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/941#issuecomment-8167788619",
+      "when": "2026-12-28T23:29:00Z",
+      "agent": "Spotter",
+      "says": "#### What changed I opened the dark theme at both widths for home, nba and nhl, plus `nfl-390x844-dark-head`."
+    },
+    {
+      "agent": "Scout",
+      "pr": 921,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52408278022",
+      "when": "2026-12-28T23:26:53Z",
+      "says": "found the description needs fixing before an audit"
+    },
+    {
+      "agent": "Scout",
+      "pr": null,
+      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52408120181",
+      "when": "2026-12-28T23:25:49Z",
+      "says": "found nothing to fix in the description"
+    },
     {
       "agent": "Booth",
       "pr": 940,
@@ -16138,48 +16241,6 @@
       "when": "2026-12-28T22:00:20Z",
       "agent": "Spotter",
       "says": "#### What changed NFL page, all four viewport/theme pairs."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52394178749",
-      "when": "2026-12-28T21:57:42Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 934,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/934#issuecomment-8165523190",
-      "when": "2026-12-28T21:54:33Z",
-      "says": "NEEDS HUMAN REVIEW: 4 of 5 claims confirmed, 0 wrong, 1 unverifiable"
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52391367656",
-      "when": "2026-12-28T21:40:32Z",
-      "says": "found nothing to fix in the description"
-    },
-    {
-      "agent": "Booth",
-      "pr": 933,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/933#issuecomment-8165126347",
-      "when": "2026-12-28T21:38:48Z",
-      "says": "SAFE TO MERGE: 4 of 4 claims confirmed, 0 wrong, 0 unverifiable"
-    },
-    {
-      "pr": 933,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/pull/933#issuecomment-8164032615",
-      "when": "2026-12-28T20:55:39Z",
-      "agent": "Spotter",
-      "says": "#### What changed Only one page was rendered: the NFL Week Board (`nfl`), at 1440x900 and 390x844, in light and dark."
-    },
-    {
-      "agent": "Scout",
-      "pr": null,
-      "url": "https://github.com/lifeisgreat07/NFL-Model-2/actions/runs/52383256559",
-      "when": "2026-12-28T20:52:31Z",
-      "says": "found nothing to fix in the description"
     }
   ]
 }
