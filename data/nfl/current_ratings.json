@@ -1,290 +1,290 @@
 [
   {
-    "team": "SF",
-    "name": "San Francisco 49ers",
-    "off": 0.1177,
-    "def": -0.0063,
-    "net": 0.124,
-    "sos": -0.0029,
-    "games_played": 14
-  },
-  {
     "team": "BUF",
     "name": "Buffalo Bills",
-    "off": 0.1102,
-    "def": -0.0005,
-    "net": 0.1107,
-    "sos": 0.0143,
-    "games_played": 14
+    "off": 0.1144,
+    "def": 0.0029,
+    "net": 0.1115,
+    "sos": 0.0142,
+    "games_played": 15
+  },
+  {
+    "team": "SF",
+    "name": "San Francisco 49ers",
+    "off": 0.1027,
+    "def": -0.0074,
+    "net": 0.1101,
+    "sos": 0.0012,
+    "games_played": 15
   },
   {
     "team": "LA",
     "name": "LA Rams",
-    "off": 0.0587,
-    "def": -0.0463,
-    "net": 0.105,
-    "sos": 0.0056,
-    "games_played": 14
-  },
-  {
-    "team": "SEA",
-    "name": "Seattle Seahawks",
-    "off": 0.0116,
-    "def": -0.0747,
-    "net": 0.0863,
-    "sos": -0.0015,
-    "games_played": 14
+    "off": 0.0573,
+    "def": -0.0393,
+    "net": 0.0967,
+    "sos": 0.0086,
+    "games_played": 15
   },
   {
     "team": "KC",
     "name": "Kansas City Chiefs",
-    "off": 0.0353,
-    "def": -0.0465,
-    "net": 0.0819,
-    "sos": -0.0086,
-    "games_played": 14
+    "off": 0.0326,
+    "def": -0.0605,
+    "net": 0.0931,
+    "sos": -0.0021,
+    "games_played": 15
   },
   {
-    "team": "DET",
-    "name": "Detroit Lions",
-    "off": 0.0931,
-    "def": 0.015,
-    "net": 0.0781,
-    "sos": -0.0113,
-    "games_played": 14
+    "team": "SEA",
+    "name": "Seattle Seahawks",
+    "off": 0.0151,
+    "def": -0.0725,
+    "net": 0.0876,
+    "sos": 0.0009,
+    "games_played": 15
   },
   {
     "team": "GB",
     "name": "Green Bay Packers",
-    "off": 0.0642,
-    "def": -0.0109,
-    "net": 0.0751,
-    "sos": 0.009,
-    "games_played": 14
+    "off": 0.0647,
+    "def": -0.0103,
+    "net": 0.075,
+    "sos": 0.0114,
+    "games_played": 15
+  },
+  {
+    "team": "DET",
+    "name": "Detroit Lions",
+    "off": 0.0846,
+    "def": 0.0096,
+    "net": 0.0749,
+    "sos": -0.0141,
+    "games_played": 15
   },
   {
     "team": "JAX",
     "name": "Jacksonville Jaguars",
-    "off": 0.0032,
-    "def": -0.061,
-    "net": 0.0642,
-    "sos": -0.0175,
-    "games_played": 14
+    "off": 0.0054,
+    "def": -0.0571,
+    "net": 0.0625,
+    "sos": -0.0207,
+    "games_played": 15
   },
   {
     "team": "CHI",
     "name": "Chicago Bears",
-    "off": 0.0303,
-    "def": -0.0168,
-    "net": 0.0471,
-    "sos": 0.0112,
-    "games_played": 14
-  },
-  {
-    "team": "MIN",
-    "name": "Minnesota Vikings",
-    "off": -0.0556,
-    "def": -0.1001,
-    "net": 0.0445,
-    "sos": 0.026,
-    "games_played": 14
-  },
-  {
-    "team": "NE",
-    "name": "New England Patriots",
-    "off": 0.018,
-    "def": -0.0215,
-    "net": 0.0395,
-    "sos": 0.0246,
-    "games_played": 14
+    "off": 0.0306,
+    "def": -0.0148,
+    "net": 0.0454,
+    "sos": 0.0165,
+    "games_played": 15
   },
   {
     "team": "DEN",
     "name": "Denver Broncos",
-    "off": 0.0046,
-    "def": -0.0332,
-    "net": 0.0378,
-    "sos": -0.002,
-    "games_played": 14
+    "off": 0.0115,
+    "def": -0.0289,
+    "net": 0.0404,
+    "sos": 0.0072,
+    "games_played": 15
   },
   {
-    "team": "BAL",
-    "name": "Baltimore Ravens",
-    "off": 0.0163,
-    "def": -0.0067,
-    "net": 0.023,
-    "sos": -0.0166,
-    "games_played": 14
+    "team": "MIN",
+    "name": "Minnesota Vikings",
+    "off": -0.0559,
+    "def": -0.0888,
+    "net": 0.033,
+    "sos": 0.0204,
+    "games_played": 15
   },
   {
     "team": "HOU",
     "name": "Houston Texans",
-    "off": -0.0204,
-    "def": -0.0382,
-    "net": 0.0178,
-    "sos": -0.0137,
-    "games_played": 14
+    "off": -0.0218,
+    "def": -0.0434,
+    "net": 0.0216,
+    "sos": -0.0158,
+    "games_played": 15
   },
   {
     "team": "TB",
     "name": "Tampa Bay Buccaneers",
-    "off": -0.0185,
-    "def": -0.025,
-    "net": 0.0065,
-    "sos": -0.0007,
-    "games_played": 14
+    "off": -0.0074,
+    "def": -0.0291,
+    "net": 0.0216,
+    "sos": -0.0029,
+    "games_played": 15
+  },
+  {
+    "team": "BAL",
+    "name": "Baltimore Ravens",
+    "off": 0.0127,
+    "def": -0.0068,
+    "net": 0.0195,
+    "sos": -0.0163,
+    "games_played": 15
+  },
+  {
+    "team": "NE",
+    "name": "New England Patriots",
+    "off": 0.0119,
+    "def": -0.0046,
+    "net": 0.0164,
+    "sos": 0.0191,
+    "games_played": 15
   },
   {
     "team": "CIN",
     "name": "Cincinnati Bengals",
-    "off": 0.059,
-    "def": 0.0562,
-    "net": 0.0028,
-    "sos": -0.0181,
-    "games_played": 14
+    "off": 0.0676,
+    "def": 0.0557,
+    "net": 0.0119,
+    "sos": -0.0185,
+    "games_played": 15
   },
   {
     "team": "PIT",
     "name": "Pittsburgh Steelers",
-    "off": -0.033,
-    "def": -0.0305,
-    "net": -0.0025,
-    "sos": -0.0071,
-    "games_played": 14
+    "off": -0.0472,
+    "def": -0.0371,
+    "net": -0.01,
+    "sos": -0.006,
+    "games_played": 15
   },
   {
     "team": "CAR",
     "name": "Carolina Panthers",
-    "off": 0.0283,
-    "def": 0.0515,
-    "net": -0.0232,
-    "sos": 0.0063,
-    "games_played": 14
-  },
-  {
-    "team": "PHI",
-    "name": "Philadelphia Eagles",
-    "off": -0.0345,
-    "def": -0.0049,
-    "net": -0.0296,
-    "sos": -0.0132,
-    "games_played": 14
-  },
-  {
-    "team": "DAL",
-    "name": "Dallas Cowboys",
-    "off": 0.0633,
-    "def": 0.0948,
-    "net": -0.0315,
-    "sos": 0.0019,
-    "games_played": 14
-  },
-  {
-    "team": "NYG",
-    "name": "NY Giants",
-    "off": -0.0088,
-    "def": 0.0342,
-    "net": -0.0429,
-    "sos": -0.0088,
-    "games_played": 14
-  },
-  {
-    "team": "LAC",
-    "name": "LA Chargers",
-    "off": -0.0495,
-    "def": -0.0039,
-    "net": -0.0456,
-    "sos": 0.0162,
-    "games_played": 14
-  },
-  {
-    "team": "WAS",
-    "name": "Washington Commanders",
-    "off": -0.0081,
-    "def": 0.0392,
-    "net": -0.0473,
-    "sos": -0.0109,
-    "games_played": 14
+    "off": 0.0233,
+    "def": 0.0347,
+    "net": -0.0114,
+    "sos": 0.0089,
+    "games_played": 15
   },
   {
     "team": "NO",
     "name": "New Orleans Saints",
-    "off": -0.0519,
-    "def": -0.0032,
-    "net": -0.0487,
-    "sos": -0.0021,
-    "games_played": 14
+    "off": -0.0386,
+    "def": -0.0103,
+    "net": -0.0283,
+    "sos": -0.0072,
+    "games_played": 15
   },
   {
-    "team": "ATL",
-    "name": "Atlanta Falcons",
-    "off": -0.0387,
-    "def": 0.012,
-    "net": -0.0507,
-    "sos": 0.0219,
-    "games_played": 14
+    "team": "DAL",
+    "name": "Dallas Cowboys",
+    "off": 0.0659,
+    "def": 0.0979,
+    "net": -0.032,
+    "sos": 0.0032,
+    "games_played": 15
   },
   {
-    "team": "IND",
-    "name": "Indianapolis Colts",
-    "off": -0.0458,
-    "def": 0.0084,
-    "net": -0.0542,
-    "sos": -0.0174,
-    "games_played": 14
+    "team": "PHI",
+    "name": "Philadelphia Eagles",
+    "off": -0.04,
+    "def": -0.0054,
+    "net": -0.0346,
+    "sos": -0.0126,
+    "games_played": 15
+  },
+  {
+    "team": "WAS",
+    "name": "Washington Commanders",
+    "off": 0.0012,
+    "def": 0.0409,
+    "net": -0.0397,
+    "sos": -0.012,
+    "games_played": 15
+  },
+  {
+    "team": "LAC",
+    "name": "LA Chargers",
+    "off": -0.0451,
+    "def": -0.0038,
+    "net": -0.0413,
+    "sos": 0.009,
+    "games_played": 15
+  },
+  {
+    "team": "NYG",
+    "name": "NY Giants",
+    "off": -0.0148,
+    "def": 0.0269,
+    "net": -0.0417,
+    "sos": -0.0043,
+    "games_played": 15
   },
   {
     "team": "CLE",
     "name": "Cleveland Browns",
-    "off": -0.0897,
-    "def": -0.0346,
-    "net": -0.0551,
-    "sos": -0.028,
-    "games_played": 14
+    "off": -0.0876,
+    "def": -0.0389,
+    "net": -0.0487,
+    "sos": -0.021,
+    "games_played": 15
   },
   {
-    "team": "ARI",
-    "name": "Arizona Cardinals",
-    "off": -0.0346,
-    "def": 0.0499,
-    "net": -0.0845,
-    "sos": 0.0289,
-    "games_played": 14
+    "team": "ATL",
+    "name": "Atlanta Falcons",
+    "off": -0.0408,
+    "def": 0.0195,
+    "net": -0.0603,
+    "sos": 0.0245,
+    "games_played": 15
   },
   {
-    "team": "MIA",
-    "name": "Miami Dolphins",
-    "off": -0.0596,
-    "def": 0.0336,
-    "net": -0.0931,
-    "sos": 0.0194,
-    "games_played": 14
+    "team": "IND",
+    "name": "Indianapolis Colts",
+    "off": -0.0471,
+    "def": 0.017,
+    "net": -0.0641,
+    "sos": -0.0164,
+    "games_played": 15
   },
   {
     "team": "NYJ",
     "name": "NY Jets",
-    "off": -0.0607,
-    "def": 0.0422,
-    "net": -0.1029,
-    "sos": -0.0096,
-    "games_played": 14
+    "off": -0.044,
+    "def": 0.0355,
+    "net": -0.0796,
+    "sos": -0.0094,
+    "games_played": 15
+  },
+  {
+    "team": "MIA",
+    "name": "Miami Dolphins",
+    "off": -0.06,
+    "def": 0.0354,
+    "net": -0.0953,
+    "sos": 0.0163,
+    "games_played": 15
   },
   {
     "team": "LV",
     "name": "Las Vegas Raiders",
-    "off": -0.0577,
-    "def": 0.0518,
-    "net": -0.1095,
-    "sos": 0.0166,
-    "games_played": 14
+    "off": -0.0568,
+    "def": 0.0458,
+    "net": -0.1026,
+    "sos": 0.0089,
+    "games_played": 15
+  },
+  {
+    "team": "ARI",
+    "name": "Arizona Cardinals",
+    "off": -0.0423,
+    "def": 0.0608,
+    "net": -0.1031,
+    "sos": 0.026,
+    "games_played": 15
   },
   {
     "team": "TEN",
     "name": "Tennessee Titans",
-    "off": -0.047,
-    "def": 0.076,
-    "net": -0.123,
-    "sos": -0.012,
-    "games_played": 14
+    "off": -0.0521,
+    "def": 0.0761,
+    "net": -0.1282,
+    "sos": -0.0169,
+    "games_played": 15
   }
 ]

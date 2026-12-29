@@ -1,23 +1,24 @@
 {
  "sport": "nfl",
  "season": 2026,
- "picks_with_close": 193,
- "mean_clv_points": -0.43,
- "toward_model": 41,
- "against_model": 63,
- "no_move": 89,
- "graded_with_close": 192,
+ "picks_with_close": 240,
+ "mean_clv_points": -0.42,
+ "toward_model": 52,
+ "against_model": 76,
+ "no_move": 112,
+ "graded_with_close": 238,
  "log_loss": {
-  "model": 0.6179,
-  "lock_price": 0.6216,
-  "closing_price": 0.6137
+  "model": 0.6109,
+  "lock_price": 0.6148,
+  "closing_price": 0.6069
  },
- "mean_points_moved": -0.12,
+ "mean_points_moved": -0.1,
  "spread_error": {
-  "n": 193,
-  "model": 9.5,
-  "lock": 9.36,
-  "close": 9.32
+  "n": 240,
+  "model": 9.38,
+  "lock": 9.29,
+  "close": 9.23
  },
+ "consensus": null,
  "note": "Closing line value: how far the point spread moved toward the picked side between the lock and kickoff, in points and in the market's chance. A forecaster's measure, not a bet."
 }
