@@ -1,0 +1,118 @@
+{
+ "game_id": "2026020630",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T00:00:00Z",
+ "home": "PIT",
+ "away": "CAR",
+ "model_a": 0.2838,
+ "model_b": 0.334,
+ "pick": "CAR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.819887,
+  "shot_matchup": -9.169871,
+  "goalie_matchup_2000": -0.002433
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.5707,
+    "shot_matchup": -0.4691,
+    "goalie_matchup_2000": -0.047
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.4073,
+    "shot_matchup": -0.1152,
+    "goalie_matchup_2000": -0.0062,
+    "market_logit": -1.133
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020630",
+  "start_utc": "2026-12-30T00:00:00Z",
+  "home": "PIT",
+  "away": "CAR",
+  "book": "DraftKings",
+  "home_price": 185.0,
+  "away_price": -225.0,
+  "home_prob": 0.3364,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8483703,
+   "name": "Sergei Murashov",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/DanPotashTV/status/2137944527394762871?Ki=HsJaAof1nIE36S_sPDA&s=20"
+  },
+  "away": {
+   "player_id": 8483548,
+   "name": "Brandon Bussi",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://www.nhl.com/news/preview-december-29-at-pittsburgh"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Blake Lizotte",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Owen Pickering",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Rickard Rakell",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ryan Graves",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Samuel Girard",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Trevor van Riemsdyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}

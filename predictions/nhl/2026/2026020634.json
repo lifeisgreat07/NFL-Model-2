@@ -1,0 +1,109 @@
+{
+ "game_id": "2026020634",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T02:00:00Z",
+ "home": "UTA",
+ "away": "NJD",
+ "model_a": 0.4453,
+ "model_b": 0.5433,
+ "pick": "UTA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.690148,
+  "shot_matchup": -2.05853,
+  "goalie_matchup_2000": -0.003098
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.2165,
+    "shot_matchup": -0.1055,
+    "goalie_matchup_2000": -0.059
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.1542,
+    "shot_matchup": -0.0258,
+    "goalie_matchup_2000": -0.0078,
+    "market_logit": -0.104
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020634",
+  "start_utc": "2026-12-30T02:00:00Z",
+  "home": "UTA",
+  "away": "NJD",
+  "book": "DraftKings",
+  "home_price": -118.0,
+  "away_price": -102.0,
+  "home_prob": 0.5174,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8478872,
+   "name": "Karel Vejmelka",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/BagleyKSLsports/status/2137980451721801866?LW=UelsEnFFsNKA0YcK0Rw&s=20"
+  },
+  "away": {
+   "player_id": 8476945,
+   "name": "Connor Hellebuyck",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/amandacstein/status/2137982180274180596?SJ=zNwYc9cPHXVK7HP4kO8&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Maveric Lamoureux",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Carcone",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brett Pesce",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Cody Glass",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Johnathan Kovacevic",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}

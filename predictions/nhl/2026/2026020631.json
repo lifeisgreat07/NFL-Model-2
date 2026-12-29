@@ -1,0 +1,119 @@
+{
+ "game_id": "2026020631",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T01:00:00Z",
+ "home": "CHI",
+ "away": "VGK",
+ "model_a": 0.3188,
+ "model_b": 0.4006,
+ "pick": "VGK",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -1.383866,
+  "shot_matchup": -8.751889,
+  "goalie_matchup_2000": -0.001996
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.434,
+    "shot_matchup": -0.4478,
+    "goalie_matchup_2000": -0.0391
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.3096,
+    "shot_matchup": -0.1099,
+    "goalie_matchup_2000": -0.0052,
+    "market_logit": -0.7544
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020631",
+  "start_utc": "2026-12-30T01:00:00Z",
+  "home": "CHI",
+  "away": "VGK",
+  "book": "DraftKings",
+  "home_price": 140.0,
+  "away_price": -166.0,
+  "home_prob": 0.4004,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8481519,
+   "name": "Spencer Knight",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/BenPopeCST/status/2137953233964253439?AN=PKA0ispi1PY2r7zoi08&s=20"
+  },
+  "away": {
+   "player_id": 8478499,
+   "name": "Adin Hill",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Teuvo Teravainen",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Brett Howden",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Rasmus Andersson",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Victor Olofsson",
+    "position": "LW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}

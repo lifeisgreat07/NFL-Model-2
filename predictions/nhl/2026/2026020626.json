@@ -1,0 +1,114 @@
+{
+ "game_id": "2026020626",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T00:00:00Z",
+ "home": "MTL",
+ "away": "CBJ",
+ "model_a": 0.5714,
+ "model_b": 0.5366,
+ "pick": "MTL",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.410127,
+  "shot_matchup": -0.236004,
+  "goalie_matchup_2000": 0.000718
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.1285,
+    "shot_matchup": -0.0123,
+    "goalie_matchup_2000": 0.01
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": -0.0922,
+    "shot_matchup": -0.0029,
+    "goalie_matchup_2000": 0.0013,
+    "market_logit": 0.0838
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020626",
+  "start_utc": "2026-12-30T00:00:00Z",
+  "home": "MTL",
+  "away": "CBJ",
+  "book": "DraftKings",
+  "home_price": -135.0,
+  "away_price": 114.0,
+  "home_prob": 0.5514,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482487,
+   "name": "Jakub Dobes",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/EricEngels/status/2137950015427367237?2A=KMwRM7g5wFQ6oGbCjWQ&s=20"
+  },
+  "away": {
+   "player_id": 8482982,
+   "name": "Jet Greaves",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/dmaetzmedia/status/2137969822835351877"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Dylan Larkin",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ivan Demidov",
+    "position": "RW",
+    "status": "Out"
+   },
+   {
+    "name": "Juraj Slafkovsky",
+    "position": "LW",
+    "status": "Out"
+   },
+   {
+    "name": "Kaiden Guhle",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Adam Fantilli",
+    "position": "C",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Dmitri Voronkov",
+    "position": "LW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}

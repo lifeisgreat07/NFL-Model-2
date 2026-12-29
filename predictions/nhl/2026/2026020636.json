@@ -1,0 +1,129 @@
+{
+ "game_id": "2026020636",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T03:00:00Z",
+ "home": "ANA",
+ "away": "TOR",
+ "model_a": 0.587,
+ "model_b": 0.4808,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.415521,
+  "shot_matchup": 4.775641,
+  "goalie_matchup_2000": -0.010004
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.1302,
+    "shot_matchup": 0.2441,
+    "goalie_matchup_2000": -0.1839
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": -0.0935,
+    "shot_matchup": 0.0601,
+    "goalie_matchup_2000": -0.0242,
+    "market_logit": -0.176
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020636",
+  "start_utc": "2026-12-30T03:00:00Z",
+  "home": "ANA",
+  "away": "TOR",
+  "book": "DraftKings",
+  "home_price": -112.0,
+  "away_price": -108.0,
+  "home_prob": 0.5043,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480843,
+   "name": "Lukas Dostal",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ZachCav/status/2137982755950731283?Ob=4EV2YvzZSVMqzzWwx9s&s=20"
+  },
+  "away": {
+   "player_id": 8476932,
+   "name": "Anthony Stolarz",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Jeff Malott",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ville Husso",
+    "position": "G",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Elvis Merzlikins",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Marshall Rifai",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Max Domi",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Miles Wood",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Villeneuve",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}

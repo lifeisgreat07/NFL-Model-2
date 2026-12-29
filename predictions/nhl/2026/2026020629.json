@@ -1,0 +1,134 @@
+{
+ "game_id": "2026020629",
+ "season": 2026,
+ "slate": "2026-12-29",
+ "start_utc": "2026-12-30T00:00:00Z",
+ "home": "NYR",
+ "away": "DET",
+ "model_a": 0.501,
+ "model_b": 0.5892,
+ "pick": "NYR",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.04675,
+  "shot_matchup": -4.047298,
+  "goalie_matchup_2000": 0.002126
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.0146,
+    "shot_matchup": -0.2072,
+    "goalie_matchup_2000": 0.0354
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": -0.0108,
+    "shot_matchup": -0.0508,
+    "goalie_matchup_2000": 0.0046,
+    "market_logit": 0.2607
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020629",
+  "start_utc": "2026-12-30T00:00:00Z",
+  "home": "NYR",
+  "away": "DET",
+  "book": "DraftKings",
+  "home_price": -155.0,
+  "away_price": 130.0,
+  "home_prob": 0.583,
+  "read_utc": "2026-12-29T21:01:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8482193,
+   "name": "Dylan Garand",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/vzmercogliano/status/2137939066553557272?2N=7EkPbK8Sfzy-Avh4jEo&s=20"
+  },
+  "away": {
+   "player_id": 8480193,
+   "name": "Daniil Tarasov",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-29",
+  "read_utc": "2026-12-29T21:01:46Z",
+  "home": [
+   {
+    "name": "Aidan Thompson",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Alberts Smits",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Eeli Tolvanen",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Igor Shesterkin",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Joe Veleno",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Oliver Bjorkstrand",
+    "position": "RW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Mason Appleton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Michael Brandsegg-Nygard",
+    "position": "RW",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Viktor Arvidsson",
+    "position": "LW",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-29T21:01:46Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-28",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15028,
+  "training_games_priced": 7959,
+  "training_ids_sha256": "99cbfa6455b245789ee10e0b6c1340facc096adf04c3eb9745ed893de3036f32"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "d8fc0a1f376e9217c9f9d7d7fed68640193053bd"
+}
