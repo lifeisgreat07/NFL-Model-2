@@ -12,7 +12,8 @@ it picked a live game, and the backtest numbers were actually run.
 **Live site: https://lifeisgreat07.github.io/NFL-Model-2/** (a home page with
 a card per sport; the boards are at [nfl/](https://lifeisgreat07.github.io/NFL-Model-2/nfl/),
 [nhl/](https://lifeisgreat07.github.io/NFL-Model-2/nhl/) and
-[nba/](https://lifeisgreat07.github.io/NFL-Model-2/nba/)).
+[nba/](https://lifeisgreat07.github.io/NFL-Model-2/nba/)). Every saved pick still to be played is also in
+an Atom feed, [picks.xml](https://lifeisgreat07.github.io/NFL-Model-2/picks.xml), for any feed reader.
 
 ![The home page: each sport's record and tonight's games](docs/images/home.png)
 

@@ -719,6 +719,9 @@ def build_site(out: Path, live_url: str | None, sports: tuple[str, ...] = SPORTS
         results.append(march)
     results.append(build_home(out, runner, unpublished, lock))
     results.append(build_ops(out, runner))
+    # Stage 124 item 97: the public picks feed, each published sport's saved picks.
+    from src.site import feed
+    feed.add_feed(out, {r.sport for r in results if r.published and r.sport in SPORTS})
     add_strip(out, results)
     add_search(out, results)
     add_menu(out, results)

@@ -1,0 +1,41 @@
+{
+ "target": "src/site/feed.py",
+ "tests": "tests/test_picks_feed.py",
+ "cases": [
+  {
+   "id": "feed-keeps-leans-and-waits",
+   "why": "a preview's lean or a game still waiting for its lock goes out as a pick, so a reader sees picks that were never saved (Stage 124 item 97).",
+   "find": "    return sorted((r for r in rows if r.get('k') == 'pick' and r.get('p')), key=lambda r: str(r['t']))\n",
+   "replace": "    return sorted((r for r in rows if r.get('p')), key=lambda r: str(r['t']))\n",
+   "expect_caught_by": "test_only_saved_picks_go_out_in_start_order"
+  },
+  {
+   "id": "feed-id-changes-each-build",
+   "why": "an entry's id carries the build time, so every build shows every pick again as new (Stage 124 item 97).",
+   "find": "            f\"    <id>tag:lifeisgreat07.github.io,2026:pick/{escape(str(r['s']))}/{escape(str(r['g']))}</id>\\n\"\n",
+   "replace": "            f\"    <id>tag:lifeisgreat07.github.io,2026:pick/{escape(str(r['s']))}/{escape(str(r['g']))}/{updated}</id>\\n\"\n",
+   "expect_caught_by": "test_an_entry_is_the_game_so_a_reader_shows_each_pick_once"
+  },
+  {
+   "id": "feed-title-unescaped",
+   "why": "a title goes out unescaped, so a name with an ampersand breaks the whole feed for every reader (Stage 124 item 97).",
+   "find": "            f\"    <title>{escape(title)}</title>\\n\"\n",
+   "replace": "            f\"    <title>{title}</title>\\n\"\n",
+   "expect_caught_by": "test_team_names_are_escaped"
+  },
+  {
+   "id": "feed-ignores-unpublished",
+   "why": "a sport whose page this build has not got still gets entries, each linking to a page that is not there (Stage 124 item 97).",
+   "find": "        return write(out, [g for g in (slate or home.slate)() if g['s'] in published])\n",
+   "replace": "        return write(out, list((slate or home.slate)()))\n",
+   "expect_caught_by": "test_the_build_writes_it_for_published_sports_only"
+  },
+  {
+   "id": "feed-drops-the-coin-flip-note",
+   "why": "a pick the model calls nearly even reads like any other in a reader (Stage 124 item 97).",
+   "find": "    note = ' Close to even: the model calls it nearly a coin flip.' if r.get('e') else ''\n",
+   "replace": "    note = ''\n",
+   "expect_caught_by": "test_the_summary_says_it_is_a_forecast_and_flags_a_near_coin_flip"
+  }
+ ]
+}
