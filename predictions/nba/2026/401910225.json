@@ -1,0 +1,128 @@
+{
+ "game_id": "401910225",
+ "season": 2026,
+ "slate": "2026-12-30",
+ "start_utc": "2026-12-31T03:00:00Z",
+ "home": "GS",
+ "away": "HOU",
+ "model_a": 0.392,
+ "model_b": 0.3913,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8518,
+  "away": 0.7999
+ },
+ "features": {
+  "point_matchup": -5.672554,
+  "efficiency_matchup": -5.705275,
+  "availability_matchup": 0.051946
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": -0.4014,
+    "efficiency_matchup": -0.4042,
+    "availability_matchup": 0.068
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": 0.0114,
+    "efficiency_matchup": 0.0162,
+    "availability_matchup": -0.0095,
+    "market_logit": -0.7709
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910225",
+  "home": "GS",
+  "away": "HOU",
+  "start_utc": "2026-12-31T03:00:00Z",
+  "read_utc": "2026-12-30T21:31:27Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 143.0,
+  "away_price": -171.0,
+  "home_prob": 0.3947
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-30T21:31:27Z",
+  "home": [
+   {
+    "athlete_id": "6583",
+    "name": "Anthony Davis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066436",
+    "name": "De'Anthony Melton",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134903",
+    "name": "Gary Payton II",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6430",
+    "name": "Jimmy Butler III",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3975",
+    "name": "Stephen Curry",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4897262",
+    "name": "Will Richard",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4871144",
+    "name": "Alperen Sengun",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2991230",
+    "name": "Fred VanVleet",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105553",
+    "name": "Julian Phillips",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3202",
+    "name": "Kevin Durant",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433192",
+    "name": "Tari Eason",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-30T21:31:27Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14549,
+  "training_games_priced": 14508,
+  "training_ids_sha256": "68de7933bbdc5cf7c9e8caa8645875ded046e430941c6dc39cc8a5e09438ad67"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "17405242e91481ad9106992e55b4965fd51b6950"
+}
