@@ -1,0 +1,114 @@
+{
+ "game_id": "2026020638",
+ "season": 2026,
+ "slate": "2026-12-30",
+ "start_utc": "2026-12-31T00:00:00Z",
+ "home": "FLA",
+ "away": "BUF",
+ "model_a": 0.586,
+ "model_b": 0.6612,
+ "pick": "FLA",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": 0.071272,
+  "shot_matchup": 2.911912,
+  "goalie_matchup_2000": 0.000969
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": 0.0223,
+    "shot_matchup": 0.1489,
+    "goalie_matchup_2000": 0.0147
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": -0.0166,
+    "shot_matchup": 0.0365,
+    "goalie_matchup_2000": 0.0022,
+    "market_logit": 0.4898
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020638",
+  "start_utc": "2026-12-31T00:00:00Z",
+  "home": "FLA",
+  "away": "BUF",
+  "book": "DraftKings",
+  "home_price": -185.0,
+  "away_price": 154.0,
+  "home_prob": 0.6225,
+  "read_utc": "2026-12-30T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8474593,
+   "name": "Jacob Markstrom",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/FlaPanthers/status/2138301514825322811?9W=VVtO63bV4LuUfzrgyVM&s=20"
+  },
+  "away": {
+   "player_id": 8480045,
+   "name": "Ukko-Pekka Luukkonen",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/ByMHarrington/status/2138318705784402075?Ki=A4lDgKL_pqbvVM7QDA0&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-30",
+  "read_utc": "2026-12-30T21:01:50Z",
+  "home": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jason Zucker",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Josh Norris",
+    "position": "C",
+    "status": "Out"
+   },
+   {
+    "name": "Matt Grzelcyk",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Mattias Samuelsson",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Noah Ostlund",
+    "position": "C",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-30T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15039,
+  "training_games_priced": 7970,
+  "training_ids_sha256": "e96329560823765f3b93f836db3fd90369a13857d5d02821da9cfa39598bb8a1"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "c818c5d91818a3c66a98be13e3db7185af89fe72"
+}

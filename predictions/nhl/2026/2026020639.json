@@ -1,0 +1,129 @@
+{
+ "game_id": "2026020639",
+ "season": 2026,
+ "slate": "2026-12-30",
+ "start_utc": "2026-12-31T00:30:00Z",
+ "home": "BOS",
+ "away": "EDM",
+ "model_a": 0.4842,
+ "model_b": 0.4359,
+ "pick": "EDM",
+ "pick_model": "model_b",
+ "features": {
+  "goal_matchup": -0.419074,
+  "shot_matchup": -2.149638,
+  "goalie_matchup_2000": 0.001081
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1613,
+   "terms": {
+    "goal_matchup": -0.1312,
+    "shot_matchup": -0.1102,
+    "goalie_matchup_2000": 0.0168
+   }
+  },
+  "model_b": {
+   "base": 0.1569,
+   "terms": {
+    "goal_matchup": 0.0946,
+    "shot_matchup": -0.0267,
+    "goalie_matchup_2000": 0.0025,
+    "market_logit": -0.485
+   }
+  }
+ },
+ "market": {
+  "game_id": "2026020639",
+  "start_utc": "2026-12-31T00:30:00Z",
+  "home": "BOS",
+  "away": "EDM",
+  "book": "DraftKings",
+  "home_price": 114.0,
+  "away_price": -135.0,
+  "home_prob": 0.4486,
+  "read_utc": "2026-12-30T21:01:50Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ "goalies": {
+  "home": {
+   "player_id": 8480022,
+   "name": "Michael DiPietro",
+   "status": "Confirmed",
+   "basis": "projected",
+   "report": "https://x.com/smclaughlin9/status/2137946322984661437?Ow=NWK5G3ULAGosohxmzVs&s=20"
+  },
+  "away": {
+   "player_id": 8482221,
+   "name": "Devon Levi",
+   "status": "Likely",
+   "basis": "projected",
+   "report": "https://x.com/Bob_Stauffer/status/2138312456204362029?5F=6G4mKDi1AJ7bCyBbODE&s=20"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-30",
+  "read_utc": "2026-12-30T21:01:50Z",
+  "home": [
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Filip Hallander",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Frederik Andersen",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Shakir Mukhamadullin",
+    "position": "D",
+    "status": "Day-To-Day"
+   },
+   {
+    "name": "Trent Frederic",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Zach Hyman",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-30T21:01:50Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15039,
+  "training_games_priced": 7970,
+  "training_ids_sha256": "e96329560823765f3b93f836db3fd90369a13857d5d02821da9cfa39598bb8a1"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "c818c5d91818a3c66a98be13e3db7185af89fe72"
+}

@@ -1,0 +1,42 @@
+{
+ "game_id": "2026020639",
+ "season": 2026,
+ "slate": "2026-12-30",
+ "start_utc": "2026-12-31T00:30:00Z",
+ "home": "BOS",
+ "away": "EDM",
+ "model_a": 0.469,
+ "model_b": 0.4352,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": -0.419074,
+  "shot_matchup": -2.149638,
+  "b2b_matchup": 0.0
+ },
+ "goalies": {
+  "home": 8480022,
+  "away": 8482221,
+  "used": false
+ },
+ "market": {
+  "home_price": 114.0,
+  "away_price": -135.0,
+  "home_prob": 0.4486,
+  "read_utc": "2026-12-30T21:01:50Z"
+ },
+ "saved_utc": "2026-12-30T21:01:50Z",
+ "code": "nhl-day-sport-v3",
+ "registry": "experiments/nhl/stage105_v3/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-29",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15039,
+  "training_games_priced": 7961,
+  "training_ids_sha256": "e96329560823765f3b93f836db3fd90369a13857d5d02821da9cfa39598bb8a1"
+ }
+}

@@ -3442,5 +3442,29 @@
   "pick": "WSH",
   "result": "pending",
   "saved_utc": "2026-12-30T14:01:49Z"
+ },
+ {
+  "game_id": "2026020638",
+  "pick": "FLA",
+  "result": "pending",
+  "saved_utc": "2026-12-30T21:01:50Z"
+ },
+ {
+  "game_id": "2026020639",
+  "pick": "EDM",
+  "result": "pending",
+  "saved_utc": "2026-12-30T21:01:50Z"
+ },
+ {
+  "game_id": "2026020640",
+  "pick": "VAN",
+  "result": "pending",
+  "saved_utc": "2026-12-30T21:01:50Z"
+ },
+ {
+  "game_id": "2026020641",
+  "pick": "LAK",
+  "result": "pending",
+  "saved_utc": "2026-12-30T21:01:50Z"
  }
 ]
