@@ -1,0 +1,79 @@
+{
+ "game_id": "2026020643",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T19:00:00Z",
+ "home": "DET",
+ "away": "CAR",
+ "model_a": 0.313,
+ "model_b": null,
+ "pick": "CAR",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -1.838125,
+  "shot_matchup": -7.705476,
+  "goalie_matchup_2000": 0.001377
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1614,
+   "terms": {
+    "goal_matchup": -0.5741,
+    "shot_matchup": -0.3958,
+    "goalie_matchup_2000": 0.0222
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8485545,
+   "name": "Michal Postava",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8481611,
+   "name": "Pyotr Kochetkov",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-31",
+  "read_utc": "2026-12-31T14:01:53Z",
+  "home": [
+   {
+    "name": "Mason Appleton",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Sam Montembeault",
+    "position": "G",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Viktor Arvidsson",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": []
+ },
+ "saved_utc": "2026-12-31T14:01:53Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15044,
+  "training_games_priced": 7975,
+  "training_ids_sha256": "58270217ff33205f2dd1c34bf04de7599871a1d0994a77491f115b6fed8b596a"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "a034abd87cb08d4a97e859a3b7d50ff159662e4f"
+}

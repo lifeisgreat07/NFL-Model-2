@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020642",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T19:00:00Z",
+ "home": "OTT",
+ "away": "PIT",
+ "model_a": 0.6552,
+ "model_b": null,
+ "pick": "OTT",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": 0.783895,
+  "shot_matchup": 0.925041,
+  "goalie_matchup_2000": 0.010428
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.1614,
+   "terms": {
+    "goal_matchup": 0.2448,
+    "shot_matchup": 0.0473,
+    "goalie_matchup_2000": 0.1885
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8476999,
+   "name": "Linus Ullmark",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  },
+  "away": {
+   "player_id": 8481668,
+   "name": "Arturs Silovs",
+   "status": null,
+   "basis": "projected",
+   "report": null
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2026-12-31",
+  "read_utc": "2026-12-31T14:01:53Z",
+  "home": [
+   {
+    "name": "Warren Foegele",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "William Eklund",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ],
+  "away": [
+   {
+    "name": "Blake Lizotte",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Egor Chinakhov",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Owen Pickering",
+    "position": "D",
+    "status": "Out"
+   },
+   {
+    "name": "Rickard Rakell",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Samuel Girard",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T14:01:53Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15044,
+  "training_games_priced": 7975,
+  "training_ids_sha256": "58270217ff33205f2dd1c34bf04de7599871a1d0994a77491f115b6fed8b596a"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "a034abd87cb08d4a97e859a3b7d50ff159662e4f"
+}
