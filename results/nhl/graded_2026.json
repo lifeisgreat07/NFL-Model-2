@@ -3496,5 +3496,23 @@
   "pick": "VGK",
   "result": "pending",
   "saved_utc": "2026-12-31T14:01:53Z"
+ },
+ {
+  "game_id": "2026020647",
+  "pick": "COL",
+  "result": "pending",
+  "saved_utc": "2026-12-31T21:01:43Z"
+ },
+ {
+  "game_id": "2026020648",
+  "pick": "WPG",
+  "result": "pending",
+  "saved_utc": "2026-12-31T21:01:43Z"
+ },
+ {
+  "game_id": "2026020649",
+  "pick": "DAL",
+  "result": "pending",
+  "saved_utc": "2026-12-31T21:01:43Z"
  }
 ]
