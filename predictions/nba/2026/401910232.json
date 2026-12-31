@@ -1,0 +1,103 @@
+{
+ "game_id": "401910232",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2027-01-01T01:00:00Z",
+ "home": "NO",
+ "away": "LAL",
+ "model_a": 0.285,
+ "model_b": 0.1818,
+ "pick": "LAL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8869,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -7.427775,
+  "efficiency_matchup": -7.380555,
+  "availability_matchup": -0.113125
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2989,
+   "terms": {
+    "point_matchup": -0.5257,
+    "efficiency_matchup": -0.5229,
+    "availability_matchup": -0.1701
+   }
+  },
+  "model_b": {
+   "base": 0.3112,
+   "terms": {
+    "point_matchup": 0.0144,
+    "efficiency_matchup": 0.0206,
+    "availability_matchup": 0.0235,
+    "market_logit": -1.8741
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910232",
+  "home": "NO",
+  "away": "LAL",
+  "start_utc": "2027-01-01T01:00:00Z",
+  "read_utc": "2026-12-31T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 424.0,
+  "away_price": -566.0,
+  "home_prob": 0.1834
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-31T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "4277813",
+    "name": "Herbert Jones",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4278104",
+    "name": "Michael Porter Jr.",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4397136",
+    "name": "Saddiq Bey",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4395628",
+    "name": "Zion Williamson",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4702972",
+    "name": "Chris Manon",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4433136",
+    "name": "Walker Kessler",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14555,
+  "training_games_priced": 14514,
+  "training_ids_sha256": "f5df2f67524968619f0f3c54b426460570db1d0111f86e8ded411ae62fb46ee8"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "9bd5f47a05070ea94f9e73115011e1e2357c087c"
+}

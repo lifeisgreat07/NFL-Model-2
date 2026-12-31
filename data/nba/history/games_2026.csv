@@ -496,3 +496,4 @@ game_id,season,slate,game_type,neutral_site,home,away,home_score,away_score,home
 401910223,2026,2026-12-30,regular,False,PHX,PHI,123,117,82,25,11,14,83,24,7,11,96.78,espn
 401910224,2026,2026-12-30,regular,False,UTAH,NY,111,115,84,29,12,17,84,29,9,13,101.26,espn
 401910225,2026,2026-12-30,regular,False,GS,HOU,106,105,91,24,15,15,93,27,16,10,100.22,espn
+401910226,2026,2026-12-31,regular,False,CHA,SA,93,115,78,18,8,15,81,25,9,10,92.96,espn

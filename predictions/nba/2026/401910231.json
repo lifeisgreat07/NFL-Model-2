@@ -1,0 +1,98 @@
+{
+ "game_id": "401910231",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T23:00:00Z",
+ "home": "SAC",
+ "away": "BKN",
+ "model_a": 0.4052,
+ "model_b": 0.3639,
+ "pick": "BKN",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8602,
+  "away": 0.9565
+ },
+ "features": {
+  "point_matchup": -3.904691,
+  "efficiency_matchup": -3.681372,
+  "availability_matchup": -0.096249
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2989,
+   "terms": {
+    "point_matchup": -0.2763,
+    "efficiency_matchup": -0.2608,
+    "availability_matchup": -0.1457
+   }
+  },
+  "model_b": {
+   "base": 0.3112,
+   "terms": {
+    "point_matchup": 0.0076,
+    "efficiency_matchup": 0.0103,
+    "availability_matchup": 0.0201,
+    "market_logit": -0.9078
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910231",
+  "home": "SAC",
+  "away": "BKN",
+  "start_utc": "2026-12-31T23:00:00Z",
+  "read_utc": "2026-12-31T21:31:25Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 164.0,
+  "away_price": -197.0,
+  "home_prob": 0.3635
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-31T21:31:25Z",
+  "home": [
+   {
+    "athlete_id": "3907387",
+    "name": "Ben Simmons",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065732",
+    "name": "De'Andre Hunter",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3137259",
+    "name": "Gabe Vincent",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395650",
+    "name": "Leaky Black",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5279130",
+    "name": "Nolan Traore",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T21:31:25Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14555,
+  "training_games_priced": 14514,
+  "training_ids_sha256": "f5df2f67524968619f0f3c54b426460570db1d0111f86e8ded411ae62fb46ee8"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "9bd5f47a05070ea94f9e73115011e1e2357c087c"
+}
