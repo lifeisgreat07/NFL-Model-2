@@ -2,14 +2,14 @@
  "sport": "nhl",
  "season": 2026,
  "registered": "experiments/nhl/stage58/registry.json",
- "graded_picks": 573,
- "through": "2026-12-29",
+ "graded_picks": 574,
+ "through": "2026-12-30",
  "scores": {
   "model_a": {
-   "games": 573,
-   "log_loss": 0.6652787437075748,
-   "brier": 0.23661700989528794,
-   "accuracy": 0.5881326352530541
+   "games": 574,
+   "log_loss": 0.6652680356209286,
+   "brier": 0.23661070724738675,
+   "accuracy": 0.5888501742160279
   },
   "model_b": {
    "games": 509,
@@ -24,10 +24,10 @@
    "accuracy": 0.6031434184675835
   },
   "base_rate": {
-   "games": 573,
-   "log_loss": 0.6919698318796994,
-   "brier": 0.24941097662492007,
-   "accuracy": 0.5270506108202443
+   "games": 574,
+   "log_loss": 0.6921097204247708,
+   "brier": 0.24948078592743944,
+   "accuracy": 0.5261324041811847
   }
  },
  "by_market_source": {
@@ -64,11 +64,11 @@
  },
  "comparisons": {
   "model_a_minus_base_rate": {
-   "games": 573,
-   "days": 79,
-   "diff": -0.026691088172124566,
-   "low": -0.046945780325898724,
-   "high": -0.005645413252033608,
+   "games": 574,
+   "days": 80,
+   "diff": -0.026841684803842115,
+   "low": -0.04655269875643496,
+   "high": -0.006139365597523141,
    "level": 0.9833333333333333
   },
   "model_b_minus_model_a": {
@@ -90,20 +90,20 @@
  },
  "calibration": {
   "model_a": {
-   "games": 573,
-   "days": 79,
+   "games": 574,
+   "days": 80,
    "level": 0.9833333333333333,
    "fits": "two: the intercept with the slope held at 1 (calibration in the large), the slope with an intercept of its own",
    "intercept": {
-    "value": -0.04676800146903075,
-    "low": -0.26113187562789875,
-    "high": 0.15957971481815242,
+    "value": -0.050228084253275795,
+    "low": -0.2586572301413864,
+    "high": 0.15706704559948217,
     "draws_unfit": 0
    },
    "slope": {
-    "value": 1.0374672474657178,
-    "low": 0.6029823841351265,
-    "high": 1.5067081901670678,
+    "value": 1.0413923292464715,
+    "low": 0.6165505360158822,
+    "high": 1.4906688670247894,
     "draws_unfit": 0
    }
   },

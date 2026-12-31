@@ -7498,5 +7498,17 @@
   "home_prob": 0.583,
   "read_utc": "2026-12-30T20:30:46Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020640",
+  "start_utc": "2026-12-31T02:30:00Z",
+  "home": "VAN",
+  "away": "SEA",
+  "book": "DraftKings",
+  "home_price": -102.0,
+  "away_price": -118.0,
+  "home_prob": 0.4826,
+  "read_utc": "2026-12-31T01:23:46Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]
