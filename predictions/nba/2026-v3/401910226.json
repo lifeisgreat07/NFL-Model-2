@@ -1,0 +1,41 @@
+{
+ "game_id": "401910226",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T18:00:00Z",
+ "home": "CHA",
+ "away": "SA",
+ "model_a": 0.3232,
+ "model_b": 0.2552,
+ "neutral_site": false,
+ "market_source": "espn",
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "point_matchup": -7.375455,
+  "efficiency_matchup": -7.164172,
+  "availability_matchup": 0.049416,
+  "b2b_matchup": 0.0
+ },
+ "market": {
+  "source": "espn",
+  "home_price": 287.0,
+  "away_price": -359.0,
+  "home_prob": 0.2483,
+  "read_utc": "2026-12-31T16:01:33Z"
+ },
+ "saved_utc": "2026-12-31T16:01:33Z",
+ "code": "nba-day-sport-v3",
+ "registry": "experiments/nba/stage105_v3/registry.json",
+ "H_days": 120.0,
+ "lambda": 10.0,
+ "star_power": 2.0,
+ "never_a_pick": true,
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14550,
+  "training_games_priced": 14502,
+  "training_ids_sha256": "cd6260ee0bcefb01f4c64da0436afcda22e28c236c021bcdb8fce0e3f83efbf2"
+ }
+}

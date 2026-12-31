@@ -1,0 +1,118 @@
+{
+ "game_id": "401910227",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T20:00:00Z",
+ "home": "ATL",
+ "away": "MIL",
+ "model_a": 0.8297,
+ "model_b": 0.7767,
+ "pick": "ATL",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8192,
+  "away": 0.6992
+ },
+ "features": {
+  "point_matchup": 7.887603,
+  "efficiency_matchup": 7.894459,
+  "availability_matchup": 0.11999
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2989,
+   "terms": {
+    "point_matchup": 0.5586,
+    "efficiency_matchup": 0.5594,
+    "availability_matchup": 0.1663
+   }
+  },
+  "model_b": {
+   "base": 0.3112,
+   "terms": {
+    "point_matchup": -0.0153,
+    "efficiency_matchup": -0.022,
+    "availability_matchup": -0.023,
+    "market_logit": 0.9955
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910227",
+  "home": "ATL",
+  "away": "MIL",
+  "start_utc": "2026-12-31T20:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -438.0,
+  "away_price": 341.0,
+  "home_prob": 0.7821
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "home": [
+   {
+    "athlete_id": "4397183",
+    "name": "Aaron Wiggins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4873201",
+    "name": "Asa Newell",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105571",
+    "name": "Henri Veesaar",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4701230",
+    "name": "Jalen Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4712863",
+    "name": "Mouhamed Gueye",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4591725",
+    "name": "Ryan Rollins",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T16:01:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14555,
+  "training_games_priced": 14514,
+  "training_ids_sha256": "f5df2f67524968619f0f3c54b426460570db1d0111f86e8ded411ae62fb46ee8"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "8e9e49f330d0d7725028666869c562e1839e4219"
+}

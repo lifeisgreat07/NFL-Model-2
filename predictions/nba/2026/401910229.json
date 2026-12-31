@@ -1,0 +1,123 @@
+{
+ "game_id": "401910229",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T20:00:00Z",
+ "home": "IND",
+ "away": "ORL",
+ "model_a": 0.5644,
+ "model_b": 0.5341,
+ "pick": "IND",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.9038,
+  "away": 0.7869
+ },
+ "features": {
+  "point_matchup": -1.478953,
+  "efficiency_matchup": -1.369315,
+  "availability_matchup": 0.116916
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2989,
+   "terms": {
+    "point_matchup": -0.1046,
+    "efficiency_matchup": -0.097,
+    "availability_matchup": 0.1618
+   }
+  },
+  "model_b": {
+   "base": 0.3112,
+   "terms": {
+    "point_matchup": 0.0029,
+    "efficiency_matchup": 0.0038,
+    "availability_matchup": -0.0224,
+    "market_logit": -0.1588
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910229",
+  "home": "IND",
+  "away": "ORL",
+  "start_utc": "2026-12-31T20:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -129.0,
+  "away_price": 109.0,
+  "home_prob": 0.5407
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "home": [
+   {
+    "athlete_id": "4433076",
+    "name": "Ben Sheppard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4592829",
+    "name": "Quenton Jackson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2530530",
+    "name": "T.J. McConnell",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4396993",
+    "name": "Tyrese Haliburton",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4566434",
+    "name": "Franz Wagner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4348700",
+    "name": "Goga Bitadze",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5107251",
+    "name": "Izaiyah Nelson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065654",
+    "name": "Jonathan Isaac",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5214637",
+    "name": "Noah Penda",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432573",
+    "name": "Paolo Banchero",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T16:01:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14555,
+  "training_games_priced": 14514,
+  "training_ids_sha256": "f5df2f67524968619f0f3c54b426460570db1d0111f86e8ded411ae62fb46ee8"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "8e9e49f330d0d7725028666869c562e1839e4219"
+}

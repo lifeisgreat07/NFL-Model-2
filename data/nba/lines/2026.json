@@ -7750,5 +7750,65 @@
   "home_price": 155.0,
   "away_price": -185.0,
   "home_prob": 0.3766
+ },
+ {
+  "game_id": "401910226",
+  "home": "CHA",
+  "away": "SA",
+  "start_utc": "2026-12-31T18:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 287.0,
+  "away_price": -359.0,
+  "home_prob": 0.2483
+ },
+ {
+  "game_id": "401910227",
+  "home": "ATL",
+  "away": "MIL",
+  "start_utc": "2026-12-31T20:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -438.0,
+  "away_price": 341.0,
+  "home_prob": 0.7821
+ },
+ {
+  "game_id": "401910228",
+  "home": "CLE",
+  "away": "LAC",
+  "start_utc": "2026-12-31T20:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -520.0,
+  "away_price": 395.0,
+  "home_prob": 0.8059
+ },
+ {
+  "game_id": "401910229",
+  "home": "IND",
+  "away": "ORL",
+  "start_utc": "2026-12-31T20:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": -129.0,
+  "away_price": 109.0,
+  "home_prob": 0.5407
+ },
+ {
+  "game_id": "401910230",
+  "home": "MIN",
+  "away": "DEN",
+  "start_utc": "2026-12-31T21:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 110.0,
+  "away_price": -130.0,
+  "home_prob": 0.4573
  }
 ]

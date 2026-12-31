@@ -1,0 +1,108 @@
+{
+ "game_id": "401910226",
+ "season": 2026,
+ "slate": "2026-12-31",
+ "start_utc": "2026-12-31T18:00:00Z",
+ "home": "CHA",
+ "away": "SA",
+ "model_a": 0.328,
+ "model_b": 0.244,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8529,
+  "away": 0.8388
+ },
+ "features": {
+  "point_matchup": -7.375455,
+  "efficiency_matchup": -7.164172,
+  "availability_matchup": 0.01411
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2989,
+   "terms": {
+    "point_matchup": -0.522,
+    "efficiency_matchup": -0.5076,
+    "availability_matchup": 0.0135
+   }
+  },
+  "model_b": {
+   "base": 0.3112,
+   "terms": {
+    "point_matchup": 0.0143,
+    "efficiency_matchup": 0.02,
+    "availability_matchup": -0.0019,
+    "market_logit": -1.4747
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910226",
+  "home": "CHA",
+  "away": "SA",
+  "start_utc": "2026-12-31T18:00:00Z",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 287.0,
+  "away_price": -359.0,
+  "home_prob": 0.2483
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2026-12-31T16:01:33Z",
+  "home": [
+   {
+    "athlete_id": "4395651",
+    "name": "Coby White",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4066218",
+    "name": "Grant Williams",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5061575",
+    "name": "Kon Knueppel",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105337",
+    "name": "Maliq Brown",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2026-12-31T16:01:33Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-30",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14555,
+  "training_games_priced": 14514,
+  "training_ids_sha256": "f5df2f67524968619f0f3c54b426460570db1d0111f86e8ded411ae62fb46ee8"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "8e9e49f330d0d7725028666869c562e1839e4219"
+}
