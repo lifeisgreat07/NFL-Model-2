@@ -1,0 +1,168 @@
+{
+  "season": 2026,
+  "week": 17,
+  "source": "nflverse schedule, via nflreadpy.load_schedules",
+  "read_at": "2026-12-31T11:02:48Z",
+  "games": [
+    {
+      "away": "BAL",
+      "home": "CIN",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 11.5,
+      "neutral_site": false,
+      "venue": "Paycor Stadium"
+    },
+    {
+      "away": "NO",
+      "home": "ATL",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -2.5,
+      "neutral_site": false,
+      "venue": "Mercedes-Benz Stadium"
+    },
+    {
+      "away": "SEA",
+      "home": "CAR",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -3.5,
+      "neutral_site": false,
+      "venue": "Bank of America Stadium"
+    },
+    {
+      "away": "IND",
+      "home": "CLE",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 6.0,
+      "neutral_site": false,
+      "venue": "Huntington Bank Field"
+    },
+    {
+      "away": "NYG",
+      "home": "DAL",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 3.0,
+      "neutral_site": false,
+      "venue": "AT&T Stadium"
+    },
+    {
+      "away": "WAS",
+      "home": "JAX",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 6.5,
+      "neutral_site": false,
+      "venue": "EverBank Stadium"
+    },
+    {
+      "away": "KC",
+      "home": "LAC",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -7.5,
+      "neutral_site": false,
+      "venue": "SoFi Stadium"
+    },
+    {
+      "away": "BUF",
+      "home": "MIA",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -15.5,
+      "neutral_site": false,
+      "venue": "Hard Rock Stadium"
+    },
+    {
+      "away": "DEN",
+      "home": "NE",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -2.5,
+      "neutral_site": false,
+      "venue": "Gillette Stadium"
+    },
+    {
+      "away": "MIN",
+      "home": "NYJ",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -4.5,
+      "neutral_site": false,
+      "venue": "MetLife Stadium"
+    },
+    {
+      "away": "LA",
+      "home": "TB",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -3.5,
+      "neutral_site": false,
+      "venue": "Raymond James Stadium"
+    },
+    {
+      "away": "PIT",
+      "home": "TEN",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -2.5,
+      "neutral_site": false,
+      "venue": "Nissan Stadium"
+    },
+    {
+      "away": "LV",
+      "home": "ARI",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": -6.0,
+      "neutral_site": false,
+      "venue": "State Farm Stadium"
+    },
+    {
+      "away": "DET",
+      "home": "CHI",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 5.5,
+      "neutral_site": false,
+      "venue": "Soldier Field"
+    },
+    {
+      "away": "PHI",
+      "home": "SF",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 16.5,
+      "neutral_site": false,
+      "venue": "Levi's Stadium"
+    },
+    {
+      "away": "HOU",
+      "home": "GB",
+      "status": "upcoming",
+      "away_score": null,
+      "home_score": null,
+      "spread_line": 3.5,
+      "neutral_site": false,
+      "venue": "Lambeau Field"
+    }
+  ]
+}

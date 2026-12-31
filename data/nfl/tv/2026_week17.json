@@ -1,0 +1,231 @@
+{
+  "reads": [
+    "2026-12-31T11:03:08Z"
+  ],
+  "changes": [],
+  "games": [
+    {
+      "elias": "2026123100",
+      "networks": [
+        "Prime Video"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "BAL",
+      "home": "CIN",
+      "territory": "NATIONAL",
+      "listed": [
+        "Prime Video"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2026-12-31T11:03:08Z"
+    },
+    {
+      "elias": "2027010200",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010201",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010314",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010304",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com NO at ATL"
+      ],
+      "reported": [],
+      "away": "BUF",
+      "home": "MIA",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ]
+    },
+    {
+      "elias": "2027010305",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com SEA at CAR"
+      ],
+      "reported": [],
+      "away": "MIN",
+      "home": "NYJ",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ]
+    },
+    {
+      "elias": "2027010306",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com IND at CLE"
+      ],
+      "reported": [],
+      "away": "PIT",
+      "home": "TEN",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ]
+    },
+    {
+      "elias": "2027010307",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com NYG at DAL",
+        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      ],
+      "reported": [],
+      "away": "LV",
+      "home": "ARI",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ]
+    },
+    {
+      "elias": "2027010308",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com BUF at MIA",
+        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      ],
+      "reported": [],
+      "away": "DET",
+      "home": "CHI",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ]
+    },
+    {
+      "elias": "2027010309",
+      "networks": [],
+      "held_back": [
+        "teams disagree: nfl.com MIN at NYJ",
+        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      ],
+      "reported": [],
+      "away": "PHI",
+      "home": "SF",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ]
+    },
+    {
+      "elias": "2027010310",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010311",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010312",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010313",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010315",
+      "networks": [],
+      "held_back": [
+        "no nflverse game has this id"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010400",
+      "networks": [
+        "ESPN"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "HOU",
+      "home": "GB",
+      "territory": "NATIONAL",
+      "listed": [
+        "ESPN"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2026-12-31T11:03:08Z"
+    },
+    {
+      "elias": "2027010300",
+      "away": "WAS",
+      "home": "JAX",
+      "networks": [],
+      "held_back": [
+        "not on the nfl.com page"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010301",
+      "away": "KC",
+      "home": "LAC",
+      "networks": [],
+      "held_back": [
+        "not on the nfl.com page"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010302",
+      "away": "DEN",
+      "home": "NE",
+      "networks": [],
+      "held_back": [
+        "not on the nfl.com page"
+      ],
+      "reported": []
+    },
+    {
+      "elias": "2027010303",
+      "away": "LA",
+      "home": "TB",
+      "networks": [],
+      "held_back": [
+        "not on the nfl.com page"
+      ],
+      "reported": []
+    }
+  ]
+}
