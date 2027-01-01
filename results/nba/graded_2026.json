@@ -3341,23 +3341,30 @@
  {
   "game_id": "401910232",
   "pick": "LAL",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-31T21:31:25Z"
  },
  {
   "game_id": "401910233",
   "pick": "OKC",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-31T21:31:25Z"
  },
  {
   "game_id": "401910234",
   "pick": "PHX",
-  "result": "pending",
+  "result": "correct",
   "market_source": "espn",
   "saved_utc": "2026-12-31T21:31:25Z"
+ },
+ {
+  "game_id": "401910235",
+  "pick": "SA",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T16:01:46Z"
  },
  {
   "game_id": "401937079",

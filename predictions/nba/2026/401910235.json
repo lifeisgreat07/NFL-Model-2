@@ -1,0 +1,138 @@
+{
+ "game_id": "401910235",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-01T22:00:00Z",
+ "home": "WSH",
+ "away": "SA",
+ "model_a": 0.1636,
+ "model_b": 0.1591,
+ "pick": "SA",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.84,
+  "away": 0.842
+ },
+ "features": {
+  "point_matchup": -13.631603,
+  "efficiency_matchup": -13.46568,
+  "availability_matchup": -0.001986
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": -0.9658,
+    "efficiency_matchup": -0.9547,
+    "availability_matchup": -0.0097
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": 0.0259,
+    "efficiency_matchup": 0.0379,
+    "availability_matchup": 0.0013,
+    "market_logit": -2.0407
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910235",
+  "home": "WSH",
+  "away": "SA",
+  "start_utc": "2027-01-01T22:00:00Z",
+  "read_utc": "2027-01-01T16:01:46Z",
+  "source": "espn",
+  "provider": "DraftKings",
+  "home_price": 498.0,
+  "away_price": -690.0,
+  "home_prob": 0.1607
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2027-01-01T16:01:46Z",
+  "home": [
+   {
+    "athlete_id": "5160992",
+    "name": "Alex Sarr",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6589",
+    "name": "Draymond Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4606840",
+    "name": "Jamir Watkins",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432907",
+    "name": "Justin Champagnie",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102531",
+    "name": "Kristaps Porzingis",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5174563",
+    "name": "Kyshawn George",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432171",
+    "name": "Moses Moody",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4997537",
+    "name": "Tristan Vukcevic",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5144126",
+    "name": "Will Riley",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4066259",
+    "name": "De'Aaron Fox",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5101845",
+    "name": "Jayden Quaintance",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4395723",
+    "name": "Keldon Johnson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105337",
+    "name": "Maliq Brown",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T16:01:46Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14564,
+  "training_games_priced": 14523,
+  "training_ids_sha256": "612b05a239dd556876d1a11f59b0a82397513f2978825140f1a266e3be496182"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "b1ed61e46bb0b96785346d9b1b48ca91f28ba698"
+}
