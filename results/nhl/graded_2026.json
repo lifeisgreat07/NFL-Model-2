@@ -3470,31 +3470,31 @@
  {
   "game_id": "2026020642",
   "pick": "OTT",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-31T14:01:53Z"
  },
  {
   "game_id": "2026020643",
   "pick": "CAR",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-31T14:01:53Z"
  },
  {
   "game_id": "2026020644",
   "pick": "TBL",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-31T14:01:53Z"
  },
  {
   "game_id": "2026020645",
   "pick": "WSH",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2026-12-31T14:01:53Z"
  },
  {
   "game_id": "2026020646",
   "pick": "VGK",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2026-12-31T14:01:53Z"
  },
  {
