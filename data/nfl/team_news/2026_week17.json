@@ -1,11 +1,11 @@
 {
   "season": 2026,
   "week": 17,
-  "read_at": "2027-01-01T05:17:31Z",
+  "read_at": "2027-01-01T13:40:14Z",
   "sources": {
     "injuries": "nflverse injury report, via nflreadpy.load_injuries",
     "depth_chart": "nflverse depth charts, via nflreadpy.load_depth_charts",
-    "depth_chart_snapshot": "2026-12-31T17:01:04Z"
+    "depth_chart_snapshot": "2027-01-01T07:01:08Z"
   },
   "teams": {
     "CIN": {
@@ -157,9 +157,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Wyatt Milum",
+          "position": "G",
+          "injury": "Ankle"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 3
     },
     "WAS": {
       "qb": {
@@ -170,7 +176,7 @@
       "injury_report": "published",
       "out": [],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 4
     },
     "LAC": {
       "qb": {
@@ -179,7 +185,13 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Daiyan Henley",
+          "position": "LB",
+          "injury": "Knee"
+        }
+      ],
       "doubtful": [],
       "questionable_starters": 0
     },
@@ -190,9 +202,15 @@
         "changed_from": null
       },
       "injury_report": "published",
-      "out": [],
+      "out": [
+        {
+          "name": "Felix Anudike-Uzomah",
+          "position": "DE",
+          "injury": "Elbow"
+        }
+      ],
       "doubtful": [],
-      "questionable_starters": 0
+      "questionable_starters": 1
     },
     "MIA": {
       "qb": {
