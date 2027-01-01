@@ -64,9 +64,9 @@ scikit-learn==1.9.1
 # resolved that day. Pinned at the version this machine has run since.
 scipy==1.17.1
 nfl_data_py==0.3.3
-nflreadpy==0.1.5
+nflreadpy==0.2.0
 # Held at 25.x: pyarrow 26 needs NumPy 2, and NumPy stays on 1.26 with pandas 1.5.3
 # (the note at the top). Move it with the pandas 2 plan, not on its own.
-pyarrow==25.0.1
-reportlab==5.1.2
-pypdf==7.2.0
+pyarrow==27.0.0
+reportlab==5.2.0
+pypdf==7.4.2
