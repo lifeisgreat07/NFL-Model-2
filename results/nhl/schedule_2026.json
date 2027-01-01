@@ -8470,7 +8470,7 @@
    "start_utc": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "status": "scheduled",
+   "status": "in_progress",
    "game_type": "regular",
    "home_score": null,
    "away_score": null,
