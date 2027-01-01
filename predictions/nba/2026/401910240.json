@@ -1,0 +1,123 @@
+{
+ "game_id": "401910240",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-02T02:30:00Z",
+ "home": "UTAH",
+ "away": "BOS",
+ "model_a": 0.167,
+ "model_b": 0.2882,
+ "pick": "BOS",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.6971,
+  "away": 0.8493
+ },
+ "features": {
+  "point_matchup": -11.933361,
+  "efficiency_matchup": -11.757785,
+  "availability_matchup": -0.152138
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": -0.8454,
+    "efficiency_matchup": -0.8336,
+    "availability_matchup": -0.2264
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": 0.0227,
+    "efficiency_matchup": 0.0331,
+    "availability_matchup": 0.0314,
+    "market_logit": -1.3024
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910240",
+  "home": "UTAH",
+  "away": "BOS",
+  "start_utc": "2027-01-02T02:30:00Z",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 242.0,
+  "away_price": -298.0,
+  "home_prob": 0.2808
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4873138",
+    "name": "Ace Bailey",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4590360",
+    "name": "Chucky Hepburn",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5041955",
+    "name": "Darryn Peterson",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433618",
+    "name": "Harrison Ingram",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4397077",
+    "name": "Jaxson Hayes",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4432811",
+    "name": "Josh Green",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3102530",
+    "name": "Jusuf Nurkic",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4433188",
+    "name": "Devin Carter",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4065648",
+    "name": "Jayson Tatum",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4351852",
+    "name": "Mitchell Robinson",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14564,
+  "training_games_priced": 14523,
+  "training_ids_sha256": "612b05a239dd556876d1a11f59b0a82397513f2978825140f1a266e3be496182"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "42654d74a9ce0e51edf0f29d37809133ed8b8562"
+}

@@ -1,0 +1,108 @@
+{
+ "game_id": "401910238",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-02T01:00:00Z",
+ "home": "MIL",
+ "away": "PHI",
+ "model_a": 0.2955,
+ "model_b": 0.1879,
+ "pick": "PHI",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.8057,
+  "away": 1.0
+ },
+ "features": {
+  "point_matchup": -6.283585,
+  "efficiency_matchup": -6.138357,
+  "availability_matchup": -0.194331
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": -0.4451,
+    "efficiency_matchup": -0.4352,
+    "availability_matchup": -0.2873
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": 0.0119,
+    "efficiency_matchup": 0.0173,
+    "availability_matchup": 0.0399,
+    "market_logit": -1.8439
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910238",
+  "home": "MIL",
+  "away": "PHI",
+  "start_utc": "2027-01-02T01:00:00Z",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 411.0,
+  "away_price": -545.0,
+  "home_prob": 0.188
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4432848",
+    "name": "Jaime Jaquez Jr.",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3134907",
+    "name": "Kyle Kuzma",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "3133628",
+    "name": "Myles Turner",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4591725",
+    "name": "Ryan Rollins",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "4871141",
+    "name": "Ariel Hukporti",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "2581018",
+    "name": "Kentavious Caldwell-Pope",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5124612",
+    "name": "VJ Edgecombe",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14564,
+  "training_games_priced": 14523,
+  "training_ids_sha256": "612b05a239dd556876d1a11f59b0a82397513f2978825140f1a266e3be496182"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "42654d74a9ce0e51edf0f29d37809133ed8b8562"
+}

@@ -1,0 +1,128 @@
+{
+ "game_id": "401910239",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-02T01:30:00Z",
+ "home": "HOU",
+ "away": "DAL",
+ "model_a": 0.7572,
+ "model_b": 0.8416,
+ "pick": "HOU",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 1.0,
+  "away": 0.8519
+ },
+ "features": {
+  "point_matchup": 4.484653,
+  "efficiency_matchup": 4.426474,
+  "availability_matchup": 0.148072
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": 0.318,
+    "efficiency_matchup": 0.3139,
+    "availability_matchup": 0.2068
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": -0.0085,
+    "efficiency_matchup": -0.0125,
+    "availability_matchup": -0.0287,
+    "market_logit": 1.4092
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910239",
+  "home": "HOU",
+  "away": "DAL",
+  "start_utc": "2027-01-02T01:30:00Z",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -710.0,
+  "away_price": 510.0,
+  "home_prob": 0.8424
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "5105553",
+    "name": "Julian Phillips",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "2990992",
+    "name": "Marcus Smart",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4433192",
+    "name": "Tari Eason",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "3138160",
+    "name": "Caleb Martin",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "5041939",
+    "name": "Cooper Flagg",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4278049",
+    "name": "Daniel Gafford",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "4683688",
+    "name": "Dereck Lively II",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5105806",
+    "name": "Jett Howard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6442",
+    "name": "Kyrie Irving",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4278078",
+    "name": "P.J. Washington",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "5106040",
+    "name": "Tobi Lawal",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14564,
+  "training_games_priced": 14523,
+  "training_ids_sha256": "612b05a239dd556876d1a11f59b0a82397513f2978825140f1a266e3be496182"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "42654d74a9ce0e51edf0f29d37809133ed8b8562"
+}

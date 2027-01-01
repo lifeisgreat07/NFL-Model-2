@@ -3367,6 +3367,41 @@
   "saved_utc": "2027-01-01T16:01:46Z"
  },
  {
+  "game_id": "401910236",
+  "pick": "DET",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T21:31:28Z"
+ },
+ {
+  "game_id": "401910237",
+  "pick": "TOR",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T21:31:28Z"
+ },
+ {
+  "game_id": "401910238",
+  "pick": "PHI",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T21:31:28Z"
+ },
+ {
+  "game_id": "401910239",
+  "pick": "HOU",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T21:31:28Z"
+ },
+ {
+  "game_id": "401910240",
+  "pick": "BOS",
+  "result": "pending",
+  "market_source": "espn",
+  "saved_utc": "2027-01-01T21:31:28Z"
+ },
+ {
   "game_id": "401937079",
   "pick": "BOS",
   "result": "correct",

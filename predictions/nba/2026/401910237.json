@@ -1,0 +1,118 @@
+{
+ "game_id": "401910237",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-02T00:30:00Z",
+ "home": "TOR",
+ "away": "LAC",
+ "model_a": 0.6862,
+ "model_b": 0.7623,
+ "pick": "TOR",
+ "pick_model": "model_b",
+ "market_source": "espn",
+ "availability": {
+  "read": true,
+  "home": 0.883,
+  "away": 0.8625
+ },
+ "features": {
+  "point_matchup": 3.367962,
+  "efficiency_matchup": 3.131331,
+  "availability_matchup": 0.020427
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.2987,
+   "terms": {
+    "point_matchup": 0.2388,
+    "efficiency_matchup": 0.2221,
+    "availability_matchup": 0.0226
+   }
+  },
+  "model_b": {
+   "base": 0.3109,
+   "terms": {
+    "point_matchup": -0.0064,
+    "efficiency_matchup": -0.0088,
+    "availability_matchup": -0.0031,
+    "market_logit": 0.873
+   }
+  }
+ },
+ "market": {
+  "game_id": "401910237",
+  "home": "TOR",
+  "away": "LAC",
+  "start_utc": "2027-01-02T00:30:00Z",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": -382.0,
+  "away_price": 302.0,
+  "home_prob": 0.7611
+ },
+ "injuries": {
+  "source": "espn_nba_injuries",
+  "read_utc": "2027-01-01T21:31:28Z",
+  "home": [
+   {
+    "athlete_id": "4395724",
+    "name": "Immanuel Quickley",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "3134908",
+    "name": "Jakob Poeltl",
+    "status": "Day-To-Day"
+   },
+   {
+    "athlete_id": "6450",
+    "name": "Kawhi Leonard",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4433134",
+    "name": "Scottie Barnes",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4431684",
+    "name": "Trayce Jackson-Davis",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "athlete_id": "5075626",
+    "name": "Baba Miller",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "6580",
+    "name": "Bradley Beal",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396907",
+    "name": "Darius Garland",
+    "status": "Out"
+   },
+   {
+    "athlete_id": "4396818",
+    "name": "Jordan Miller",
+    "status": "Out"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T21:31:28Z",
+ "code": "nba-stage61",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 14564,
+  "training_games_priced": 14523,
+  "training_ids_sha256": "612b05a239dd556876d1a11f59b0a82397513f2978825140f1a266e3be496182"
+ },
+ "code_sha256": "888645a0e92a2981f864a3007b0ac0a10454aec7e1b10ea182eb0f9581653e10",
+ "code_commit": "42654d74a9ce0e51edf0f29d37809133ed8b8562"
+}
