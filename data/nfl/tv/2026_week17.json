@@ -1,8 +1,130 @@
 {
   "reads": [
-    "2026-12-31T11:03:08Z"
+    "2026-12-31T11:03:08Z",
+    "2027-01-01T05:17:30Z"
   ],
-  "changes": [],
+  "changes": [
+    {
+      "elias": "2027010314",
+      "away": "LA",
+      "home": "TB",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010304",
+      "away": "NO",
+      "home": "ATL",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010305",
+      "away": "SEA",
+      "home": "CAR",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010306",
+      "away": "IND",
+      "home": "CLE",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010307",
+      "away": "NYG",
+      "home": "DAL",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010308",
+      "away": "BUF",
+      "home": "MIA",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010309",
+      "away": "MIN",
+      "home": "NYJ",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010310",
+      "away": "PIT",
+      "home": "TEN",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010311",
+      "away": "LV",
+      "home": "ARI",
+      "from": [],
+      "to": [
+        "CBS"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010312",
+      "away": "DET",
+      "home": "CHI",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010313",
+      "away": "PHI",
+      "home": "SF",
+      "from": [],
+      "to": [
+        "FOX"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010315",
+      "away": "DEN",
+      "home": "NE",
+      "from": [],
+      "to": [
+        "NBC"
+      ],
+      "read_at": "2027-01-01T05:17:30Z"
+    }
+  ],
   "games": [
     {
       "elias": "2026123100",
@@ -18,158 +140,227 @@
         "Prime Video"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2026-12-31T11:03:08Z"
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
       "elias": "2027010200",
       "networks": [],
       "held_back": [
-        "no nflverse game has this id"
+        "Saturday 16:30 Eastern slot rule broken by NBC with no exception"
       ],
-      "reported": []
+      "reported": [],
+      "away": "WAS",
+      "home": "JAX",
+      "territory": "NATIONAL",
+      "listed": [
+        "NBC"
+      ]
     },
     {
       "elias": "2027010201",
       "networks": [],
       "held_back": [
-        "no nflverse game has this id"
+        "Saturday night Eastern slot rule broken by Peacock with no exception"
       ],
-      "reported": []
+      "reported": [],
+      "away": "KC",
+      "home": "LAC",
+      "territory": "NATIONAL",
+      "listed": [
+        "Peacock"
+      ]
     },
     {
       "elias": "2027010314",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+      "networks": [
+        "FOX"
       ],
-      "reported": []
+      "held_back": [],
+      "reported": [],
+      "away": "LA",
+      "home": "TB",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
       "elias": "2027010304",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com NO at ATL"
+      "networks": [
+        "FOX"
       ],
+      "held_back": [],
+      "reported": [],
+      "away": "NO",
+      "home": "ATL",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010305",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "SEA",
+      "home": "CAR",
+      "territory": "REGIONAL",
+      "listed": [
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010306",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "IND",
+      "home": "CLE",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010307",
+      "networks": [
+        "FOX"
+      ],
+      "held_back": [],
+      "reported": [],
+      "away": "NYG",
+      "home": "DAL",
+      "territory": "REGIONAL",
+      "listed": [
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
+    },
+    {
+      "elias": "2027010308",
+      "networks": [
+        "CBS"
+      ],
+      "held_back": [],
       "reported": [],
       "away": "BUF",
       "home": "MIA",
       "territory": "REGIONAL",
       "listed": [
-        "FOX"
-      ]
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
-      "elias": "2027010305",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com SEA at CAR"
+      "elias": "2027010309",
+      "networks": [
+        "CBS"
       ],
+      "held_back": [],
       "reported": [],
       "away": "MIN",
       "home": "NYJ",
       "territory": "REGIONAL",
       "listed": [
         "CBS"
-      ]
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
-      "elias": "2027010306",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com IND at CLE"
+      "elias": "2027010310",
+      "networks": [
+        "CBS"
       ],
+      "held_back": [],
       "reported": [],
       "away": "PIT",
       "home": "TEN",
       "territory": "REGIONAL",
       "listed": [
-        "FOX"
-      ]
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
-      "elias": "2027010307",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com NYG at DAL",
-        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      "elias": "2027010311",
+      "networks": [
+        "CBS"
       ],
+      "held_back": [],
       "reported": [],
       "away": "LV",
       "home": "ARI",
       "territory": "REGIONAL",
       "listed": [
-        "FOX"
-      ]
+        "CBS"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
-      "elias": "2027010308",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com BUF at MIA",
-        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      "elias": "2027010312",
+      "networks": [
+        "FOX"
       ],
+      "held_back": [],
       "reported": [],
       "away": "DET",
       "home": "CHI",
       "territory": "REGIONAL",
       "listed": [
-        "CBS"
-      ]
+        "FOX"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
-      "elias": "2027010309",
-      "networks": [],
-      "held_back": [
-        "teams disagree: nfl.com MIN at NYJ",
-        "kickoff disagrees: nfl.com 2027-01-03T18:00:00Z"
+      "elias": "2027010313",
+      "networks": [
+        "FOX"
       ],
+      "held_back": [],
       "reported": [],
       "away": "PHI",
       "home": "SF",
       "territory": "REGIONAL",
       "listed": [
-        "CBS"
-      ]
-    },
-    {
-      "elias": "2027010310",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+        "FOX"
       ],
-      "reported": []
-    },
-    {
-      "elias": "2027010311",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2027010312",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2027010313",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
-      ],
-      "reported": []
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
       "elias": "2027010315",
-      "networks": [],
-      "held_back": [
-        "no nflverse game has this id"
+      "networks": [
+        "NBC"
       ],
-      "reported": []
+      "held_back": [],
+      "reported": [],
+      "away": "DEN",
+      "home": "NE",
+      "territory": "NATIONAL",
+      "listed": [
+        "NBC"
+      ],
+      "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
+      "read_at": "2027-01-01T05:17:30Z"
     },
     {
       "elias": "2027010400",
@@ -185,47 +376,7 @@
         "ESPN"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2026-12-31T11:03:08Z"
-    },
-    {
-      "elias": "2027010300",
-      "away": "WAS",
-      "home": "JAX",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2027010301",
-      "away": "KC",
-      "home": "LAC",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2027010302",
-      "away": "DEN",
-      "home": "NE",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
-    },
-    {
-      "elias": "2027010303",
-      "away": "LA",
-      "home": "TB",
-      "networks": [],
-      "held_back": [
-        "not on the nfl.com page"
-      ],
-      "reported": []
+      "read_at": "2027-01-01T05:17:30Z"
     }
   ]
 }
