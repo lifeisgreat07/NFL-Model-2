@@ -7942,5 +7942,29 @@
   "home_price": 242.0,
   "away_price": -298.0,
   "home_prob": 0.2808
+ },
+ {
+  "game_id": "401910235",
+  "home": "WSH",
+  "away": "SA",
+  "start_utc": "2027-01-01T22:00:00Z",
+  "read_utc": "2027-01-01T21:52:55Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 424.0,
+  "away_price": -567.0,
+  "home_prob": 0.1833
+ },
+ {
+  "game_id": "401910240",
+  "home": "UTAH",
+  "away": "BOS",
+  "start_utc": "2027-01-02T02:30:00Z",
+  "read_utc": "2027-01-01T21:52:55Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 250.0,
+  "away_price": -309.0,
+  "home_prob": 0.2744
  }
 ]
