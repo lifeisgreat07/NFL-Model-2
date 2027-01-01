@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020652",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-01T21:00:00Z",
+ "home": "ANA",
+ "away": "NJD",
+ "model_a": 0.4408,
+ "model_b": null,
+ "pick": "NJD",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.691971,
+  "shot_matchup": -2.195088,
+  "goalie_matchup_2000": -0.003666
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.161,
+   "terms": {
+    "goal_matchup": -0.2163,
+    "shot_matchup": -0.1126,
+    "goalie_matchup_2000": -0.0702
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8478024,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Ville Husso"
+  },
+  "away": {
+   "player_id": 8476945,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Connor Hellebuyck"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2027-01-01",
+  "read_utc": "2027-01-01T14:01:45Z",
+  "home": [
+   {
+    "name": "Jeff Malott",
+    "position": "LW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Tim Washe",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Troy Terry",
+    "position": "RW",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Ville Husso",
+    "position": "G",
+    "status": "Out"
+   }
+  ],
+  "away": [
+   {
+    "name": "Anton Silaev",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Brett Pesce",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Luke Hughes",
+    "position": "D",
+    "status": "Day-To-Day"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T14:01:45Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15052,
+  "training_games_priced": 7978,
+  "training_ids_sha256": "271b49c2d9aa37897c4299271f9d854c6ac4f6e4a4d48f6dbeca31aecc8069a6"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "ed90c605991ac5d67d96bbea97150c40ecbb6f41"
+}

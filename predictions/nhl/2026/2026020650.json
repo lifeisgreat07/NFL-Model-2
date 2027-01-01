@@ -1,0 +1,75 @@
+{
+ "game_id": "2026020650",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-01T19:00:00Z",
+ "home": "NSH",
+ "away": "FLA",
+ "model_a": 0.495,
+ "model_b": null,
+ "pick": "FLA",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -0.117434,
+  "shot_matchup": -3.403996,
+  "goalie_matchup_2000": 0.00182
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.161,
+   "terms": {
+    "goal_matchup": -0.0367,
+    "shot_matchup": -0.1745,
+    "goalie_matchup_2000": 0.0303
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8477424,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Juuse Saros"
+  },
+  "away": {
+   "player_id": 8474593,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Jacob Markstrom"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2027-01-01",
+  "read_utc": "2027-01-01T14:01:45Z",
+  "home": [
+   {
+    "name": "Ross Colton",
+    "position": "C",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Jonah Gadjovich",
+    "position": "LW",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T14:01:45Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15052,
+  "training_games_priced": 7978,
+  "training_ids_sha256": "271b49c2d9aa37897c4299271f9d854c6ac4f6e4a4d48f6dbeca31aecc8069a6"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "ed90c605991ac5d67d96bbea97150c40ecbb6f41"
+}

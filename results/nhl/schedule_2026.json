@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "games": [
   {
    "game_id": "2026020001",
@@ -8405,11 +8405,11 @@
    "start_utc": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 2,
+   "away_score": 1,
+   "last_period": "REG",
    "neutral_site": true
   },
   {
@@ -8418,11 +8418,11 @@
    "start_utc": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "status": "in_progress",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 5,
+   "away_score": 2,
+   "last_period": "REG",
    "neutral_site": false
   },
   {
@@ -8431,11 +8431,11 @@
    "start_utc": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "status": "scheduled",
+   "status": "final",
    "game_type": "regular",
-   "home_score": null,
-   "away_score": null,
-   "last_period": null,
+   "home_score": 4,
+   "away_score": 5,
+   "last_period": "REG",
    "neutral_site": false
   },
   {

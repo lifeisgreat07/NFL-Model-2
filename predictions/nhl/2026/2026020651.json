@@ -1,0 +1,100 @@
+{
+ "game_id": "2026020651",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-01T20:00:00Z",
+ "home": "CHI",
+ "away": "BOS",
+ "model_a": 0.3821,
+ "model_b": null,
+ "pick": "BOS",
+ "pick_model": "model_a",
+ "features": {
+  "goal_matchup": -1.128459,
+  "shot_matchup": -3.626949,
+  "goalie_matchup_2000": -0.005443
+ },
+ "parts": {
+  "model_a": {
+   "base": 0.161,
+   "terms": {
+    "goal_matchup": -0.3528,
+    "shot_matchup": -0.1859,
+    "goalie_matchup_2000": -0.1027
+   }
+  },
+  "model_b": null
+ },
+ "market": null,
+ "goalies": {
+  "home": {
+   "player_id": 8481519,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Spencer Knight"
+  },
+  "away": {
+   "player_id": 8480022,
+   "basis": "rule",
+   "rule": "usual",
+   "note": "no goalie named",
+   "name": "Michael DiPietro"
+  }
+ },
+ "injuries": {
+  "source": "espn_nhl_injuries",
+  "as_of": "2027-01-01",
+  "read_utc": "2027-01-01T14:01:45Z",
+  "home": [
+   {
+    "name": "Bowen Byram",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Connor Bedard",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Patrick Kane",
+    "position": "RW",
+    "status": "Day-To-Day"
+   }
+  ],
+  "away": [
+   {
+    "name": "Elias Lindholm",
+    "position": "C",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Hampus Lindholm",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Nikita Zadorov",
+    "position": "D",
+    "status": "Injured Reserve"
+   },
+   {
+    "name": "Will Borgen",
+    "position": "D",
+    "status": "Injured Reserve"
+   }
+  ]
+ },
+ "saved_utc": "2027-01-01T14:01:45Z",
+ "code": "nhl-stage56",
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15052,
+  "training_games_priced": 7978,
+  "training_ids_sha256": "271b49c2d9aa37897c4299271f9d854c6ac4f6e4a4d48f6dbeca31aecc8069a6"
+ },
+ "code_sha256": "6f19df2fc329b9f2aa3987dacaf436d1b59ce94e40b57bc648e713e7261769d1",
+ "code_commit": "ed90c605991ac5d67d96bbea97150c40ecbb6f41"
+}
