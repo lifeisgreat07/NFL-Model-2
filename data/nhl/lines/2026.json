@@ -7546,5 +7546,17 @@
   "home_prob": 0.5514,
   "read_utc": "2026-12-31T21:01:43Z",
   "source": "https://api-web.nhle.com/v1/partner-game/US/now"
+ },
+ {
+  "game_id": "2026020654",
+  "start_utc": "2027-01-01T23:00:00Z",
+  "home": "PIT",
+  "away": "MIN",
+  "book": "DraftKings",
+  "home_price": 190.0,
+  "away_price": -230.0,
+  "home_prob": 0.331,
+  "read_utc": "2027-01-01T21:01:49Z",
+  "source": "https://api-web.nhle.com/v1/partner-game/US/now"
  }
 ]

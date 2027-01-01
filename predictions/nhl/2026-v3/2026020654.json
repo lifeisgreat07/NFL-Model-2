@@ -1,0 +1,42 @@
+{
+ "game_id": "2026020654",
+ "season": 2026,
+ "slate": "2027-01-01",
+ "start_utc": "2027-01-01T23:00:00Z",
+ "home": "PIT",
+ "away": "MIN",
+ "model_a": 0.3605,
+ "model_b": 0.2683,
+ "neutral_site": false,
+ "price_used": true,
+ "price_note": null,
+ "features": {
+  "goal_matchup": -0.802031,
+  "shot_matchup": -2.341103,
+  "b2b_matchup": -1.0
+ },
+ "goalies": {
+  "home": 8483703,
+  "away": 8482661,
+  "used": false
+ },
+ "market": {
+  "home_price": 190.0,
+  "away_price": -230.0,
+  "home_prob": 0.331,
+  "read_utc": "2027-01-01T21:01:49Z"
+ },
+ "saved_utc": "2027-01-01T21:01:49Z",
+ "code": "nhl-day-sport-v3",
+ "registry": "experiments/nhl/stage105_v3/registry.json",
+ "H_days": 120.0,
+ "K_shots": null,
+ "never_a_pick": true,
+ "training_through": "2026-12-31",
+ "data_provenance": {
+  "training_from_season": 2015,
+  "training_games": 15052,
+  "training_games_priced": 7969,
+  "training_ids_sha256": "271b49c2d9aa37897c4299271f9d854c6ac4f6e4a4d48f6dbeca31aecc8069a6"
+ }
+}

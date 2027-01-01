@@ -3538,5 +3538,11 @@
   "pick": "PHI",
   "result": "pending",
   "saved_utc": "2027-01-01T14:01:45Z"
+ },
+ {
+  "game_id": "2026020654",
+  "pick": "MIN",
+  "result": "pending",
+  "saved_utc": "2027-01-01T21:01:49Z"
  }
 ]
