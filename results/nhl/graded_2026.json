@@ -3518,31 +3518,31 @@
  {
   "game_id": "2026020650",
   "pick": "FLA",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2027-01-01T14:01:45Z"
  },
  {
   "game_id": "2026020651",
   "pick": "BOS",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2027-01-01T14:01:45Z"
  },
  {
   "game_id": "2026020652",
   "pick": "NJD",
-  "result": "pending",
+  "result": "wrong",
   "saved_utc": "2027-01-01T14:01:45Z"
  },
  {
   "game_id": "2026020653",
   "pick": "PHI",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2027-01-01T14:01:45Z"
  },
  {
   "game_id": "2026020654",
   "pick": "MIN",
-  "result": "pending",
+  "result": "correct",
   "saved_utc": "2027-01-01T21:01:49Z"
  }
 ]
