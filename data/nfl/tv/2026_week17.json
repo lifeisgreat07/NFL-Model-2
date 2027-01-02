@@ -2,7 +2,8 @@
   "reads": [
     "2026-12-31T11:03:08Z",
     "2027-01-01T05:17:30Z",
-    "2027-01-01T13:40:12Z"
+    "2027-01-01T13:40:12Z",
+    "2027-01-02T05:17:51Z"
   ],
   "changes": [
     {
@@ -141,7 +142,7 @@
         "Prime Video"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010200",
@@ -185,7 +186,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010304",
@@ -201,7 +202,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010305",
@@ -217,7 +218,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010306",
@@ -233,7 +234,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010307",
@@ -249,7 +250,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010308",
@@ -265,7 +266,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010309",
@@ -281,7 +282,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010310",
@@ -297,7 +298,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010311",
@@ -313,7 +314,7 @@
         "CBS"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010312",
@@ -329,7 +330,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010313",
@@ -345,7 +346,7 @@
         "FOX"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010315",
@@ -361,7 +362,7 @@
         "NBC"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     },
     {
       "elias": "2027010400",
@@ -377,7 +378,7 @@
         "ESPN"
       ],
       "source": "https://www.nfl.com/schedules/2026/by-week/week-17",
-      "read_at": "2027-01-01T13:40:12Z"
+      "read_at": "2027-01-02T05:17:51Z"
     }
   ]
 }

@@ -250,5 +250,26 @@
     "home": "TEN",
     "away": "PIT",
     "spread_line": -2.5
+  },
+  {
+    "captured_date": "2027-01-02",
+    "captured_utc": "2027-01-02T05:17:50Z",
+    "home": "LAC",
+    "away": "KC",
+    "spread_line": -7.0
+  },
+  {
+    "captured_date": "2027-01-02",
+    "captured_utc": "2027-01-02T05:17:50Z",
+    "home": "MIA",
+    "away": "BUF",
+    "spread_line": -15.5
+  },
+  {
+    "captured_date": "2027-01-02",
+    "captured_utc": "2027-01-02T05:17:50Z",
+    "home": "CHI",
+    "away": "DET",
+    "spread_line": 6.0
   }
 ]
