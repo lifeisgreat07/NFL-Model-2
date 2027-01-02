@@ -7966,5 +7966,17 @@
   "home_price": 250.0,
   "away_price": -309.0,
   "home_prob": 0.2744
+ },
+ {
+  "game_id": "401910240",
+  "home": "UTAH",
+  "away": "BOS",
+  "start_utc": "2027-01-02T02:30:00Z",
+  "read_utc": "2027-01-02T02:09:13Z",
+  "source": "espn",
+  "provider": "Draft Kings",
+  "home_price": 270.0,
+  "away_price": -336.0,
+  "home_prob": 0.2596
  }
 ]

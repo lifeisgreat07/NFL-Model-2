@@ -5564,5 +5564,16 @@
   "open_home": 111.0,
   "open_away": -131.0,
   "open_prob": 0.4553
+ },
+ {
+  "game_id": "401910235",
+  "start_utc": "2027-01-01T22:00:00Z",
+  "provider": "Draft Kings",
+  "close_home": 424.0,
+  "close_away": -567.0,
+  "close_prob": 0.1833,
+  "open_home": 630.0,
+  "open_away": -940.0,
+  "open_prob": 0.1316
  }
 ]
